@@ -5655,19 +5655,11 @@ export const INDICES_DATA: MarketIndex[] = [
         name: "Direxion Daily Semiconductor Bull 3X Shares",
         aum: "$19.0B+",
       },
-      {
-        ticker: "DRAM",
-        name: "Roundhill Memory ETF (Actively Managed AI Memory Peer)",
-        aum: "$25.8B+",
-        trackingType: "active",
-        strategyNote:
-          "Actively managed thematic ETF targeting semiconductor memory hardware companies benefiting from AI compute demand.",
-      },
     ],
     summary:
       "Rules-based benchmark tracking the 30 largest US-listed semiconductor manufacturers and chip design equipment leaders.",
     description:
-      "The ICE Semiconductor Index tracks 30 prominent US-listed semiconductor companies across manufacturing, integrated circuits, testing, and memory chips. It is the underlying benchmark for the $42B+ iShares Semiconductor ETF (SOXX) and Direxion Daily Semiconductor Bull 3X Shares (SOXL) following their transition from the PHLX index in 2021. It also serves as a primary benchmark peer for active thematic memory funds such as Roundhill DRAM.",
+      "The ICE Semiconductor Index tracks 30 prominent US-listed semiconductor companies across manufacturing, integrated circuits, testing, and memory chips. It is the underlying benchmark for the $42B+ iShares Semiconductor ETF (SOXX) and Direxion Daily Semiconductor Bull 3X Shares (SOXL) following their transition from the PHLX index in 2021.",
     eligibilityCriteria: [
       "US-listed equities classified under the Semiconductor industry sector",
       "Ranked by float-adjusted market capitalization and three-month average daily trading volume",
@@ -5683,7 +5675,6 @@ export const INDICES_DATA: MarketIndex[] = [
       "Semiconductor",
       "SOXX",
       "SOXL",
-      "DRAM",
       "Chips",
       "AI Hardware",
       "ICE",
