@@ -131,3 +131,28 @@ export function getStockAnalysisEtfUrl(
 
   return `https://stockanalysis.com/etf/${encodeURIComponent(ticker.trim().toLowerCase())}/`;
 }
+
+/**
+ * Known ETF tickers to route to /etf/ on Stock Analysis.
+ * All other tickers are treated as public equities/stocks routed to /stocks/.
+ */
+export const KNOWN_ETF_TICKERS = new Set([
+  "SPY", "IVV", "VOO", "QQQ", "QQQM", "IWM", "VTI", "VXUS", "VWO", "EEM",
+  "FXI", "PHYS", "GLD", "IAU", "SLV", "XLK", "XLF", "XLE", "XLV", "XLI",
+  "XLP", "XLU", "XLB", "XLC", "XLRE", "SMH", "SOXX", "SOXL", "SOXQ",
+  "BSV", "BND", "AGG", "TLT", "IEF", "SHY", "BIL", "HYG", "LQD",
+]);
+
+/**
+ * Returns the Stock Analysis URL for an equity or ETF holding.
+ * - For US ETFs: https://stockanalysis.com/etf/<ticker>/
+ * - For Equities/Stocks: https://stockanalysis.com/stocks/<ticker>/
+ */
+export function getStockAnalysisHoldingUrl(ticker: string): string {
+  const normalized = ticker.trim().toUpperCase();
+  const cleanTicker = encodeURIComponent(normalized.toLowerCase());
+  if (KNOWN_ETF_TICKERS.has(normalized)) {
+    return `https://stockanalysis.com/etf/${cleanTicker}/`;
+  }
+  return `https://stockanalysis.com/stocks/${cleanTicker}/`;
+}

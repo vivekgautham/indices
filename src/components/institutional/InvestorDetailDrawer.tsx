@@ -27,7 +27,7 @@ import {
 } from "@mui/material";
 import React, { useMemo } from "react";
 import { InstitutionalInvestor13F, PositionChangeStatus } from "../../types/institutional13F";
-import { getStockAnalysisEtfUrl } from "../../utils/stockAnalysis";
+import { getStockAnalysisHoldingUrl } from "../../utils/stockAnalysis";
 
 interface InvestorDetailDrawerProps {
   investor: InstitutionalInvestor13F | null;
@@ -426,7 +426,7 @@ export const InvestorDetailDrawer: React.FC<InvestorDetailDrawerProps> = ({
           </TableHead>
           <TableBody>
             {investor.topHoldings.map((h, i) => {
-              const url = getStockAnalysisEtfUrl(h.ticker, true);
+              const url = getStockAnalysisHoldingUrl(h.ticker);
               const rank = i + 1;
               const relativeBarPct = top10Stats.maxWeight > 0 ? (h.portfolioWeight / top10Stats.maxWeight) * 100 : 0;
 

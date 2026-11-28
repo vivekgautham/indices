@@ -19,7 +19,7 @@ import {
 } from "@mui/material";
 import React from "react";
 import { ConsensusHolding } from "../../types/institutional13F";
-import { getStockAnalysisEtfUrl } from "../../utils/stockAnalysis";
+import { getStockAnalysisHoldingUrl } from "../../utils/stockAnalysis";
 
 interface SmartMoneyConsensusViewProps {
   consensusHoldings: ConsensusHolding[];
@@ -184,7 +184,7 @@ export const SmartMoneyConsensusView: React.FC<SmartMoneyConsensusViewProps> = (
 
           <TableBody>
             {consensusHoldings.map((stock) => {
-              const url = getStockAnalysisEtfUrl(stock.ticker, true);
+              const url = getStockAnalysisHoldingUrl(stock.ticker);
               return (
                 <TableRow
                   key={stock.ticker}

@@ -40,7 +40,7 @@ import { SiteFooter } from "../components/layout/SiteFooter";
 import ShareButton from "../components/ShareButton";
 import { TOP_100_INSTITUTIONAL_INVESTORS } from "../data/institutional13FData";
 import { PositionChangeStatus } from "../types/institutional13F";
-import { getStockAnalysisEtfUrl } from "../utils/stockAnalysis";
+import { getStockAnalysisHoldingUrl } from "../utils/stockAnalysis";
 
 const CATEGORY_COLORS: Record<string, { bg: string; text: string; border: string }> = {
   hedge_fund: { bg: "rgba(245, 158, 11, 0.15)", text: "#fbbf24", border: "rgba(245, 158, 11, 0.35)" },
@@ -791,7 +791,7 @@ export const InvestorDetailPage: React.FC = () => {
                 </TableRow>
               ) : (
                 filteredHoldings.map((h) => {
-                  const url = getStockAnalysisEtfUrl(h.ticker, true);
+                  const url = getStockAnalysisHoldingUrl(h.ticker);
                   const relativeBarPct =
                     subsetStats.maxWeight > 0 ? (h.portfolioWeight / subsetStats.maxWeight) * 100 : 0;
 
