@@ -31,111 +31,24 @@ export const SiteFooter: React.FC<SiteFooterProps> = ({ sx = {} }) => {
         ...sx,
       }}
     >
-      {/* Bottom Left: Copyright Badge, App Version Badge & Descriptive Text */}
+      {/* Left side: Copyright, Version, Terms of Use */}
       <Stack
         direction={{ xs: "column", sm: "row" }}
         alignItems={{ xs: "flex-start", sm: "center" }}
-        spacing={{ xs: 1, sm: 1.5 }}
+        spacing={{ xs: 1.5, sm: 2 }}
         flexWrap="wrap"
       >
         <CopyrightBadge />
         <AppVersionBadge />
-        <Typography
-          variant="caption"
-          sx={{
-            color: "text.secondary",
-            fontSize: "0.75rem",
-            opacity: 0.8,
-          }}
-        >
-          Market Benchmark Index Directory
-        </Typography>
-      </Stack>
-
-      {/* Sitewide Navigation Links for SEO Link Equity */}
-      <Stack
-        direction="row"
-        spacing={2}
-        alignItems="center"
-        flexWrap="wrap"
-        sx={{
-          fontSize: "0.78rem",
-          fontWeight: 600,
-        }}
-      >
-        <Typography
-          component={RouterLink}
-          to="/indices"
-          sx={{
-            color: "text.secondary",
-            textDecoration: "none",
-            fontSize: "0.78rem",
-            fontWeight: 600,
-            "&:hover": { color: "#00DD94" },
-          }}
-        >
-          Indices
-        </Typography>
-        <Typography
-          component={RouterLink}
-          to="/tracker"
-          sx={{
-            color: "text.secondary",
-            textDecoration: "none",
-            fontSize: "0.78rem",
-            fontWeight: 600,
-            "&:hover": { color: "#00DD94" },
-          }}
-        >
-          Tracker
-        </Typography>
-        <Typography
-          component={RouterLink}
-          to="/13f"
-          sx={{
-            color: "text.secondary",
-            textDecoration: "none",
-            fontSize: "0.78rem",
-            fontWeight: 600,
-            "&:hover": { color: "#00DD94" },
-          }}
-        >
-          13F Filings
-        </Typography>
-        <Typography
-          component={RouterLink}
-          to="/events"
-          sx={{
-            color: "text.secondary",
-            textDecoration: "none",
-            fontSize: "0.78rem",
-            fontWeight: 600,
-            "&:hover": { color: "#00DD94" },
-          }}
-        >
-          Events Calendar
-        </Typography>
-        <Typography
-          component={RouterLink}
-          to="/markets"
-          sx={{
-            color: "text.secondary",
-            textDecoration: "none",
-            fontSize: "0.78rem",
-            fontWeight: 600,
-            "&:hover": { color: "#00DD94" },
-          }}
-        >
-          Markets
-        </Typography>
         <Typography
           component={RouterLink}
           to="/terms"
           sx={{
             color: "text.secondary",
             textDecoration: "none",
-            fontSize: "0.78rem",
-            fontWeight: 600,
+            fontSize: "0.75rem",
+            fontWeight: 500,
+            transition: "color 0.2s ease",
             "&:hover": { color: "#00DD94" },
           }}
         >
@@ -143,34 +56,26 @@ export const SiteFooter: React.FC<SiteFooterProps> = ({ sx = {} }) => {
         </Typography>
       </Stack>
 
-      {/* Bottom Right: Scroll to Top */}
-      <Stack
-        direction="row"
-        alignItems="center"
-        spacing={1.5}
+      {/* Right side: Back to Top */}
+      <Button
+        size="small"
+        onClick={handleScrollTop}
+        endIcon={<KeyboardArrowUpIcon sx={{ fontSize: 18 }} />}
         sx={{
+          fontSize: "0.75rem",
+          color: "text.secondary",
+          borderRadius: "8px",
+          textTransform: "none",
           alignSelf: { xs: "flex-start", sm: "auto" },
+          "&:hover": {
+            color: "text.primary",
+            backgroundColor:
+              "var(--indices-card-hover-bg, rgba(255, 255, 255, 0.05))",
+          },
         }}
       >
-        <Button
-          size="small"
-          onClick={handleScrollTop}
-          endIcon={<KeyboardArrowUpIcon sx={{ fontSize: 18 }} />}
-          sx={{
-            fontSize: "0.75rem",
-            color: "text.secondary",
-            borderRadius: "8px",
-            textTransform: "none",
-            "&:hover": {
-              color: "text.primary",
-              backgroundColor:
-                "var(--indices-card-hover-bg, rgba(255, 255, 255, 0.05))",
-            },
-          }}
-        >
-          Back to Top
-        </Button>
-      </Stack>
+        Back to Top
+      </Button>
     </Box>
   );
 };
