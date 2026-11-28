@@ -1,7 +1,9 @@
 import AccountBalanceOutlinedIcon from "@mui/icons-material/AccountBalanceOutlined";
 import CalendarMonthOutlinedIcon from "@mui/icons-material/CalendarMonthOutlined";
 import HomeOutlinedIcon from "@mui/icons-material/HomeOutlined";
+import InfoOutlinedIcon from "@mui/icons-material/InfoOutlined";
 import LayersOutlinedIcon from "@mui/icons-material/LayersOutlined";
+import MoreHorizIcon from "@mui/icons-material/MoreHoriz";
 import PublicOutlinedIcon from "@mui/icons-material/PublicOutlined";
 import ShowChartIcon from "@mui/icons-material/ShowChart";
 import {
@@ -10,13 +12,17 @@ import {
   Button,
   Chip,
   Container,
+  ListItemIcon,
+  ListItemText,
+  Menu,
+  MenuItem,
   Stack,
   Toolbar,
   Typography,
   useMediaQuery,
   useTheme,
 } from "@mui/material";
-import React, { useMemo } from "react";
+import React, { useMemo, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { AppLogo } from "../common/AppLogo";
 import ShareButton from "../ShareButton";
@@ -84,10 +90,44 @@ export const NAV_ITEMS: NavItem[] = [
   },
 ];
 
+// Display first 5 primary tabs directly; additional sections go into the "..." More dropdown
+export const PRIMARY_NAV_ITEMS: NavItem[] = NAV_ITEMS.slice(0, 5);
+
+export const MORE_NAV_ITEMS: NavItem[] = [
+  ...NAV_ITEMS.slice(5),
+  {
+    id: "terms",
+    label: "Terms & Legal",
+    to: "/terms",
+    icon: <InfoOutlinedIcon sx={{ fontSize: 18 }} />,
+    isActive: (pathname) =>
+      pathname.startsWith("/terms") ||
+      pathname.startsWith("/disclaimer") ||
+      pathname.startsWith("/terms-of-use"),
+  },
+];
+
 export const AppNavbar: React.FC = () => {
   const theme = useTheme();
   const location = useLocation();
   const isSmUp = useMediaQuery(theme.breakpoints.up("sm"));
+  const isLgUp = useMediaQuery(theme.breakpoints.up("lg"));
+
+  // More menu anchor state (shared for desktop "More" button and mobile "More" tab)
+  const [moreMenuAnchor, setMoreMenuAnchor] = useState<null | HTMLElement>(null);
+  const isMoreMenuOpen = Boolean(moreMenuAnchor);
+
+  const handleOpenMoreMenu = (event: React.MouseEvent<HTMLElement>) => {
+    setMoreMenuAnchor(event.currentTarget);
+  };
+
+  const handleCloseMoreMenu = () => {
+    setMoreMenuAnchor(null);
+  };
+
+  const isMoreActive = useMemo(() => {
+    return MORE_NAV_ITEMS.some((item) => item.isActive(location.pathname));
+  }, [location.pathname]);
 
   const shareItem = useMemo(() => {
     const fullPath = `${location.pathname}${location.search}`;
@@ -162,18 +202,18 @@ export const AppNavbar: React.FC = () => {
         transition: "background-color 0.2s ease, border-color 0.2s ease",
       }}
     >
-      <Container maxWidth={false} sx={{ px: { xs: 1.5, sm: 3 } }}>
+      <Container maxWidth={false} sx={{ px: { xs: 1.25, sm: 2.5, lg: 3 } }}>
         <Toolbar
           disableGutters
           sx={{
-            minHeight: { xs: 54, sm: 60, md: 64 },
+            minHeight: { xs: 52, sm: 58, md: 62 },
             display: "flex",
             justifyContent: "space-between",
             alignItems: "center",
-            gap: { xs: 1, sm: 2 },
+            gap: { xs: 1, sm: 1.5, md: 2 },
           }}
         >
-          {/* Left: Brand Logo & Title */}
+          {/* Left: Brand Logo & Title (Protected against shrinking) */}
           <Box
             component={Link}
             to="/"
@@ -183,7 +223,7 @@ export const AppNavbar: React.FC = () => {
             sx={{
               display: "flex",
               alignItems: "center",
-              gap: { xs: 1, sm: 1.25 },
+              gap: { xs: 0.75, sm: 1.2 },
               textDecoration: "none",
               color: "inherit",
               cursor: "pointer",
@@ -194,13 +234,13 @@ export const AppNavbar: React.FC = () => {
               },
             }}
           >
-            <AppLogo size={34} showGlow />
+            <AppLogo size={32} showGlow />
             <Box>
               <Typography
                 className="brand-text"
                 sx={{
                   fontWeight: 800,
-                  fontSize: { xs: "1rem", sm: "1.2rem" },
+                  fontSize: { xs: "0.95rem", sm: "1.1rem", lg: "1.18rem" },
                   letterSpacing: "-0.025em",
                   lineHeight: 1.1,
                   background: `linear-gradient(135deg, ${theme.palette.primary.main} 0%, ${theme.palette.secondary.main} 100%)`,
@@ -208,7 +248,6 @@ export const AppNavbar: React.FC = () => {
                   WebkitTextFillColor: "transparent",
                   display: "flex",
                   alignItems: "center",
-                  gap: 0.75,
                   whiteSpace: "nowrap",
                 }}
               >
@@ -217,8 +256,8 @@ export const AppNavbar: React.FC = () => {
               <Typography
                 variant="caption"
                 sx={{
-                  display: { xs: "none", sm: "block" },
-                  fontSize: "0.68rem",
+                  display: { xs: "none", lg: "block" },
+                  fontSize: "0.66rem",
                   color: "text.secondary",
                   fontWeight: 600,
                   letterSpacing: "0.04em",
@@ -232,17 +271,19 @@ export const AppNavbar: React.FC = () => {
             </Box>
           </Box>
 
-          {/* Center (Desktop md+ only): Morningstar-Style Global Navigation Tabs */}
+          {/* Center (Desktop md+ only): Morningstar-Style 5 Primary Tabs + "..." More */}
           <Stack
             direction="row"
             alignItems="center"
-            spacing={1}
+            spacing={{ md: 0.5, lg: 0.75 }}
             sx={{
               display: { xs: "none", md: "flex" },
               py: 0.5,
+              flexShrink: 1,
+              minWidth: 0,
             }}
           >
-            {NAV_ITEMS.map((item) => {
+            {PRIMARY_NAV_ITEMS.map((item) => {
               const active = item.isActive(location.pathname);
               return (
                 <Button
@@ -257,10 +298,10 @@ export const AppNavbar: React.FC = () => {
                     position: "relative",
                     textTransform: "none",
                     fontWeight: active ? 800 : 600,
-                    fontSize: "0.85rem",
+                    fontSize: { md: "0.82rem", lg: "0.85rem" },
                     letterSpacing: "-0.01em",
-                    px: 1.8,
-                    py: 0.8,
+                    px: { md: 1.1, lg: 1.5 },
+                    py: 0.7,
                     borderRadius: 2,
                     color: active ? "text.primary" : "text.secondary",
                     backgroundColor: active
@@ -318,19 +359,68 @@ export const AppNavbar: React.FC = () => {
                 </Button>
               );
             })}
+
+            {/* Desktop "..." More Button for 6th+ Tabs (Markets, Terms, etc.) */}
+            <Button
+              onClick={handleOpenMoreMenu}
+              startIcon={<MoreHorizIcon sx={{ fontSize: 18 }} />}
+              sx={{
+                position: "relative",
+                textTransform: "none",
+                fontWeight: isMoreActive ? 800 : 600,
+                fontSize: { md: "0.82rem", lg: "0.85rem" },
+                letterSpacing: "-0.01em",
+                px: { md: 1, lg: 1.35 },
+                py: 0.7,
+                borderRadius: 2,
+                color: isMoreActive ? "text.primary" : "text.secondary",
+                backgroundColor: isMoreActive
+                  ? "var(--indices-subtle-bg, rgba(0, 221, 148, 0.12))"
+                  : "transparent",
+                border: "1px solid",
+                borderColor: isMoreActive
+                  ? `${theme.palette.primary.main}55`
+                  : "transparent",
+                transition: "all 0.18s ease-in-out",
+                whiteSpace: "nowrap",
+                "&:hover": {
+                  color: "text.primary",
+                  backgroundColor:
+                    "var(--indices-card-hover-bg, rgba(255, 255, 255, 0.06))",
+                  borderColor: isMoreActive
+                    ? theme.palette.primary.main
+                    : "var(--indices-border, rgba(255, 255, 255, 0.1))",
+                },
+                "&::after": isMoreActive
+                  ? {
+                      content: '""',
+                      position: "absolute",
+                      bottom: -2,
+                      left: "20%",
+                      right: "20%",
+                      height: "2.5px",
+                      borderRadius: "3px 3px 0 0",
+                      backgroundColor: theme.palette.primary.main,
+                      boxShadow: `0 0 8px ${theme.palette.primary.main}`,
+                    }
+                  : {},
+              }}
+            >
+              <span>More</span>
+            </Button>
           </Stack>
 
-          {/* Right: Share View Button */}
-          <Box sx={{ flexShrink: 0 }}>
+          {/* Right: Share View Button (Strict flexShrink: 0 so it never disappears) */}
+          <Box sx={{ flexShrink: 0, display: "flex", alignItems: "center" }}>
             <ShareButton
               item={shareItem}
-              label={isSmUp ? "Share View" : "Share"}
-              variant="outlined"
+              label={isLgUp ? "Share View" : isSmUp ? "Share" : undefined}
+              variant={isSmUp ? "outlined" : "icon"}
               size="small"
               tooltip="Share current page or filtered view"
               sx={{
                 borderRadius: 2,
-                px: { xs: 1, sm: 1.5 },
+                px: { xs: 0.75, sm: 1.25, lg: 1.5 },
                 py: 0.45,
                 fontWeight: 700,
                 fontSize: { xs: "0.74rem", sm: "0.78rem" },
@@ -360,13 +450,13 @@ export const AppNavbar: React.FC = () => {
         >
           <Box
             sx={{
-              maxWidth: 480,
+              maxWidth: { xs: "100%", sm: 540 },
               mx: "auto",
               width: "100%",
               display: "grid",
-              gridTemplateColumns: `repeat(${NAV_ITEMS.length}, 1fr)`,
-              gap: { xs: 0.35, sm: 0.75 },
-              p: 0.5,
+              gridTemplateColumns: "repeat(6, 1fr)",
+              gap: { xs: 0.25, sm: 0.6 },
+              p: 0.4,
               borderRadius: 2.5,
               backgroundColor:
                 "var(--indices-subtle-bg, rgba(255, 255, 255, 0.04))",
@@ -374,7 +464,7 @@ export const AppNavbar: React.FC = () => {
                 "1px solid var(--indices-border, rgba(255, 255, 255, 0.08))",
             }}
           >
-            {NAV_ITEMS.map((item) => {
+            {PRIMARY_NAV_ITEMS.map((item) => {
               const active = item.isActive(location.pathname);
               return (
                 <Button
@@ -389,10 +479,10 @@ export const AppNavbar: React.FC = () => {
                     position: "relative",
                     textTransform: "none",
                     fontWeight: active ? 800 : 600,
-                    fontSize: { xs: "0.72rem", sm: "0.82rem" },
+                    fontSize: { xs: "0.68rem", sm: "0.78rem" },
                     letterSpacing: "-0.01em",
-                    py: { xs: 0.6, sm: 0.7 },
-                    px: { xs: 0.25, sm: 1.5 },
+                    py: { xs: 0.55, sm: 0.65 },
+                    px: { xs: 0.2, sm: 1 },
                     minWidth: 0,
                     borderRadius: 2,
                     justifyContent: "center",
@@ -410,8 +500,11 @@ export const AppNavbar: React.FC = () => {
                     transition: "all 0.18s ease-in-out",
                     whiteSpace: "nowrap",
                     "& .MuiButton-startIcon": {
-                      mr: { xs: 0.5, sm: 1 },
-                      ml: { xs: 0, sm: -0.5 },
+                      mr: { xs: 0.35, sm: 0.75 },
+                      ml: 0,
+                      "& .MuiSvgIcon-root": {
+                        fontSize: { xs: "15px !important", sm: "17px !important" },
+                      },
                     },
                     "&:hover": {
                       color: "text.primary",
@@ -421,28 +514,120 @@ export const AppNavbar: React.FC = () => {
                   }}
                 >
                   <span>{item.label}</span>
-                  {item.badge && (
-                    <Chip
-                      label={item.badge.label}
-                      size="small"
-                      color={item.badge.color}
-                      sx={{
-                        ml: 0.75,
-                        height: 16,
-                        fontSize: "0.62rem",
-                        fontWeight: 800,
-                        px: 0.2,
-                        textTransform: "uppercase",
-                        letterSpacing: "0.04em",
-                      }}
-                    />
-                  )}
                 </Button>
               );
             })}
+
+            {/* Mobile / Tablet "..." More Tab */}
+            <Button
+              onClick={handleOpenMoreMenu}
+              startIcon={<MoreHorizIcon />}
+              sx={{
+                position: "relative",
+                textTransform: "none",
+                fontWeight: isMoreActive ? 800 : 600,
+                fontSize: { xs: "0.68rem", sm: "0.78rem" },
+                letterSpacing: "-0.01em",
+                py: { xs: 0.55, sm: 0.65 },
+                px: { xs: 0.2, sm: 1 },
+                minWidth: 0,
+                borderRadius: 2,
+                justifyContent: "center",
+                color: isMoreActive ? "text.primary" : "text.secondary",
+                backgroundColor: isMoreActive
+                  ? "var(--indices-card-hover-bg, rgba(0, 221, 148, 0.14))"
+                  : "transparent",
+                border: "1px solid",
+                borderColor: isMoreActive
+                  ? `${theme.palette.primary.main}66`
+                  : "transparent",
+                boxShadow: isMoreActive
+                  ? `0 2px 8px ${theme.palette.primary.main}25`
+                  : "none",
+                transition: "all 0.18s ease-in-out",
+                whiteSpace: "nowrap",
+                "& .MuiButton-startIcon": {
+                  mr: { xs: 0.35, sm: 0.75 },
+                  ml: 0,
+                  "& .MuiSvgIcon-root": {
+                    fontSize: { xs: "15px !important", sm: "17px !important" },
+                  },
+                },
+                "&:hover": {
+                  color: "text.primary",
+                  backgroundColor:
+                    "var(--indices-card-hover-bg, rgba(255, 255, 255, 0.08))",
+                },
+              }}
+            >
+              <span>More</span>
+            </Button>
           </Box>
         </Box>
       </Container>
+
+      {/* Shared Dropdown Menu for Overflowing Tabs (Markets, Terms & Legal) */}
+      <Menu
+        anchorEl={moreMenuAnchor}
+        open={isMoreMenuOpen}
+        onClose={handleCloseMoreMenu}
+        anchorOrigin={{ vertical: "bottom", horizontal: "right" }}
+        transformOrigin={{ vertical: "top", horizontal: "right" }}
+        slotProps={{
+          paper: {
+            elevation: 8,
+            sx: {
+              mt: 1,
+              minWidth: 210,
+              borderRadius: 2.5,
+              backgroundColor: "rgba(15, 23, 42, 0.95)",
+              backdropFilter: "blur(16px)",
+              border: "1px solid rgba(255, 255, 255, 0.12)",
+              boxShadow: "0 12px 36px rgba(0, 0, 0, 0.5)",
+              p: 0.75,
+            },
+          },
+        }}
+      >
+        {MORE_NAV_ITEMS.map((item) => {
+          const active = item.isActive(location.pathname);
+          return (
+            <MenuItem
+              key={item.id}
+              component={Link}
+              to={item.to}
+              onClick={() => {
+                handleCloseMoreMenu();
+                window.scrollTo({ top: 0, behavior: "smooth" });
+              }}
+              sx={{
+                borderRadius: 2,
+                py: 1,
+                px: 1.5,
+                my: 0.3,
+                color: active ? "#00DD94" : "text.primary",
+                backgroundColor: active ? "rgba(0, 221, 148, 0.1)" : "transparent",
+                fontWeight: active ? 800 : 600,
+                transition: "all 0.15s ease",
+                "&:hover": {
+                  backgroundColor: "rgba(255, 255, 255, 0.08)",
+                },
+              }}
+            >
+              <ListItemIcon sx={{ color: active ? "#00DD94" : "text.secondary", minWidth: 32 }}>
+                {item.icon}
+              </ListItemIcon>
+              <ListItemText
+                primary={item.label}
+                primaryTypographyProps={{
+                  fontSize: "0.85rem",
+                  fontWeight: active ? 800 : 600,
+                }}
+              />
+            </MenuItem>
+          );
+        })}
+      </Menu>
     </AppBar>
   );
 };
