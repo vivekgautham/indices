@@ -6787,17 +6787,11 @@ export const INDICES_DATA: MarketIndex[] = [
         strategyNote:
           "Actively managed short-duration bond ETF benchmarked against the Bloomberg 1-5 Year Government/Credit Index.",
       },
-      {
-        ticker: "FTLB",
-        name: "Fidelity Limited Term Bond ETF (Common Alt/Typo Alias)",
-        aum: "$480M+",
-        trackingType: "active",
-      },
     ],
     summary:
       "Tracks US investment-grade government, agency, and corporate debt with maturities between 1 and 5 years, underlying Vanguard BSV and serving as the benchmark for Fidelity FLTB.",
     description:
-      "The Bloomberg U.S. 1-5 Year Government/Credit Float Adjusted Index measures the investment return of investment-grade securities with short-duration exposure (1 to 5 year maturities). It includes Treasuries, government-related agencies, and high-grade corporate bonds. It is the underlying benchmark for the multi-billion dollar Vanguard Short-Term Bond ETF (BSV) and the primary prospectus benchmark for the actively managed Fidelity Limited Term Bond ETF (FLTB / FTLB).",
+      "The Bloomberg U.S. 1-5 Year Government/Credit Float Adjusted Index measures the investment return of investment-grade securities with short-duration exposure (1 to 5 year maturities). It includes Treasuries, government-related agencies, and high-grade corporate bonds. It is the underlying benchmark for the multi-billion dollar Vanguard Short-Term Bond ETF (BSV) and the primary prospectus benchmark for the actively managed Fidelity Limited Term Bond ETF (FLTB).",
     eligibilityCriteria: [
       "Must be USD-denominated and investment-grade (Baa3/BBB- or higher)",
       "Remaining maturity of at least 1 year and less than 5 years",
@@ -6807,7 +6801,7 @@ export const INDICES_DATA: MarketIndex[] = [
     keyCharacteristics: [
       "Broad exposure to short-term US Treasury and corporate debt",
       "Low duration profile providing reduced sensitivity to interest rate fluctuations",
-      "Underlies Vanguard BSV ($31B+ AUM) and serves as benchmark for Fidelity FLTB / FTLB",
+      "Underlies Vanguard BSV ($31B+ AUM) and serves as benchmark for Fidelity FLTB",
     ],
     tags: [
       "Bond",
@@ -6817,7 +6811,6 @@ export const INDICES_DATA: MarketIndex[] = [
       "Short-Term",
       "BSV",
       "FLTB",
-      "FTLB",
       "Fidelity",
       "Vanguard",
       "Bloomberg",

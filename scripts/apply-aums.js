@@ -208,7 +208,6 @@ const aumMap = {
   VFQY: "$505M+",
   BSV: "$31.5B+",
   FLTB: "$480M+",
-  FTLB: "$480M+",
 };
 
 let content = fs.readFileSync("src/data/indicesData.ts", "utf8");

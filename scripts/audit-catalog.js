@@ -260,7 +260,6 @@ const userRequestedTickers = [
   "STPZ",
   "VFQY",
   "FLTB",
-  "FTLB",
   "HACK",
   "CIBR",
   "BUG",
