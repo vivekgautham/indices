@@ -110,6 +110,7 @@ export const SEARCH_CATEGORIES: SearchCategory[] = [
       "Invesco",
       "SPDR",
       "Avantis",
+      "Dimensional",
       "VanEck",
       "Fidelity",
       "Global X",

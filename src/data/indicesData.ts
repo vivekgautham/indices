@@ -3555,11 +3555,19 @@ export const INDICES_DATA: MarketIndex[] = [
         name: "iShares MSCI ACWI UCITS ETF (Acc, Ireland Domiciled)",
         aum: "$13B+",
       },
+      {
+        ticker: "DFAW",
+        name: "Dimensional World Equity ETF (Active Systematic Core)",
+        aum: "$1.7B+",
+        trackingType: "active",
+        strategyNote:
+          "Systematic active fund of funds capturing global all-cap exposure across 45+ countries with tilts toward size, value, and high profitability.",
+      },
     ],
     summary:
-      "MSCI's flagship global equity benchmark, capturing large and mid-cap representation across 23 Developed Markets and 24 Emerging Markets.",
+      "MSCI's flagship global equity benchmark, capturing large and mid-cap representation across 23 Developed Markets and 24 Emerging Markets, underlying ACWI, SPGM, and benchmarking Dimensional DFAW.",
     description:
-      "The MSCI ACWI Index is the gold standard for global institutional equity benchmarking. It covers roughly 85% of the global investable equity opportunity set across 47 developed and emerging nations.",
+      "The MSCI ACWI Index is the gold standard for global institutional equity benchmarking. It covers roughly 85% of the global investable equity opportunity set across 47 developed and emerging nations, and serves as the primary prospectus performance benchmark for global systematic core strategies including Dimensional's World Equity ETF (DFAW).",
     eligibilityCriteria: [
       "Companies from 23 Developed and 24 Emerging Markets",
       "Minimum free-float market capitalization and liquidity criteria",
@@ -3568,6 +3576,7 @@ export const INDICES_DATA: MarketIndex[] = [
     keyCharacteristics: [
       "The standard institutional benchmark for global equity funds worldwide",
       "Classifies South Korea and Taiwan within Emerging Markets",
+      "Prospectus performance benchmark for global systematic active ETFs like Dimensional DFAW",
     ],
     tags: [
       "Global",
@@ -3575,6 +3584,8 @@ export const INDICES_DATA: MarketIndex[] = [
       "Institutional Standard",
       "Developed & Emerging",
       "UCITS",
+      "Dimensional",
+      "DFAW",
     ],
     officialUrl: "https://www.msci.com/our-solutions/indexes/acwi",
   },

@@ -14,6 +14,7 @@ export function isActivelyManagedEtf(etf: TrackingEtf): boolean {
  * Determines the fund issuer/sponsor from ETF name or ticker.
  */
 export function getEtfIssuer(name: string, ticker: string): string {
+  if (/dimensional/i.test(name) || /^DFA/i.test(ticker)) return "Dimensional";
   if (/avantis/i.test(name)) return "Avantis";
   if (/vanguard/i.test(name)) return "Vanguard";
   if (/ishares/i.test(name)) return "iShares (BlackRock)";

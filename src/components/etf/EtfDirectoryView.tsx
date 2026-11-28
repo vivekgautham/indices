@@ -1019,23 +1019,27 @@ export const EtfDirectoryView: React.FC<EtfDirectoryViewProps> = ({
                           backgroundColor:
                             etf.issuer === "Avantis"
                               ? "rgba(16, 185, 129, 0.15)"
-                              : etf.issuer.includes("Vanguard")
-                                ? "rgba(185, 28, 28, 0.15)"
-                                : etf.issuer.includes("iShares")
-                                  ? "rgba(59, 130, 246, 0.15)"
-                                  : etf.issuer.includes("SPDR")
-                                    ? "rgba(234, 88, 12, 0.15)"
-                                    : "rgba(255, 255, 255, 0.07)",
+                              : etf.issuer === "Dimensional"
+                                ? "rgba(14, 165, 233, 0.15)"
+                                : etf.issuer.includes("Vanguard")
+                                  ? "rgba(185, 28, 28, 0.15)"
+                                  : etf.issuer.includes("iShares")
+                                    ? "rgba(59, 130, 246, 0.15)"
+                                    : etf.issuer.includes("SPDR")
+                                      ? "rgba(234, 88, 12, 0.15)"
+                                      : "rgba(255, 255, 255, 0.07)",
                           color:
                             etf.issuer === "Avantis"
                               ? "#34d399"
-                              : etf.issuer.includes("Vanguard")
-                                ? "#f87171"
-                                : etf.issuer.includes("iShares")
-                                  ? "#60a5fa"
-                                  : etf.issuer.includes("SPDR")
-                                    ? "#fb923c"
-                                    : "text.primary",
+                              : etf.issuer === "Dimensional"
+                                ? "#38bdf8"
+                                : etf.issuer.includes("Vanguard")
+                                  ? "#f87171"
+                                  : etf.issuer.includes("iShares")
+                                    ? "#60a5fa"
+                                    : etf.issuer.includes("SPDR")
+                                      ? "#fb923c"
+                                      : "text.primary",
                           border: "1px solid rgba(255, 255, 255, 0.1)",
                         }}
                       />

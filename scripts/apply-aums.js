@@ -40,6 +40,7 @@ const aumMap = {
   SCHF: "$70B+",
   VWO: "$128B+",
   VT: "$82B+",
+  DFAW: "$1.7B+",
   ACWI: "$33B+",
   SPGM: "$1.8B+",
   URTH: "$8B+",

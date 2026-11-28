@@ -215,6 +215,7 @@ const userRequestedTickers = [
   "AVEM",
   "AVSC",
   "AVLC",
+  "DFAW",
   "IYW",
   "MGK",
   "VOT",
