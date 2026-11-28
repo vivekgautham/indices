@@ -862,7 +862,6 @@ const tsContent = `// Auto-generated Form 13F Institutional Investors Master Dat
 import type {
   InstitutionalInvestor13F,
   ConsensusHolding,
-  SectorAllocationItem,
 } from "../types/institutional13F";
 
 export const FILING_SEASON_INFO = {

@@ -3,7 +3,6 @@
 import type {
   InstitutionalInvestor13F,
   ConsensusHolding,
-  SectorAllocationItem,
 } from "../types/institutional13F";
 
 export const FILING_SEASON_INFO = {
@@ -899,7 +898,7 @@ export const TOP_100_INSTITUTIONAL_INVESTORS: InstitutionalInvestor13F[] = [
     "portfolioValue": "$810 B",
     "portfolioValueNum": 810000000000,
     "reportPeriod": "Q3 2026",
-    "filingDate": "2026-11-14",
+    "filingDate": "2026-11-16",
     "holdingsCount": 1820,
     "top10ConcentrationPct": 43.7,
     "topHoldings": [
@@ -1046,7 +1045,7 @@ export const TOP_100_INSTITUTIONAL_INVESTORS: InstitutionalInvestor13F[] = [
     "portfolioValue": "$680 B",
     "portfolioValueNum": 680000000000,
     "reportPeriod": "Q3 2026",
-    "filingDate": "2026-11-14",
+    "filingDate": "2026-11-25",
     "holdingsCount": 1560,
     "top10ConcentrationPct": 44.6,
     "topHoldings": [
@@ -1195,7 +1194,7 @@ export const TOP_100_INSTITUTIONAL_INVESTORS: InstitutionalInvestor13F[] = [
     "portfolioValue": "$620 B",
     "portfolioValueNum": 620000000000,
     "reportPeriod": "Q3 2026",
-    "filingDate": "2026-11-14",
+    "filingDate": "2026-11-16",
     "holdingsCount": 1440,
     "top10ConcentrationPct": 41,
     "topHoldings": [
@@ -1340,7 +1339,7 @@ export const TOP_100_INSTITUTIONAL_INVESTORS: InstitutionalInvestor13F[] = [
     "portfolioValue": "$610 B",
     "portfolioValueNum": 610000000000,
     "reportPeriod": "Q3 2026",
-    "filingDate": "2026-11-14",
+    "filingDate": "2026-11-16",
     "holdingsCount": 1420,
     "top10ConcentrationPct": 50.1,
     "topHoldings": [
@@ -1488,7 +1487,7 @@ export const TOP_100_INSTITUTIONAL_INVESTORS: InstitutionalInvestor13F[] = [
     "portfolioValue": "$580 B",
     "portfolioValueNum": 580000000000,
     "reportPeriod": "Q3 2026",
-    "filingDate": "2026-11-14",
+    "filingDate": "2026-11-25",
     "holdingsCount": 1360,
     "top10ConcentrationPct": 53.8,
     "topHoldings": [
@@ -2081,7 +2080,7 @@ export const TOP_100_INSTITUTIONAL_INVESTORS: InstitutionalInvestor13F[] = [
     "portfolioValue": "$410 B",
     "portfolioValueNum": 410000000000,
     "reportPeriod": "Q3 2026",
-    "filingDate": "2026-11-14",
+    "filingDate": "2026-11-16",
     "holdingsCount": 1020,
     "top10ConcentrationPct": 36.4,
     "topHoldings": [
@@ -2481,7 +2480,7 @@ export const TOP_100_INSTITUTIONAL_INVESTORS: InstitutionalInvestor13F[] = [
     "portfolioValue": "$280.4 B",
     "portfolioValueNum": 280400000000,
     "reportPeriod": "Q3 2026",
-    "filingDate": "2026-11-14",
+    "filingDate": "2026-11-16",
     "holdingsCount": 41,
     "top10ConcentrationPct": 88.5,
     "cityState": "Omaha, NE",
@@ -2875,7 +2874,7 @@ export const TOP_100_INSTITUTIONAL_INVESTORS: InstitutionalInvestor13F[] = [
     "portfolioValue": "$145 B",
     "portfolioValueNum": 145000000000,
     "reportPeriod": "Q3 2026",
-    "filingDate": "2026-11-14",
+    "filingDate": "2026-11-16",
     "holdingsCount": 490,
     "top10ConcentrationPct": 37.4,
     "topHoldings": [
@@ -3170,7 +3169,7 @@ export const TOP_100_INSTITUTIONAL_INVESTORS: InstitutionalInvestor13F[] = [
     "portfolioValue": "$120 B",
     "portfolioValueNum": 120000000000,
     "reportPeriod": "Q3 2026",
-    "filingDate": "2026-11-14",
+    "filingDate": "2026-11-16",
     "holdingsCount": 440,
     "top10ConcentrationPct": 56.5,
     "topHoldings": [
@@ -3319,7 +3318,7 @@ export const TOP_100_INSTITUTIONAL_INVESTORS: InstitutionalInvestor13F[] = [
     "portfolioValue": "$110 B",
     "portfolioValueNum": 110000000000,
     "reportPeriod": "Q3 2026",
-    "filingDate": "2026-11-14",
+    "filingDate": "2026-11-17",
     "holdingsCount": 420,
     "top10ConcentrationPct": 41,
     "topHoldings": [
@@ -3465,7 +3464,7 @@ export const TOP_100_INSTITUTIONAL_INVESTORS: InstitutionalInvestor13F[] = [
     "portfolioValue": "$105.8 B",
     "portfolioValueNum": 105800000000,
     "reportPeriod": "Q3 2026",
-    "filingDate": "2026-11-14",
+    "filingDate": "2026-11-16",
     "holdingsCount": 3410,
     "top10ConcentrationPct": 22.4,
     "cityState": "Miami, FL",
@@ -3723,7 +3722,7 @@ export const TOP_100_INSTITUTIONAL_INVESTORS: InstitutionalInvestor13F[] = [
     "portfolioValue": "$92 B",
     "portfolioValueNum": 92000000000,
     "reportPeriod": "Q3 2026",
-    "filingDate": "2026-11-14",
+    "filingDate": "2026-11-16",
     "holdingsCount": 384,
     "top10ConcentrationPct": 46.5,
     "topHoldings": [
@@ -4165,7 +4164,7 @@ export const TOP_100_INSTITUTIONAL_INVESTORS: InstitutionalInvestor13F[] = [
     "portfolioValue": "$86.4 B",
     "portfolioValueNum": 86400000000,
     "reportPeriod": "Q3 2026",
-    "filingDate": "2026-11-14",
+    "filingDate": "2026-11-16",
     "holdingsCount": 4620,
     "top10ConcentrationPct": 19.8,
     "cityState": "New York, NY",
@@ -4719,7 +4718,7 @@ export const TOP_100_INSTITUTIONAL_INVESTORS: InstitutionalInvestor13F[] = [
     "portfolioValue": "$75 B",
     "portfolioValueNum": 75000000000,
     "reportPeriod": "Q3 2026",
-    "filingDate": "2026-11-14",
+    "filingDate": "2026-11-20",
     "holdingsCount": 350,
     "top10ConcentrationPct": 37.4,
     "topHoldings": [
@@ -4867,7 +4866,7 @@ export const TOP_100_INSTITUTIONAL_INVESTORS: InstitutionalInvestor13F[] = [
     "portfolioValue": "$72.8 B",
     "portfolioValueNum": 72800000000,
     "reportPeriod": "Q3 2026",
-    "filingDate": "2026-11-14",
+    "filingDate": "2026-11-16",
     "holdingsCount": 346,
     "top10ConcentrationPct": 45.5,
     "topHoldings": [
@@ -5576,7 +5575,7 @@ export const TOP_100_INSTITUTIONAL_INVESTORS: InstitutionalInvestor13F[] = [
     "portfolioValue": "$58.2 B",
     "portfolioValueNum": 58200000000,
     "reportPeriod": "Q3 2026",
-    "filingDate": "2026-11-14",
+    "filingDate": "2026-11-16",
     "holdingsCount": 316,
     "top10ConcentrationPct": 40.1,
     "topHoldings": [
@@ -6023,7 +6022,7 @@ export const TOP_100_INSTITUTIONAL_INVESTORS: InstitutionalInvestor13F[] = [
     "portfolioValue": "$52 B",
     "portfolioValueNum": 52000000000,
     "reportPeriod": "Q3 2026",
-    "filingDate": "2026-11-14",
+    "filingDate": "2026-11-16",
     "holdingsCount": 304,
     "top10ConcentrationPct": 55.6,
     "topHoldings": [
@@ -6317,7 +6316,7 @@ export const TOP_100_INSTITUTIONAL_INVESTORS: InstitutionalInvestor13F[] = [
     "portfolioValue": "$48 B",
     "portfolioValueNum": 48000000000,
     "reportPeriod": "Q3 2026",
-    "filingDate": "2026-11-14",
+    "filingDate": "2026-11-16",
     "holdingsCount": 296,
     "top10ConcentrationPct": 41.9,
     "topHoldings": [
@@ -6465,7 +6464,7 @@ export const TOP_100_INSTITUTIONAL_INVESTORS: InstitutionalInvestor13F[] = [
     "portfolioValue": "$46.5 B",
     "portfolioValueNum": 46500000000,
     "reportPeriod": "Q3 2026",
-    "filingDate": "2026-11-14",
+    "filingDate": "2026-11-16",
     "holdingsCount": 293,
     "top10ConcentrationPct": 48.3,
     "topHoldings": [
@@ -6611,7 +6610,7 @@ export const TOP_100_INSTITUTIONAL_INVESTORS: InstitutionalInvestor13F[] = [
     "portfolioValue": "$45 B",
     "portfolioValueNum": 45000000000,
     "reportPeriod": "Q3 2026",
-    "filingDate": "2026-11-14",
+    "filingDate": "2026-11-16",
     "holdingsCount": 290,
     "top10ConcentrationPct": 35.5,
     "topHoldings": [
@@ -6758,7 +6757,7 @@ export const TOP_100_INSTITUTIONAL_INVESTORS: InstitutionalInvestor13F[] = [
     "portfolioValue": "$44 B",
     "portfolioValueNum": 44000000000,
     "reportPeriod": "Q3 2026",
-    "filingDate": "2026-11-14",
+    "filingDate": "2026-11-16",
     "holdingsCount": 288,
     "top10ConcentrationPct": 35.5,
     "topHoldings": [
@@ -6903,7 +6902,7 @@ export const TOP_100_INSTITUTIONAL_INVESTORS: InstitutionalInvestor13F[] = [
     "portfolioValue": "$42.1 B",
     "portfolioValueNum": 42100000000,
     "reportPeriod": "Q3 2026",
-    "filingDate": "2026-11-14",
+    "filingDate": "2026-11-16",
     "holdingsCount": 284,
     "top10ConcentrationPct": 51.9,
     "topHoldings": [
@@ -7638,7 +7637,7 @@ export const TOP_100_INSTITUTIONAL_INVESTORS: InstitutionalInvestor13F[] = [
     "portfolioValue": "$34 B",
     "portfolioValueNum": 34000000000,
     "reportPeriod": "Q3 2026",
-    "filingDate": "2026-11-14",
+    "filingDate": "2026-11-16",
     "holdingsCount": 268,
     "top10ConcentrationPct": 44.6,
     "topHoldings": [
@@ -7933,7 +7932,7 @@ export const TOP_100_INSTITUTIONAL_INVESTORS: InstitutionalInvestor13F[] = [
     "portfolioValue": "$31.2 B",
     "portfolioValueNum": 31200000000,
     "reportPeriod": "Q3 2026",
-    "filingDate": "2026-11-14",
+    "filingDate": "2026-11-16",
     "holdingsCount": 262,
     "top10ConcentrationPct": 55.6,
     "topHoldings": [
@@ -8232,7 +8231,7 @@ export const TOP_100_INSTITUTIONAL_INVESTORS: InstitutionalInvestor13F[] = [
     "portfolioValue": "$28.4 B",
     "portfolioValueNum": 28400000000,
     "reportPeriod": "Q3 2026",
-    "filingDate": "2026-11-14",
+    "filingDate": "2026-11-16",
     "holdingsCount": 257,
     "top10ConcentrationPct": 52.8,
     "topHoldings": [
@@ -8529,7 +8528,7 @@ export const TOP_100_INSTITUTIONAL_INVESTORS: InstitutionalInvestor13F[] = [
     "portfolioValue": "$26.4 B",
     "portfolioValueNum": 26400000000,
     "reportPeriod": "Q3 2026",
-    "filingDate": "2026-11-14",
+    "filingDate": "2026-11-16",
     "holdingsCount": 253,
     "top10ConcentrationPct": 54.7,
     "topHoldings": [
@@ -8826,7 +8825,7 @@ export const TOP_100_INSTITUTIONAL_INVESTORS: InstitutionalInvestor13F[] = [
     "portfolioValue": "$21.5 B",
     "portfolioValueNum": 21500000000,
     "reportPeriod": "Q3 2026",
-    "filingDate": "2026-11-13",
+    "filingDate": "2026-11-16",
     "holdingsCount": 785,
     "top10ConcentrationPct": 35.6,
     "cityState": "Westport, CT",
@@ -8935,7 +8934,7 @@ export const TOP_100_INSTITUTIONAL_INVESTORS: InstitutionalInvestor13F[] = [
     "portfolioValue": "$21.4 B",
     "portfolioValueNum": 21400000000,
     "reportPeriod": "Q3 2026",
-    "filingDate": "2026-11-14",
+    "filingDate": "2026-11-16",
     "holdingsCount": 243,
     "top10ConcentrationPct": 39.2,
     "topHoldings": [
@@ -9231,7 +9230,7 @@ export const TOP_100_INSTITUTIONAL_INVESTORS: InstitutionalInvestor13F[] = [
     "portfolioValue": "$16.8 B",
     "portfolioValueNum": 16800000000,
     "reportPeriod": "Q3 2026",
-    "filingDate": "2026-11-14",
+    "filingDate": "2026-11-16",
     "holdingsCount": 234,
     "top10ConcentrationPct": 34.6,
     "topHoldings": [
@@ -9378,7 +9377,7 @@ export const TOP_100_INSTITUTIONAL_INVESTORS: InstitutionalInvestor13F[] = [
     "portfolioValue": "$16.5 B",
     "portfolioValueNum": 16500000000,
     "reportPeriod": "Q3 2026",
-    "filingDate": "2026-11-14",
+    "filingDate": "2026-11-16",
     "holdingsCount": 233,
     "top10ConcentrationPct": 49.2,
     "topHoldings": [
@@ -9527,7 +9526,7 @@ export const TOP_100_INSTITUTIONAL_INVESTORS: InstitutionalInvestor13F[] = [
     "portfolioValue": "$14.5 B",
     "portfolioValueNum": 14500000000,
     "reportPeriod": "Q3 2026",
-    "filingDate": "2026-11-14",
+    "filingDate": "2026-11-16",
     "holdingsCount": 229,
     "top10ConcentrationPct": 38.3,
     "topHoldings": [
@@ -10027,7 +10026,7 @@ export const TOP_100_INSTITUTIONAL_INVESTORS: InstitutionalInvestor13F[] = [
     "portfolioValue": "$12.3 B",
     "portfolioValueNum": 12300000000,
     "reportPeriod": "Q3 2026",
-    "filingDate": "2026-11-14",
+    "filingDate": "2026-11-16",
     "holdingsCount": 225,
     "top10ConcentrationPct": 44.6,
     "topHoldings": [
@@ -10323,7 +10322,7 @@ export const TOP_100_INSTITUTIONAL_INVESTORS: InstitutionalInvestor13F[] = [
     "portfolioValue": "$10.9 B",
     "portfolioValueNum": 10900000000,
     "reportPeriod": "Q3 2026",
-    "filingDate": "2026-11-14",
+    "filingDate": "2026-11-16",
     "holdingsCount": 222,
     "top10ConcentrationPct": 35.5,
     "topHoldings": [
@@ -10619,7 +10618,7 @@ export const TOP_100_INSTITUTIONAL_INVESTORS: InstitutionalInvestor13F[] = [
     "portfolioValue": "$8.9 B",
     "portfolioValueNum": 8900000000,
     "reportPeriod": "Q3 2026",
-    "filingDate": "2026-11-14",
+    "filingDate": "2026-11-16",
     "holdingsCount": 218,
     "top10ConcentrationPct": 51,
     "topHoldings": [
@@ -10767,7 +10766,7 @@ export const TOP_100_INSTITUTIONAL_INVESTORS: InstitutionalInvestor13F[] = [
     "portfolioValue": "$8.4 B",
     "portfolioValueNum": 8400000000,
     "reportPeriod": "Q3 2026",
-    "filingDate": "2026-11-14",
+    "filingDate": "2026-11-16",
     "holdingsCount": 217,
     "top10ConcentrationPct": 34.6,
     "topHoldings": [
@@ -10913,7 +10912,7 @@ export const TOP_100_INSTITUTIONAL_INVESTORS: InstitutionalInvestor13F[] = [
     "portfolioValue": "$7.9 B",
     "portfolioValueNum": 7900000000,
     "reportPeriod": "Q3 2026",
-    "filingDate": "2026-11-14",
+    "filingDate": "2026-11-16",
     "holdingsCount": 216,
     "top10ConcentrationPct": 36.4,
     "topHoldings": [
@@ -11061,7 +11060,7 @@ export const TOP_100_INSTITUTIONAL_INVESTORS: InstitutionalInvestor13F[] = [
     "portfolioValue": "$7.4 B",
     "portfolioValueNum": 7400000000,
     "reportPeriod": "Q3 2026",
-    "filingDate": "2026-11-14",
+    "filingDate": "2026-11-16",
     "holdingsCount": 215,
     "top10ConcentrationPct": 46.5,
     "topHoldings": [
@@ -11206,7 +11205,7 @@ export const TOP_100_INSTITUTIONAL_INVESTORS: InstitutionalInvestor13F[] = [
     "portfolioValue": "$7.1 B",
     "portfolioValueNum": 7100000000,
     "reportPeriod": "Q3 2026",
-    "filingDate": "2026-11-14",
+    "filingDate": "2026-11-16",
     "holdingsCount": 214,
     "top10ConcentrationPct": 53.8,
     "topHoldings": [
@@ -11462,7 +11461,7 @@ export const TOP_100_INSTITUTIONAL_INVESTORS: InstitutionalInvestor13F[] = [
     "portfolioValue": "$6.8 B",
     "portfolioValueNum": 6800000000,
     "reportPeriod": "Q3 2026",
-    "filingDate": "2026-11-14",
+    "filingDate": "2026-11-16",
     "holdingsCount": 214,
     "top10ConcentrationPct": 42.8,
     "topHoldings": [
@@ -11613,7 +11612,7 @@ export const TOP_100_INSTITUTIONAL_INVESTORS: InstitutionalInvestor13F[] = [
     "portfolioValue": "$6.2 B",
     "portfolioValueNum": 6200000000,
     "reportPeriod": "Q3 2026",
-    "filingDate": "2026-11-14",
+    "filingDate": "2026-11-16",
     "holdingsCount": 212,
     "top10ConcentrationPct": 41.9,
     "topHoldings": [
@@ -11761,7 +11760,7 @@ export const TOP_100_INSTITUTIONAL_INVESTORS: InstitutionalInvestor13F[] = [
     "portfolioValue": "$5.8 B",
     "portfolioValueNum": 5800000000,
     "reportPeriod": "Q3 2026",
-    "filingDate": "2026-11-14",
+    "filingDate": "2026-11-16",
     "holdingsCount": 212,
     "top10ConcentrationPct": 48.3,
     "topHoldings": [
@@ -12348,7 +12347,7 @@ export const TOP_100_INSTITUTIONAL_INVESTORS: InstitutionalInvestor13F[] = [
     "portfolioValue": "$5.1 B",
     "portfolioValueNum": 5100000000,
     "reportPeriod": "Q3 2026",
-    "filingDate": "2026-11-14",
+    "filingDate": "2026-11-16",
     "holdingsCount": 210,
     "top10ConcentrationPct": 48.3,
     "topHoldings": [
@@ -12496,7 +12495,7 @@ export const TOP_100_INSTITUTIONAL_INVESTORS: InstitutionalInvestor13F[] = [
     "portfolioValue": "$4.2 B",
     "portfolioValueNum": 4200000000,
     "reportPeriod": "Q3 2026",
-    "filingDate": "2026-11-14",
+    "filingDate": "2026-11-16",
     "holdingsCount": 208,
     "top10ConcentrationPct": 51,
     "topHoldings": [
@@ -12643,7 +12642,7 @@ export const TOP_100_INSTITUTIONAL_INVESTORS: InstitutionalInvestor13F[] = [
     "portfolioValue": "$3.95 B",
     "portfolioValueNum": 3950000000,
     "reportPeriod": "Q3 2026",
-    "filingDate": "2026-11-14",
+    "filingDate": "2026-11-16",
     "holdingsCount": 52,
     "top10ConcentrationPct": 68.2,
     "cityState": "New York, NY",
@@ -12897,7 +12896,7 @@ export const TOP_100_INSTITUTIONAL_INVESTORS: InstitutionalInvestor13F[] = [
     "portfolioValue": "$2.8 B",
     "portfolioValueNum": 2800000000,
     "reportPeriod": "Q3 2026",
-    "filingDate": "2026-11-14",
+    "filingDate": "2026-11-16",
     "holdingsCount": 206,
     "top10ConcentrationPct": 33.7,
     "topHoldings": [
@@ -13048,7 +13047,7 @@ export const TOP_100_INSTITUTIONAL_INVESTORS: InstitutionalInvestor13F[] = [
     "portfolioValue": "$2.45 B",
     "portfolioValueNum": 2450000000,
     "reportPeriod": "Q3 2026",
-    "filingDate": "2026-11-14",
+    "filingDate": "2026-11-16",
     "holdingsCount": 205,
     "top10ConcentrationPct": 41,
     "topHoldings": [
@@ -13489,7 +13488,7 @@ export const TOP_100_INSTITUTIONAL_INVESTORS: InstitutionalInvestor13F[] = [
     "portfolioValue": "$1.85 B",
     "portfolioValueNum": 1850000000,
     "reportPeriod": "Q3 2026",
-    "filingDate": "2026-11-14",
+    "filingDate": "2026-11-16",
     "holdingsCount": 204,
     "top10ConcentrationPct": 31.9,
     "topHoldings": [
@@ -14595,85 +14594,5 @@ export const SMART_MONEY_CONSENSUS_TOP_25: ConsensusHolding[] = [
       "Dimensional"
     ],
     "sentiment": "strong_buy"
-  }
-];
-
-export const INSTITUTIONAL_SECTOR_ALLOCATION: SectorAllocationItem[] = [
-  {
-    "sector": "Information Technology",
-    "institutionalWeight": 32.4,
-    "sp500Weight": 31.5,
-    "totalValue": 4850,
-    "difference": 0.9
-  },
-  {
-    "sector": "Financials",
-    "institutionalWeight": 14.8,
-    "sp500Weight": 13.2,
-    "totalValue": 2210,
-    "difference": 1.6
-  },
-  {
-    "sector": "Communication Services",
-    "institutionalWeight": 11.6,
-    "sp500Weight": 9.1,
-    "totalValue": 1740,
-    "difference": 2.5
-  },
-  {
-    "sector": "Consumer Discretionary",
-    "institutionalWeight": 11.2,
-    "sp500Weight": 10.4,
-    "totalValue": 1680,
-    "difference": 0.8
-  },
-  {
-    "sector": "Health Care",
-    "institutionalWeight": 10.9,
-    "sp500Weight": 11.8,
-    "totalValue": 1630,
-    "difference": -0.9
-  },
-  {
-    "sector": "Industrials",
-    "institutionalWeight": 7.8,
-    "sp500Weight": 8.5,
-    "totalValue": 1170,
-    "difference": -0.7
-  },
-  {
-    "sector": "Consumer Staples",
-    "institutionalWeight": 4.8,
-    "sp500Weight": 5.6,
-    "totalValue": 720,
-    "difference": -0.8
-  },
-  {
-    "sector": "Energy",
-    "institutionalWeight": 3.2,
-    "sp500Weight": 3.5,
-    "totalValue": 480,
-    "difference": -0.3
-  },
-  {
-    "sector": "Materials",
-    "institutionalWeight": 1.8,
-    "sp500Weight": 2.2,
-    "totalValue": 270,
-    "difference": -0.4
-  },
-  {
-    "sector": "Utilities",
-    "institutionalWeight": 1.5,
-    "sp500Weight": 2.4,
-    "totalValue": 225,
-    "difference": -0.9
-  },
-  {
-    "sector": "Real Estate",
-    "institutionalWeight": 1,
-    "sp500Weight": 2.1,
-    "totalValue": 150,
-    "difference": -1.1
   }
 ];
