@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-28T20:50:36.003Z",
+  "updatedAt": "2026-11-29T15:55:16.736Z",
   "reportingQuarter": "Q3 2026",
   "filingDeadline": "2026-11-14",
   "nextDeadline": "2027-02-14",
@@ -9069,7 +9069,7 @@
     {
       "id": "hudson-river-trading",
       "name": "Hudson River Trading LLC",
-      "manager": "Alex Gerko",
+      "manager": "Jason Carroll",
       "cik": "0001475597",
       "category": "hedge_fund",
       "portfolioValue": "$18.2 B",
@@ -9208,7 +9208,7 @@
         }
       ],
       "secFilingUrl": "https://www.sec.gov/edgar/browse/?CIK=0001475597",
-      "description": "Algorithmic multi-asset quantitative trading firm operating across global public financial exchanges.",
+      "description": "Algorithmic multi-asset quantitative trading firm founded by Jason Carroll, Suhas Daftuar, and Alex Morcos, operating across global public financial exchanges.",
       "cityState": "New York, NY",
       "avatarInitials": "HR"
     },

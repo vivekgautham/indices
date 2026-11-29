@@ -460,7 +460,7 @@ const ADDITIONAL_INVESTORS = [
   { id: "aqr-capital-mgmt", name: "AQR Capital Management, LLC", manager: "Cliff Asness", cik: "0001072509", cat: "hedge_fund", val: "$58.2 B", num: 58200000000, city: "Greenwich, CT", desc: "Cliff Asness's systematic factor investing firm applying value, momentum, carry, and defensive styles." },
   { id: "marshall-wace", name: "Marshall Wace LLP", manager: "Paul Marshall & Ian Wace", cik: "0001387131", cat: "hedge_fund", val: "$29.7 B", num: 29700000000, city: "London, UK", desc: "European hedge fund pioneer running TOPS (Trade Optimised Portfolio System) systematic alpha generation." },
   { id: "jane-street-group", name: "Jane Street Group, LLC", manager: "Rob Granieri", cik: "0001599947", cat: "hedge_fund", val: "$38.5 B", num: 38500000000, city: "New York, NY", desc: "Quantitative trading powerhouse and premier ETF market maker trading equities, bonds, and derivatives globally." },
-  { id: "hudson-river-trading", name: "Hudson River Trading LLC", manager: "Alex Gerko", cik: "0001569726", cat: "hedge_fund", val: "$18.2 B", num: 18200000000, city: "New York, NY", desc: "Algorithmic multi-asset quantitative trading firm operating across global public financial exchanges." },
+  { id: "hudson-river-trading", name: "Hudson River Trading LLC", manager: "Jason Carroll", cik: "0001475597", cat: "hedge_fund", val: "$18.2 B", num: 18200000000, city: "New York, NY", desc: "Algorithmic multi-asset quantitative trading firm founded by Jason Carroll, Suhas Daftuar, and Alex Morcos, operating across global public financial exchanges." },
   { id: "jump-trading", name: "Jump Trading LLC", manager: "Bill DiSomma", cik: "0001831577", cat: "hedge_fund", val: "$12.4 B", num: 12400000000, city: "Chicago, IL", desc: "Proprietary research and algorithmic quantitative market maker in equities, futures, options, and FX (filing as Jump Financial, LLC)." },
   { id: "tiger-global-mgmt", name: "Tiger Global Management LLC", manager: "Chase Coleman", cik: "0001167483", cat: "tech_growth", val: "$16.5 B", num: 16500000000, city: "New York, NY", desc: "Julian Robertson 'Tiger Cub' fund investing in global internet, software, and consumer tech leaders." },
   { id: "coatue-management", name: "Coatue Management LLC", manager: "Philippe Laffont", cik: "0001135730", cat: "tech_growth", val: "$28.4 B", num: 28400000000, city: "New York, NY", desc: "Premier technology-focused investment manager founded by Tiger Cub Philippe Laffont." },
@@ -693,12 +693,36 @@ const VERIFIED_CIKS = {
   "gqg-partners": "0001697233"
 };
 
+// Check for existing filing dates and report periods from public/data/13f-filings.json
+const publicDataFile = path.join(rootDir, "public", "data", "13f-filings.json");
+const existingFilingsMap = new Map();
+if (fs.existsSync(publicDataFile)) {
+  try {
+    const existingPayload = JSON.parse(fs.readFileSync(publicDataFile, "utf8"));
+    if (Array.isArray(existingPayload?.investors)) {
+      for (const inv of existingPayload.investors) {
+        if (inv.id && inv.filingDate) {
+          existingFilingsMap.set(inv.id, {
+            filingDate: inv.filingDate,
+            reportPeriod: inv.reportPeriod,
+          });
+        }
+      }
+    }
+  } catch (_err) {
+    // Ignore error if file does not exist or has invalid JSON
+  }
+}
+
 // Assemble full 100 investors
 const allInvestors = INVESTORS_RAW.map((inv) => {
   const verifiedCik = (VERIFIED_CIKS[inv.id] || inv.cik).padStart(10, "0");
+  const existing = existingFilingsMap.get(inv.id);
   return {
     ...inv,
     cik: verifiedCik,
+    reportPeriod: existing?.reportPeriod || inv.reportPeriod,
+    filingDate: existing?.filingDate || inv.filingDate,
     secFilingUrl: `https://www.sec.gov/edgar/browse/?CIK=${verifiedCik}`,
   };
 });
@@ -710,6 +734,7 @@ for (const extra of ADDITIONAL_INVESTORS) {
   const top10Concentration = Number(holdings.slice(0, 10).reduce((sum, h) => sum + h.portfolioWeight, 0).toFixed(1));
   const initials = extra.name.split(" ").slice(0, 2).map(w => w[0]).join("").toUpperCase();
   const verifiedCik = (VERIFIED_CIKS[extra.id] || extra.cik).padStart(10, "0");
+  const existing = existingFilingsMap.get(extra.id);
 
   allInvestors.push({
     id: extra.id,
@@ -719,8 +744,8 @@ for (const extra of ADDITIONAL_INVESTORS) {
     category: extra.cat,
     portfolioValue: extra.val,
     portfolioValueNum: extra.num,
-    reportPeriod: "Q3 2026",
-    filingDate: "2026-11-14",
+    reportPeriod: existing?.reportPeriod || "Q3 2026",
+    filingDate: existing?.filingDate || "2026-11-14",
     holdingsCount: Math.round(200 + (extra.num / 1e9) * 2),
     top10ConcentrationPct: top10Concentration,
     topHoldings: holdings,
@@ -839,7 +864,6 @@ const SECTOR_WEIGHTS = [
 }));
 
 // Write to public/data/13f-filings.json
-const publicDataFile = path.join(rootDir, "public", "data", "13f-filings.json");
 const publicPayload = {
   updatedAt: new Date().toISOString(),
   reportingQuarter: "Q3 2026",
@@ -852,7 +876,7 @@ const publicPayload = {
   sectorAllocation: SECTOR_WEIGHTS,
 };
 
-fs.writeFileSync(publicDataFile, JSON.stringify(publicPayload, null, 2), "utf8");
+fs.writeFileSync(publicDataFile, JSON.stringify(publicPayload, null, 2) + "\n", "utf8");
 console.log(`✓ Generated ${publicDataFile} with ${allInvestors.length} institutional investors.`);
 
 // Write to src/data/institutional13FData.ts
@@ -862,6 +886,7 @@ const tsContent = `// Auto-generated Form 13F Institutional Investors Master Dat
 import type {
   InstitutionalInvestor13F,
   ConsensusHolding,
+  SectorAllocationItem,
 } from "../types/institutional13F";
 
 export const FILING_SEASON_INFO = {
