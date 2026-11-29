@@ -1513,12 +1513,6 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/13f/columbia-threadneedle</loc>
-    <lastmod>2026-11-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://marketindices.xyz/13f/nuveen-asset-mgmt</loc>
     <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
@@ -1796,6 +1790,12 @@
   </url>
   <url>
     <loc>https://marketindices.xyz/13f/matrix-capital</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://marketindices.xyz/13f/xtx-markets</loc>
     <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>

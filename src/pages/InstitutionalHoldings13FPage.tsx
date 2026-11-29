@@ -50,10 +50,29 @@ import {
 type ActiveSubTab = "directory" | "consensus";
 
 export const InstitutionalHoldings13FPage: React.FC = () => {
-  // Set SEO page title
+  // Set SEO page title, description, and canonical link
   useEffect(() => {
     document.title =
       "Top 100 Institutional 13F Filings & Smart Money Portfolios | Market Indices";
+
+    let metaDesc = document.querySelector('meta[name="description"]');
+    if (!metaDesc) {
+      metaDesc = document.createElement("meta");
+      metaDesc.setAttribute("name", "description");
+      document.head.appendChild(metaDesc);
+    }
+    metaDesc.setAttribute(
+      "content",
+      "Quarterly Form 13F-HR institutional equity holdings of the world's top 100 managers (Berkshire Hathaway, Citadel, Bridgewater, Renaissance Technologies, XTX Markets, Jane Street) and smart money consensus rankings."
+    );
+
+    let canonical = document.querySelector('link[rel="canonical"]');
+    if (!canonical) {
+      canonical = document.createElement("link");
+      canonical.setAttribute("rel", "canonical");
+      document.head.appendChild(canonical);
+    }
+    canonical.setAttribute("href", "https://marketindices.xyz/13f");
   }, []);
 
   const navigate = useNavigate();

@@ -462,6 +462,7 @@ const ADDITIONAL_INVESTORS = [
   { id: "jane-street-group", name: "Jane Street Group, LLC", manager: "Rob Granieri", cik: "0001599947", cat: "hedge_fund", val: "$38.5 B", num: 38500000000, city: "New York, NY", desc: "Quantitative trading powerhouse and premier ETF market maker trading equities, bonds, and derivatives globally." },
   { id: "hudson-river-trading", name: "Hudson River Trading LLC", manager: "Jason Carroll", cik: "0001475597", cat: "hedge_fund", val: "$18.2 B", num: 18200000000, city: "New York, NY", desc: "Algorithmic multi-asset quantitative trading firm founded by Jason Carroll, Suhas Daftuar, and Alex Morcos, operating across global public financial exchanges." },
   { id: "jump-trading", name: "Jump Trading LLC", manager: "Bill DiSomma", cik: "0001831577", cat: "hedge_fund", val: "$12.4 B", num: 12400000000, city: "Chicago, IL", desc: "Proprietary research and algorithmic quantitative market maker in equities, futures, options, and FX (filing as Jump Financial, LLC)." },
+  { id: "xtx-markets", name: "XTX Markets (XTX Topco Ltd)", manager: "Alex Gerko", cik: "0001828301", cat: "hedge_fund", val: "$6.9 B", num: 6900000000, city: "London, UK", desc: "Leading quantitative algorithmic market maker founded by Alex Gerko, deploying automated statistical models and liquidity across global equities, FX, and derivatives." },
   { id: "tiger-global-mgmt", name: "Tiger Global Management LLC", manager: "Chase Coleman", cik: "0001167483", cat: "tech_growth", val: "$16.5 B", num: 16500000000, city: "New York, NY", desc: "Julian Robertson 'Tiger Cub' fund investing in global internet, software, and consumer tech leaders." },
   { id: "coatue-management", name: "Coatue Management LLC", manager: "Philippe Laffont", cik: "0001135730", cat: "tech_growth", val: "$28.4 B", num: 28400000000, city: "New York, NY", desc: "Premier technology-focused investment manager founded by Tiger Cub Philippe Laffont." },
   { id: "viking-global", name: "Viking Global Investors LP", manager: "Andreas Halvorsen", cik: "0001103804", cat: "hedge_fund", val: "$31.2 B", num: 31200000000, city: "Greenwich, CT", desc: "Tiger Cub long/short equity fund applying deep fundamental research across technology, healthcare, and industrials." },
@@ -690,7 +691,8 @@ const VERIFIED_CIKS = {
   "norges-bank": "0001374170",
   "oakmark-funds": "0000813917",
   "baron-capital": "0001017918",
-  "gqg-partners": "0001697233"
+  "gqg-partners": "0001697233",
+  "xtx-markets": "0001828301"
 };
 
 // Check for existing filing dates and report periods from public/data/13f-filings.json

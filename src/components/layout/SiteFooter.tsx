@@ -19,35 +19,95 @@ export const SiteFooter: React.FC<SiteFooterProps> = ({ sx = {} }) => {
       component="footer"
       sx={{
         mt: { xs: 6, sm: 8 },
-        pt: 3,
+        pt: 3.5,
         pb: { xs: 4, sm: 5 },
         borderTop: "1px solid var(--indices-border, rgba(255, 255, 255, 0.08))",
         display: "flex",
-        flexDirection: { xs: "column", sm: "row" },
-        justifyContent: "space-between",
-        alignItems: { xs: "flex-start", sm: "center" },
-        gap: 2,
+        flexDirection: "column",
+        gap: 2.5,
         width: "100%",
         ...sx,
       }}
     >
-      {/* Left side: Copyright, Version, Terms of Use */}
+      {/* Primary Site Navigation for Users and Search Engines */}
       <Stack
-        direction={{ xs: "column", sm: "row" }}
-        alignItems={{ xs: "flex-start", sm: "center" }}
-        spacing={{ xs: 1.5, sm: 2 }}
+        direction="row"
+        alignItems="center"
+        spacing={{ xs: 1.5, sm: 2.5 }}
         flexWrap="wrap"
+        useFlexGap
+        sx={{
+          fontSize: { xs: "0.8rem", sm: "0.85rem" },
+          fontWeight: 600,
+        }}
       >
-        <CopyrightBadge />
-        <AppVersionBadge />
+        <Typography
+          component={RouterLink}
+          to="/indices"
+          sx={{
+            color: "text.secondary",
+            textDecoration: "none",
+            transition: "color 0.2s ease",
+            "&:hover": { color: "#00DD94" },
+          }}
+        >
+          Indices Directory
+        </Typography>
+        <Typography
+          component={RouterLink}
+          to="/tracker"
+          sx={{
+            color: "text.secondary",
+            textDecoration: "none",
+            transition: "color 0.2s ease",
+            "&:hover": { color: "#00DD94" },
+          }}
+        >
+          Live Tracker
+        </Typography>
+        <Typography
+          component={RouterLink}
+          to="/13f"
+          sx={{
+            color: "#00DD94",
+            textDecoration: "none",
+            fontWeight: 700,
+            transition: "color 0.2s ease",
+            "&:hover": { color: "#22c55e" },
+          }}
+        >
+          13F Institutional Filings
+        </Typography>
+        <Typography
+          component={RouterLink}
+          to="/events"
+          sx={{
+            color: "text.secondary",
+            textDecoration: "none",
+            transition: "color 0.2s ease",
+            "&:hover": { color: "#00DD94" },
+          }}
+        >
+          Events Calendar
+        </Typography>
+        <Typography
+          component={RouterLink}
+          to="/markets"
+          sx={{
+            color: "text.secondary",
+            textDecoration: "none",
+            transition: "color 0.2s ease",
+            "&:hover": { color: "#00DD94" },
+          }}
+        >
+          World Exchanges
+        </Typography>
         <Typography
           component={RouterLink}
           to="/terms"
           sx={{
             color: "text.secondary",
             textDecoration: "none",
-            fontSize: "0.75rem",
-            fontWeight: 500,
             transition: "color 0.2s ease",
             "&:hover": { color: "#00DD94" },
           }}
@@ -56,26 +116,48 @@ export const SiteFooter: React.FC<SiteFooterProps> = ({ sx = {} }) => {
         </Typography>
       </Stack>
 
-      {/* Right side: Back to Top */}
-      <Button
-        size="small"
-        onClick={handleScrollTop}
-        endIcon={<KeyboardArrowUpIcon sx={{ fontSize: 18 }} />}
+      {/* Bottom Bar: Badges on Left, Back to Top on Right */}
+      <Box
         sx={{
-          fontSize: "0.75rem",
-          color: "text.secondary",
-          borderRadius: "8px",
-          textTransform: "none",
-          alignSelf: { xs: "flex-start", sm: "auto" },
-          "&:hover": {
-            color: "text.primary",
-            backgroundColor:
-              "var(--indices-card-hover-bg, rgba(255, 255, 255, 0.05))",
-          },
+          display: "flex",
+          flexDirection: { xs: "column", sm: "row" },
+          justifyContent: "space-between",
+          alignItems: { xs: "flex-start", sm: "center" },
+          gap: 2,
+          pt: 1,
+          borderTop: "1px solid rgba(255, 255, 255, 0.04)",
         }}
       >
-        Back to Top
-      </Button>
+        <Stack
+          direction={{ xs: "column", sm: "row" }}
+          alignItems={{ xs: "flex-start", sm: "center" }}
+          spacing={{ xs: 1.5, sm: 2 }}
+          flexWrap="wrap"
+        >
+          <CopyrightBadge />
+          <AppVersionBadge />
+        </Stack>
+
+        <Button
+          size="small"
+          onClick={handleScrollTop}
+          endIcon={<KeyboardArrowUpIcon sx={{ fontSize: 18 }} />}
+          sx={{
+            fontSize: "0.75rem",
+            color: "text.secondary",
+            borderRadius: "8px",
+            textTransform: "none",
+            alignSelf: { xs: "flex-start", sm: "auto" },
+            "&:hover": {
+              color: "text.primary",
+              backgroundColor:
+                "var(--indices-card-hover-bg, rgba(255, 255, 255, 0.05))",
+            },
+          }}
+        >
+          Back to Top
+        </Button>
+      </Box>
     </Box>
   );
 };

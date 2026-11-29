@@ -131,7 +131,7 @@ if (fs.existsSync(distDir) && fs.existsSync(path.join(distDir, "index.html"))) {
         <header style="margin-bottom: 32px; text-align: center;">
           <h1 style="font-size: 32px; font-weight: 800; color: #0f172a; margin-bottom: 12px;">MarketIndices.xyz – Benchmark Directory &amp; Tracking ETF Guide</h1>
           <p style="font-size: 18px; color: #475569; max-width: 800px; margin: 0 auto;">
-            Explore comprehensive data, methodology, and tracking ETFs for ${INDICES_DATA.length}+ global equity, fixed income, commodity, and currency benchmarks across 17 index providers.
+            Explore comprehensive data, methodology, and tracking ETFs for ${INDICES_DATA.length}+ global equity, fixed income, commodity, and currency benchmarks across 17 index providers, plus SEC Form 13F institutional portfolios.
           </p>
           <nav style="margin-top: 16px; display: flex; justify-content: center; gap: 16px; font-weight: 600; flex-wrap: wrap;">
             <a href="/indices" style="color: #00DD94; text-decoration: none;">Indices Directory</a> •
@@ -141,6 +141,16 @@ if (fs.existsSync(distDir) && fs.existsSync(path.join(distDir, "index.html"))) {
             <a href="/markets" style="color: #00DD94; text-decoration: none;">World Exchanges &amp; Markets</a>
           </nav>
         </header>
+
+        <section style="margin-bottom: 32px; padding: 20px; border: 1px solid #e2e8f0; border-radius: 12px; background: #f8fafc;">
+          <h2 style="font-size: 22px; font-weight: 700; color: #0f172a; margin-bottom: 8px;">Top 100 Institutional 13F Filings &amp; Smart Money Portfolios</h2>
+          <p style="font-size: 15px; color: #475569; line-height: 1.6; margin: 0 0 12px 0;">
+            Track quarterly SEC Form 13F-HR equity portfolios, hedge fund holdings, and Smart Money consensus trends across the world&apos;s premier institutional managers including Berkshire Hathaway, Citadel, Bridgewater, Renaissance Technologies, XTX Markets, Jane Street, and Hudson River Trading.
+          </p>
+          <a href="/13f" style="display: inline-block; padding: 8px 16px; background: #00DD94; color: #050D0A; font-weight: 700; border-radius: 6px; text-decoration: none; font-size: 14px;">
+            Explore 13F Institutional Directory →
+          </a>
+        </section>
 
         <section style="margin-bottom: 32px;">
           <h2 style="font-size: 22px; font-weight: 700; color: #0f172a; border-bottom: 2px solid #e2e8f0; padding-bottom: 8px;">Index Providers</h2>
@@ -657,7 +667,7 @@ ${JSON.stringify(datasetSchema, null, 2)}
         name: "Which institutional managers are tracked on Market Indices?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "Market Indices tracks the premier Top 100 institutional managers, including Berkshire Hathaway (Warren Buffett), Citadel Advisors (Ken Griffin), Bridgewater Associates, Renaissance Technologies, Pershing Square (Bill Ackman), Vanguard, and BlackRock.",
+          text: "Market Indices tracks the premier Top 100 institutional managers, including Berkshire Hathaway (Warren Buffett), Citadel Advisors (Ken Griffin), Bridgewater Associates, Renaissance Technologies, XTX Markets (Alex Gerko), Jane Street, Hudson River Trading, Pershing Square (Bill Ackman), Vanguard, and BlackRock.",
         },
       },
       {
@@ -671,28 +681,54 @@ ${JSON.stringify(datasetSchema, null, 2)}
     ],
   };
 
+  const thirteenFItemListSchema = {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: "Top 100 Institutional Investment Managers 13F Holdings",
+    description: "Official SEC Form 13F quarterly institutional holdings and portfolios of premier global asset managers and hedge funds.",
+    numberOfItems: TOP_100_INSTITUTIONAL_INVESTORS.length,
+    itemListElement: TOP_100_INSTITUTIONAL_INVESTORS.map((inv, idx) => ({
+      "@type": "ListItem",
+      position: idx + 1,
+      name: `${inv.name} (${inv.manager})`,
+      url: `${BASE_URL}/13f/${inv.id}`,
+      description: inv.description,
+    })),
+  };
+
   const thirteenFSemanticHtml = `
-    <article style="max-width: 900px; margin: 0 auto; padding: 24px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
+    <article style="max-width: 1000px; margin: 0 auto; padding: 24px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
       <header>
         <h1 style="color: #00DD94;">Top 100 Institutional Form 13F Filings & Smart Money Portfolios</h1>
-        <p style="color: #94a3b8; font-size: 1.1rem;">Track quarterly equity holdings, portfolio concentrations, and Smart Money consensus trends across the world's premier 100 institutional managers under SEC Rule 13f-1.</p>
+        <p style="color: #94a3b8; font-size: 1.1rem; line-height: 1.6;">Track quarterly equity holdings, portfolio concentrations, and Smart Money consensus trends across the world's premier 100 institutional managers under SEC Rule 13f-1.</p>
       </header>
-      <section style="margin-top: 24px;">
-        <h2 style="color: #fff;">Featured Institutional Managers</h2>
-        <ul style="color: #cbd5e1; line-height: 1.8;">
-          <li><strong>Berkshire Hathaway (Warren Buffett)</strong>: Apple, American Express, Bank of America, Coca-Cola, Chevron, Occidental Petroleum.</li>
-          <li><strong>Citadel Advisors (Ken Griffin)</strong>: Multi-strategy quantitative and long/short equity portfolios.</li>
-          <li><strong>Bridgewater Associates (Ray Dalio)</strong>: Macro systematic all-weather equity allocations.</li>
-          <li><strong>Pershing Square (Bill Ackman)</strong>: High-conviction concentrated compounders (Chipotle, Hilton, Restaurant Brands, Alphabet).</li>
-          <li><strong>Vanguard & BlackRock</strong>: Trillions in global equity indexing and active factor strategies.</li>
+
+      <section style="margin-top: 28px;">
+        <h2 style="color: #fff; font-size: 1.3rem;">Institutional 13F Directory (${TOP_100_INSTITUTIONAL_INVESTORS.length} Premier Managers)</h2>
+        <p style="color: #94a3b8; font-size: 0.95rem;">Select any institutional filer to inspect official SEC Form 13F holdings, top stock picks, portfolio weighting, and CIK filings:</p>
+        <ul style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; list-style-type: none; padding-left: 0; margin-top: 16px;">
+          ${TOP_100_INSTITUTIONAL_INVESTORS.map(inv => `
+            <li style="padding: 12px; border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 8px; background: rgba(255, 255, 255, 0.03);">
+              <a href="/13f/${inv.id}" style="color: #00DD94; font-weight: 700; text-decoration: none; font-size: 0.95rem;">
+                ${escapeHtml(inv.name)}
+              </a>
+              <div style="color: #cbd5e1; font-size: 0.85rem; margin-top: 4px;">
+                Key Person: <strong style="color: #fff;">${escapeHtml(inv.manager)}</strong> • AUM: <strong style="color: #38bdf8;">${escapeHtml(inv.portfolioValue)}</strong>
+              </div>
+              <div style="color: #94a3b8; font-size: 0.8rem; margin-top: 2px;">
+                CIK: ${escapeHtml(inv.cik)} • Top: ${(inv.topHoldings || []).slice(0, 3).map(h => h.ticker).join(", ")}
+              </div>
+            </li>
+          `).join("")}
         </ul>
       </section>
-      <section style="margin-top: 24px;">
-        <h2 style="color: #fff;">Frequently Asked Questions</h2>
+
+      <section style="margin-top: 32px;">
+        <h2 style="color: #fff; font-size: 1.3rem;">Frequently Asked Questions</h2>
         ${thirteenFFaqSchema.mainEntity.map(faq => `
           <div style="margin-bottom: 16px;">
             <h3 style="color: #38bdf8; font-size: 1rem;">${escapeHtml(faq.name)}</h3>
-            <p style="color: #94a3b8; font-size: 0.9rem;">${escapeHtml(faq.acceptedAnswer.text)}</p>
+            <p style="color: #94a3b8; font-size: 0.9rem; line-height: 1.5;">${escapeHtml(faq.acceptedAnswer.text)}</p>
           </div>
         `).join("")}
       </section>
@@ -734,11 +770,11 @@ ${JSON.stringify(datasetSchema, null, 2)}
     )
     .replace(
       /<\/head>/i,
-      `  <script type="application/ld+json">\n${JSON.stringify(thirteenFBreadcrumbSchema, null, 2)}\n  </script>\n  <script type="application/ld+json">\n${JSON.stringify(thirteenFFaqSchema, null, 2)}\n  </script>\n</head>`
+      `  <script type="application/ld+json">\n${JSON.stringify(thirteenFBreadcrumbSchema, null, 2)}\n  </script>\n  <script type="application/ld+json">\n${JSON.stringify(thirteenFFaqSchema, null, 2)}\n  </script>\n  <script type="application/ld+json">\n${JSON.stringify(thirteenFItemListSchema, null, 2)}\n  </script>\n</head>`
     );
 
   fs.writeFileSync(path.join(thirteenFDir, "index.html"), thirteenFHtml, "utf8");
-  console.log("✓ Generated dist/13f/index.html with FAQ & Breadcrumb Structured Data");
+  console.log("✓ Generated dist/13f/index.html with FAQ, Breadcrumb & ItemList Structured Data");
 
   // Generate individual 13F institutional manager detail pages
   for (const inv of TOP_100_INSTITUTIONAL_INVESTORS) {
@@ -775,6 +811,9 @@ ${JSON.stringify(datasetSchema, null, 2)}
 
     const invSemanticHtml = `
       <article style="max-width: 900px; margin: 0 auto; padding: 24px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
+        <nav style="margin-bottom: 16px;">
+          <a href="/13f" style="color: #00DD94; text-decoration: none; font-weight: 600; font-size: 0.9rem;">← Back to 13F Institutional Directory</a>
+        </nav>
         <header>
           <h1 style="color: #00DD94;">${escapeHtml(inv.name)} – 13F Portfolio Holdings</h1>
           <p style="color: #94a3b8; font-size: 1.1rem;">Managed by ${escapeHtml(inv.manager)} • Total 13F AUM: ${escapeHtml(inv.portfolioValue)} • SEC CIK: ${escapeHtml(inv.cik)}</p>
