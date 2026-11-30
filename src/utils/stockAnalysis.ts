@@ -149,9 +149,9 @@ export const KNOWN_ETF_TICKERS = new Set([
  * - For Equities/Stocks: https://stockanalysis.com/stocks/<ticker>/
  */
 export function getStockAnalysisHoldingUrl(ticker: string): string {
-  const normalized = ticker.trim().toUpperCase();
-  const cleanTicker = encodeURIComponent(normalized.toLowerCase());
-  if (KNOWN_ETF_TICKERS.has(normalized)) {
+  const cleanBase = ticker.replace(/\s*\((?:Call|Put)\)/gi, "").trim().toUpperCase();
+  const cleanTicker = encodeURIComponent(cleanBase.toLowerCase());
+  if (KNOWN_ETF_TICKERS.has(cleanBase)) {
     return `https://stockanalysis.com/etf/${cleanTicker}/`;
   }
   return `https://stockanalysis.com/stocks/${cleanTicker}/`;

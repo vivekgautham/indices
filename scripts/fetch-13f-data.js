@@ -40,9 +40,9 @@ function formatQuarter(reportDate) {
 
 /**
  * Parse an SEC Form 13F-HR XML Information Table
- * Supports namespace prefixes (e.g. <ns1:infoTable>, <infoTable>) and filters options
+ * Supports namespace prefixes (e.g. <ns1:infoTable>, <infoTable>) and option contracts
  */
-export function parseForm13FInfoTableXml(xmlContent, tableValueTotal = null) {
+export function parseForm13FInfoTableXml(xmlContent, tableValueTotal = null, includeOptions = false) {
   const itemRegex = /<(?:[a-zA-Z0-9]+:)?infoTable>([\s\S]*?)<\/(?:[a-zA-Z0-9]+:)?infoTable>/gi;
   const tagExtract = (xml, tag) => {
     const m = xml.match(new RegExp(`<(?:[a-zA-Z0-9]+:)?${tag}>([^<]+)<\\/(?:[a-zA-Z0-9]+:)?${tag}>`, "i"));
@@ -60,10 +60,12 @@ export function parseForm13FInfoTableXml(xmlContent, tableValueTotal = null) {
     const cusip = tagExtract(block, "cusip");
     const rawVal = parseFloat(tagExtract(block, "value")) || 0;
     const sshPrnamt = parseFloat(tagExtract(block, "sshPrnamt")) || 0;
-    const putCall = tagExtract(block, "putCall");
+    let putCall = tagExtract(block, "putCall");
 
-    // Skip options (PUT/CALL contracts) to track pure common equity and ETF holdings
-    const isOption = Boolean(putCall || /PUT|CALL/i.test(title));
+    if (!putCall && /CALL/i.test(title)) putCall = "Call";
+    if (!putCall && /PUT/i.test(title)) putCall = "Put";
+
+    const isOption = Boolean(putCall);
 
     rawValueSum += rawVal;
     rawEntries.push({
@@ -73,6 +75,7 @@ export function parseForm13FInfoTableXml(xmlContent, tableValueTotal = null) {
       rawValue: rawVal,
       shares: sshPrnamt,
       isOption,
+      putCall: putCall ? putCall.charAt(0).toUpperCase() + putCall.slice(1).toLowerCase() : "",
     });
   }
 
@@ -87,16 +90,18 @@ export function parseForm13FInfoTableXml(xmlContent, tableValueTotal = null) {
 
   const effectiveTotal = tableValueTotal || (rawValueSum * multiplier);
 
-  // Aggregate non-option holdings by issuer / CUSIP
+  // Aggregate holdings by issuer / CUSIP (+ option type if includeOptions is true)
   const aggregated = new Map();
   for (const entry of rawEntries) {
-    if (entry.isOption) continue;
-    const key = entry.cusip || entry.issuer.toUpperCase();
+    if (entry.isOption && !includeOptions) continue;
+    const optSuffix = entry.putCall ? ` (${entry.putCall})` : "";
+    const key = (entry.cusip || entry.issuer.toUpperCase()) + optSuffix;
     if (!aggregated.has(key)) {
       aggregated.set(key, {
-        issuer: entry.issuer,
+        issuer: entry.issuer + optSuffix,
         title: entry.title,
         cusip: entry.cusip,
+        optionType: entry.putCall,
         value: 0,
         shares: 0,
       });
