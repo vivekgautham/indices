@@ -38,6 +38,92 @@ function formatQuarter(reportDate) {
   return `Q4 ${year}`;
 }
 
+/**
+ * Parse an SEC Form 13F-HR XML Information Table
+ * Supports namespace prefixes (e.g. <ns1:infoTable>, <infoTable>) and filters options
+ */
+export function parseForm13FInfoTableXml(xmlContent, tableValueTotal = null) {
+  const itemRegex = /<(?:[a-zA-Z0-9]+:)?infoTable>([\s\S]*?)<\/(?:[a-zA-Z0-9]+:)?infoTable>/gi;
+  const tagExtract = (xml, tag) => {
+    const m = xml.match(new RegExp(`<(?:[a-zA-Z0-9]+:)?${tag}>([^<]+)<\\/(?:[a-zA-Z0-9]+:)?${tag}>`, "i"));
+    return m ? m[1].trim() : "";
+  };
+
+  const rawEntries = [];
+  let match;
+  let rawValueSum = 0;
+
+  while ((match = itemRegex.exec(xmlContent)) !== null) {
+    const block = match[1];
+    const issuer = tagExtract(block, "nameOfIssuer");
+    const title = tagExtract(block, "titleOfClass");
+    const cusip = tagExtract(block, "cusip");
+    const rawVal = parseFloat(tagExtract(block, "value")) || 0;
+    const sshPrnamt = parseFloat(tagExtract(block, "sshPrnamt")) || 0;
+    const putCall = tagExtract(block, "putCall");
+
+    // Skip options (PUT/CALL contracts) to track pure common equity and ETF holdings
+    const isOption = Boolean(putCall || /PUT|CALL/i.test(title));
+
+    rawValueSum += rawVal;
+    rawEntries.push({
+      issuer,
+      title,
+      cusip,
+      rawValue: rawVal,
+      shares: sshPrnamt,
+      isOption,
+    });
+  }
+
+  // Determine multiplier: SEC 13F values are reported either in thousands ($1,000s) or exact dollars
+  let multiplier = 1000;
+  if (tableValueTotal && rawValueSum > 0) {
+    const ratio = tableValueTotal / rawValueSum;
+    if (ratio < 10) {
+      multiplier = 1;
+    }
+  }
+
+  const effectiveTotal = tableValueTotal || (rawValueSum * multiplier);
+
+  // Aggregate non-option holdings by issuer / CUSIP
+  const aggregated = new Map();
+  for (const entry of rawEntries) {
+    if (entry.isOption) continue;
+    const key = entry.cusip || entry.issuer.toUpperCase();
+    if (!aggregated.has(key)) {
+      aggregated.set(key, {
+        issuer: entry.issuer,
+        title: entry.title,
+        cusip: entry.cusip,
+        value: 0,
+        shares: 0,
+      });
+    }
+    const item = aggregated.get(key);
+    item.value += entry.rawValue * multiplier;
+    item.shares += entry.shares;
+  }
+
+  const sorted = Array.from(aggregated.values())
+    .sort((a, b) => b.value - a.value)
+    .map((h) => ({
+      name: h.issuer,
+      cusip: h.cusip,
+      shares: Math.round(h.shares),
+      value: Math.round(h.value),
+      portfolioWeight: effectiveTotal > 0 ? Number(((h.value / effectiveTotal) * 100).toFixed(2)) : 0,
+    }));
+
+  return {
+    holdingsCount: rawEntries.length,
+    equityCount: aggregated.size,
+    totalPortfolioValue: effectiveTotal,
+    topHoldings: sorted,
+  };
+}
+
 async function checkSecFiling(cik) {
   const paddedCik = cik.padStart(10, "0");
   const url = `https://data.sec.gov/submissions/CIK${paddedCik}.json`;
