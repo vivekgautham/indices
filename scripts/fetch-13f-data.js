@@ -40,9 +40,9 @@ function formatQuarter(reportDate) {
 
 /**
  * Parse an SEC Form 13F-HR XML Information Table
- * Supports namespace prefixes (e.g. <ns1:infoTable>, <infoTable>) and option contracts
+ * Supports namespace prefixes (e.g. <ns1:infoTable>, <infoTable>) and filters out options (pure equities only)
  */
-export function parseForm13FInfoTableXml(xmlContent, tableValueTotal = null, includeOptions = false) {
+export function parseForm13FInfoTableXml(xmlContent, tableValueTotal = null) {
   const itemRegex = /<(?:[a-zA-Z0-9]+:)?infoTable>([\s\S]*?)<\/(?:[a-zA-Z0-9]+:)?infoTable>/gi;
   const tagExtract = (xml, tag) => {
     const m = xml.match(new RegExp(`<(?:[a-zA-Z0-9]+:)?${tag}>([^<]+)<\\/(?:[a-zA-Z0-9]+:)?${tag}>`, "i"));
@@ -60,12 +60,10 @@ export function parseForm13FInfoTableXml(xmlContent, tableValueTotal = null, inc
     const cusip = tagExtract(block, "cusip");
     const rawVal = parseFloat(tagExtract(block, "value")) || 0;
     const sshPrnamt = parseFloat(tagExtract(block, "sshPrnamt")) || 0;
-    let putCall = tagExtract(block, "putCall");
+    const putCall = tagExtract(block, "putCall");
 
-    if (!putCall && /CALL/i.test(title)) putCall = "Call";
-    if (!putCall && /PUT/i.test(title)) putCall = "Put";
-
-    const isOption = Boolean(putCall);
+    // Filter out options contracts (Call/Put) to isolate pure equity positions
+    const isOption = Boolean(putCall || /PUT|CALL/i.test(title));
 
     rawValueSum += rawVal;
     rawEntries.push({
@@ -75,7 +73,6 @@ export function parseForm13FInfoTableXml(xmlContent, tableValueTotal = null, inc
       rawValue: rawVal,
       shares: sshPrnamt,
       isOption,
-      putCall: putCall ? putCall.charAt(0).toUpperCase() + putCall.slice(1).toLowerCase() : "",
     });
   }
 
@@ -88,28 +85,29 @@ export function parseForm13FInfoTableXml(xmlContent, tableValueTotal = null, inc
     }
   }
 
-  const effectiveTotal = tableValueTotal || (rawValueSum * multiplier);
-
-  // Aggregate holdings by issuer / CUSIP (+ option type if includeOptions is true)
+  // Aggregate pure equity holdings by issuer / CUSIP
   const aggregated = new Map();
+  let totalEquityValue = 0;
   for (const entry of rawEntries) {
-    if (entry.isOption && !includeOptions) continue;
-    const optSuffix = entry.putCall ? ` (${entry.putCall})` : "";
-    const key = (entry.cusip || entry.issuer.toUpperCase()) + optSuffix;
+    if (entry.isOption) continue;
+    const key = entry.cusip || entry.issuer.toUpperCase();
     if (!aggregated.has(key)) {
       aggregated.set(key, {
-        issuer: entry.issuer + optSuffix,
+        issuer: entry.issuer,
         title: entry.title,
         cusip: entry.cusip,
-        optionType: entry.putCall,
         value: 0,
         shares: 0,
       });
     }
     const item = aggregated.get(key);
-    item.value += entry.rawValue * multiplier;
+    const val = entry.rawValue * multiplier;
+    item.value += val;
     item.shares += entry.shares;
+    totalEquityValue += val;
   }
+
+  const effectiveTotal = totalEquityValue || tableValueTotal || (rawValueSum * multiplier);
 
   const sorted = Array.from(aggregated.values())
     .sort((a, b) => b.value - a.value)
@@ -122,7 +120,8 @@ export function parseForm13FInfoTableXml(xmlContent, tableValueTotal = null, inc
     }));
 
   return {
-    holdingsCount: rawEntries.length,
+    holdingsCount: aggregated.size,
+    rawEntriesCount: rawEntries.length,
     equityCount: aggregated.size,
     totalPortfolioValue: effectiveTotal,
     topHoldings: sorted,

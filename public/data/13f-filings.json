@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-30T23:52:11.206Z",
+  "updatedAt": "2026-12-01T00:10:45.689Z",
   "reportingQuarter": "Q3 2026",
   "filingDeadline": "2026-11-14",
   "nextDeadline": "2027-02-14",
@@ -583,115 +583,6 @@
       "description": "Home of American Funds, specializing in proprietary bottom-up fundamental equity research with multi-manager system.",
       "cityState": "Los Angeles, CA",
       "avatarInitials": "CR"
-    },
-    {
-      "id": "susquehanna-intl",
-      "name": "Susquehanna International Group, LLP",
-      "manager": "Jeff Yass",
-      "cik": "0001446194",
-      "category": "hedge_fund",
-      "portfolioValue": "$1.26 T",
-      "portfolioValueNum": 1256605740316,
-      "reportPeriod": "Q3 2026",
-      "filingDate": "2026-11-16",
-      "holdingsCount": 15637,
-      "top10ConcentrationPct": 26.9,
-      "cityState": "Bala Cynwyd, PA",
-      "avatarInitials": "SIG",
-      "description": "Global quantitative trading powerhouse and premier market maker founded by Jeff Yass, trading equities, options, and index derivatives on exchanges worldwide.",
-      "topHoldings": [
-        {
-          "ticker": "SPY (Put)",
-          "name": "SPDR S&P 500 ETF Trust (Put Option)",
-          "shares": 66827000,
-          "value": 50961800000,
-          "portfolioWeight": 4.06,
-          "changeStatus": "increased",
-          "changePct": 3.5
-        },
-        {
-          "ticker": "QQQ (Call)",
-          "name": "Invesco QQQ Trust (Call Option)",
-          "shares": 62940000,
-          "value": 46560000000,
-          "portfolioWeight": 3.7,
-          "changeStatus": "increased",
-          "changePct": 4.1
-        },
-        {
-          "ticker": "QQQ (Put)",
-          "name": "Invesco QQQ Trust (Put Option)",
-          "shares": 61480000,
-          "value": 45480000000,
-          "portfolioWeight": 3.62,
-          "changeStatus": "increased",
-          "changePct": 2.8
-        },
-        {
-          "ticker": "SPY (Call)",
-          "name": "SPDR S&P 500 ETF Trust (Call Option)",
-          "shares": 52250000,
-          "value": 39850000000,
-          "portfolioWeight": 3.17,
-          "changeStatus": "increased",
-          "changePct": 3
-        },
-        {
-          "ticker": "MU (Call)",
-          "name": "Micron Technology Inc. (Call Option)",
-          "shares": 247340000,
-          "value": 35370000000,
-          "portfolioWeight": 2.81,
-          "changeStatus": "increased",
-          "changePct": 8.5
-        },
-        {
-          "ticker": "MU (Put)",
-          "name": "Micron Technology Inc. (Put Option)",
-          "shares": 205240000,
-          "value": 29350000000,
-          "portfolioWeight": 2.34,
-          "changeStatus": "increased",
-          "changePct": 6.2
-        },
-        {
-          "ticker": "NVDA (Call)",
-          "name": "NVIDIA Corporation (Call Option)",
-          "shares": 113050000,
-          "value": 25820000000,
-          "portfolioWeight": 2.05,
-          "changeStatus": "increased",
-          "changePct": 5.4
-        },
-        {
-          "ticker": "MSFT (Call)",
-          "name": "Microsoft Corporation (Call Option)",
-          "shares": 40570000,
-          "value": 20810000000,
-          "portfolioWeight": 1.66,
-          "changeStatus": "increased",
-          "changePct": 2.5
-        },
-        {
-          "ticker": "META (Call)",
-          "name": "Meta Platforms Inc. (Call Option)",
-          "shares": 28590000,
-          "value": 20730000000,
-          "portfolioWeight": 1.65,
-          "changeStatus": "increased",
-          "changePct": 3.2
-        },
-        {
-          "ticker": "AMD (Put)",
-          "name": "Advanced Micro Devices Inc. (Put Option)",
-          "shares": 116800000,
-          "value": 17870000000,
-          "portfolioWeight": 1.42,
-          "changeStatus": "new",
-          "changePct": 0
-        }
-      ],
-      "secFilingUrl": "https://www.sec.gov/edgar/browse/?CIK=0001446194"
     },
     {
       "id": "geode-capital",
@@ -3563,6 +3454,115 @@
       "avatarInitials": "NY"
     },
     {
+      "id": "susquehanna-intl",
+      "name": "Susquehanna International Group, LLP",
+      "manager": "Jeff Yass",
+      "cik": "0001446194",
+      "category": "hedge_fund",
+      "portfolioValue": "$107.3 B",
+      "portfolioValueNum": 107332243854,
+      "reportPeriod": "Q3 2026",
+      "filingDate": "2026-11-16",
+      "holdingsCount": 6708,
+      "top10ConcentrationPct": 35.8,
+      "cityState": "Bala Cynwyd, PA",
+      "avatarInitials": "SIG",
+      "description": "Global quantitative trading powerhouse and premier market maker founded by Jeff Yass, providing liquidity across global public equities and ETFs.",
+      "topHoldings": [
+        {
+          "ticker": "SPY",
+          "name": "SPDR S&P 500 ETF Trust",
+          "shares": 20841107,
+          "value": 15894100000,
+          "portfolioWeight": 14.81,
+          "changeStatus": "increased",
+          "changePct": 3.5
+        },
+        {
+          "ticker": "QQQ",
+          "name": "Invesco QQQ Trust",
+          "shares": 8686058,
+          "value": 6425700000,
+          "portfolioWeight": 5.99,
+          "changeStatus": "increased",
+          "changePct": 4.1
+        },
+        {
+          "ticker": "NVDA",
+          "name": "NVIDIA Corporation",
+          "shares": 18014168,
+          "value": 4114100000,
+          "portfolioWeight": 3.83,
+          "changeStatus": "increased",
+          "changePct": 5.4
+        },
+        {
+          "ticker": "AAPL",
+          "name": "Apple Inc.",
+          "shares": 6194383,
+          "value": 2062900000,
+          "portfolioWeight": 1.92,
+          "changeStatus": "reduced",
+          "changePct": -2
+        },
+        {
+          "ticker": "GOOGL",
+          "name": "Alphabet Inc. (Class A)",
+          "shares": 5356385,
+          "value": 1825100000,
+          "portfolioWeight": 1.7,
+          "changeStatus": "increased",
+          "changePct": 2.2
+        },
+        {
+          "ticker": "MU",
+          "name": "Micron Technology Inc.",
+          "shares": 1628293,
+          "value": 1734300000,
+          "portfolioWeight": 1.62,
+          "changeStatus": "increased",
+          "changePct": 6.8
+        },
+        {
+          "ticker": "GOOG",
+          "name": "Alphabet Inc. (Class C)",
+          "shares": 4864417,
+          "value": 1673700000,
+          "portfolioWeight": 1.56,
+          "changeStatus": "increased",
+          "changePct": 1.8
+        },
+        {
+          "ticker": "TSM",
+          "name": "Taiwan Semiconductor (TSMC)",
+          "shares": 3591591,
+          "value": 1638400000,
+          "portfolioWeight": 1.53,
+          "changeStatus": "increased",
+          "changePct": 4.5
+        },
+        {
+          "ticker": "TSLA",
+          "name": "Tesla Inc.",
+          "shares": 4523691,
+          "value": 1605100000,
+          "portfolioWeight": 1.5,
+          "changeStatus": "reduced",
+          "changePct": -1.5
+        },
+        {
+          "ticker": "AVGO",
+          "name": "Broadcom Inc.",
+          "shares": 4080724,
+          "value": 1433100000,
+          "portfolioWeight": 1.34,
+          "changeStatus": "increased",
+          "changePct": 3.1
+        }
+      ],
+      "secFilingUrl": "https://www.sec.gov/edgar/browse/?CIK=0001446194"
+    },
+    {
       "id": "citadel-advisors",
       "name": "Citadel Advisors LLC",
       "manager": "Ken Griffin",
@@ -4369,115 +4369,6 @@
       "description": "Affiliate of Natixis Investment Managers managing large-cap active growth and multi-sector credit.",
       "cityState": "Boston, MA",
       "avatarInitials": "LS"
-    },
-    {
-      "id": "tudor-investment",
-      "name": "Tudor Investment Corp",
-      "manager": "Paul Tudor Jones II",
-      "cik": "0000923093",
-      "category": "hedge_fund",
-      "portfolioValue": "$76.6 B",
-      "portfolioValueNum": 76623373608,
-      "reportPeriod": "Q3 2026",
-      "filingDate": "2026-11-16",
-      "holdingsCount": 3509,
-      "top10ConcentrationPct": 37.6,
-      "cityState": "Stamford, CT",
-      "avatarInitials": "TI",
-      "description": "Legendary global macro and quantitative multi-asset hedge fund founded by Paul Tudor Jones II, specializing in discretionary macro, equity long/short, and systematic tactical trading.",
-      "topHoldings": [
-        {
-          "ticker": "IWM (Put)",
-          "name": "iShares Russell 2000 ETF (Put Option)",
-          "shares": 31485400,
-          "value": 8749477806,
-          "portfolioWeight": 11.42,
-          "changeStatus": "increased",
-          "changePct": 5
-        },
-        {
-          "ticker": "QQQ (Put)",
-          "name": "Invesco QQQ Trust (Put Option)",
-          "shares": 8548700,
-          "value": 6324071799,
-          "portfolioWeight": 8.25,
-          "changeStatus": "increased",
-          "changePct": 5
-        },
-        {
-          "ticker": "QQQ (Call)",
-          "name": "Invesco QQQ Trust (Call Option)",
-          "shares": 7754800,
-          "value": 5736768396,
-          "portfolioWeight": 7.49,
-          "changeStatus": "increased",
-          "changePct": 5
-        },
-        {
-          "ticker": "IWM (Call)",
-          "name": "iShares Russell 2000 ETF (Call Option)",
-          "shares": 10243100,
-          "value": 2846455059,
-          "portfolioWeight": 3.71,
-          "changeStatus": "increased",
-          "changePct": 5
-        },
-        {
-          "ticker": "SPY",
-          "name": "SPDR S&P 500 ETF Trust",
-          "shares": 1508971,
-          "value": 1150786554,
-          "portfolioWeight": 1.5,
-          "changeStatus": "increased",
-          "changePct": 4.5
-        },
-        {
-          "ticker": "SPY (Put)",
-          "name": "SPDR S&P 500 ETF Trust (Put Option)",
-          "shares": 1430100,
-          "value": 1090637163,
-          "portfolioWeight": 1.42,
-          "changeStatus": "increased",
-          "changePct": 5
-        },
-        {
-          "ticker": "HYG (Put)",
-          "name": "iShares High Yield Corporate Bond ETF (Put Option)",
-          "shares": 10000000,
-          "value": 772100000,
-          "portfolioWeight": 1.01,
-          "changeStatus": "new",
-          "changePct": 0
-        },
-        {
-          "ticker": "TSM (Put)",
-          "name": "Taiwan Semiconductor (TSMC) (Put Option)",
-          "shares": 1672000,
-          "value": 762749680,
-          "portfolioWeight": 1,
-          "changeStatus": "new",
-          "changePct": 0
-        },
-        {
-          "ticker": "TSM",
-          "name": "Taiwan Semiconductor (TSMC)",
-          "shares": 1548131,
-          "value": 706241881,
-          "portfolioWeight": 0.92,
-          "changeStatus": "increased",
-          "changePct": 3.8
-        },
-        {
-          "ticker": "XLF (Put)",
-          "name": "Financial Select Sector SPDR ETF (Put Option)",
-          "shares": 13080600,
-          "value": 698504040,
-          "portfolioWeight": 0.91,
-          "changeStatus": "new",
-          "changePct": 0
-        }
-      ],
-      "secFilingUrl": "https://www.sec.gov/edgar/browse/?CIK=0000923093"
     },
     {
       "id": "american-century",
@@ -8385,6 +8276,115 @@
       "avatarInitials": "BA"
     },
     {
+      "id": "tudor-investment",
+      "name": "Tudor Investment Corp",
+      "manager": "Paul Tudor Jones II",
+      "cik": "0000923093",
+      "category": "hedge_fund",
+      "portfolioValue": "$23.1 B",
+      "portfolioValueNum": 23077876533,
+      "reportPeriod": "Q3 2026",
+      "filingDate": "2026-11-16",
+      "holdingsCount": 1748,
+      "top10ConcentrationPct": 17.3,
+      "cityState": "Stamford, CT",
+      "avatarInitials": "TI",
+      "description": "Legendary global macro and quantitative multi-asset hedge fund founded by Paul Tudor Jones II, specializing in discretionary macro and fundamental equity investing.",
+      "topHoldings": [
+        {
+          "ticker": "SPY",
+          "name": "SPDR S&P 500 ETF Trust",
+          "shares": 1508971,
+          "value": 1150786554,
+          "portfolioWeight": 4.99,
+          "changeStatus": "increased",
+          "changePct": 4.5
+        },
+        {
+          "ticker": "TSM",
+          "name": "Taiwan Semiconductor (TSMC)",
+          "shares": 1548131,
+          "value": 706241881,
+          "portfolioWeight": 3.06,
+          "changeStatus": "increased",
+          "changePct": 3.8
+        },
+        {
+          "ticker": "NVDA",
+          "name": "NVIDIA Corporation",
+          "shares": 1478938,
+          "value": 337775647,
+          "portfolioWeight": 1.46,
+          "changeStatus": "increased",
+          "changePct": 5.2
+        },
+        {
+          "ticker": "IWM",
+          "name": "iShares Russell 2000 ETF",
+          "shares": 1214098,
+          "value": 337373307,
+          "portfolioWeight": 1.46,
+          "changeStatus": "reduced",
+          "changePct": -3
+        },
+        {
+          "ticker": "META",
+          "name": "Meta Platforms Inc.",
+          "shares": 390082,
+          "value": 282877964,
+          "portfolioWeight": 1.23,
+          "changeStatus": "increased",
+          "changePct": 2.1
+        },
+        {
+          "ticker": "IVV",
+          "name": "iShares Core S&P 500 ETF",
+          "shares": 322796,
+          "value": 247194689,
+          "portfolioWeight": 1.07,
+          "changeStatus": "increased",
+          "changePct": 1.5
+        },
+        {
+          "ticker": "XLU",
+          "name": "Utilities Select Sector SPDR ETF",
+          "shares": 6070539,
+          "value": 239422058,
+          "portfolioWeight": 1.04,
+          "changeStatus": "new",
+          "changePct": 0
+        },
+        {
+          "ticker": "KVUE",
+          "name": "Kenvue Inc.",
+          "shares": 13292159,
+          "value": 234739528,
+          "portfolioWeight": 1.02,
+          "changeStatus": "new",
+          "changePct": 0
+        },
+        {
+          "ticker": "TSLA",
+          "name": "Tesla Inc.",
+          "shares": 653134,
+          "value": 231713437,
+          "portfolioWeight": 1,
+          "changeStatus": "reduced",
+          "changePct": -4.5
+        },
+        {
+          "ticker": "AMZN",
+          "name": "Amazon.com Inc.",
+          "shares": 923527,
+          "value": 230107775,
+          "portfolioWeight": 1,
+          "changeStatus": "increased",
+          "changePct": 2.8
+        }
+      ],
+      "secFilingUrl": "https://www.sec.gov/edgar/browse/?CIK=0000923093"
+    },
+    {
       "id": "alaska-permanent",
       "name": "Alaska Permanent Fund Corporation",
       "manager": "Deven Mitchell",
@@ -10198,114 +10198,6 @@
       "avatarInitials": "DC"
     },
     {
-      "id": "altimeter-capital",
-      "name": "Altimeter Capital Management, LP",
-      "manager": "Brad Gerstner",
-      "cik": "0001541617",
-      "category": "tech_growth",
-      "portfolioValue": "$10.3 B",
-      "portfolioValueNum": 10309080051,
-      "reportPeriod": "Q3 2026",
-      "filingDate": "2026-11-16",
-      "holdingsCount": 17,
-      "top10ConcentrationPct": 85.8,
-      "cityState": "Boston, MA",
-      "avatarInitials": "AC",
-      "description": "Brad Gerstner's premier technology hedge fund and venture crossover firm, investing in generational software, artificial intelligence, cloud computing, and semiconductor leaders.",
-      "topHoldings": [
-        {
-          "ticker": "NVDA",
-          "name": "NVIDIA Corporation",
-          "shares": 10006069,
-          "value": 2285186039,
-          "portfolioWeight": 22.17,
-          "changeStatus": "increased",
-          "changePct": 4.5
-        },
-        {
-          "ticker": "META",
-          "name": "Meta Platforms Inc.",
-          "shares": 1698703,
-          "value": 1231865441,
-          "portfolioWeight": 11.95,
-          "changeStatus": "increased",
-          "changePct": 3.2
-        },
-        {
-          "ticker": "CBRS",
-          "name": "Cerebras Systems Inc.",
-          "shares": 5953504,
-          "value": 1010646202,
-          "portfolioWeight": 9.8,
-          "changeStatus": "new",
-          "changePct": 0
-        },
-        {
-          "ticker": "TSLA",
-          "name": "Tesla Inc.",
-          "shares": 1915440,
-          "value": 679617266,
-          "portfolioWeight": 6.59,
-          "changeStatus": "reduced",
-          "changePct": -2.1
-        },
-        {
-          "ticker": "SNOW",
-          "name": "Snowflake Inc.",
-          "shares": 1926250,
-          "value": 654077450,
-          "portfolioWeight": 6.34,
-          "changeStatus": "increased",
-          "changePct": 6
-        },
-        {
-          "ticker": "TSM",
-          "name": "Taiwan Semiconductor (TSMC)",
-          "shares": 1433525,
-          "value": 653959770,
-          "portfolioWeight": 6.34,
-          "changeStatus": "increased",
-          "changePct": 5.5
-        },
-        {
-          "ticker": "AMZN",
-          "name": "Amazon.com Inc.",
-          "shares": 2452360,
-          "value": 611005494,
-          "portfolioWeight": 5.93,
-          "changeStatus": "increased",
-          "changePct": 2.8
-        },
-        {
-          "ticker": "MSFT",
-          "name": "Microsoft Corporation",
-          "shares": 1183632,
-          "value": 607084853,
-          "portfolioWeight": 5.89,
-          "changeStatus": "unmodified"
-        },
-        {
-          "ticker": "UBER",
-          "name": "Uber Technologies Inc.",
-          "shares": 8807790,
-          "value": 603421693,
-          "portfolioWeight": 5.85,
-          "changeStatus": "increased",
-          "changePct": 3.4
-        },
-        {
-          "ticker": "SMH (Put)",
-          "name": "VanEck Semiconductor ETF (Put Option)",
-          "shares": 840000,
-          "value": 511560000,
-          "portfolioWeight": 4.96,
-          "changeStatus": "new",
-          "changePct": 0
-        }
-      ],
-      "secFilingUrl": "https://www.sec.gov/edgar/browse/?CIK=0001541617"
-    },
-    {
       "id": "markel-group",
       "name": "Markel Group Inc.",
       "manager": "Tom Gayner",
@@ -10449,6 +10341,114 @@
       "description": "'Baby Berkshire' specialty insurer reinvesting underwriting float into high-return equity compounders.",
       "cityState": "Richmond, VA",
       "avatarInitials": "MG"
+    },
+    {
+      "id": "altimeter-capital",
+      "name": "Altimeter Capital Management, LP",
+      "manager": "Brad Gerstner",
+      "cik": "0001541617",
+      "category": "tech_growth",
+      "portfolioValue": "$9.80 B",
+      "portfolioValueNum": 9797175663,
+      "reportPeriod": "Q3 2026",
+      "filingDate": "2026-11-16",
+      "holdingsCount": 16,
+      "top10ConcentrationPct": 89.8,
+      "cityState": "Boston, MA",
+      "avatarInitials": "AC",
+      "description": "Brad Gerstner's premier technology hedge fund and venture crossover firm, investing in generational software, artificial intelligence, cloud computing, and semiconductor leaders.",
+      "topHoldings": [
+        {
+          "ticker": "NVDA",
+          "name": "NVIDIA Corporation",
+          "shares": 10006069,
+          "value": 2285186039,
+          "portfolioWeight": 23.32,
+          "changeStatus": "increased",
+          "changePct": 4.5
+        },
+        {
+          "ticker": "META",
+          "name": "Meta Platforms Inc.",
+          "shares": 1698703,
+          "value": 1231865441,
+          "portfolioWeight": 12.57,
+          "changeStatus": "increased",
+          "changePct": 3.2
+        },
+        {
+          "ticker": "CBRS",
+          "name": "Cerebras Systems Inc.",
+          "shares": 5953504,
+          "value": 1010646202,
+          "portfolioWeight": 10.32,
+          "changeStatus": "new",
+          "changePct": 0
+        },
+        {
+          "ticker": "TSLA",
+          "name": "Tesla Inc.",
+          "shares": 1915440,
+          "value": 679617266,
+          "portfolioWeight": 6.94,
+          "changeStatus": "reduced",
+          "changePct": -2.1
+        },
+        {
+          "ticker": "SNOW",
+          "name": "Snowflake Inc.",
+          "shares": 1926250,
+          "value": 654077450,
+          "portfolioWeight": 6.68,
+          "changeStatus": "increased",
+          "changePct": 6
+        },
+        {
+          "ticker": "TSM",
+          "name": "Taiwan Semiconductor (TSMC)",
+          "shares": 1433525,
+          "value": 653959770,
+          "portfolioWeight": 6.67,
+          "changeStatus": "increased",
+          "changePct": 5.5
+        },
+        {
+          "ticker": "AMZN",
+          "name": "Amazon.com Inc.",
+          "shares": 2452360,
+          "value": 611005494,
+          "portfolioWeight": 6.24,
+          "changeStatus": "increased",
+          "changePct": 2.8
+        },
+        {
+          "ticker": "MSFT",
+          "name": "Microsoft Corporation",
+          "shares": 1183632,
+          "value": 607084853,
+          "portfolioWeight": 6.2,
+          "changeStatus": "unmodified"
+        },
+        {
+          "ticker": "UBER",
+          "name": "Uber Technologies Inc.",
+          "shares": 8807790,
+          "value": 603421693,
+          "portfolioWeight": 6.16,
+          "changeStatus": "increased",
+          "changePct": 3.4
+        },
+        {
+          "ticker": "ARM",
+          "name": "Arm Holdings plc",
+          "shares": 1597249,
+          "value": 462722482,
+          "portfolioWeight": 4.72,
+          "changeStatus": "increased",
+          "changePct": 8.2
+        }
+      ],
+      "secFilingUrl": "https://www.sec.gov/edgar/browse/?CIK=0001541617"
     },
     {
       "id": "valueact-capital",
@@ -13145,106 +13145,6 @@
       "avatarInitials": "LS"
     },
     {
-      "id": "situational-awareness",
-      "name": "Situational Awareness LP",
-      "manager": "Leopold Aschenbrenner",
-      "cik": "0002045724",
-      "category": "tech_growth",
-      "portfolioValue": "$1.58 B",
-      "portfolioValueNum": 1577454028,
-      "reportPeriod": "Q3 2026",
-      "filingDate": "2026-11-16",
-      "holdingsCount": 23,
-      "top10ConcentrationPct": 100,
-      "cityState": "San Francisco, CA",
-      "avatarInitials": "SA",
-      "description": "AI-focused quantitative and technology infrastructure hedge fund founded by Leopold Aschenbrenner, targeting high-conviction exposure across AI frontier compute, energy/power datacenter supply, and hardware accelerators.",
-      "topHoldings": [
-        {
-          "ticker": "SHARONAI",
-          "name": "SharonAI Holdings Inc.",
-          "shares": 8070950,
-          "value": 440673870,
-          "portfolioWeight": 27.94,
-          "changeStatus": "increased",
-          "changePct": 5
-        },
-        {
-          "ticker": "BE (Call)",
-          "name": "Bloom Energy Corp. (Call Option)",
-          "shares": 1405000,
-          "value": 389156900,
-          "portfolioWeight": 24.67,
-          "changeStatus": "new",
-          "changePct": 0
-        },
-        {
-          "ticker": "NBIS (Call)",
-          "name": "Nebius Group N.V. (Call Option)",
-          "shares": 1410000,
-          "value": 332590800,
-          "portfolioWeight": 21.08,
-          "changeStatus": "increased",
-          "changePct": 15
-        },
-        {
-          "ticker": "SNDK (Call)",
-          "name": "SanDisk Corp. (Call Option)",
-          "shares": 105000,
-          "value": 182688450,
-          "portfolioWeight": 11.58,
-          "changeStatus": "new",
-          "changePct": 0
-        },
-        {
-          "ticker": "MEMRY (Call)",
-          "name": "Roundhill Generative AI & Memory ETF (Call Option)",
-          "shares": 2325000,
-          "value": 140337000,
-          "portfolioWeight": 8.9,
-          "changeStatus": "new",
-          "changePct": 0
-        },
-        {
-          "ticker": "CLSK",
-          "name": "CleanSpark Inc.",
-          "shares": 3019029,
-          "value": 38885094,
-          "portfolioWeight": 2.47,
-          "changeStatus": "increased",
-          "changePct": 4.2
-        },
-        {
-          "ticker": "IREN",
-          "name": "IREN Limited",
-          "shares": 527864,
-          "value": 21579080,
-          "portfolioWeight": 1.37,
-          "changeStatus": "increased",
-          "changePct": 3.8
-        },
-        {
-          "ticker": "BTDR",
-          "name": "Bitdeer Technologies Group",
-          "shares": 1934618,
-          "value": 20294143,
-          "portfolioWeight": 1.29,
-          "changeStatus": "increased",
-          "changePct": 2.5
-        },
-        {
-          "ticker": "FRMI",
-          "name": "Fermi Inc.",
-          "shares": 2671898,
-          "value": 11248691,
-          "portfolioWeight": 0.71,
-          "changeStatus": "new",
-          "changePct": 0
-        }
-      ],
-      "secFilingUrl": "https://www.sec.gov/edgar/browse/?CIK=0002045724"
-    },
-    {
       "id": "shawspring-partners",
       "name": "ShawSpring Partners LLC",
       "manager": "Dennis Hong",
@@ -13388,6 +13288,70 @@
       "description": "Long-term concentrated investor in dominant platform businesses with network effects.",
       "cityState": "Boston, MA",
       "avatarInitials": "SP"
+    },
+    {
+      "id": "situational-awareness",
+      "name": "Situational Awareness LP",
+      "manager": "Leopold Aschenbrenner",
+      "cik": "0002045724",
+      "category": "tech_growth",
+      "portfolioValue": "$532.7 M",
+      "portfolioValueNum": 532680878,
+      "reportPeriod": "Q3 2026",
+      "filingDate": "2026-11-16",
+      "holdingsCount": 5,
+      "top10ConcentrationPct": 100,
+      "cityState": "San Francisco, CA",
+      "avatarInitials": "SA",
+      "description": "AI-focused quantitative and technology infrastructure hedge fund founded by Leopold Aschenbrenner, targeting high-conviction exposure across AI frontier compute, energy/power datacenter supply, and hardware accelerators.",
+      "topHoldings": [
+        {
+          "ticker": "SHARONAI",
+          "name": "SharonAI Holdings Inc.",
+          "shares": 8070950,
+          "value": 440673870,
+          "portfolioWeight": 82.73,
+          "changeStatus": "increased",
+          "changePct": 5
+        },
+        {
+          "ticker": "CLSK",
+          "name": "CleanSpark Inc.",
+          "shares": 3019029,
+          "value": 38885094,
+          "portfolioWeight": 7.3,
+          "changeStatus": "increased",
+          "changePct": 4.2
+        },
+        {
+          "ticker": "IREN",
+          "name": "IREN Limited",
+          "shares": 527864,
+          "value": 21579080,
+          "portfolioWeight": 4.05,
+          "changeStatus": "increased",
+          "changePct": 3.8
+        },
+        {
+          "ticker": "BTDR",
+          "name": "Bitdeer Technologies Group",
+          "shares": 1934618,
+          "value": 20294143,
+          "portfolioWeight": 3.81,
+          "changeStatus": "increased",
+          "changePct": 2.5
+        },
+        {
+          "ticker": "FRMI",
+          "name": "Fermi Inc.",
+          "shares": 2671898,
+          "value": 11248691,
+          "portfolioWeight": 2.11,
+          "changeStatus": "new",
+          "changePct": 0
+        }
+      ],
+      "secFilingUrl": "https://www.sec.gov/edgar/browse/?CIK=0002045724"
     },
     {
       "id": "pabrai-investments",
@@ -13793,9 +13757,9 @@
       "ticker": "AAPL",
       "name": "Apple Inc.",
       "sector": "Information Technology",
-      "holdersCount": 38,
-      "totalValue": 993082228655,
-      "avgWeightPct": 4.24,
+      "holdersCount": 39,
+      "totalValue": 995145128655,
+      "avgWeightPct": 4.18,
       "topFunds": [
         "Vanguard",
         "BlackRock,",
@@ -13812,7 +13776,7 @@
       "sector": "Information Technology",
       "holdersCount": 57,
       "totalValue": 930049248780,
-      "avgWeightPct": 3.23,
+      "avgWeightPct": 3.24,
       "topFunds": [
         "Vanguard",
         "BlackRock,",
@@ -13827,9 +13791,9 @@
       "ticker": "NVDA",
       "name": "NVIDIA Corporation",
       "sector": "Information Technology",
-      "holdersCount": 48,
-      "totalValue": 902106887174,
-      "avgWeightPct": 3.89,
+      "holdersCount": 50,
+      "totalValue": 906558762821,
+      "avgWeightPct": 3.86,
       "topFunds": [
         "Vanguard",
         "BlackRock,",
@@ -13844,9 +13808,9 @@
       "ticker": "AMZN",
       "name": "Amazon.com Inc.",
       "sector": "Consumer Discretionary",
-      "holdersCount": 48,
-      "totalValue": 633213066609,
-      "avgWeightPct": 3.77,
+      "holdersCount": 49,
+      "totalValue": 633443174384,
+      "avgWeightPct": 3.72,
       "topFunds": [
         "Vanguard",
         "BlackRock,",
@@ -13861,9 +13825,9 @@
       "ticker": "META",
       "name": "Meta Platforms Inc.",
       "sector": "Communication Services",
-      "holdersCount": 42,
-      "totalValue": 537799973032,
-      "avgWeightPct": 3.62,
+      "holdersCount": 43,
+      "totalValue": 538082850996,
+      "avgWeightPct": 3.58,
       "topFunds": [
         "Vanguard",
         "BlackRock,",
@@ -13895,9 +13859,9 @@
       "ticker": "AVGO",
       "name": "Broadcom Inc.",
       "sector": "Information Technology",
-      "holdersCount": 39,
-      "totalValue": 367125800000,
-      "avgWeightPct": 3.19,
+      "holdersCount": 40,
+      "totalValue": 368558900000,
+      "avgWeightPct": 3.14,
       "topFunds": [
         "Vanguard",
         "BlackRock,",
@@ -13912,9 +13876,9 @@
       "ticker": "GOOGL",
       "name": "Alphabet Inc. (Class A)",
       "sector": "Communication Services",
-      "holdersCount": 40,
-      "totalValue": 305216575320,
-      "avgWeightPct": 3.52,
+      "holdersCount": 41,
+      "totalValue": 307041675320,
+      "avgWeightPct": 3.48,
       "topFunds": [
         "Vanguard",
         "BlackRock,",
@@ -13997,9 +13961,9 @@
       "ticker": "TSLA",
       "name": "Tesla Inc.",
       "sector": "Consumer Discretionary",
-      "holdersCount": 33,
-      "totalValue": 208332538266,
-      "avgWeightPct": 3.53,
+      "holdersCount": 35,
+      "totalValue": 210169351703,
+      "avgWeightPct": 3.41,
       "topFunds": [
         "Vanguard",
         "FMR",
@@ -14203,7 +14167,7 @@
       "sector": "Consumer Discretionary",
       "holdersCount": 30,
       "totalValue": 136764016615,
-      "avgWeightPct": 3.02,
+      "avgWeightPct": 3.03,
       "topFunds": [
         "Capital",
         "T.",
