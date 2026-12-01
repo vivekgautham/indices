@@ -3,7 +3,6 @@
 import type {
   InstitutionalInvestor13F,
   ConsensusHolding,
-  SectorAllocationItem,
 } from "../types/institutional13F";
 
 export const FILING_SEASON_INFO = {
@@ -11215,7 +11214,7 @@ export const TOP_100_INSTITUTIONAL_INVESTORS: InstitutionalInvestor13F[] = [
     "portfolioValue": "$6.87 B",
     "portfolioValueNum": 6874577513,
     "reportPeriod": "Q3 2026",
-    "filingDate": "2026-11-14",
+    "filingDate": "2026-11-16",
     "holdingsCount": 3871,
     "top10ConcentrationPct": 4.4,
     "cityState": "London, UK",
@@ -14187,85 +14186,5 @@ export const SMART_MONEY_CONSENSUS_TOP_25: ConsensusHolding[] = [
       "Dimensional"
     ],
     "sentiment": "strong_buy"
-  }
-];
-
-export const INSTITUTIONAL_SECTOR_ALLOCATION: SectorAllocationItem[] = [
-  {
-    "sector": "Information Technology",
-    "institutionalWeight": 32.4,
-    "sp500Weight": 31.5,
-    "totalValue": 4850,
-    "difference": 0.9
-  },
-  {
-    "sector": "Financials",
-    "institutionalWeight": 14.8,
-    "sp500Weight": 13.2,
-    "totalValue": 2210,
-    "difference": 1.6
-  },
-  {
-    "sector": "Communication Services",
-    "institutionalWeight": 11.6,
-    "sp500Weight": 9.1,
-    "totalValue": 1740,
-    "difference": 2.5
-  },
-  {
-    "sector": "Consumer Discretionary",
-    "institutionalWeight": 11.2,
-    "sp500Weight": 10.4,
-    "totalValue": 1680,
-    "difference": 0.8
-  },
-  {
-    "sector": "Health Care",
-    "institutionalWeight": 10.9,
-    "sp500Weight": 11.8,
-    "totalValue": 1630,
-    "difference": -0.9
-  },
-  {
-    "sector": "Industrials",
-    "institutionalWeight": 7.8,
-    "sp500Weight": 8.5,
-    "totalValue": 1170,
-    "difference": -0.7
-  },
-  {
-    "sector": "Consumer Staples",
-    "institutionalWeight": 4.8,
-    "sp500Weight": 5.6,
-    "totalValue": 720,
-    "difference": -0.8
-  },
-  {
-    "sector": "Energy",
-    "institutionalWeight": 3.2,
-    "sp500Weight": 3.5,
-    "totalValue": 480,
-    "difference": -0.3
-  },
-  {
-    "sector": "Materials",
-    "institutionalWeight": 1.8,
-    "sp500Weight": 2.2,
-    "totalValue": 270,
-    "difference": -0.4
-  },
-  {
-    "sector": "Utilities",
-    "institutionalWeight": 1.5,
-    "sp500Weight": 2.4,
-    "totalValue": 225,
-    "difference": -0.9
-  },
-  {
-    "sector": "Real Estate",
-    "institutionalWeight": 1,
-    "sp500Weight": 2.1,
-    "totalValue": 150,
-    "difference": -1.1
   }
 ];

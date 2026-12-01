@@ -2,8 +2,16 @@ name: Update Benchmark Tracker Data
 
 on:
   schedule:
-    # Run at 22:15 UTC (5:15 PM EST / 6:15 PM EDT) Monday through Friday after US market close
-    - cron: '15 22 * * 1-5'
+    # Hourly during European & US market hours (12:00 to 23:00 UTC, Mon-Fri)
+    # Covers: US pre-market data releases (8:30 AM EST), full regular market session (9:30 AM-4:00 PM EST),
+    # post-market earnings releases, and evening Form 13F filing peaks
+    - cron: '15 12-23 * * 1-5'
+    # Every 2 hours during Asia/Pacific & European morning trading (00:00 to 10:00 UTC, Mon-Fri)
+    # Covers: Tokyo, Hong Kong, Sydney, and early London market sessions
+    - cron: '15 0-10/2 * * 1-5'
+    # Every 4 hours on weekends (Saturday-Sunday UTC)
+    # Covers: Weekend crypto, macroeconomic digests, and Monday pre-open preparation
+    - cron: '15 */4 * * 0,6'
   workflow_dispatch: # Allow manual trigger in GitHub Actions UI
 
 permissions:
