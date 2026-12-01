@@ -286,46 +286,158 @@ function downsamplePoints(points) {
 }
 
 const YAHOO_BENCHMARK_MAP = {
-  SP500: "%5EGSPC",
-  SP500EW: "%5ESPXEW",
-  NASDAQ100: "%5ENDX",
-  NASDAQCOM: "%5EIXIC",
-  DJIA: "%5EDJI",
-  RUI: "%5ERUI",
-  RUT: "%5ERUT",
-  VIXCLS: "%5EVIX",
-  MOVE_INDEX: "%5EMOVE",
+  SP500: "^GSPC",
+  SP500EW: "^SPXEW",
+  NASDAQ100: "^NDX",
+  NASDAQCOM: "^IXIC",
+  DJIA: "^DJI",
+  RUI: "^RUI",
+  RUT: "^RUT",
+  VIXCLS: "^VIX",
+  MOVE_INDEX: "^MOVE",
   GOLD: "GC=F",
 };
 
-async function fetchRecentYahooPoints(ticker) {
-  try {
-    const url = `https://query1.finance.yahoo.com/v8/finance/chart/${ticker}?interval=1d&range=5d`;
-    const res = await fetch(url, {
-      headers: {
-        "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)",
-      },
-    });
-    if (!res.ok) return [];
-    const data = await res.json();
-    const timestamps = data.chart?.result?.[0]?.timestamp || [];
-    const quotes = data.chart?.result?.[0]?.indicators?.quote?.[0]?.close || [];
-    const points = [];
-    for (let i = 0; i < timestamps.length; i++) {
-      const val = quotes[i];
-      if (val != null && !isNaN(val)) {
-        const date = new Date(timestamps[i] * 1000).toISOString().split("T")[0];
-        points.push([date, Number(val.toFixed(2))]);
+const YAHOO_HOSTS = [
+  "https://query1.finance.yahoo.com",
+  "https://query2.finance.yahoo.com",
+];
+
+function sleep(ms) {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+function formatExchangeDate(timestampSec, meta) {
+  const tz = meta?.exchangeTimezoneName;
+  if (tz) {
+    try {
+      const parts = new Intl.DateTimeFormat("en-US", {
+        timeZone: tz,
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit",
+      }).formatToParts(new Date(timestampSec * 1000));
+      const year = parts.find((p) => p.type === "year")?.value;
+      const month = parts.find((p) => p.type === "month")?.value;
+      const day = parts.find((p) => p.type === "day")?.value;
+      if (year && month && day) {
+        return `${year}-${month}-${day}`;
+      }
+    } catch {
+      // Fall through to gmtoffset
+    }
+  }
+  const offset = typeof meta?.gmtoffset === "number" ? meta.gmtoffset : 0;
+  return new Date((timestampSec + offset) * 1000).toISOString().split("T")[0];
+}
+
+function mergePointSeries(basePoints, overlayPoints, { onlyNewer = false } = {}) {
+  const map = new Map();
+  let lastBaseDate = "";
+  for (const [date, val] of basePoints || []) {
+    if (date && val != null && !isNaN(val)) {
+      map.set(date, Number(Number(val).toFixed(2)));
+      if (date > lastBaseDate) {
+        lastBaseDate = date;
       }
     }
-    return points;
-  } catch (err) {
-    console.warn(
-      `⚠️ Error fetching recent market points for ${ticker}:`,
-      err.message,
-    );
-    return [];
   }
+  for (const [date, val] of overlayPoints || []) {
+    if (date && val != null && !isNaN(val)) {
+      if (!onlyNewer || !lastBaseDate || date > lastBaseDate) {
+        map.set(date, Number(Number(val).toFixed(2)));
+      }
+    }
+  }
+  return [...map.entries()].sort((a, b) => a[0].localeCompare(b[0]));
+}
+
+const YAHOO_USER_AGENTS = [
+  "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)",
+  "Mozilla/5.0 (Windows NT 10.0; Win64; x64)",
+  "Mozilla/5.0 (X11; Linux x86_64)",
+];
+
+async function fetchYahooChart(
+  ticker,
+  range = "5y",
+  { includeMetaLive = false } = {},
+) {
+  const encodedTicker = encodeURIComponent(ticker);
+  const startHostIdx = range === "5y" ? 1 : 0;
+
+  for (let attempt = 0; attempt < 3; attempt++) {
+    const host = YAHOO_HOSTS[(startHostIdx + attempt) % YAHOO_HOSTS.length];
+    const ua = YAHOO_USER_AGENTS[attempt % YAHOO_USER_AGENTS.length];
+    const url = `${host}/v8/finance/chart/${encodedTicker}?interval=1d&range=${range}`;
+    try {
+      const res = await fetch(url, {
+        headers: {
+          "User-Agent": ua,
+          Accept: "application/json",
+        },
+      });
+      if (res.status === 429 || res.status >= 500) {
+        await sleep(400 * (attempt + 1));
+        continue;
+      }
+      if (!res.ok) {
+        continue;
+      }
+      const data = await res.json();
+      const result = data.chart?.result?.[0];
+      if (!result) continue;
+
+      const meta = result.meta;
+      const timestamps = result.timestamp || [];
+      const quotes = result.indicators?.quote?.[0]?.close || [];
+      const pointMap = new Map();
+
+      for (let i = 0; i < timestamps.length; i++) {
+        const val = quotes[i];
+        if (val != null && !isNaN(val)) {
+          const date = formatExchangeDate(timestamps[i], meta);
+          pointMap.set(date, Number(val.toFixed(2)));
+        }
+      }
+
+      if (
+        includeMetaLive &&
+        meta?.regularMarketTime &&
+        meta?.regularMarketPrice != null &&
+        !isNaN(meta.regularMarketPrice)
+      ) {
+        const rmDate = formatExchangeDate(meta.regularMarketTime, meta);
+        const existingDates = [...pointMap.keys()].sort();
+        const latestBarDate = existingDates[existingDates.length - 1] || "";
+        if (!latestBarDate || rmDate >= latestBarDate) {
+          pointMap.set(rmDate, Number(meta.regularMarketPrice.toFixed(2)));
+        }
+      }
+
+      const points = [...pointMap.entries()].sort((a, b) =>
+        a[0].localeCompare(b[0]),
+      );
+      if (points.length > 0) {
+        return { points, meta };
+      }
+    } catch (err) {
+      if (attempt === 2) {
+        console.warn(
+          `⚠️ Error fetching Yahoo ${range} chart for ${ticker}:`,
+          err.message,
+        );
+      } else {
+        await sleep(300 * (attempt + 1));
+      }
+    }
+  }
+  return null;
+}
+
+async function fetchRecentYahooPoints(ticker) {
+  const res = await fetchYahooChart(ticker, "1mo", { includeMetaLive: true });
+  return res?.points || [];
 }
 
 async function fetchCsi300Data() {
@@ -380,48 +492,31 @@ async function fetchCsi300Data() {
   return null;
 }
 
-async function fetchSeries(id, yahooTicker) {
+async function fetchSeries(id, yahooTicker, existingObservations = null) {
   let points = null;
+  let usedCsiPrimary = false;
+  let alreadyDownsampled = false;
 
   if (id === "CSI_300") {
     points = await fetchCsi300Data();
+    if (points && points.length > 0) {
+      usedCsiPrimary = true;
+    }
   }
 
   // Yahoo Finance 5-Year Chart if ticker is explicitly mapped
   if (!points && yahooTicker) {
-    try {
-      const url = `https://query2.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(yahooTicker)}?interval=1d&range=5y`;
-      const res = await fetch(url, {
-        headers: {
-          "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)",
-        },
-      });
-      if (res.ok) {
-        const data = await res.json();
-        const timestamps = data.chart?.result?.[0]?.timestamp || [];
-        const quotes =
-          data.chart?.result?.[0]?.indicators?.quote?.[0]?.close || [];
-        const pts = [];
-        for (let i = 0; i < timestamps.length; i++) {
-          const val = quotes[i];
-          if (val != null && !isNaN(val)) {
-            const date = new Date(timestamps[i] * 1000)
-              .toISOString()
-              .split("T")[0];
-            pts.push([date, Number(val.toFixed(2))]);
-          }
-        }
-        if (pts.length > 0) {
-          points = pts;
-        }
-      }
-    } catch (err) {
-      console.warn(`⚠️ Error fetching ${id} (${yahooTicker}):`, err.message);
+    const yahoo5y = await fetchYahooChart(yahooTicker, "5y");
+    if (yahoo5y && yahoo5y.points.length > 0) {
+      points = yahoo5y.points;
+    } else if (existingObservations && existingObservations.length > 0) {
+      points = existingObservations;
+      alreadyDownsampled = true;
     }
   }
 
-  // Try official FRED JSON API first
-  if (!points && FRED_API_KEY) {
+  // Try official FRED JSON API first (for FRED-backed series without yahooTicker)
+  if (!points && !yahooTicker && FRED_API_KEY) {
     try {
       const url = `https://api.stlouisfed.org/fred/series/observations?series_id=${id}&api_key=${FRED_API_KEY}&file_type=json`;
       const res = await fetch(url, {
@@ -445,7 +540,7 @@ async function fetchSeries(id, yahooTicker) {
   }
 
   // Fallback: FRED CSV endpoint
-  if (!points) {
+  if (!points && !yahooTicker) {
     const url = `https://fred.stlouisfed.org/graph/fredgraph.csv?id=${id}`;
     try {
       const res = await fetch(url, {
@@ -470,22 +565,29 @@ async function fetchSeries(id, yahooTicker) {
     }
   }
 
-  if (!points || points.length === 0) {
-    return null;
-  }
-
-  // Supplement recent market close observations if FRED has a licensing publication lag
-  if (YAHOO_BENCHMARK_MAP[id]) {
-    const lastDate = points[points.length - 1][0];
-    const recentYahoo = await fetchRecentYahooPoints(YAHOO_BENCHMARK_MAP[id]);
-    for (const p of recentYahoo) {
-      if (p[0] > lastDate) {
-        points.push(p);
+  // Overlay recent short-range Yahoo points so lagging 5y caches or FRED publication lags
+  // never hold back US, international, or ETF proxy benchmarks.
+  const recentTicker = yahooTicker || YAHOO_BENCHMARK_MAP[id];
+  if (recentTicker) {
+    const recentYahoo = await fetchRecentYahooPoints(recentTicker);
+    if (recentYahoo.length > 0) {
+      if (!points || points.length === 0) {
+        points = recentYahoo;
+      } else {
+        // For Yahoo-primary series, overlay full 1mo window to backfill any skipped trading days
+        // and refresh latest closes/intraday prices. For FRED-primary or EastMoney CSI 300,
+        // only append strictly newer dates so official historical closes stay untouched.
+        const onlyNewer = !yahooTicker || usedCsiPrimary;
+        points = mergePointSeries(points, recentYahoo, { onlyNewer });
       }
     }
   }
 
-  return downsamplePoints(points);
+  if (!points || points.length === 0) {
+    return null;
+  }
+
+  return alreadyDownsampled ? points : downsamplePoints(points);
 }
 
 const SECTOR_ETFS = [
@@ -507,38 +609,19 @@ async function fetchSectorData(existingSectors = {}) {
   const results = {};
   for (const s of SECTOR_ETFS) {
     try {
-      const url = `https://query2.finance.yahoo.com/v8/finance/chart/${s.ticker}?interval=1d&range=1mo`;
-      const res = await fetch(url, {
-        headers: { "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)" },
+      const chart = await fetchYahooChart(s.ticker, "1mo", {
+        includeMetaLive: true,
       });
-      if (res.ok) {
-        const json = await res.json();
-        const meta = json.chart?.result?.[0]?.meta;
-        const ts = json.chart?.result?.[0]?.timestamp || [];
-        const quotes =
-          json.chart?.result?.[0]?.indicators?.quote?.[0]?.close || [];
-        const points = [];
-        for (let i = 0; i < ts.length; i++) {
-          if (quotes[i] != null && !isNaN(quotes[i])) {
-            const date = new Date(ts[i] * 1000).toISOString().split("T")[0];
-            points.push([date, Number(quotes[i].toFixed(2))]);
-          }
-        }
-        const lastPrice =
-          points.length > 0
-            ? points[points.length - 1][1]
-            : (meta?.regularMarketPrice ?? 0);
+      if (chart && chart.points.length > 0) {
+        const { points, meta } = chart;
+        const lastPrice = points[points.length - 1][1];
         const prevClose =
           points.length > 1
             ? points[points.length - 2][1]
             : (meta?.chartPreviousClose ?? lastPrice);
         const change = lastPrice - prevClose;
         const changePct = prevClose ? (change / prevClose) * 100 : 0;
-        const latestDate = meta?.regularMarketTime
-          ? new Date(meta.regularMarketTime * 1000).toISOString().split("T")[0]
-          : points.length
-            ? points[points.length - 1][0]
-            : new Date().toISOString().split("T")[0];
+        const latestDate = points[points.length - 1][0];
 
         results[s.id] = {
           ticker: s.ticker,
@@ -589,7 +672,13 @@ async function main() {
   let successCount = 0;
 
   for (const item of SERIES) {
-    const observations = await fetchSeries(item.id, item.yahooTicker);
+    const existingObservations =
+      existingData.series?.[item.id]?.observations || null;
+    const observations = await fetchSeries(
+      item.id,
+      item.yahooTicker,
+      existingObservations,
+    );
     if (observations && observations.length > 0) {
       const latest = observations[observations.length - 1];
       const prev = observations[observations.length - 2];
