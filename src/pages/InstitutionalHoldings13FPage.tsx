@@ -59,21 +59,33 @@ const VALID_ARCHETYPES = new Set<string>([
 ]);
 
 export const InstitutionalHoldings13FPage: React.FC = () => {
-  // Set SEO page title, description, and canonical link
+  // Set SEO page title, description, social tags, and canonical link
   useEffect(() => {
-    document.title =
-      "Top 100 Institutional 13F Filings & Smart Money Portfolios | Market Indices";
+    const pageTitle =
+      "Top 100 Institutional 13F Filings & Smart Money Portfolios | MarketIndices";
+    const pageDesc =
+      "Quarterly SEC Form 13F-HR institutional equity holdings of the world's top 100 hedge funds and asset managers (Berkshire Hathaway, Citadel, Bridgewater, Renaissance Technologies, XTX Markets, Jane Street) and Smart Money consensus rankings.";
+    const canonicalUrl = "https://marketindices.xyz/13f/";
 
-    let metaDesc = document.querySelector('meta[name="description"]');
-    if (!metaDesc) {
-      metaDesc = document.createElement("meta");
-      metaDesc.setAttribute("name", "description");
-      document.head.appendChild(metaDesc);
-    }
-    metaDesc.setAttribute(
-      "content",
-      "Quarterly Form 13F-HR institutional equity holdings of the world's top 100 managers (Berkshire Hathaway, Citadel, Bridgewater, Renaissance Technologies, XTX Markets, Jane Street) and smart money consensus rankings."
-    );
+    document.title = pageTitle;
+
+    const upsertMeta = (attr: "name" | "property", key: string, content: string) => {
+      let el = document.querySelector(`meta[${attr}="${key}"]`);
+      if (!el) {
+        el = document.createElement("meta");
+        el.setAttribute(attr, key);
+        document.head.appendChild(el);
+      }
+      el.setAttribute("content", content);
+    };
+
+    upsertMeta("name", "description", pageDesc);
+    upsertMeta("property", "og:title", pageTitle);
+    upsertMeta("property", "og:description", pageDesc);
+    upsertMeta("property", "og:url", canonicalUrl);
+    upsertMeta("name", "twitter:title", pageTitle);
+    upsertMeta("name", "twitter:description", pageDesc);
+    upsertMeta("name", "twitter:url", canonicalUrl);
 
     let canonical = document.querySelector('link[rel="canonical"]');
     if (!canonical) {
@@ -81,7 +93,7 @@ export const InstitutionalHoldings13FPage: React.FC = () => {
       canonical.setAttribute("rel", "canonical");
       document.head.appendChild(canonical);
     }
-    canonical.setAttribute("href", "https://marketindices.xyz/13f");
+    canonical.setAttribute("href", canonicalUrl);
   }, []);
 
   const navigate = useNavigate();
@@ -258,6 +270,7 @@ export const InstitutionalHoldings13FPage: React.FC = () => {
 
             <Typography
               variant="h4"
+              component="h1"
               sx={{
                 fontWeight: 800,
                 color: "text.primary",

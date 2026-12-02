@@ -1,3 +1,4 @@
+import AccountBalanceOutlinedIcon from "@mui/icons-material/AccountBalanceOutlined";
 import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
 import ShowChartIcon from "@mui/icons-material/ShowChart";
 import {
@@ -18,6 +19,27 @@ import { ProviderLogo } from "../components/ProviderLogo";
 import { INDICES_DATA } from "../data/indicesData";
 
 const TOTAL_INDICES = INDICES_DATA.length;
+
+const FEATURED_13F_MANAGERS = [
+  { id: "berkshire-hathaway", label: "Berkshire Hathaway (Warren Buffett)" },
+  { id: "citadel-advisors", label: "Citadel Advisors (Ken Griffin)" },
+  { id: "renaissance-technologies", label: "Renaissance Technologies" },
+  { id: "hudson-river-trading", label: "Hudson River Trading" },
+  { id: "jane-street-group", label: "Jane Street Group" },
+  { id: "bridgewater-associates", label: "Bridgewater Associates" },
+  { id: "pershing-square", label: "Pershing Square (Bill Ackman)" },
+  { id: "xtx-markets", label: "XTX Markets (Alex Gerko)" },
+  { id: "situational-awareness", label: "Situational Awareness LP" },
+];
+
+const FEATURED_13F_ARCHETYPES = [
+  { id: "hedge_fund", label: "Hedge Funds / Quant" },
+  { id: "asset_manager", label: "Mega Asset Managers" },
+  { id: "family_office", label: "Family Offices / Value" },
+  { id: "activist", label: "Activist / Catalyst" },
+  { id: "tech_growth", label: "Tech & Growth" },
+  { id: "pension_sovereign", label: "Sovereign & Pensions" },
+];
 
 const PLATFORM_STATS = [
   { value: `${TOTAL_INDICES}+`, label: "Documented Indices", desc: "Equities, Fixed Income, Smart Beta" },
@@ -189,6 +211,31 @@ export default function HomePage() {
                 }}
               >
                 Open Live Macro Tracker
+              </Button>
+              <Button
+                component={RouterLink}
+                to="/13f/"
+                variant="outlined"
+                size="large"
+                startIcon={<AccountBalanceOutlinedIcon />}
+                sx={{
+                  color: "#ffffff",
+                  borderColor: "rgba(255, 255, 255, 0.2)",
+                  fontWeight: 700,
+                  fontSize: "1rem",
+                  borderRadius: 2.5,
+                  px: 3.5,
+                  py: 1.4,
+                  textTransform: "none",
+                  backgroundColor: "rgba(255, 255, 255, 0.03)",
+                  "&:hover": {
+                    borderColor: "#00DD94",
+                    backgroundColor: "rgba(0, 221, 148, 0.08)",
+                    color: "#00DD94",
+                  },
+                }}
+              >
+                13F Institutional Filings
               </Button>
             </Stack>
           </Stack>
@@ -411,6 +458,130 @@ export default function HomePage() {
                   borderRadius: 2.5,
                   fontWeight: 700,
                   fontSize: "0.82rem",
+                  backgroundColor: "rgba(255, 255, 255, 0.04)",
+                  color: "text.secondary",
+                  border: "1px solid rgba(255, 255, 255, 0.08)",
+                  "&:hover": {
+                    backgroundColor: "rgba(0, 221, 148, 0.12)",
+                    color: "#00DD94",
+                    borderColor: "rgba(0, 221, 148, 0.35)",
+                  },
+                }}
+              />
+            ))}
+          </Stack>
+        </Container>
+      </Box>
+
+      {/* 4. SEC Form 13F Institutional Filings Spotlight */}
+      <Box sx={{ py: { xs: 6, sm: 7 }, backgroundColor: "#071410", borderTop: "1px solid rgba(255, 255, 255, 0.08)" }}>
+        <Container maxWidth="lg">
+          <Box
+            sx={{
+              display: "flex",
+              flexDirection: "column",
+              alignItems: "center",
+              textAlign: "center",
+              mb: 3.5,
+            }}
+          >
+            <Typography
+              variant="overline"
+              sx={{
+                color: "#00DD94",
+                fontWeight: 800,
+                letterSpacing: "0.08em",
+                mb: 0.5,
+              }}
+            >
+              SEC Form 13F-HR Disclosures
+            </Typography>
+            <Typography
+              variant="h4"
+              component="h2"
+              sx={{
+                fontWeight: 900,
+                color: "#ffffff",
+                mb: 1.25,
+                fontSize: { xs: "1.5rem", sm: "2rem" },
+              }}
+            >
+              Top 100 Institutional 13F Filings &amp; Smart Money Portfolios
+            </Typography>
+            <Typography
+              sx={{
+                color: "text.secondary",
+                maxWidth: 700,
+                mx: "auto",
+                mb: 2.5,
+                fontSize: { xs: "0.9rem", sm: "0.98rem" },
+              }}
+            >
+              Inspect quarterly equity holdings, top stock picks, and concentration metrics across the world&apos;s leading hedge funds, quant firms, sovereign wealth funds, and asset managers.
+            </Typography>
+            <Button
+              component={RouterLink}
+              to="/13f/"
+              variant="outlined"
+              endIcon={<ArrowForwardIcon />}
+              sx={{
+                color: "#00DD94",
+                borderColor: "rgba(0, 221, 148, 0.4)",
+                fontWeight: 800,
+                borderRadius: 2.5,
+                px: 3,
+                py: 1,
+                textTransform: "none",
+                backgroundColor: "rgba(0, 221, 148, 0.08)",
+                "&:hover": {
+                  borderColor: "#00DD94",
+                  backgroundColor: "rgba(0, 221, 148, 0.16)",
+                },
+              }}
+            >
+              Explore 13F Institutional Directory
+            </Button>
+          </Box>
+
+          <Stack direction="row" flexWrap="wrap" justifyContent="center" gap={1} sx={{ mb: 2 }}>
+            {FEATURED_13F_ARCHETYPES.map((arch) => (
+              <Chip
+                key={arch.id}
+                label={arch.label}
+                clickable
+                component={RouterLink}
+                to={`/13f/?archetype=${arch.id}`}
+                size="small"
+                sx={{
+                  fontWeight: 700,
+                  fontSize: "0.78rem",
+                  borderRadius: 2,
+                  backgroundColor: "rgba(0, 221, 148, 0.08)",
+                  color: "#00DD94",
+                  border: "1px solid rgba(0, 221, 148, 0.25)",
+                  "&:hover": {
+                    backgroundColor: "rgba(0, 221, 148, 0.18)",
+                    borderColor: "#00DD94",
+                  },
+                }}
+              />
+            ))}
+          </Stack>
+
+          <Stack direction="row" flexWrap="wrap" justifyContent="center" gap={1}>
+            {FEATURED_13F_MANAGERS.map((mgr) => (
+              <Chip
+                key={mgr.id}
+                label={mgr.label}
+                clickable
+                component={RouterLink}
+                to={`/13f/${mgr.id}/`}
+                sx={{
+                  py: 1.8,
+                  px: 0.75,
+                  borderRadius: 2,
+                  fontWeight: 700,
+                  fontSize: "0.8rem",
                   backgroundColor: "rgba(255, 255, 255, 0.04)",
                   color: "text.secondary",
                   border: "1px solid rgba(255, 255, 255, 0.08)",

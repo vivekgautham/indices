@@ -206,10 +206,43 @@ export const InvestorDetailPage: React.FC = () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
   }, [investorId]);
 
-  // Set document title
+  // Set SEO metadata, canonical URL, and document title
   useEffect(() => {
+    const upsertMeta = (attr: "name" | "property", key: string, content: string) => {
+      let el = document.querySelector(`meta[${attr}="${key}"]`);
+      if (!el) {
+        el = document.createElement("meta");
+        el.setAttribute(attr, key);
+        document.head.appendChild(el);
+      }
+      el.setAttribute("content", content);
+    };
+
     if (investor) {
-      document.title = `${investor.name} (${investor.manager}) 13F Portfolio Holdings & Stock Picks | MarketIndices`;
+      const pageTitle = `${investor.name} (${investor.manager}) 13F Portfolio Holdings & Stock Picks | MarketIndices`;
+      const topTickers = investor.topHoldings
+        .slice(0, 5)
+        .map((h) => h.ticker)
+        .join(", ");
+      const pageDesc = `Explore ${investor.name}'s official SEC Form 13F portfolio holdings, top positions (${topTickers}), AUM of ${investor.portfolioValue}, and CIK ${investor.cik}.`;
+      const canonicalUrl = `https://marketindices.xyz/13f/${investor.id}/`;
+
+      document.title = pageTitle;
+      upsertMeta("name", "description", pageDesc);
+      upsertMeta("property", "og:title", pageTitle);
+      upsertMeta("property", "og:description", pageDesc);
+      upsertMeta("property", "og:url", canonicalUrl);
+      upsertMeta("name", "twitter:title", pageTitle);
+      upsertMeta("name", "twitter:description", pageDesc);
+      upsertMeta("name", "twitter:url", canonicalUrl);
+
+      let canonical = document.querySelector('link[rel="canonical"]');
+      if (!canonical) {
+        canonical = document.createElement("link");
+        canonical.setAttribute("rel", "canonical");
+        document.head.appendChild(canonical);
+      }
+      canonical.setAttribute("href", canonicalUrl);
     } else {
       document.title = "Institutional Investor Not Found | MarketIndices";
     }
@@ -414,12 +447,16 @@ export const InvestorDetailPage: React.FC = () => {
                 <Chip
                   label={formatCategoryLabel(investor.category)}
                   size="small"
+                  component={RouterLink}
+                  to={`/13f/?archetype=${investor.category}`}
+                  clickable
                   sx={{
                     fontWeight: 800,
                     fontSize: "0.72rem",
                     backgroundColor: catStyle.bg,
                     color: catStyle.text,
                     border: `1px solid ${catStyle.border}`,
+                    textDecoration: "none",
                   }}
                 />
                 <Chip
@@ -441,7 +478,7 @@ export const InvestorDetailPage: React.FC = () => {
                 />
               </Stack>
 
-              <Typography variant="h4" sx={{ fontWeight: 900, color: "text.primary", letterSpacing: "-0.02em", lineHeight: 1.2 }}>
+              <Typography variant="h4" component="h1" sx={{ fontWeight: 900, color: "text.primary", letterSpacing: "-0.02em", lineHeight: 1.2 }}>
                 {investor.name}
               </Typography>
               <Typography variant="body1" sx={{ color: "text.secondary", mt: 0.5, fontWeight: 600 }}>

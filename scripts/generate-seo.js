@@ -30,6 +30,53 @@ function escapeHtml(str) {
     .replace(/'/g, "&#39;");
 }
 
+function applySeoMeta(html, { title, description, canonicalUrl, keywords }) {
+  const safeTitle = escapeHtml(title);
+  const safeDesc = escapeHtml(description);
+  let out = html
+    .replace(/<title>[\s\S]*?<\/title>/i, `<title>${safeTitle}</title>`)
+    .replace(
+      /<meta\s+name="description"\s+content="[^"]*"\s*\/?>/i,
+      `<meta name="description" content="${safeDesc}" />`
+    )
+    .replace(
+      /<link\s+rel="canonical"\s+href="[^"]*"\s*\/?>/i,
+      `<link rel="canonical" href="${canonicalUrl}" />`
+    )
+    .replace(
+      /<meta\s+property="og:title"\s+content="[^"]*"\s*\/?>/i,
+      `<meta property="og:title" content="${safeTitle}" />`
+    )
+    .replace(
+      /<meta\s+property="og:description"\s+content="[^"]*"\s*\/?>/i,
+      `<meta property="og:description" content="${safeDesc}" />`
+    )
+    .replace(
+      /<meta\s+property="og:url"\s+content="[^"]*"\s*\/?>/i,
+      `<meta property="og:url" content="${canonicalUrl}" />`
+    )
+    .replace(
+      /<meta\s+name="twitter:title"\s+content="[^"]*"\s*\/?>/i,
+      `<meta name="twitter:title" content="${safeTitle}" />`
+    )
+    .replace(
+      /<meta\s+name="twitter:description"\s+content="[^"]*"\s*\/?>/i,
+      `<meta name="twitter:description" content="${safeDesc}" />`
+    )
+    .replace(
+      /<meta\s+name="twitter:url"\s+content="[^"]*"\s*\/?>/i,
+      `<meta name="twitter:url" content="${canonicalUrl}" />`
+    );
+
+  if (keywords) {
+    out = out.replace(
+      /<meta\s+name="keywords"\s+content="[^"]*"\s*\/?>/i,
+      `<meta name="keywords" content="${escapeHtml(keywords)}" />`
+    );
+  }
+  return out;
+}
+
 // 1. Generate robots.txt
 const robotsTxt = `# https://www.robotstxt.org/robotstxt.html
 User-agent: *
@@ -45,7 +92,7 @@ if (fs.existsSync(distDir)) {
   console.log("✓ Generated dist/robots.txt");
 }
 
-// 2. Generate sitemap.xml (Only final canonical 200-OK URLs)
+// 2. Generate sitemap.xml (Only final canonical 200-OK URLs matching GitHub Pages trailing-slash directory routes)
 let sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
@@ -55,37 +102,37 @@ let sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>${BASE_URL}/indices</loc>
+    <loc>${BASE_URL}/indices/</loc>
     <lastmod>${TODAY}</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>${BASE_URL}/tracker</loc>
+    <loc>${BASE_URL}/tracker/</loc>
     <lastmod>${TODAY}</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>${BASE_URL}/13f</loc>
+    <loc>${BASE_URL}/13f/</loc>
+    <lastmod>${TODAY}</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>${BASE_URL}/events/</loc>
     <lastmod>${TODAY}</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>${BASE_URL}/events</loc>
+    <loc>${BASE_URL}/markets/</loc>
     <lastmod>${TODAY}</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>${BASE_URL}/markets</loc>
-    <lastmod>${TODAY}</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>${BASE_URL}/terms</loc>
+    <loc>${BASE_URL}/terms/</loc>
     <lastmod>${TODAY}</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
@@ -94,7 +141,7 @@ let sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>
 
 for (const index of INDICES_DATA) {
   sitemapXml += `  <url>
-    <loc>${BASE_URL}/index/${index.id}</loc>
+    <loc>${BASE_URL}/index/${index.id}/</loc>
     <lastmod>${TODAY}</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
@@ -104,10 +151,10 @@ for (const index of INDICES_DATA) {
 
 for (const inv of TOP_100_INSTITUTIONAL_INVESTORS) {
   sitemapXml += `  <url>
-    <loc>${BASE_URL}/13f/${inv.id}</loc>
+    <loc>${BASE_URL}/13f/${inv.id}/</loc>
     <lastmod>${TODAY}</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.75</priority>
   </url>
 `;
 }
@@ -115,7 +162,7 @@ for (const inv of TOP_100_INSTITUTIONAL_INVESTORS) {
 sitemapXml += `</urlset>\n`;
 
 fs.writeFileSync(path.join(publicDir, "sitemap.xml"), sitemapXml, "utf8");
-console.log(`✓ Generated public/sitemap.xml (${INDICES_DATA.length + TOP_100_INSTITUTIONAL_INVESTORS.length + 6} URLs)`);
+console.log(`✓ Generated public/sitemap.xml (${INDICES_DATA.length + TOP_100_INSTITUTIONAL_INVESTORS.length + 7} URLs)`);
 if (fs.existsSync(distDir)) {
   fs.writeFileSync(path.join(distDir, "sitemap.xml"), sitemapXml, "utf8");
   console.log(`✓ Generated dist/sitemap.xml`);
@@ -134,11 +181,11 @@ if (fs.existsSync(distDir) && fs.existsSync(path.join(distDir, "index.html"))) {
             Explore comprehensive data, methodology, and tracking ETFs for ${INDICES_DATA.length}+ global equity, fixed income, commodity, and currency benchmarks across 17 index providers, plus SEC Form 13F institutional portfolios.
           </p>
           <nav style="margin-top: 16px; display: flex; justify-content: center; gap: 16px; font-weight: 600; flex-wrap: wrap;">
-            <a href="/indices" style="color: #00DD94; text-decoration: none;">Indices Directory</a> •
-            <a href="/tracker" style="color: #00DD94; text-decoration: none;">Live Macro Tracker</a> •
-            <a href="/13f" style="color: #00DD94; text-decoration: none;">13F Institutional Filings</a> •
-            <a href="/events" style="color: #00DD94; text-decoration: none;">Market Events Calendar</a> •
-            <a href="/markets" style="color: #00DD94; text-decoration: none;">World Exchanges &amp; Markets</a>
+            <a href="/indices/" style="color: #00DD94; text-decoration: none;">Indices Directory</a> •
+            <a href="/tracker/" style="color: #00DD94; text-decoration: none;">Live Macro Tracker</a> •
+            <a href="/13f/" style="color: #00DD94; text-decoration: none;">13F Institutional Filings</a> •
+            <a href="/events/" style="color: #00DD94; text-decoration: none;">Market Events Calendar</a> •
+            <a href="/markets/" style="color: #00DD94; text-decoration: none;">World Exchanges &amp; Markets</a>
           </nav>
         </header>
 
@@ -147,7 +194,7 @@ if (fs.existsSync(distDir) && fs.existsSync(path.join(distDir, "index.html"))) {
           <p style="font-size: 15px; color: #475569; line-height: 1.6; margin: 0 0 12px 0;">
             Track quarterly SEC Form 13F-HR equity portfolios, hedge fund holdings, and Smart Money consensus trends across the world&apos;s premier institutional managers including Berkshire Hathaway, Citadel, Bridgewater, Renaissance Technologies, XTX Markets, Jane Street, and Hudson River Trading.
           </p>
-          <a href="/13f" style="display: inline-block; padding: 8px 16px; background: #00DD94; color: #050D0A; font-weight: 700; border-radius: 6px; text-decoration: none; font-size: 14px;">
+          <a href="/13f/" style="display: inline-block; padding: 8px 16px; background: #00DD94; color: #050D0A; font-weight: 700; border-radius: 6px; text-decoration: none; font-size: 14px;">
             Explore 13F Institutional Directory →
           </a>
         </section>
@@ -169,7 +216,7 @@ if (fs.existsSync(distDir) && fs.existsSync(path.join(distDir, "index.html"))) {
           <ul style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; list-style-type: none; padding-left: 0; margin-top: 16px;">
             ${INDICES_DATA.map(idx => `
               <li style="padding: 12px; border: 1px solid #e2e8f0; border-radius: 8px; background: #ffffff;">
-                <a href="/index/${idx.id}" style="font-size: 16px; font-weight: 600; color: #4f46e5; text-decoration: none;">
+                <a href="/index/${idx.id}/" style="font-size: 16px; font-weight: 600; color: #4f46e5; text-decoration: none;">
                   ${escapeHtml(idx.name)} (${escapeHtml(idx.symbol)})
                 </a>
                 <div style="font-size: 13px; color: #64748b; margin-top: 4px;">
@@ -205,43 +252,11 @@ if (fs.existsSync(distDir) && fs.existsSync(path.join(distDir, "index.html"))) {
   const trackerTitle = `Live Benchmark Tracker: U.S. & Global Indexes, Treasury Yields & Bonds 📈 | MarketIndices`;
   const trackerDesc = `Live and historical tracking across 38 global market benchmarks: S&P 500, Nasdaq 100, FTSE 100, Nikkei 225, KOSPI, sovereign Treasury yield curves (3M to 30Y), recession spreads, and bond ETFs.`;
 
-  let trackerHtml = baseHtml
-    .replace(
-      /<title>.*?<\/title>/i,
-      `<title>${escapeHtml(trackerTitle)}</title>`
-    )
-    .replace(
-      /<meta\s+name="description"\s+content="[^"]*"\s*\/?>/i,
-      `<meta name="description" content="${trackerDesc}" />`
-    )
-    .replace(
-      /<link\s+rel="canonical"\s+href="[^"]*"\s*\/?>/i,
-      `<link rel="canonical" href="${BASE_URL}/tracker" />`
-    )
-    .replace(
-      /<meta\s+property="og:title"\s+content=".*?"\s*\/?>/i,
-      `<meta property="og:title" content="${escapeHtml(trackerTitle)}" />`
-    )
-    .replace(
-      /<meta\s+property="og:description"\s+content=".*?"\s*\/?>/i,
-      `<meta property="og:description" content="${trackerDesc}" />`
-    )
-    .replace(
-      /<meta\s+property="og:url"\s+content=".*?"\s*\/?>/i,
-      `<meta property="og:url" content="${BASE_URL}/tracker" />`
-    )
-    .replace(
-      /<meta\s+name="twitter:title"\s+content=".*?"\s*\/?>/i,
-      `<meta name="twitter:title" content="${escapeHtml(trackerTitle)}" />`
-    )
-    .replace(
-      /<meta\s+name="twitter:description"\s+content=".*?"\s*\/?>/i,
-      `<meta name="twitter:description" content="${trackerDesc}" />`
-    )
-    .replace(
-      /<meta\s+name="twitter:url"\s+content=".*?"\s*\/?>/i,
-      `<meta name="twitter:url" content="${BASE_URL}/tracker" />`
-    );
+  let trackerHtml = applySeoMeta(baseHtml, {
+    title: trackerTitle,
+    description: trackerDesc,
+    canonicalUrl: `${BASE_URL}/tracker/`,
+  });
 
   // Google Dataset Schema for Google Dataset Search
   const datasetSchema = {
@@ -249,7 +264,7 @@ if (fs.existsSync(distDir) && fs.existsSync(path.join(distDir, "index.html"))) {
     "@type": "Dataset",
     name: "Global Market Benchmark Indices & U.S. Treasury Yield Curve Daily Historical Dataset",
     description: "Daily historical observations, 52-week ranges, percentage changes, sovereign yield spreads, and tracking ETF proxies for 38 major market benchmarks and economic indicators from the St. Louis Federal Reserve (FRED), Yahoo Finance, and international stock exchanges.",
-    url: `${BASE_URL}/tracker`,
+    url: `${BASE_URL}/tracker/`,
     keywords: [
       "market benchmarks",
       "treasury yield curve",
@@ -384,37 +399,16 @@ ${JSON.stringify(datasetSchema, null, 2)}
         "@type": "ListItem",
         position: 2,
         name: "Indices",
-        item: `${BASE_URL}/indices`,
+        item: `${BASE_URL}/indices/`,
       },
     ],
   };
 
-  const indicesHtml = baseHtml
-    .replace(/<title>.*?<\/title>/i, `<title>${indicesTitle}</title>`)
-    .replace(
-      /<meta\s+name="description"\s+content=".*?"\s*\/?>/i,
-      `<meta name="description" content="${indicesDesc}" />`
-    )
-    .replace(
-      /<link\s+rel="canonical"\s+href=".*?"\s*\/?>/i,
-      `<link rel="canonical" href="${BASE_URL}/indices" />`
-    )
-    .replace(
-      /<meta\s+property="og:title"\s+content=".*?"\s*\/?>/i,
-      `<meta property="og:title" content="${indicesTitle}" />`
-    )
-    .replace(
-      /<meta\s+property="og:description"\s+content=".*?"\s*\/?>/i,
-      `<meta property="og:description" content="${indicesDesc}" />`
-    )
-    .replace(
-      /<meta\s+property="og:url"\s+content=".*?"\s*\/?>/i,
-      `<meta property="og:url" content="${BASE_URL}/indices" />`
-    )
-    .replace(
-      /<meta\s+name="twitter:url"\s+content=".*?"\s*\/?>/i,
-      `<meta name="twitter:url" content="${BASE_URL}/indices" />`
-    )
+  const indicesHtml = applySeoMeta(baseHtml, {
+    title: indicesTitle,
+    description: indicesDesc,
+    canonicalUrl: `${BASE_URL}/indices/`,
+  })
     .replace(
       /<div id="root"><\/div>/i,
       `<div id="root"></div>\n    <noscript>\n${homepagePrerender.trim()}\n    </noscript>`
@@ -448,7 +442,7 @@ ${JSON.stringify(datasetSchema, null, 2)}
         "@type": "ListItem",
         position: 2,
         name: "Events Calendar",
-        item: `${BASE_URL}/events`,
+        item: `${BASE_URL}/events/`,
       },
     ],
   };
@@ -584,35 +578,11 @@ ${JSON.stringify(datasetSchema, null, 2)}
       </main>
   `;
 
-  let eventsHtml = baseHtml
-    .replace(
-      /<title>.*?<\/title>/i,
-      `<title>${escapeHtml(eventsTitle)}</title>`
-    )
-    .replace(
-      /<meta\s+name="description"\s+content="[^"]*"\s*\/?>/i,
-      `<meta name="description" content="${eventsDesc}" />`
-    )
-    .replace(
-      /<link\s+rel="canonical"\s+href="[^"]*"\s*\/?>/i,
-      `<link rel="canonical" href="${BASE_URL}/events" />`
-    )
-    .replace(
-      /<meta\s+property="og:title"\s+content=".*?"\s*\/?>/i,
-      `<meta property="og:title" content="${escapeHtml(eventsTitle)}" />`
-    )
-    .replace(
-      /<meta\s+property="og:description"\s+content=".*?"\s*\/?>/i,
-      `<meta property="og:description" content="${eventsDesc}" />`
-    )
-    .replace(
-      /<meta\s+property="og:url"\s+content=".*?"\s*\/?>/i,
-      `<meta property="og:url" content="${BASE_URL}/events" />`
-    )
-    .replace(
-      /<meta\s+name="twitter:url"\s+content=".*?"\s*\/?>/i,
-      `<meta name="twitter:url" content="${BASE_URL}/events" />`
-    )
+  let eventsHtml = applySeoMeta(baseHtml, {
+    title: eventsTitle,
+    description: eventsDesc,
+    canonicalUrl: `${BASE_URL}/events/`,
+  })
     .replace(
       /<div id="root"><\/div>/i,
       `<div id="root"></div>\n    <noscript>\n${eventsSemanticHtml.trim()}\n    </noscript>`
@@ -629,7 +599,8 @@ ${JSON.stringify(datasetSchema, null, 2)}
   const thirteenFDir = path.join(distDir, "13f");
   fs.mkdirSync(thirteenFDir, { recursive: true });
   const thirteenFTitle = `Top 100 Institutional 13F Filings & Smart Money Portfolios 🏛️ | MarketIndices`;
-  const thirteenFDesc = `Quarterly Form 13F-HR institutional equity holdings of the world's top 100 managers (Berkshire Hathaway, Citadel, Bridgewater, BlackRock, Vanguard) and smart money consensus rankings.`;
+  const thirteenFDesc = `Quarterly SEC Form 13F-HR institutional equity holdings of the world's top 100 hedge funds and asset managers (Berkshire Hathaway, Citadel, Bridgewater, Renaissance Technologies, XTX Markets, Jane Street) and Smart Money consensus rankings.`;
+  const thirteenFKeywords = `13F filings, SEC Form 13F, institutional holdings, hedge fund portfolios, smart money consensus, Berkshire Hathaway 13F, Citadel 13F, Bridgewater 13F, Renaissance Technologies, XTX Markets, Jane Street, Hudson River Trading, top 100 institutional investors, hedge fund stock picks`;
 
   const thirteenFBreadcrumbSchema = {
     "@context": "https://schema.org",
@@ -645,7 +616,40 @@ ${JSON.stringify(datasetSchema, null, 2)}
         "@type": "ListItem",
         position: 2,
         name: "13F Institutional Filings",
-        item: `${BASE_URL}/13f`,
+        item: `${BASE_URL}/13f/`,
+      },
+    ],
+  };
+
+  const thirteenFDatasetSchema = {
+    "@context": "https://schema.org",
+    "@type": "Dataset",
+    name: "Top 100 Institutional Investors SEC Form 13F-HR Equity Holdings Dataset",
+    description: thirteenFDesc,
+    url: `${BASE_URL}/13f/`,
+    keywords: [
+      "SEC Form 13F",
+      "13F filings",
+      "institutional investors",
+      "hedge fund holdings",
+      "smart money consensus",
+      "Berkshire Hathaway portfolio",
+      "Citadel Advisors 13F",
+      "Renaissance Technologies 13F",
+      "XTX Markets 13F",
+    ],
+    creator: {
+      "@type": "Organization",
+      name: "MarketIndices.xyz",
+      url: `${BASE_URL}/`,
+    },
+    temporalCoverage: "2026",
+    spatialCoverage: "United States",
+    distribution: [
+      {
+        "@type": "DataDownload",
+        encodingFormat: "application/json",
+        contentUrl: `${BASE_URL}/data/13f-filings.json`,
       },
     ],
   };
@@ -691,7 +695,7 @@ ${JSON.stringify(datasetSchema, null, 2)}
       "@type": "ListItem",
       position: idx + 1,
       name: `${inv.name} (${inv.manager})`,
-      url: `${BASE_URL}/13f/${inv.id}`,
+      url: `${BASE_URL}/13f/${inv.id}/`,
       description: inv.description,
     })),
   };
@@ -699,8 +703,16 @@ ${JSON.stringify(datasetSchema, null, 2)}
   const thirteenFSemanticHtml = `
     <article style="max-width: 1000px; margin: 0 auto; padding: 24px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
       <header>
-        <h1 style="color: #00DD94;">Top 100 Institutional Form 13F Filings & Smart Money Portfolios</h1>
+        <h1 style="color: #00DD94;">Top 100 Institutional Form 13F Filings &amp; Smart Money Portfolios</h1>
         <p style="color: #94a3b8; font-size: 1.1rem; line-height: 1.6;">Track quarterly equity holdings, portfolio concentrations, and Smart Money consensus trends across the world's premier 100 institutional managers under SEC Rule 13f-1.</p>
+        <nav style="margin-top: 12px; display: flex; flex-wrap: wrap; gap: 10px; font-size: 0.9rem;">
+          <a href="/13f/?archetype=asset_manager" style="color: #00DD94;">Mega Asset Managers</a> •
+          <a href="/13f/?archetype=hedge_fund" style="color: #00DD94;">Hedge Funds / Quant</a> •
+          <a href="/13f/?archetype=family_office" style="color: #00DD94;">Family Offices / Value</a> •
+          <a href="/13f/?archetype=activist" style="color: #00DD94;">Activist / Catalyst</a> •
+          <a href="/13f/?archetype=tech_growth" style="color: #00DD94;">Tech &amp; Growth</a> •
+          <a href="/13f/?archetype=pension_sovereign" style="color: #00DD94;">Sovereign &amp; Pensions</a>
+        </nav>
       </header>
 
       <section style="margin-top: 28px;">
@@ -709,7 +721,7 @@ ${JSON.stringify(datasetSchema, null, 2)}
         <ul style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; list-style-type: none; padding-left: 0; margin-top: 16px;">
           ${TOP_100_INSTITUTIONAL_INVESTORS.map(inv => `
             <li style="padding: 12px; border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 8px; background: rgba(255, 255, 255, 0.03);">
-              <a href="/13f/${inv.id}" style="color: #00DD94; font-weight: 700; text-decoration: none; font-size: 0.95rem;">
+              <a href="/13f/${inv.id}/" style="color: #00DD94; font-weight: 700; text-decoration: none; font-size: 0.95rem;">
                 ${escapeHtml(inv.name)}
               </a>
               <div style="color: #cbd5e1; font-size: 0.85rem; margin-top: 4px;">
@@ -735,46 +747,23 @@ ${JSON.stringify(datasetSchema, null, 2)}
     </article>
   `;
 
-  let thirteenFHtml = baseHtml
-    .replace(
-      /<title>.*?<\/title>/i,
-      `<title>${escapeHtml(thirteenFTitle)}</title>`
-    )
-    .replace(
-      /<meta\s+name="description"\s+content=".*?"\s*\/?>/i,
-      `<meta name="description" content="${thirteenFDesc}" />`
-    )
-    .replace(
-      /<link\s+rel="canonical"\s+href=".*?"\s*\/?>/i,
-      `<link rel="canonical" href="${BASE_URL}/13f" />`
-    )
-    .replace(
-      /<meta\s+property="og:title"\s+content=".*?"\s*\/?>/i,
-      `<meta property="og:title" content="${escapeHtml(thirteenFTitle)}" />`
-    )
-    .replace(
-      /<meta\s+property="og:description"\s+content=".*?"\s*\/?>/i,
-      `<meta property="og:description" content="${thirteenFDesc}" />`
-    )
-    .replace(
-      /<meta\s+property="og:url"\s+content=".*?"\s*\/?>/i,
-      `<meta property="og:url" content="${BASE_URL}/13f" />`
-    )
-    .replace(
-      /<meta\s+name="twitter:url"\s+content=".*?"\s*\/?>/i,
-      `<meta name="twitter:url" content="${BASE_URL}/13f" />`
-    )
+  let thirteenFHtml = applySeoMeta(baseHtml, {
+    title: thirteenFTitle,
+    description: thirteenFDesc,
+    canonicalUrl: `${BASE_URL}/13f/`,
+    keywords: thirteenFKeywords,
+  })
     .replace(
       /<div id="root"><\/div>/i,
       `<div id="root"></div>\n    <noscript>\n${thirteenFSemanticHtml.trim()}\n    </noscript>`
     )
     .replace(
       /<\/head>/i,
-      `  <script type="application/ld+json">\n${JSON.stringify(thirteenFBreadcrumbSchema, null, 2)}\n  </script>\n  <script type="application/ld+json">\n${JSON.stringify(thirteenFFaqSchema, null, 2)}\n  </script>\n  <script type="application/ld+json">\n${JSON.stringify(thirteenFItemListSchema, null, 2)}\n  </script>\n</head>`
+      `  <script type="application/ld+json">\n${JSON.stringify(thirteenFBreadcrumbSchema, null, 2)}\n  </script>\n  <script type="application/ld+json">\n${JSON.stringify(thirteenFFaqSchema, null, 2)}\n  </script>\n  <script type="application/ld+json">\n${JSON.stringify(thirteenFItemListSchema, null, 2)}\n  </script>\n  <script type="application/ld+json">\n${JSON.stringify(thirteenFDatasetSchema, null, 2)}\n  </script>\n</head>`
     );
 
   fs.writeFileSync(path.join(thirteenFDir, "index.html"), thirteenFHtml, "utf8");
-  console.log("✓ Generated dist/13f/index.html with FAQ, Breadcrumb & ItemList Structured Data");
+  console.log("✓ Generated dist/13f/index.html with FAQ, Breadcrumb, ItemList & Dataset Structured Data");
 
   // Generate individual 13F institutional manager detail pages
   for (const inv of TOP_100_INSTITUTIONAL_INVESTORS) {
@@ -798,13 +787,13 @@ ${JSON.stringify(datasetSchema, null, 2)}
           "@type": "ListItem",
           position: 2,
           name: "13F Institutional Filings",
-          item: `${BASE_URL}/13f`,
+          item: `${BASE_URL}/13f/`,
         },
         {
           "@type": "ListItem",
           position: 3,
           name: inv.name,
-          item: `${BASE_URL}/13f/${inv.id}`,
+          item: `${BASE_URL}/13f/${inv.id}/`,
         },
       ],
     };
@@ -812,7 +801,7 @@ ${JSON.stringify(datasetSchema, null, 2)}
     const invSemanticHtml = `
       <article style="max-width: 900px; margin: 0 auto; padding: 24px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
         <nav style="margin-bottom: 16px;">
-          <a href="/13f" style="color: #00DD94; text-decoration: none; font-weight: 600; font-size: 0.9rem;">← Back to 13F Institutional Directory</a>
+          <a href="/13f/" style="color: #00DD94; text-decoration: none; font-weight: 600; font-size: 0.9rem;">← Back to 13F Institutional Directory</a>
         </nav>
         <header>
           <h1 style="color: #00DD94;">${escapeHtml(inv.name)} – 13F Portfolio Holdings</h1>
@@ -833,32 +822,11 @@ ${JSON.stringify(datasetSchema, null, 2)}
       </article>
     `;
 
-    const invHtml = baseHtml
-      .replace(/<title>.*?<\/title>/i, `<title>${escapeHtml(invTitle)}</title>`)
-      .replace(
-        /<meta\s+name="description"\s+content=".*?"\s*\/?>/i,
-        `<meta name="description" content="${escapeHtml(invDesc)}" />`
-      )
-      .replace(
-        /<link\s+rel="canonical"\s+href=".*?"\s*\/?>/i,
-        `<link rel="canonical" href="${BASE_URL}/13f/${inv.id}" />`
-      )
-      .replace(
-        /<meta\s+property="og:title"\s+content=".*?"\s*\/?>/i,
-        `<meta property="og:title" content="${escapeHtml(invTitle)}" />`
-      )
-      .replace(
-        /<meta\s+property="og:description"\s+content=".*?"\s*\/?>/i,
-        `<meta property="og:description" content="${escapeHtml(invDesc)}" />`
-      )
-      .replace(
-        /<meta\s+property="og:url"\s+content=".*?"\s*\/?>/i,
-        `<meta property="og:url" content="${BASE_URL}/13f/${inv.id}" />`
-      )
-      .replace(
-        /<meta\s+name="twitter:url"\s+content=".*?"\s*\/?>/i,
-        `<meta name="twitter:url" content="${BASE_URL}/13f/${inv.id}" />`
-      )
+    const invHtml = applySeoMeta(baseHtml, {
+      title: invTitle,
+      description: invDesc,
+      canonicalUrl: `${BASE_URL}/13f/${inv.id}/`,
+    })
       .replace(
         /<div id="root"><\/div>/i,
         `<div id="root"></div>\n    <noscript>\n${invSemanticHtml.trim()}\n    </noscript>`
@@ -892,7 +860,7 @@ ${JSON.stringify(datasetSchema, null, 2)}
         "@type": "ListItem",
         position: 2,
         name: "Markets",
-        item: `${BASE_URL}/markets`,
+        item: `${BASE_URL}/markets/`,
       },
     ],
   };
@@ -972,32 +940,11 @@ ${JSON.stringify(datasetSchema, null, 2)}
     </main>
   `;
 
-  const marketsHtml = baseHtml
-    .replace(/<title>.*?<\/title>/i, `<title>${marketsTitle}</title>`)
-    .replace(
-      /<meta\s+name="description"\s+content=".*?"\s*\/?>/i,
-      `<meta name="description" content="${marketsDesc}" />`
-    )
-    .replace(
-      /<link\s+rel="canonical"\s+href=".*?"\s*\/?>/i,
-      `<link rel="canonical" href="${BASE_URL}/markets" />`
-    )
-    .replace(
-      /<meta\s+property="og:title"\s+content=".*?"\s*\/?>/i,
-      `<meta property="og:title" content="${marketsTitle}" />`
-    )
-    .replace(
-      /<meta\s+property="og:description"\s+content=".*?"\s*\/?>/i,
-      `<meta property="og:description" content="${marketsDesc}" />`
-    )
-    .replace(
-      /<meta\s+property="og:url"\s+content=".*?"\s*\/?>/i,
-      `<meta property="og:url" content="${BASE_URL}/markets" />`
-    )
-    .replace(
-      /<meta\s+name="twitter:url"\s+content=".*?"\s*\/?>/i,
-      `<meta name="twitter:url" content="${BASE_URL}/markets" />`
-    )
+  const marketsHtml = applySeoMeta(baseHtml, {
+    title: marketsTitle,
+    description: marketsDesc,
+    canonicalUrl: `${BASE_URL}/markets/`,
+  })
     .replace(
       /<div id="root"><\/div>/i,
       `<div id="root"></div>\n    <noscript>\n${marketsSemanticHtml.trim()}\n    </noscript>`
@@ -1030,7 +977,7 @@ ${JSON.stringify(datasetSchema, null, 2)}
         "@type": "ListItem",
         "position": 2,
         "name": "Terms of Use & Disclaimers",
-        "item": `${BASE_URL}/terms`
+        "item": `${BASE_URL}/terms/`
       }
     ]
   };
@@ -1070,13 +1017,11 @@ ${JSON.stringify(datasetSchema, null, 2)}
         </section>
       </main>`;
 
-  let termsHtml = baseHtml
-    .replace(/<title>.*?<\/title>/i, `<title>${escapeHtml(termsTitle)}</title>`)
-    .replace(/<meta\s+name="description"\s+content=".*?"\s*\/?>/i, `<meta name="description" content="${escapeHtml(termsDesc)}" />`)
-    .replace(/<link\s+rel="canonical"\s+href=".*?"\s*\/?>/i, `<link rel="canonical" href="${BASE_URL}/terms" />`)
-    .replace(/<meta\s+property="og:title"\s+content=".*?"\s*\/?>/i, `<meta property="og:title" content="${escapeHtml(termsTitle)}" />`)
-    .replace(/<meta\s+property="og:description"\s+content=".*?"\s*\/?>/i, `<meta property="og:description" content="${escapeHtml(termsDesc)}" />`)
-    .replace(/<meta\s+property="og:url"\s+content=".*?"\s*\/?>/i, `<meta property="og:url" content="${BASE_URL}/terms" />`)
+  let termsHtml = applySeoMeta(baseHtml, {
+    title: termsTitle,
+    description: termsDesc,
+    canonicalUrl: `${BASE_URL}/terms/`,
+  })
     .replace(
       /<div id="root"><\/div>/i,
       `<div id="root"></div>\n    <noscript>\n${termsPrerenderHtml.trim()}\n    </noscript>`
@@ -1109,38 +1054,38 @@ ${JSON.stringify(datasetSchema, null, 2)}
   // Generate clean static redirect pages for alias routes
   const exchangesDir = path.join(distDir, "exchanges");
   fs.mkdirSync(exchangesDir, { recursive: true });
-  fs.writeFileSync(path.join(exchangesDir, "index.html"), generateRedirectPage("/markets", "World Exchanges & Markets"), "utf8");
-  console.log("✓ Generated dist/exchanges/index.html (redirect to /markets with noindex)");
+  fs.writeFileSync(path.join(exchangesDir, "index.html"), generateRedirectPage("/markets/", "World Exchanges & Markets"), "utf8");
+  console.log("✓ Generated dist/exchanges/index.html (redirect to /markets/ with noindex)");
 
   const calendarDir = path.join(distDir, "calendar");
   fs.mkdirSync(calendarDir, { recursive: true });
-  fs.writeFileSync(path.join(calendarDir, "index.html"), generateRedirectPage("/events", "Market Events Calendar"), "utf8");
-  console.log("✓ Generated dist/calendar/index.html (redirect to /events with noindex)");
+  fs.writeFileSync(path.join(calendarDir, "index.html"), generateRedirectPage("/events/", "Market Events Calendar"), "utf8");
+  console.log("✓ Generated dist/calendar/index.html (redirect to /events/ with noindex)");
 
   const benchTrackerDir = path.join(distDir, "benchmark-tracker");
   fs.mkdirSync(benchTrackerDir, { recursive: true });
-  fs.writeFileSync(path.join(benchTrackerDir, "index.html"), generateRedirectPage("/tracker", "Benchmark Tracker"), "utf8");
-  console.log("✓ Generated dist/benchmark-tracker/index.html (redirect to /tracker with noindex)");
+  fs.writeFileSync(path.join(benchTrackerDir, "index.html"), generateRedirectPage("/tracker/", "Benchmark Tracker"), "utf8");
+  console.log("✓ Generated dist/benchmark-tracker/index.html (redirect to /tracker/ with noindex)");
 
   const filingsDir = path.join(distDir, "filings");
   fs.mkdirSync(filingsDir, { recursive: true });
-  fs.writeFileSync(path.join(filingsDir, "index.html"), generateRedirectPage("/13f", "13F Institutional Filings"), "utf8");
-  console.log("✓ Generated dist/filings/index.html (redirect to /13f with noindex)");
+  fs.writeFileSync(path.join(filingsDir, "index.html"), generateRedirectPage("/13f/", "13F Institutional Filings"), "utf8");
+  console.log("✓ Generated dist/filings/index.html (redirect to /13f/ with noindex)");
 
   const institutionalDir = path.join(distDir, "institutional");
   fs.mkdirSync(institutionalDir, { recursive: true });
-  fs.writeFileSync(path.join(institutionalDir, "index.html"), generateRedirectPage("/13f", "13F Institutional Filings"), "utf8");
-  console.log("✓ Generated dist/institutional/index.html (redirect to /13f with noindex)");
+  fs.writeFileSync(path.join(institutionalDir, "index.html"), generateRedirectPage("/13f/", "13F Institutional Filings"), "utf8");
+  console.log("✓ Generated dist/institutional/index.html (redirect to /13f/ with noindex)");
 
   const termsOfUseDir = path.join(distDir, "terms-of-use");
   fs.mkdirSync(termsOfUseDir, { recursive: true });
-  fs.writeFileSync(path.join(termsOfUseDir, "index.html"), generateRedirectPage("/terms", "Terms of Use & Disclaimers"), "utf8");
-  console.log("✓ Generated dist/terms-of-use/index.html (redirect to /terms with noindex)");
+  fs.writeFileSync(path.join(termsOfUseDir, "index.html"), generateRedirectPage("/terms/", "Terms of Use & Disclaimers"), "utf8");
+  console.log("✓ Generated dist/terms-of-use/index.html (redirect to /terms/ with noindex)");
 
   const disclaimerDir = path.join(distDir, "disclaimer");
   fs.mkdirSync(disclaimerDir, { recursive: true });
-  fs.writeFileSync(path.join(disclaimerDir, "index.html"), generateRedirectPage("/terms", "Terms of Use & Disclaimers"), "utf8");
-  console.log("✓ Generated dist/disclaimer/index.html (redirect to /terms with noindex)");
+  fs.writeFileSync(path.join(disclaimerDir, "index.html"), generateRedirectPage("/terms/", "Terms of Use & Disclaimers"), "utf8");
+  console.log("✓ Generated dist/disclaimer/index.html (redirect to /terms/ with noindex)");
 
   // B. Create static route pages for all indices
   let generatedPages = 0;
@@ -1150,7 +1095,7 @@ ${JSON.stringify(datasetSchema, null, 2)}
 
     const provider = PROVIDERS_DATA[index.providerId] || { name: index.providerId.toUpperCase(), shortName: index.providerId.toUpperCase() };
     const providerName = provider.name;
-    const pageUrl = `${BASE_URL}/index/${index.id}`;
+    const pageUrl = `${BASE_URL}/index/${index.id}/`;
 
     // Top tracking ETF tickers for search-intent matching
     const topTickers = (index.trackingEtfs || []).map((e) => e.ticker);
@@ -1166,7 +1111,7 @@ ${JSON.stringify(datasetSchema, null, 2)}
 
     // High-intent meta description
     const etfDescSnippet = topTickers.length > 0 ? `tracking ETFs (${topTickers.slice(0, 4).join(", ")})` : "benchmark profile";
-    const description = `${index.name} (${index.symbol}) ${etfDescSnippet}: methodology, constituents (${index.constituentsCount}), rebalancing schedule, and UCITS funds. ${(index.summary || index.description || "").replace(/"/g, "&quot;")}`.slice(0, 158);
+    const description = `${index.name} (${index.symbol}) ${etfDescSnippet}: methodology, constituents (${index.constituentsCount}), rebalancing schedule, and UCITS funds. ${index.summary || index.description || ""}`.slice(0, 158);
 
     // Identify UCITS ETFs for Irish-domiciled FAQ
     const ucitsEtfs = (index.trackingEtfs || []).filter(e =>
@@ -1199,53 +1144,11 @@ ${JSON.stringify(datasetSchema, null, 2)}
       answer: `The ${index.name} is administered by ${providerName} (${provider.headquarters || "Global"}), founded in ${provider.founded || "N/A"}.`,
     });
 
-    let pageHtml = baseHtml;
-
-    // Replace title
-    pageHtml = pageHtml.replace(
-      /<title>.*?<\/title>/i,
-      `<title>${escapeHtml(title)}</title>`
-    );
-
-    // Replace meta description
-    pageHtml = pageHtml.replace(
-      /<meta\s+name="description"\s+content=".*?"\s*\/?>/i,
-      `<meta name="description" content="${description}" />`
-    );
-
-    // Replace canonical link
-    pageHtml = pageHtml.replace(
-      /<link\s+rel="canonical"\s+href=".*?"\s*\/?>/i,
-      `<link rel="canonical" href="${pageUrl}" />`
-    );
-
-    // Replace OpenGraph tags
-    pageHtml = pageHtml.replace(
-      /<meta\s+property="og:title"\s+content=".*?"\s*\/?>/i,
-      `<meta property="og:title" content="${escapeHtml(title)}" />`
-    );
-    pageHtml = pageHtml.replace(
-      /<meta\s+property="og:description"\s+content=".*?"\s*\/?>/i,
-      `<meta property="og:description" content="${description}" />`
-    );
-    pageHtml = pageHtml.replace(
-      /<meta\s+property="og:url"\s+content=".*?"\s*\/?>/i,
-      `<meta property="og:url" content="${pageUrl}" />`
-    );
-
-    // Replace Twitter tags
-    pageHtml = pageHtml.replace(
-      /<meta\s+name="twitter:title"\s+content=".*?"\s*\/?>/i,
-      `<meta name="twitter:title" content="${escapeHtml(title)}" />`
-    );
-    pageHtml = pageHtml.replace(
-      /<meta\s+name="twitter:description"\s+content=".*?"\s*\/?>/i,
-      `<meta name="twitter:description" content="${description}" />`
-    );
-    pageHtml = pageHtml.replace(
-      /<meta\s+name="twitter:url"\s+content=".*?"\s*\/?>/i,
-      `<meta name="twitter:url" content="${pageUrl}" />`
-    );
+    let pageHtml = applySeoMeta(baseHtml, {
+      title,
+      description,
+      canonicalUrl: pageUrl,
+    });
 
     // 1. FinancialProduct Schema
     const financialProductSchema = {

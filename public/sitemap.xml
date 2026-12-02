@@ -7,1917 +7,1917 @@
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/indices</loc>
+    <loc>https://marketindices.xyz/indices/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/tracker</loc>
+    <loc>https://marketindices.xyz/tracker/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/13f</loc>
+    <loc>https://marketindices.xyz/13f/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://marketindices.xyz/events/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/events</loc>
+    <loc>https://marketindices.xyz/markets/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/markets</loc>
-    <lastmod>2026-12-02</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://marketindices.xyz/terms</loc>
+    <loc>https://marketindices.xyz/terms/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/index/sp-500</loc>
+    <loc>https://marketindices.xyz/index/sp-500/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/index/djia</loc>
+    <loc>https://marketindices.xyz/index/djia/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/index/sp-midcap-400</loc>
+    <loc>https://marketindices.xyz/index/sp-midcap-400/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/index/sp-smallcap-600</loc>
+    <loc>https://marketindices.xyz/index/sp-smallcap-600/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/index/sp-composite-1500</loc>
+    <loc>https://marketindices.xyz/index/sp-composite-1500/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/index/sp-total-market</loc>
+    <loc>https://marketindices.xyz/index/sp-total-market/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/index/sp-completion</loc>
+    <loc>https://marketindices.xyz/index/sp-completion/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/index/dow-jones-us-broad-market</loc>
+    <loc>https://marketindices.xyz/index/dow-jones-us-broad-market/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/index/dow-jones-us-large-cap-total-stock-market</loc>
+    <loc>https://marketindices.xyz/index/dow-jones-us-large-cap-total-stock-market/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/index/dow-jones-us-mid-cap-total-stock-market</loc>
+    <loc>https://marketindices.xyz/index/dow-jones-us-mid-cap-total-stock-market/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/index/sp-500-equal-weight</loc>
+    <loc>https://marketindices.xyz/index/sp-500-equal-weight/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/index/sp-500-revenue-weighted</loc>
+    <loc>https://marketindices.xyz/index/sp-500-revenue-weighted/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/index/sp-500-dividend-aristocrats</loc>
+    <loc>https://marketindices.xyz/index/sp-500-dividend-aristocrats/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/index/dow-jones-us-dividend-100</loc>
+    <loc>https://marketindices.xyz/index/dow-jones-us-dividend-100/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/index/cboe-vix</loc>
+    <loc>https://marketindices.xyz/index/cboe-vix/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/index/cboe-sp-500-buywrite</loc>
+    <loc>https://marketindices.xyz/index/cboe-sp-500-buywrite/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/index/sp-500-growth</loc>
+    <loc>https://marketindices.xyz/index/sp-500-growth/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/index/dow-jones-us-large-cap-growth</loc>
+    <loc>https://marketindices.xyz/index/dow-jones-us-large-cap-growth/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/index/dow-jones-us-large-cap-value</loc>
+    <loc>https://marketindices.xyz/index/dow-jones-us-large-cap-value/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/index/sp-500-value</loc>
+    <loc>https://marketindices.xyz/index/sp-500-value/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/index/sp-900-value</loc>
+    <loc>https://marketindices.xyz/index/sp-900-value/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/index/sp-900-growth</loc>
+    <loc>https://marketindices.xyz/index/sp-900-growth/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/index/sp-500-momentum</loc>
+    <loc>https://marketindices.xyz/index/sp-500-momentum/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/index/sp-500-quality</loc>
+    <loc>https://marketindices.xyz/index/sp-500-quality/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/index/fidelity-us-momentum-factor</loc>
+    <loc>https://marketindices.xyz/index/fidelity-us-momentum-factor/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/index/sp-midcap-400-momentum</loc>
+    <loc>https://marketindices.xyz/index/sp-midcap-400-momentum/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/index/sp-smallcap-600-momentum</loc>
+    <loc>https://marketindices.xyz/index/sp-smallcap-600-momentum/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/index/sp-world-ex-us-momentum</loc>
+    <loc>https://marketindices.xyz/index/sp-world-ex-us-momentum/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/index/sp-500-garp</loc>
+    <loc>https://marketindices.xyz/index/sp-500-garp/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/index/sp-midcap-400-garp</loc>
+    <loc>https://marketindices.xyz/index/sp-midcap-400-garp/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/index/sp-technology-select-sector</loc>
+    <loc>https://marketindices.xyz/index/sp-technology-select-sector/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/index/sp-consumer-staples-select-sector</loc>
+    <loc>https://marketindices.xyz/index/sp-consumer-staples-select-sector/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/index/sp-energy-select-sector</loc>
+    <loc>https://marketindices.xyz/index/sp-energy-select-sector/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/index/sp-industrial-select-sector</loc>
+    <loc>https://marketindices.xyz/index/sp-industrial-select-sector/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/index/sp-aerospace-defense-select-industry</loc>
+    <loc>https://marketindices.xyz/index/sp-aerospace-defense-select-industry/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/index/dow-jones-us-select-aerospace-defense</loc>
+    <loc>https://marketindices.xyz/index/dow-jones-us-select-aerospace-defense/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/index/sp-biotechnology-select-industry</loc>
+    <loc>https://marketindices.xyz/index/sp-biotechnology-select-industry/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/index/sp-pharmaceuticals-select-industry</loc>
+    <loc>https://marketindices.xyz/index/sp-pharmaceuticals-select-industry/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/index/dow-jones-us-select-pharmaceuticals</loc>
+    <loc>https://marketindices.xyz/index/dow-jones-us-select-pharmaceuticals/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/index/dow-jones-us-select-insurance</loc>
+    <loc>https://marketindices.xyz/index/dow-jones-us-select-insurance/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/index/sp-insurance-select-industry</loc>
+    <loc>https://marketindices.xyz/index/sp-insurance-select-industry/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/index/kbw-property-casualty</loc>
+    <loc>https://marketindices.xyz/index/kbw-property-casualty/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/index/dow-jones-us-select-regional-banks</loc>
+    <loc>https://marketindices.xyz/index/dow-jones-us-select-regional-banks/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/index/sp-metals-and-mining-select-industry</loc>
+    <loc>https://marketindices.xyz/index/sp-metals-and-mining-select-industry/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/index/sp-north-american-expanded-technology</loc>
+    <loc>https://marketindices.xyz/index/sp-north-american-expanded-technology/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/index/sp-north-american-expanded-technology-software</loc>
+    <loc>https://marketindices.xyz/index/sp-north-american-expanded-technology-software/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/index/sp-global-1200-information-technology</loc>
+    <loc>https://marketindices.xyz/index/sp-global-1200-information-technology/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/index/sp-global-reit</loc>
+    <loc>https://marketindices.xyz/index/sp-global-reit/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/index/russell-2000</loc>
+    <loc>https://marketindices.xyz/index/russell-2000/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/index/russell-1000</loc>
+    <loc>https://marketindices.xyz/index/russell-1000/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/index/russell-1000-growth</loc>
+    <loc>https://marketindices.xyz/index/russell-1000-growth/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/index/russell-1000-value</loc>
+    <loc>https://marketindices.xyz/index/russell-1000-value/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/index/russell-midcap</loc>
+    <loc>https://marketindices.xyz/index/russell-midcap/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/index/russell-midcap-value</loc>
+    <loc>https://marketindices.xyz/index/russell-midcap-value/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/index/russell-1000-momentum</loc>
+    <loc>https://marketindices.xyz/index/russell-1000-momentum/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/index/jpmorgan-us-quality-factor</loc>
+    <loc>https://marketindices.xyz/index/jpmorgan-us-quality-factor/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/index/russell-1000-technology-ric-capped</loc>
+    <loc>https://marketindices.xyz/index/russell-1000-technology-ric-capped/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/index/russell-3000</loc>
+    <loc>https://marketindices.xyz/index/russell-3000/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/index/ftse-100</loc>
+    <loc>https://marketindices.xyz/index/ftse-100/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/index/ftse-developed-all-cap</loc>
+    <loc>https://marketindices.xyz/index/ftse-developed-all-cap/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/index/ftse-emerging-all-cap</loc>
+    <loc>https://marketindices.xyz/index/ftse-emerging-all-cap/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/index/ftse-emerging-index</loc>
+    <loc>https://marketindices.xyz/index/ftse-emerging-index/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/index/ftse-emerging-ex-china</loc>
+    <loc>https://marketindices.xyz/index/ftse-emerging-ex-china/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/index/ftse-global-all-cap</loc>
+    <loc>https://marketindices.xyz/index/ftse-global-all-cap/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/index/ftse-high-dividend-yield</loc>
+    <loc>https://marketindices.xyz/index/ftse-high-dividend-yield/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/index/ftse-global-all-cap-ex-us</loc>
+    <loc>https://marketindices.xyz/index/ftse-global-all-cap-ex-us/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/index/ftse-all-world-ex-us-high-dividend-yield</loc>
+    <loc>https://marketindices.xyz/index/ftse-all-world-ex-us-high-dividend-yield/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/index/msci-acwi</loc>
+    <loc>https://marketindices.xyz/index/msci-acwi/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/index/msci-world</loc>
+    <loc>https://marketindices.xyz/index/msci-world/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/index/msci-eafe</loc>
+    <loc>https://marketindices.xyz/index/msci-eafe/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/index/msci-emerging-markets</loc>
+    <loc>https://marketindices.xyz/index/msci-emerging-markets/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/index/msci-emerging-markets-imi</loc>
+    <loc>https://marketindices.xyz/index/msci-emerging-markets-imi/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/index/msci-emerging-markets-small-cap</loc>
+    <loc>https://marketindices.xyz/index/msci-emerging-markets-small-cap/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/index/msci-emerging-markets-ex-china</loc>
+    <loc>https://marketindices.xyz/index/msci-emerging-markets-ex-china/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/index/msci-usa-esg-leaders</loc>
+    <loc>https://marketindices.xyz/index/msci-usa-esg-leaders/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/index/msci-us-imi-information-technology-25-50</loc>
+    <loc>https://marketindices.xyz/index/msci-us-imi-information-technology-25-50/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/index/msci-us-imi-consumer-staples-25-50</loc>
+    <loc>https://marketindices.xyz/index/msci-us-imi-consumer-staples-25-50/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/index/msci-us-imi-industrials-25-50</loc>
+    <loc>https://marketindices.xyz/index/msci-us-imi-industrials-25-50/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/index/msci-us-imi-financials-25-50</loc>
+    <loc>https://marketindices.xyz/index/msci-us-imi-financials-25-50/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/index/msci-us-imi-health-care-25-50</loc>
+    <loc>https://marketindices.xyz/index/msci-us-imi-health-care-25-50/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/index/msci-usa-momentum</loc>
+    <loc>https://marketindices.xyz/index/msci-usa-momentum/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/index/msci-world-ex-usa-momentum</loc>
+    <loc>https://marketindices.xyz/index/msci-world-ex-usa-momentum/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/index/msci-usa-quality-garp-select</loc>
+    <loc>https://marketindices.xyz/index/msci-usa-quality-garp-select/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/index/nasdaq-100</loc>
+    <loc>https://marketindices.xyz/index/nasdaq-100/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/index/cboe-nasdaq-100-buywrite</loc>
+    <loc>https://marketindices.xyz/index/cboe-nasdaq-100-buywrite/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/index/nasdaq-composite</loc>
+    <loc>https://marketindices.xyz/index/nasdaq-composite/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/index/phlx-semiconductor</loc>
+    <loc>https://marketindices.xyz/index/phlx-semiconductor/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/index/nasdaq-next-gen-100</loc>
+    <loc>https://marketindices.xyz/index/nasdaq-next-gen-100/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/index/nasdaq-cybersecurity</loc>
+    <loc>https://marketindices.xyz/index/nasdaq-cybersecurity/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/index/nasdaq-ise-cyber-security-select</loc>
+    <loc>https://marketindices.xyz/index/nasdaq-ise-cyber-security-select/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/index/nasdaq-dorsey-wright-technical-leaders</loc>
+    <loc>https://marketindices.xyz/index/nasdaq-dorsey-wright-technical-leaders/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/index/nasdaq-dorsey-wright-smallcap-technical-leaders</loc>
+    <loc>https://marketindices.xyz/index/nasdaq-dorsey-wright-smallcap-technical-leaders/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/index/nasdaq-biotechnology</loc>
+    <loc>https://marketindices.xyz/index/nasdaq-biotechnology/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/index/crsp-us-total-market</loc>
+    <loc>https://marketindices.xyz/index/crsp-us-total-market/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/index/crsp-us-large-cap</loc>
+    <loc>https://marketindices.xyz/index/crsp-us-large-cap/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/index/crsp-us-large-cap-growth</loc>
+    <loc>https://marketindices.xyz/index/crsp-us-large-cap-growth/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/index/crsp-us-large-cap-value</loc>
+    <loc>https://marketindices.xyz/index/crsp-us-large-cap-value/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/index/crsp-us-mid-cap</loc>
+    <loc>https://marketindices.xyz/index/crsp-us-mid-cap/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/index/crsp-us-small-cap</loc>
+    <loc>https://marketindices.xyz/index/crsp-us-small-cap/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/index/crsp-us-mega-cap-growth</loc>
+    <loc>https://marketindices.xyz/index/crsp-us-mega-cap-growth/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/index/crsp-us-mid-cap-growth</loc>
+    <loc>https://marketindices.xyz/index/crsp-us-mid-cap-growth/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/index/crsp-us-mid-cap-value</loc>
+    <loc>https://marketindices.xyz/index/crsp-us-mid-cap-value/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/index/crsp-us-small-cap-growth</loc>
+    <loc>https://marketindices.xyz/index/crsp-us-small-cap-growth/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/index/crsp-us-small-cap-value</loc>
+    <loc>https://marketindices.xyz/index/crsp-us-small-cap-value/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/index/morningstar-wide-moat-focus</loc>
+    <loc>https://marketindices.xyz/index/morningstar-wide-moat-focus/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/index/morningstar-us-dividend-growth</loc>
+    <loc>https://marketindices.xyz/index/morningstar-us-dividend-growth/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/index/morningstar-us-dividend-yield-focus</loc>
+    <loc>https://marketindices.xyz/index/morningstar-us-dividend-yield-focus/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/index/ice-0-3-month-us-treasury</loc>
+    <loc>https://marketindices.xyz/index/ice-0-3-month-us-treasury/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/index/ice-short-us-treasury</loc>
+    <loc>https://marketindices.xyz/index/ice-short-us-treasury/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/index/ice-semiconductor</loc>
+    <loc>https://marketindices.xyz/index/ice-semiconductor/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/index/dynamic-semiconductor-intellidex</loc>
+    <loc>https://marketindices.xyz/index/dynamic-semiconductor-intellidex/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/index/lbma-gold-price</loc>
+    <loc>https://marketindices.xyz/index/lbma-gold-price/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/index/lbma-silver-price</loc>
+    <loc>https://marketindices.xyz/index/lbma-silver-price/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/index/lbma-platinum-price</loc>
+    <loc>https://marketindices.xyz/index/lbma-platinum-price/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/index/lbma-palladium-price</loc>
+    <loc>https://marketindices.xyz/index/lbma-palladium-price/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/index/mvis-us-semiconductor-25</loc>
+    <loc>https://marketindices.xyz/index/mvis-us-semiconductor-25/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/index/marketvector-global-gold-miners</loc>
+    <loc>https://marketindices.xyz/index/marketvector-global-gold-miners/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/index/marketvector-global-junior-gold-miners</loc>
+    <loc>https://marketindices.xyz/index/marketvector-global-junior-gold-miners/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/index/marketvector-global-rare-earth-strategic-metals</loc>
+    <loc>https://marketindices.xyz/index/marketvector-global-rare-earth-strategic-metals/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/index/bloomberg-us-aggregate</loc>
+    <loc>https://marketindices.xyz/index/bloomberg-us-aggregate/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/index/bloomberg-copper-subindex</loc>
+    <loc>https://marketindices.xyz/index/bloomberg-copper-subindex/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/index/ice-us-treasury-20-plus-year</loc>
+    <loc>https://marketindices.xyz/index/ice-us-treasury-20-plus-year/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/index/ice-us-treasury-7-10-year</loc>
+    <loc>https://marketindices.xyz/index/ice-us-treasury-7-10-year/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/index/ice-us-treasury-1-3-year</loc>
+    <loc>https://marketindices.xyz/index/ice-us-treasury-1-3-year/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/index/ice-bofa-1-5-year-us-inflation-linked-treasury</loc>
+    <loc>https://marketindices.xyz/index/ice-bofa-1-5-year-us-inflation-linked-treasury/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/index/bloomberg-1-3-month-us-treasury-bill</loc>
+    <loc>https://marketindices.xyz/index/bloomberg-1-3-month-us-treasury-bill/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/index/bloomberg-us-treasury-bills-0-3-months</loc>
+    <loc>https://marketindices.xyz/index/bloomberg-us-treasury-bills-0-3-months/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/index/bloomberg-us-treasury-floating-rate</loc>
+    <loc>https://marketindices.xyz/index/bloomberg-us-treasury-floating-rate/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/index/bloomberg-us-1-5-year-government-credit</loc>
+    <loc>https://marketindices.xyz/index/bloomberg-us-1-5-year-government-credit/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/index/sp-markit-iboxx-usd-liquid-investment-grade</loc>
+    <loc>https://marketindices.xyz/index/sp-markit-iboxx-usd-liquid-investment-grade/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/index/sp-markit-iboxx-usd-liquid-high-yield</loc>
+    <loc>https://marketindices.xyz/index/sp-markit-iboxx-usd-liquid-high-yield/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/index/bloomberg-us-corporate-investment-grade</loc>
+    <loc>https://marketindices.xyz/index/bloomberg-us-corporate-investment-grade/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/index/bloomberg-us-treasury-tips</loc>
+    <loc>https://marketindices.xyz/index/bloomberg-us-treasury-tips/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/index/bloomberg-us-high-yield</loc>
+    <loc>https://marketindices.xyz/index/bloomberg-us-high-yield/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/index/ice-bofa-us-cash-pay-high-yield-constrained</loc>
+    <loc>https://marketindices.xyz/index/ice-bofa-us-cash-pay-high-yield-constrained/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/index/ice-amt-free-us-national-municipal</loc>
+    <loc>https://marketindices.xyz/index/ice-amt-free-us-national-municipal/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/index/spade-defense-index</loc>
+    <loc>https://marketindices.xyz/index/spade-defense-index/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/index/ice-biotechnology</loc>
+    <loc>https://marketindices.xyz/index/ice-biotechnology/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/index/sp-national-amt-free-municipal-bond</loc>
+    <loc>https://marketindices.xyz/index/sp-national-amt-free-municipal-bond/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/index/bloomberg-global-aggregate-ex-usd</loc>
+    <loc>https://marketindices.xyz/index/bloomberg-global-aggregate-ex-usd/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/index/russell-2000-value</loc>
+    <loc>https://marketindices.xyz/index/russell-2000-value/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/index/msci-world-ex-usa-small-cap</loc>
+    <loc>https://marketindices.xyz/index/msci-world-ex-usa-small-cap/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/index/msci-world-ex-usa-value</loc>
+    <loc>https://marketindices.xyz/index/msci-world-ex-usa-value/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/index/msci-acwi-ex-usa-imi</loc>
+    <loc>https://marketindices.xyz/index/msci-acwi-ex-usa-imi/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/index/ftse-all-world-ex-us</loc>
+    <loc>https://marketindices.xyz/index/ftse-all-world-ex-us/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/index/msci-world-ex-usa-imi</loc>
+    <loc>https://marketindices.xyz/index/msci-world-ex-usa-imi/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/index/msci-japan</loc>
+    <loc>https://marketindices.xyz/index/msci-japan/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/index/msci-india</loc>
+    <loc>https://marketindices.xyz/index/msci-india/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/index/msci-china</loc>
+    <loc>https://marketindices.xyz/index/msci-china/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/index/ftse-china-50</loc>
+    <loc>https://marketindices.xyz/index/ftse-china-50/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/index/msci-taiwan</loc>
+    <loc>https://marketindices.xyz/index/msci-taiwan/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/index/msci-united-kingdom</loc>
+    <loc>https://marketindices.xyz/index/msci-united-kingdom/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/index/msci-eafe-growth</loc>
+    <loc>https://marketindices.xyz/index/msci-eafe-growth/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/index/msci-usa-quality</loc>
+    <loc>https://marketindices.xyz/index/msci-usa-quality/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/index/msci-usa-minimum-volatility</loc>
+    <loc>https://marketindices.xyz/index/msci-usa-minimum-volatility/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/index/msci-usa-enhanced-value</loc>
+    <loc>https://marketindices.xyz/index/msci-usa-enhanced-value/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/index/msci-usa</loc>
+    <loc>https://marketindices.xyz/index/msci-usa/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/index/msci-brazil</loc>
+    <loc>https://marketindices.xyz/index/msci-brazil/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/index/msci-korea</loc>
+    <loc>https://marketindices.xyz/index/msci-korea/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/index/msci-usa-extended-esg-focus</loc>
+    <loc>https://marketindices.xyz/index/msci-usa-extended-esg-focus/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/index/sp-global-ex-us-dividend-growers</loc>
+    <loc>https://marketindices.xyz/index/sp-global-ex-us-dividend-growers/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/index/sp-emerging-bmi</loc>
+    <loc>https://marketindices.xyz/index/sp-emerging-bmi/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/index/sp-emerging-ex-china-bmi</loc>
+    <loc>https://marketindices.xyz/index/sp-emerging-ex-china-bmi/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/index/russell-rafi-developed-ex-us-large</loc>
+    <loc>https://marketindices.xyz/index/russell-rafi-developed-ex-us-large/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/index/bloomberg-usd-emerging-markets-sovereign</loc>
+    <loc>https://marketindices.xyz/index/bloomberg-usd-emerging-markets-sovereign/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/index/euro-stoxx-50</loc>
+    <loc>https://marketindices.xyz/index/euro-stoxx-50/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/index/stoxx-europe-600</loc>
+    <loc>https://marketindices.xyz/index/stoxx-europe-600/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/index/stoxx-europe-600-insurance</loc>
+    <loc>https://marketindices.xyz/index/stoxx-europe-600-insurance/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/index/dax-40</loc>
+    <loc>https://marketindices.xyz/index/dax-40/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/index/stoxx-global-copper-and-metals-mining</loc>
+    <loc>https://marketindices.xyz/index/stoxx-global-copper-and-metals-mining/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/index/cac-40</loc>
+    <loc>https://marketindices.xyz/index/cac-40/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/index/aex-index</loc>
+    <loc>https://marketindices.xyz/index/aex-index/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/index/swiss-market-index</loc>
+    <loc>https://marketindices.xyz/index/swiss-market-index/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/index/nikkei-225</loc>
+    <loc>https://marketindices.xyz/index/nikkei-225/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/index/topix</loc>
+    <loc>https://marketindices.xyz/index/topix/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/index/hang-seng-index</loc>
+    <loc>https://marketindices.xyz/index/hang-seng-index/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/index/hang-seng-tech</loc>
+    <loc>https://marketindices.xyz/index/hang-seng-tech/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/index/nifty-50</loc>
+    <loc>https://marketindices.xyz/index/nifty-50/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/index/nifty-next-50</loc>
+    <loc>https://marketindices.xyz/index/nifty-next-50/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/index/nifty-bank</loc>
+    <loc>https://marketindices.xyz/index/nifty-bank/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/index/csi-300</loc>
+    <loc>https://marketindices.xyz/index/csi-300/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/index/csi-500</loc>
+    <loc>https://marketindices.xyz/index/csi-500/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/index/kospi-200</loc>
+    <loc>https://marketindices.xyz/index/kospi-200/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/index/sp-tsx-60</loc>
+    <loc>https://marketindices.xyz/index/sp-tsx-60/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/index/sp-tsx-composite</loc>
+    <loc>https://marketindices.xyz/index/sp-tsx-composite/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/index/sp-asx-200</loc>
+    <loc>https://marketindices.xyz/index/sp-asx-200/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/index/ftse-250</loc>
+    <loc>https://marketindices.xyz/index/ftse-250/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/index/ftse-mib</loc>
+    <loc>https://marketindices.xyz/index/ftse-mib/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/index/bse-sensex</loc>
+    <loc>https://marketindices.xyz/index/bse-sensex/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/index/straits-times-index</loc>
+    <loc>https://marketindices.xyz/index/straits-times-index/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/index/omx-stockholm-30</loc>
+    <loc>https://marketindices.xyz/index/omx-stockholm-30/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/index/ftse-jse-top-40</loc>
+    <loc>https://marketindices.xyz/index/ftse-jse-top-40/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/index/sp-bmv-ipc</loc>
+    <loc>https://marketindices.xyz/index/sp-bmv-ipc/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/index/jpx-nikkei-400</loc>
+    <loc>https://marketindices.xyz/index/jpx-nikkei-400/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/index/msci-europe</loc>
+    <loc>https://marketindices.xyz/index/msci-europe/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/index/msci-saudi-arabia</loc>
+    <loc>https://marketindices.xyz/index/msci-saudi-arabia/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/index/morningstar-us-market</loc>
+    <loc>https://marketindices.xyz/index/morningstar-us-market/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/index/morningstar-global-wide-moat-focus</loc>
+    <loc>https://marketindices.xyz/index/morningstar-global-wide-moat-focus/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/index/solactive-global-lithium</loc>
+    <loc>https://marketindices.xyz/index/solactive-global-lithium/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/index/solactive-artificial-intelligence</loc>
+    <loc>https://marketindices.xyz/index/solactive-artificial-intelligence/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/index/solactive-autonomous-ev</loc>
+    <loc>https://marketindices.xyz/index/solactive-autonomous-ev/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/index/solactive-us-large-cap</loc>
+    <loc>https://marketindices.xyz/index/solactive-us-large-cap/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/index/solactive-video-games</loc>
+    <loc>https://marketindices.xyz/index/solactive-video-games/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/index/ice-bofa-move</loc>
+    <loc>https://marketindices.xyz/index/ice-bofa-move/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/index/coindesk-20</loc>
+    <loc>https://marketindices.xyz/index/coindesk-20/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/index/coindesk-bitcoin-price-index</loc>
+    <loc>https://marketindices.xyz/index/coindesk-bitcoin-price-index/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/index/cme-cf-bitcoin-reference-rate</loc>
+    <loc>https://marketindices.xyz/index/cme-cf-bitcoin-reference-rate/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/index/cme-cf-ether-reference-rate</loc>
+    <loc>https://marketindices.xyz/index/cme-cf-ether-reference-rate/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/index/nasdaq-crypto-index</loc>
+    <loc>https://marketindices.xyz/index/nasdaq-crypto-index/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/index/sp-cryptocurrency-bdm</loc>
+    <loc>https://marketindices.xyz/index/sp-cryptocurrency-bdm/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/index/bloomberg-commodity-index</loc>
+    <loc>https://marketindices.xyz/index/bloomberg-commodity-index/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/index/sp-gsci</loc>
+    <loc>https://marketindices.xyz/index/sp-gsci/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/index/dbiq-optimum-yield-commodity</loc>
+    <loc>https://marketindices.xyz/index/dbiq-optimum-yield-commodity/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/13f/vanguard-group</loc>
+    <loc>https://marketindices.xyz/13f/vanguard-group/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/13f/blackrock-inc</loc>
+    <loc>https://marketindices.xyz/13f/blackrock-inc/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/13f/state-street-corp</loc>
+    <loc>https://marketindices.xyz/13f/state-street-corp/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/13f/fidelity-investments</loc>
+    <loc>https://marketindices.xyz/13f/fidelity-investments/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/13f/capital-research</loc>
+    <loc>https://marketindices.xyz/13f/capital-research/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/13f/geode-capital</loc>
+    <loc>https://marketindices.xyz/13f/geode-capital/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/13f/jpmorgan-chase-am</loc>
+    <loc>https://marketindices.xyz/13f/jpmorgan-chase-am/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/13f/t-rowe-price</loc>
+    <loc>https://marketindices.xyz/13f/t-rowe-price/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/13f/wellington-mgmt</loc>
+    <loc>https://marketindices.xyz/13f/wellington-mgmt/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/13f/northern-trust</loc>
+    <loc>https://marketindices.xyz/13f/northern-trust/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/13f/goldman-sachs-am</loc>
+    <loc>https://marketindices.xyz/13f/goldman-sachs-am/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/13f/morgan-stanley-am</loc>
+    <loc>https://marketindices.xyz/13f/morgan-stanley-am/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/13f/invesco-ltd</loc>
+    <loc>https://marketindices.xyz/13f/invesco-ltd/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/13f/bny-mellon</loc>
+    <loc>https://marketindices.xyz/13f/bny-mellon/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/13f/dimensional-fund-adv</loc>
+    <loc>https://marketindices.xyz/13f/dimensional-fund-adv/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/13f/charles-schwab-im</loc>
+    <loc>https://marketindices.xyz/13f/charles-schwab-im/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/13f/franklin-resources</loc>
+    <loc>https://marketindices.xyz/13f/franklin-resources/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/13f/norges-bank</loc>
+    <loc>https://marketindices.xyz/13f/norges-bank/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/13f/berkshire-hathaway</loc>
+    <loc>https://marketindices.xyz/13f/berkshire-hathaway/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/13f/fisher-asset-mgmt</loc>
+    <loc>https://marketindices.xyz/13f/fisher-asset-mgmt/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/13f/dodge-cox</loc>
+    <loc>https://marketindices.xyz/13f/dodge-cox/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/13f/calpers</loc>
+    <loc>https://marketindices.xyz/13f/calpers/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/13f/baillie-gifford</loc>
+    <loc>https://marketindices.xyz/13f/baillie-gifford/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/13f/alliancebernstein</loc>
+    <loc>https://marketindices.xyz/13f/alliancebernstein/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/13f/ny-state-common</loc>
+    <loc>https://marketindices.xyz/13f/ny-state-common/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/13f/susquehanna-intl</loc>
+    <loc>https://marketindices.xyz/13f/susquehanna-intl/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/13f/citadel-advisors</loc>
+    <loc>https://marketindices.xyz/13f/citadel-advisors/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/13f/cppib-canada</loc>
+    <loc>https://marketindices.xyz/13f/cppib-canada/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/13f/neuberger-berman</loc>
+    <loc>https://marketindices.xyz/13f/neuberger-berman/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/13f/artisan-partners</loc>
+    <loc>https://marketindices.xyz/13f/artisan-partners/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/13f/millennium-management</loc>
+    <loc>https://marketindices.xyz/13f/millennium-management/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/13f/loomis-sayles</loc>
+    <loc>https://marketindices.xyz/13f/loomis-sayles/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/13f/american-century</loc>
+    <loc>https://marketindices.xyz/13f/american-century/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/13f/de-shaw-co</loc>
+    <loc>https://marketindices.xyz/13f/de-shaw-co/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/13f/gic-private-ltd</loc>
+    <loc>https://marketindices.xyz/13f/gic-private-ltd/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/13f/federated-hermes</loc>
+    <loc>https://marketindices.xyz/13f/federated-hermes/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/13f/renaissance-technologies</loc>
+    <loc>https://marketindices.xyz/13f/renaissance-technologies/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/13f/gqg-partners</loc>
+    <loc>https://marketindices.xyz/13f/gqg-partners/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/13f/aqr-capital-mgmt</loc>
+    <loc>https://marketindices.xyz/13f/aqr-capital-mgmt/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/13f/first-eagle-im</loc>
+    <loc>https://marketindices.xyz/13f/first-eagle-im/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/13f/hudson-river-trading</loc>
+    <loc>https://marketindices.xyz/13f/hudson-river-trading/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/13f/oakmark-funds</loc>
+    <loc>https://marketindices.xyz/13f/oakmark-funds/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/13f/texas-teachers</loc>
+    <loc>https://marketindices.xyz/13f/texas-teachers/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/13f/brown-advisory</loc>
+    <loc>https://marketindices.xyz/13f/brown-advisory/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/13f/two-sigma-inv</loc>
+    <loc>https://marketindices.xyz/13f/two-sigma-inv/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/13f/baron-capital</loc>
+    <loc>https://marketindices.xyz/13f/baron-capital/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/13f/swib-wisconsin</loc>
+    <loc>https://marketindices.xyz/13f/swib-wisconsin/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/13f/point72-asset-mgmt</loc>
+    <loc>https://marketindices.xyz/13f/point72-asset-mgmt/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/13f/william-blair</loc>
+    <loc>https://marketindices.xyz/13f/william-blair/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/13f/jane-street-group</loc>
+    <loc>https://marketindices.xyz/13f/jane-street-group/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/13f/ontario-teachers</loc>
+    <loc>https://marketindices.xyz/13f/ontario-teachers/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/13f/sanders-capital</loc>
+    <loc>https://marketindices.xyz/13f/sanders-capital/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/13f/harding-loevner</loc>
+    <loc>https://marketindices.xyz/13f/harding-loevner/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/13f/temasek-holdings</loc>
+    <loc>https://marketindices.xyz/13f/temasek-holdings/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/13f/viking-global</loc>
+    <loc>https://marketindices.xyz/13f/viking-global/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/13f/marshall-wace</loc>
+    <loc>https://marketindices.xyz/13f/marshall-wace/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/13f/coatue-management</loc>
+    <loc>https://marketindices.xyz/13f/coatue-management/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/13f/polen-capital</loc>
+    <loc>https://marketindices.xyz/13f/polen-capital/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/13f/balyasny-asset-mgmt</loc>
+    <loc>https://marketindices.xyz/13f/balyasny-asset-mgmt/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/13f/tudor-investment</loc>
+    <loc>https://marketindices.xyz/13f/tudor-investment/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/13f/alaska-permanent</loc>
+    <loc>https://marketindices.xyz/13f/alaska-permanent/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/13f/bridgewater-associates</loc>
+    <loc>https://marketindices.xyz/13f/bridgewater-associates/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/13f/elliott-investment</loc>
+    <loc>https://marketindices.xyz/13f/elliott-investment/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/13f/exoduspoint-capital</loc>
+    <loc>https://marketindices.xyz/13f/exoduspoint-capital/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/13f/tiger-global-mgmt</loc>
+    <loc>https://marketindices.xyz/13f/tiger-global-mgmt/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/13f/lone-pine-capital</loc>
+    <loc>https://marketindices.xyz/13f/lone-pine-capital/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/13f/schonfeld-strategic</loc>
+    <loc>https://marketindices.xyz/13f/schonfeld-strategic/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/13f/ark-investment-mgmt</loc>
+    <loc>https://marketindices.xyz/13f/ark-investment-mgmt/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/13f/maverick-capital</loc>
+    <loc>https://marketindices.xyz/13f/maverick-capital/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/13f/pershing-square</loc>
+    <loc>https://marketindices.xyz/13f/pershing-square/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/13f/jump-trading</loc>
+    <loc>https://marketindices.xyz/13f/jump-trading/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/13f/icahn-enterprises</loc>
+    <loc>https://marketindices.xyz/13f/icahn-enterprises/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/13f/whale-rock-capital</loc>
+    <loc>https://marketindices.xyz/13f/whale-rock-capital/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/13f/d1-capital-partners</loc>
+    <loc>https://marketindices.xyz/13f/d1-capital-partners/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/13f/markel-group</loc>
+    <loc>https://marketindices.xyz/13f/markel-group/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/13f/altimeter-capital</loc>
+    <loc>https://marketindices.xyz/13f/altimeter-capital/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/13f/valueact-capital</loc>
+    <loc>https://marketindices.xyz/13f/valueact-capital/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/13f/durable-capital</loc>
+    <loc>https://marketindices.xyz/13f/durable-capital/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/13f/third-point-llc</loc>
+    <loc>https://marketindices.xyz/13f/third-point-llc/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/13f/fairfax-financial</loc>
+    <loc>https://marketindices.xyz/13f/fairfax-financial/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/13f/matrix-capital</loc>
+    <loc>https://marketindices.xyz/13f/matrix-capital/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/13f/xtx-markets</loc>
+    <loc>https://marketindices.xyz/13f/xtx-markets/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/13f/appaloosa-management</loc>
+    <loc>https://marketindices.xyz/13f/appaloosa-management/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/13f/starboard-value</loc>
+    <loc>https://marketindices.xyz/13f/starboard-value/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/13f/soros-fund-mgmt</loc>
+    <loc>https://marketindices.xyz/13f/soros-fund-mgmt/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/13f/baupost-group</loc>
+    <loc>https://marketindices.xyz/13f/baupost-group/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/13f/trian-fund-mgmt</loc>
+    <loc>https://marketindices.xyz/13f/trian-fund-mgmt/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/13f/dragoneer-investment</loc>
+    <loc>https://marketindices.xyz/13f/dragoneer-investment/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/13f/duquesne-family-office</loc>
+    <loc>https://marketindices.xyz/13f/duquesne-family-office/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/13f/sachem-head-capital</loc>
+    <loc>https://marketindices.xyz/13f/sachem-head-capital/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/13f/corvex-management</loc>
+    <loc>https://marketindices.xyz/13f/corvex-management/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/13f/himalaya-capital</loc>
+    <loc>https://marketindices.xyz/13f/himalaya-capital/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/13f/greenlight-capital</loc>
+    <loc>https://marketindices.xyz/13f/greenlight-capital/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/13f/jana-partners</loc>
+    <loc>https://marketindices.xyz/13f/jana-partners/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/13f/light-street-capital</loc>
+    <loc>https://marketindices.xyz/13f/light-street-capital/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/13f/shawspring-partners</loc>
+    <loc>https://marketindices.xyz/13f/shawspring-partners/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/13f/situational-awareness</loc>
+    <loc>https://marketindices.xyz/13f/situational-awareness/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/13f/pabrai-investments</loc>
+    <loc>https://marketindices.xyz/13f/pabrai-investments/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/13f/scion-asset-management</loc>
+    <loc>https://marketindices.xyz/13f/scion-asset-management/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/13f/daily-journal-corp</loc>
+    <loc>https://marketindices.xyz/13f/daily-journal-corp/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.75</priority>
   </url>
 </urlset>
