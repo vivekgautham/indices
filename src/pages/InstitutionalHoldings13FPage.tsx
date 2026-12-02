@@ -31,8 +31,8 @@ import {
   Tooltip,
   Typography,
 } from "@mui/material";
-import React, { useEffect, useMemo, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import React, { useCallback, useEffect, useMemo, useState } from "react";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import { InvestorDirectoryCards } from "../components/institutional/InvestorDirectoryCards";
 import {
   InvestorDirectoryTable,
@@ -48,6 +48,15 @@ import {
 } from "../data/institutional13FData";
 
 type ActiveSubTab = "directory" | "consensus";
+
+const VALID_ARCHETYPES = new Set<string>([
+  "asset_manager",
+  "hedge_fund",
+  "family_office",
+  "activist",
+  "tech_growth",
+  "pension_sovereign",
+]);
 
 export const InstitutionalHoldings13FPage: React.FC = () => {
   // Set SEO page title, description, and canonical link
@@ -76,13 +85,43 @@ export const InstitutionalHoldings13FPage: React.FC = () => {
   }, []);
 
   const navigate = useNavigate();
+  const [searchParams, setSearchParams] = useSearchParams();
   const [activeSubTab, setActiveSubTab] = useState<ActiveSubTab>("directory");
   const [searchTerm, setSearchTerm] = useState("");
-  const [selectedCategory, setSelectedCategory] = useState<string>("all");
   const [sortField, setSortField] = useState<InvestorSortField>("value");
   const [sortOrder, setSortOrder] = useState<SortOrder>("desc");
   const [viewMode, setViewMode] = useState<"table" | "card">("table");
   const [visibleCount, setVisibleCount] = useState<number>(30);
+
+  // Derive archetype filter from URL query parameter (?archetype=...)
+  const selectedCategory = useMemo<string>(() => {
+    const raw = searchParams.get("archetype");
+    if (!raw) return "all";
+    const normalized = raw.trim().toLowerCase().replace(/-/g, "_");
+    return VALID_ARCHETYPES.has(normalized) ? normalized : "all";
+  }, [searchParams]);
+
+  const handleSelectCategory = useCallback(
+    (category: string) => {
+      setSearchParams(
+        (prev) => {
+          const next = new URLSearchParams(prev);
+          if (category === "all" || !VALID_ARCHETYPES.has(category)) {
+            next.delete("archetype");
+          } else {
+            next.set("archetype", category);
+          }
+          if (next.toString() === prev.toString()) {
+            return prev;
+          }
+          return next;
+        },
+        { replace: true },
+      );
+      setVisibleCount(30);
+    },
+    [setSearchParams],
+  );
 
   // Filtered and sorted investors
   const filteredInvestors = useMemo(() => {
@@ -159,7 +198,7 @@ export const InstitutionalHoldings13FPage: React.FC = () => {
 
   const handleResetFilters = () => {
     setSearchTerm("");
-    setSelectedCategory("all");
+    handleSelectCategory("all");
     setSortField("value");
     setSortOrder("desc");
     setVisibleCount(30);
@@ -607,8 +646,7 @@ export const InstitutionalHoldings13FPage: React.FC = () => {
                     size="small"
                     clickable
                     onClick={() => {
-                      setSelectedCategory(c.id);
-                      setVisibleCount(30);
+                      handleSelectCategory(c.id);
                     }}
                     variant={isSelected ? "filled" : "outlined"}
                     color={isSelected ? "primary" : "default"}
