@@ -39,10 +39,10 @@ export interface CountryMarketCapDataset {
 }
 
 export const COUNTRY_MARKET_CAP_DATA: CountryMarketCapDataset = {
-  "updatedAt": "2026-12-02T10:46:28.010Z",
+  "updatedAt": "2026-12-02T21:39:58.671Z",
   "source": "CompaniesMarketCap (companiesmarketcap.com/all-countries/)",
-  "top30TotalUsd": 144148728193470,
-  "top30TotalFormatted": "$144.15 T",
+  "top30TotalUsd": 144355080916617,
+  "top30TotalFormatted": "$144.36 T",
   "countriesCount": 30,
   "countries": [
     {
@@ -50,9 +50,9 @@ export const COUNTRY_MARKET_CAP_DATA: CountryMarketCapDataset = {
       "country": "United States",
       "countryCode": "US",
       "flag": "🇺🇸",
-      "marketCapUsd": 79050904985187,
-      "formattedMarketCap": "$79.05 T",
-      "shareOfGlobalPct": 54.84,
+      "marketCapUsd": 79115466819196,
+      "formattedMarketCap": "$79.12 T",
+      "shareOfGlobalPct": 54.81,
       "companiesCount": 3658,
       "region": "Americas",
       "primaryExchanges": [
@@ -70,9 +70,9 @@ export const COUNTRY_MARKET_CAP_DATA: CountryMarketCapDataset = {
       "country": "China",
       "countryCode": "CN",
       "flag": "🇨🇳",
-      "marketCapUsd": 10572613450842,
+      "marketCapUsd": 10571228607676,
       "formattedMarketCap": "$10.57 T",
-      "shareOfGlobalPct": 7.33,
+      "shareOfGlobalPct": 7.32,
       "companiesCount": 498,
       "region": "Asia-Pacific",
       "primaryExchanges": [
@@ -90,9 +90,9 @@ export const COUNTRY_MARKET_CAP_DATA: CountryMarketCapDataset = {
       "country": "Japan",
       "countryCode": "JP",
       "flag": "🇯🇵",
-      "marketCapUsd": 7488623718779,
+      "marketCapUsd": 7486764891505,
       "formattedMarketCap": "$7.49 T",
-      "shareOfGlobalPct": 5.2,
+      "shareOfGlobalPct": 5.19,
       "companiesCount": 944,
       "region": "Asia-Pacific",
       "primaryExchanges": [
@@ -106,10 +106,29 @@ export const COUNTRY_MARKET_CAP_DATA: CountryMarketCapDataset = {
     },
     {
       "rank": 4,
+      "country": "United Kingdom",
+      "countryCode": "GB",
+      "flag": "🇬🇧",
+      "marketCapUsd": 4526269086730,
+      "formattedMarketCap": "$4.53 T",
+      "shareOfGlobalPct": 3.14,
+      "companiesCount": 488,
+      "region": "Europe",
+      "primaryExchanges": [
+        "LSE (London)"
+      ],
+      "topCompany": {
+        "name": "AstraZeneca",
+        "ticker": "AZN",
+        "marketCap": "$220 B"
+      }
+    },
+    {
+      "rank": 5,
       "country": "India",
       "countryCode": "IN",
       "flag": "🇮🇳",
-      "marketCapUsd": 4495952983978,
+      "marketCapUsd": 4500892201739,
       "formattedMarketCap": "$4.50 T",
       "shareOfGlobalPct": 3.12,
       "companiesCount": 597,
@@ -125,32 +144,13 @@ export const COUNTRY_MARKET_CAP_DATA: CountryMarketCapDataset = {
       }
     },
     {
-      "rank": 5,
-      "country": "United Kingdom",
-      "countryCode": "GB",
-      "flag": "🇬🇧",
-      "marketCapUsd": 4483371010894,
-      "formattedMarketCap": "$4.48 T",
-      "shareOfGlobalPct": 3.11,
-      "companiesCount": 488,
-      "region": "Europe",
-      "primaryExchanges": [
-        "LSE (London)"
-      ],
-      "topCompany": {
-        "name": "AstraZeneca",
-        "ticker": "AZN",
-        "marketCap": "$220 B"
-      }
-    },
-    {
       "rank": 6,
       "country": "Canada",
       "countryCode": "CA",
       "flag": "🇨🇦",
-      "marketCapUsd": 4021093788100,
-      "formattedMarketCap": "$4.02 T",
-      "shareOfGlobalPct": 2.79,
+      "marketCapUsd": 4078910681411,
+      "formattedMarketCap": "$4.08 T",
+      "shareOfGlobalPct": 2.83,
       "companiesCount": 460,
       "region": "Americas",
       "primaryExchanges": [
@@ -167,9 +167,9 @@ export const COUNTRY_MARKET_CAP_DATA: CountryMarketCapDataset = {
       "country": "Taiwan",
       "countryCode": "TW",
       "flag": "🇹🇼",
-      "marketCapUsd": 3569979933183,
-      "formattedMarketCap": "$3.57 T",
-      "shareOfGlobalPct": 2.48,
+      "marketCapUsd": 3524829395902,
+      "formattedMarketCap": "$3.52 T",
+      "shareOfGlobalPct": 2.44,
       "companiesCount": 116,
       "region": "Asia-Pacific",
       "primaryExchanges": [
@@ -186,9 +186,9 @@ export const COUNTRY_MARKET_CAP_DATA: CountryMarketCapDataset = {
       "country": "Switzerland",
       "countryCode": "CH",
       "flag": "🇨🇭",
-      "marketCapUsd": 3105946018300,
-      "formattedMarketCap": "$3.11 T",
-      "shareOfGlobalPct": 2.15,
+      "marketCapUsd": 3118404556683,
+      "formattedMarketCap": "$3.12 T",
+      "shareOfGlobalPct": 2.16,
       "companiesCount": 221,
       "region": "Europe",
       "primaryExchanges": [
@@ -205,8 +205,8 @@ export const COUNTRY_MARKET_CAP_DATA: CountryMarketCapDataset = {
       "country": "South Korea",
       "countryCode": "KR",
       "flag": "🇰🇷",
-      "marketCapUsd": 3083205238760,
-      "formattedMarketCap": "$3.08 T",
+      "marketCapUsd": 3085820096679,
+      "formattedMarketCap": "$3.09 T",
       "shareOfGlobalPct": 2.14,
       "companiesCount": 178,
       "region": "Asia-Pacific",
@@ -224,9 +224,9 @@ export const COUNTRY_MARKET_CAP_DATA: CountryMarketCapDataset = {
       "country": "France",
       "countryCode": "FR",
       "flag": "🇫🇷",
-      "marketCapUsd": 2941595181406,
-      "formattedMarketCap": "$2.94 T",
-      "shareOfGlobalPct": 2.04,
+      "marketCapUsd": 2960646736131,
+      "formattedMarketCap": "$2.96 T",
+      "shareOfGlobalPct": 2.05,
       "companiesCount": 340,
       "region": "Europe",
       "primaryExchanges": [
@@ -243,9 +243,9 @@ export const COUNTRY_MARKET_CAP_DATA: CountryMarketCapDataset = {
       "country": "Germany",
       "countryCode": "DE",
       "flag": "🇩🇪",
-      "marketCapUsd": 2788700241417,
-      "formattedMarketCap": "$2.79 T",
-      "shareOfGlobalPct": 1.93,
+      "marketCapUsd": 2800586029172,
+      "formattedMarketCap": "$2.80 T",
+      "shareOfGlobalPct": 1.94,
       "companiesCount": 385,
       "region": "Europe",
       "primaryExchanges": [
@@ -262,8 +262,8 @@ export const COUNTRY_MARKET_CAP_DATA: CountryMarketCapDataset = {
       "country": "Saudi Arabia",
       "countryCode": "SA",
       "flag": "🇸🇦",
-      "marketCapUsd": 2492385273354,
-      "formattedMarketCap": "$2.49 T",
+      "marketCapUsd": 2500892573051,
+      "formattedMarketCap": "$2.50 T",
       "shareOfGlobalPct": 1.73,
       "companiesCount": 240,
       "region": "Middle East",
@@ -281,8 +281,8 @@ export const COUNTRY_MARKET_CAP_DATA: CountryMarketCapDataset = {
       "country": "Australia",
       "countryCode": "AU",
       "flag": "🇦🇺",
-      "marketCapUsd": 1942292569401,
-      "formattedMarketCap": "$1.94 T",
+      "marketCapUsd": 1948588169116,
+      "formattedMarketCap": "$1.95 T",
       "shareOfGlobalPct": 1.35,
       "companiesCount": 392,
       "region": "Asia-Pacific",
@@ -300,7 +300,7 @@ export const COUNTRY_MARKET_CAP_DATA: CountryMarketCapDataset = {
       "country": "Netherlands",
       "countryCode": "NL",
       "flag": "🇳🇱",
-      "marketCapUsd": 1589332821067,
+      "marketCapUsd": 1593401646522,
       "formattedMarketCap": "$1.59 T",
       "shareOfGlobalPct": 1.1,
       "companiesCount": 62,
@@ -319,9 +319,9 @@ export const COUNTRY_MARKET_CAP_DATA: CountryMarketCapDataset = {
       "country": "Spain",
       "countryCode": "ES",
       "flag": "🇪🇸",
-      "marketCapUsd": 1334341126788,
+      "marketCapUsd": 1334087161344,
       "formattedMarketCap": "$1.33 T",
-      "shareOfGlobalPct": 0.93,
+      "shareOfGlobalPct": 0.92,
       "companiesCount": 107,
       "region": "Europe",
       "primaryExchanges": [
@@ -338,7 +338,7 @@ export const COUNTRY_MARKET_CAP_DATA: CountryMarketCapDataset = {
       "country": "Sweden",
       "countryCode": "SE",
       "flag": "🇸🇪",
-      "marketCapUsd": 1317094058707,
+      "marketCapUsd": 1319644086530,
       "formattedMarketCap": "$1.32 T",
       "shareOfGlobalPct": 0.91,
       "companiesCount": 224,
@@ -357,7 +357,7 @@ export const COUNTRY_MARKET_CAP_DATA: CountryMarketCapDataset = {
       "country": "Italy",
       "countryCode": "IT",
       "flag": "🇮🇹",
-      "marketCapUsd": 1237860221073,
+      "marketCapUsd": 1244813313535,
       "formattedMarketCap": "$1.24 T",
       "shareOfGlobalPct": 0.86,
       "companiesCount": 163,
@@ -373,10 +373,29 @@ export const COUNTRY_MARKET_CAP_DATA: CountryMarketCapDataset = {
     },
     {
       "rank": 18,
+      "country": "Ireland",
+      "countryCode": "IE",
+      "flag": "🇮🇪",
+      "marketCapUsd": 1145065312152,
+      "formattedMarketCap": "$1.15 T",
+      "shareOfGlobalPct": 0.79,
+      "companiesCount": 42,
+      "region": "Europe",
+      "primaryExchanges": [
+        "Euronext Dublin"
+      ],
+      "topCompany": {
+        "name": "Accenture",
+        "ticker": "ACN",
+        "marketCap": "$220 B"
+      }
+    },
+    {
+      "rank": 19,
       "country": "Hong Kong",
       "countryCode": "HK",
       "flag": "🇭🇰",
-      "marketCapUsd": 1138177110115,
+      "marketCapUsd": 1138011997346,
       "formattedMarketCap": "$1.14 T",
       "shareOfGlobalPct": 0.79,
       "companiesCount": 153,
@@ -391,30 +410,11 @@ export const COUNTRY_MARKET_CAP_DATA: CountryMarketCapDataset = {
       }
     },
     {
-      "rank": 19,
-      "country": "Ireland",
-      "countryCode": "IE",
-      "flag": "🇮🇪",
-      "marketCapUsd": 1137955453468,
-      "formattedMarketCap": "$1.14 T",
-      "shareOfGlobalPct": 0.79,
-      "companiesCount": 42,
-      "region": "Europe",
-      "primaryExchanges": [
-        "Euronext Dublin"
-      ],
-      "topCompany": {
-        "name": "Accenture",
-        "ticker": "ACN",
-        "marketCap": "$220 B"
-      }
-    },
-    {
       "rank": 20,
       "country": "United Arab Emirates",
       "countryCode": "AE",
       "flag": "🇦🇪",
-      "marketCapUsd": 1062161542805,
+      "marketCapUsd": 1062181703626,
       "formattedMarketCap": "$1.06 T",
       "shareOfGlobalPct": 0.74,
       "companiesCount": 140,
@@ -434,9 +434,9 @@ export const COUNTRY_MARKET_CAP_DATA: CountryMarketCapDataset = {
       "country": "Brazil",
       "countryCode": "BR",
       "flag": "🇧🇷",
-      "marketCapUsd": 906399713458,
-      "formattedMarketCap": "$906.40 B",
-      "shareOfGlobalPct": 0.63,
+      "marketCapUsd": 896285414055,
+      "formattedMarketCap": "$896.29 B",
+      "shareOfGlobalPct": 0.62,
       "companiesCount": 95,
       "region": "Americas",
       "primaryExchanges": [
@@ -453,8 +453,8 @@ export const COUNTRY_MARKET_CAP_DATA: CountryMarketCapDataset = {
       "country": "Singapore",
       "countryCode": "SG",
       "flag": "🇸🇬",
-      "marketCapUsd": 650458349871,
-      "formattedMarketCap": "$650.46 B",
+      "marketCapUsd": 649530061937,
+      "formattedMarketCap": "$649.53 B",
       "shareOfGlobalPct": 0.45,
       "companiesCount": 83,
       "region": "Asia-Pacific",
@@ -472,9 +472,9 @@ export const COUNTRY_MARKET_CAP_DATA: CountryMarketCapDataset = {
       "country": "Denmark",
       "countryCode": "DK",
       "flag": "🇩🇰",
-      "marketCapUsd": 640221159604,
-      "formattedMarketCap": "$640.22 B",
-      "shareOfGlobalPct": 0.44,
+      "marketCapUsd": 645431918262,
+      "formattedMarketCap": "$645.43 B",
+      "shareOfGlobalPct": 0.45,
       "companiesCount": 64,
       "region": "Europe",
       "primaryExchanges": [
@@ -491,9 +491,9 @@ export const COUNTRY_MARKET_CAP_DATA: CountryMarketCapDataset = {
       "country": "Mexico",
       "countryCode": "MX",
       "flag": "🇲🇽",
-      "marketCapUsd": 511013849150,
-      "formattedMarketCap": "$511.01 B",
-      "shareOfGlobalPct": 0.35,
+      "marketCapUsd": 516063220520,
+      "formattedMarketCap": "$516.06 B",
+      "shareOfGlobalPct": 0.36,
       "companiesCount": 35,
       "region": "Americas",
       "primaryExchanges": [
@@ -510,8 +510,8 @@ export const COUNTRY_MARKET_CAP_DATA: CountryMarketCapDataset = {
       "country": "Israel",
       "countryCode": "IL",
       "flag": "🇮🇱",
-      "marketCapUsd": 509775195733,
-      "formattedMarketCap": "$509.78 B",
+      "marketCapUsd": 505834055398,
+      "formattedMarketCap": "$505.83 B",
       "shareOfGlobalPct": 0.35,
       "companiesCount": 189,
       "region": "Middle East",
@@ -529,9 +529,9 @@ export const COUNTRY_MARKET_CAP_DATA: CountryMarketCapDataset = {
       "country": "Belgium",
       "countryCode": "BE",
       "flag": "🇧🇪",
-      "marketCapUsd": 466880371510,
-      "formattedMarketCap": "$466.88 B",
-      "shareOfGlobalPct": 0.32,
+      "marketCapUsd": 471803417150,
+      "formattedMarketCap": "$471.80 B",
+      "shareOfGlobalPct": 0.33,
       "companiesCount": 79,
       "region": "Europe",
       "primaryExchanges": [
@@ -548,8 +548,8 @@ export const COUNTRY_MARKET_CAP_DATA: CountryMarketCapDataset = {
       "country": "Thailand",
       "countryCode": "TH",
       "flag": "🇹🇭",
-      "marketCapUsd": 428656395304,
-      "formattedMarketCap": "$428.66 B",
+      "marketCapUsd": 428157232193,
+      "formattedMarketCap": "$428.16 B",
       "shareOfGlobalPct": 0.3,
       "companiesCount": 60,
       "region": "Asia-Pacific",
@@ -567,8 +567,8 @@ export const COUNTRY_MARKET_CAP_DATA: CountryMarketCapDataset = {
       "country": "Norway",
       "countryCode": "NO",
       "flag": "🇳🇴",
-      "marketCapUsd": 418096398008,
-      "formattedMarketCap": "$418.10 B",
+      "marketCapUsd": 419983031799,
+      "formattedMarketCap": "$419.98 B",
       "shareOfGlobalPct": 0.29,
       "companiesCount": 115,
       "region": "Europe",
@@ -583,31 +583,12 @@ export const COUNTRY_MARKET_CAP_DATA: CountryMarketCapDataset = {
     },
     {
       "rank": 29,
-      "country": "Finland",
-      "countryCode": "FI",
-      "flag": "🇫🇮",
-      "marketCapUsd": 382956131190,
-      "formattedMarketCap": "$382.96 B",
-      "shareOfGlobalPct": 0.27,
-      "companiesCount": 91,
-      "region": "Europe",
-      "primaryExchanges": [
-        "Nasdaq Helsinki"
-      ],
-      "topCompany": {
-        "name": "KONE",
-        "ticker": "KNEBV.HE",
-        "marketCap": "$26 B"
-      }
-    },
-    {
-      "rank": 30,
       "country": "South Africa",
       "countryCode": "ZA",
       "flag": "🇿🇦",
-      "marketCapUsd": 380683902018,
-      "formattedMarketCap": "$380.68 B",
-      "shareOfGlobalPct": 0.26,
+      "marketCapUsd": 384250196636,
+      "formattedMarketCap": "$384.25 B",
+      "shareOfGlobalPct": 0.27,
       "companiesCount": 47,
       "region": "Africa",
       "primaryExchanges": [
@@ -617,6 +598,25 @@ export const COUNTRY_MARKET_CAP_DATA: CountryMarketCapDataset = {
         "name": "Naspers",
         "ticker": "NPN.JO",
         "marketCap": "$45 B"
+      }
+    },
+    {
+      "rank": 30,
+      "country": "Finland",
+      "countryCode": "FI",
+      "flag": "🇫🇮",
+      "marketCapUsd": 381237302621,
+      "formattedMarketCap": "$381.24 B",
+      "shareOfGlobalPct": 0.26,
+      "companiesCount": 91,
+      "region": "Europe",
+      "primaryExchanges": [
+        "Nasdaq Helsinki"
+      ],
+      "topCompany": {
+        "name": "KONE",
+        "ticker": "KNEBV.HE",
+        "marketCap": "$26 B"
       }
     }
   ]
