@@ -407,9 +407,24 @@ export function getMonthMarketEvents(year: number, month: number): MarketEvent[]
     }
   }
 
-  // B. FTSE Russell Annual Reconstitution (May - June)
-  if (month === 5) {
-    // May: Rank Day (1st Friday)
+  // B. FTSE Russell Reconstitution (Semi-Annual in June & December starting 2026; legacy Annual in June pre-2026)
+  if (year >= 2026 && month === 4) {
+    // April: June Reconstitution Rank Day (last business day of April)
+    events.push({
+      id: `russell-june-rank-day-${year}`,
+      title: "FTSE Russell June Reconstitution 'Rank Day'",
+      date: formatIsoDate(year, 4, lastBusinessDay),
+      category: "rebalance",
+      impact: "medium",
+      provider: "FTSE Russell",
+      time: "Market Close (4:00 PM ET)",
+      description:
+        "FTSE Russell captures the market capitalization ranking snapshot across U.S. equities to determine size breakpoints and constituent migrations between the Russell 1000 and Russell 2000 for the June semi-annual reconstitution.",
+      affectedTickers: ["IWM", "IWB", "IWF", "IWD"],
+      tags: ["FTSE Russell", "Rank Day", "Russell 2000", "Russell 1000"],
+    });
+  } else if (year < 2026 && month === 5) {
+    // Legacy pre-2026 May Rank Day (1st Friday)
     if (firstFriday > 0) {
       events.push({
         id: `russell-rank-day-${year}`,
@@ -428,21 +443,92 @@ export function getMonthMarketEvents(year: number, month: number): MarketEvent[]
   }
 
   if (month === 6) {
-    // June: 4th Friday is the monumental Russell Reconstitution Final Effective Date
+    // June: 4th Friday is the Russell Reconstitution Final Effective Date
     const fourthFriday = getNthDayOfWeek(year, 6, 5, 4);
     if (fourthFriday > 0) {
+      const isSemiAnnual = year >= 2026;
       events.push({
         id: `russell-final-recon-${year}`,
-        title: "FTSE Russell Annual Reconstitution (Final Effective)",
+        title: isSemiAnnual
+          ? "FTSE Russell Semi-Annual Reconstitution (June Effective)"
+          : "FTSE Russell Annual Reconstitution (Final Effective)",
         date: formatIsoDate(year, 6, fourthFriday),
         category: "rebalance",
         impact: "high",
         provider: "FTSE Russell",
         time: "Market Close (4:00 PM ET Closing Cross)",
         description:
-          "The largest scheduled equity trading liquidity event of the year. Hundreds of billions of dollars across passive institutional portfolios and ETFs execute in the final minutes of trading via the NYSE and Nasdaq closing auctions.",
+          "One of the largest scheduled equity trading liquidity events of the year. Hundreds of billions of dollars across passive institutional portfolios and ETFs execute in the final minutes of trading via the NYSE and Nasdaq closing auctions as Russell 1000, Russell 2000, and Russell 3000 size and style memberships refresh.",
         affectedTickers: ["IWM", "IWB", "IWF", "IWD", "VTWO"],
-        tags: ["FTSE Russell", "Annual Reconstitution", "Mega Volume", "Russell 2000"],
+        tags: [
+          "FTSE Russell",
+          isSemiAnnual ? "Semi-Annual Reconstitution" : "Annual Reconstitution",
+          "Mega Volume",
+          "Russell 2000",
+        ],
+      });
+    }
+  }
+
+  if (year >= 2026 && month === 10) {
+    // October: December Reconstitution Rank Day (last business day of October)
+    events.push({
+      id: `russell-dec-rank-day-${year}`,
+      title: "FTSE Russell December Reconstitution 'Rank Day'",
+      date: formatIsoDate(year, 10, lastBusinessDay),
+      category: "rebalance",
+      impact: "medium",
+      provider: "FTSE Russell",
+      time: "Market Close (4:00 PM ET)",
+      description:
+        "FTSE Russell determines U.S. equity index eligibility and total market capitalization breakpoints as of market close for the December semi-annual Russell US Indexes reconstitution.",
+      affectedTickers: ["IWM", "IWB", "IWF", "IWD"],
+      tags: ["FTSE Russell", "Rank Day", "Semi-Annual Reconstitution", "Russell 2000"],
+    });
+  }
+
+  if (year >= 2026 && month === 11) {
+    // November: Preliminary Additions & Deletions published on the 2nd Friday of November
+    const secondFridayNov = getNthDayOfWeek(year, 11, 5, 2);
+    if (secondFridayNov > 0) {
+      events.push({
+        id: `russell-dec-prelim-${year}`,
+        title: "FTSE Russell December Reconstitution Preliminary Lists",
+        date: formatIsoDate(year, 11, secondFridayNov),
+        category: "rebalance",
+        impact: "medium",
+        provider: "FTSE Russell",
+        time: "After Market Close (6:00 PM ET)",
+        description:
+          "FTSE Russell publishes preliminary constituent additions and deletions for the December semi-annual Russell 1000, Russell 2000, and Russell 3000 reconstitution ahead of the query window and month-end lockdown.",
+        affectedTickers: ["IWM", "IWB", "IWF", "IWD", "VTWO"],
+        tags: ["FTSE Russell", "Preliminary Lists", "Semi-Annual Reconstitution", "Russell 2000"],
+      });
+    }
+  }
+
+  if (year >= 2026 && month === 12) {
+    // December: 2nd Friday is the December Semi-Annual Russell Reconstitution Effective Date
+    const secondFridayDec = getNthDayOfWeek(year, 12, 5, 2);
+    if (secondFridayDec > 0) {
+      events.push({
+        id: `russell-dec-final-recon-${year}`,
+        title: "FTSE Russell Semi-Annual Reconstitution (December Effective)",
+        date: formatIsoDate(year, 12, secondFridayDec),
+        category: "rebalance",
+        impact: "high",
+        provider: "FTSE Russell",
+        time: "Market Close (4:00 PM ET Closing Cross)",
+        description:
+          "FTSE Russell's December semi-annual reconstitution takes effect after the U.S. market close (newly reconstituted Russell 1000, Russell 2000, and Russell 3000 indexes open for trading Monday morning). Full size breakpoints are refreshed while Growth/Value style probabilities update for new additions and index migrations, driving heavy closing-cross liquidity.",
+        affectedTickers: ["IWM", "IWB", "IWF", "IWD", "VTWO"],
+        tags: [
+          "FTSE Russell",
+          "Semi-Annual Reconstitution",
+          "Mega Volume",
+          "Russell 2000",
+          "Russell 1000",
+        ],
       });
     }
   }

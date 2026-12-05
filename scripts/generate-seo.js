@@ -464,7 +464,7 @@ ${JSON.stringify(datasetSchema, null, 2)}
         name: "When does the FTSE Russell Index Reconstitution take place?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "The FTSE Russell annual index reconstitution takes place every June. Preliminary market capitalization rankings ('Rank Day') are established in early May, preliminary additions and deletions are updated every Friday in June, and the final reconstitution becomes effective after the market close on the fourth Friday of June with massive closing auction volume.",
+          text: "Starting in 2026, FTSE Russell conducts semi-annual reconstitutions of the Russell US Indexes (Russell 1000, Russell 2000, and Russell 3000) in June and December. Rank Days occur on the last business days of April and October, with final changes taking effect after the U.S. market close on the fourth Friday of June and the second Friday of December (e.g., December 11, 2026) amid massive closing auction volume.",
         },
       },
       {
@@ -534,7 +534,7 @@ ${JSON.stringify(datasetSchema, null, 2)}
             </div>
             <div style="padding: 16px; border: 1px solid #e2e8f0; border-radius: 8px; background: #ffffff;">
               <h3 style="font-size: 18px; font-weight: 700; color: #0f172a; margin-top: 0;">FTSE Russell (Russell 1000, Russell 2000)</h3>
-              <p style="font-size: 14px; color: #475569;">Annual Reconstitution Rank Day in early May; final changes take effect at the market close on the <strong>4th Friday of June</strong> with record closing cross volume.</p>
+              <p style="font-size: 14px; color: #475569;">Semi-Annual Reconstitution (starting 2026): Rank Days on the last business days of April &amp; October; final changes take effect at the market close on the <strong>4th Friday of June</strong> and <strong>2nd Friday of December</strong> with record closing cross volume.</p>
               <div style="font-size: 13px; color: #64748b;">Key Proxies: <a href="/index/russell-2000">IWM</a>, <a href="/index/russell-1000">IWB</a>, IWF, IWD</div>
             </div>
             <div style="padding: 16px; border: 1px solid #e2e8f0; border-radius: 8px; background: #ffffff;">
