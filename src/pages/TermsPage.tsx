@@ -18,6 +18,7 @@ import {
 import { useEffect } from "react";
 import { Link as RouterLink } from "react-router-dom";
 import SiteFooter from "../components/layout/SiteFooter";
+import { usePageSeo } from "../hooks/usePageSeo";
 
 const SECTIONS = [
   {
@@ -170,8 +171,14 @@ const SECTIONS = [
 ];
 
 export default function TermsPage() {
+  usePageSeo({
+    title: "Terms of Use & Financial Disclaimers | MarketIndices.xyz",
+    description:
+      "Terms of Use, non-advisory disclosures, data accuracy disclaimers, and trademark attributions for MarketIndices.xyz.",
+    canonicalPath: "/terms/",
+  });
+
   useEffect(() => {
-    document.title = "Terms of Use & Disclaimers | MarketIndices.xyz";
     window.scrollTo(0, 0);
   }, []);
 

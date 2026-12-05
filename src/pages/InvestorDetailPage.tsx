@@ -39,6 +39,7 @@ import { Link as RouterLink, useParams } from "react-router-dom";
 import { SiteFooter } from "../components/layout/SiteFooter";
 import ShareButton from "../components/ShareButton";
 import { TOP_100_INSTITUTIONAL_INVESTORS } from "../data/institutional13FData";
+import { usePageSeo } from "../hooks/usePageSeo";
 import { PositionChangeStatus } from "../types/institutional13F";
 import { getStockAnalysisHoldingUrl } from "../utils/stockAnalysis";
 
@@ -207,46 +208,23 @@ export const InvestorDetailPage: React.FC = () => {
   }, [investorId]);
 
   // Set SEO metadata, canonical URL, and document title
-  useEffect(() => {
-    const upsertMeta = (attr: "name" | "property", key: string, content: string) => {
-      let el = document.querySelector(`meta[${attr}="${key}"]`);
-      if (!el) {
-        el = document.createElement("meta");
-        el.setAttribute(attr, key);
-        document.head.appendChild(el);
-      }
-      el.setAttribute("content", content);
-    };
-
-    if (investor) {
-      const pageTitle = `${investor.name} (${investor.manager}) 13F Portfolio Holdings & Stock Picks | MarketIndices`;
-      const topTickers = investor.topHoldings
-        .slice(0, 5)
-        .map((h) => h.ticker)
-        .join(", ");
-      const pageDesc = `Explore ${investor.name}'s official SEC Form 13F portfolio holdings, top positions (${topTickers}), AUM of ${investor.portfolioValue}, and CIK ${investor.cik}.`;
-      const canonicalUrl = `https://marketindices.xyz/13f/${investor.id}/`;
-
-      document.title = pageTitle;
-      upsertMeta("name", "description", pageDesc);
-      upsertMeta("property", "og:title", pageTitle);
-      upsertMeta("property", "og:description", pageDesc);
-      upsertMeta("property", "og:url", canonicalUrl);
-      upsertMeta("name", "twitter:title", pageTitle);
-      upsertMeta("name", "twitter:description", pageDesc);
-      upsertMeta("name", "twitter:url", canonicalUrl);
-
-      let canonical = document.querySelector('link[rel="canonical"]');
-      if (!canonical) {
-        canonical = document.createElement("link");
-        canonical.setAttribute("rel", "canonical");
-        document.head.appendChild(canonical);
-      }
-      canonical.setAttribute("href", canonicalUrl);
-    } else {
-      document.title = "Institutional Investor Not Found | MarketIndices";
-    }
-  }, [investor]);
+  usePageSeo(
+    investor
+      ? {
+          title: `${investor.name} (${investor.manager}) 13F Portfolio Holdings & Stock Picks | MarketIndices`,
+          description: `Explore ${investor.name}'s official SEC Form 13F portfolio holdings, top positions (${investor.topHoldings
+            .slice(0, 5)
+            .map((h) => h.ticker)
+            .join(", ")}), AUM of ${investor.portfolioValue}, and CIK ${investor.cik}.`,
+          canonicalPath: `/13f/${investor.id}/`,
+        }
+      : {
+          title: "Institutional Investor Not Found | MarketIndices",
+          description:
+            "Quarterly SEC Form 13F-HR institutional equity holdings and Smart Money consensus directory.",
+          canonicalPath: "/13f/",
+        },
+  );
 
   // Filter & sort holdings
   const filteredHoldings = useMemo(() => {

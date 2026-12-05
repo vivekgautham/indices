@@ -29,6 +29,7 @@ import {
   isActivelyManagedEtf,
 } from "../utils/etfClassification";
 import { INDEX_TO_FRED_SERIES_ID } from "../data/fredSeriesData";
+import { usePageSeo } from "../hooks/usePageSeo";
 import { getStockAnalysisEtfUrl } from "../utils/stockAnalysis";
 
 export default function IndexDetailPage() {
@@ -62,17 +63,28 @@ export default function IndexDetailPage() {
     );
   }, [indices, indexId]);
 
-  // Update document title for index page
-  useEffect(() => {
-    if (index) {
-      document.title = `${index.name} (${index.symbol}) | Market Indices`;
-    } else {
-      document.title = "Market Indices Explorer";
-    }
-    return () => {
-      document.title = "Market Indices Explorer";
-    };
-  }, [index]);
+  // Sync SEO metadata, description, and canonical URL for index detail page
+  usePageSeo(
+    index
+      ? {
+          title: `${index.name} (${index.symbol}) | Tracking ETFs & Methodology | MarketIndices`,
+          description: `${index.name} (${index.symbol}): methodology, ${index.constituentsCount} constituents, ${index.rebalanceFrequency} rebalancing, and tracking ETFs${
+            index.trackingEtfs?.length
+              ? ` (${index.trackingEtfs
+                  .slice(0, 4)
+                  .map((e) => e.ticker)
+                  .join(", ")})`
+              : ""
+          }.`.slice(0, 160),
+          canonicalPath: `/index/${index.id}/`,
+        }
+      : {
+          title: "Global Market Indices Directory | MarketIndices",
+          description:
+            "Explore and compare 213+ global market benchmark indices, methodologies, and tracking ETFs.",
+          canonicalPath: "/indices/",
+        },
+  );
 
   // Provider object
   const provider = useMemo(() => {

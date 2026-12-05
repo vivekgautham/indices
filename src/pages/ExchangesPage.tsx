@@ -31,6 +31,7 @@ import SiteFooter from "../components/layout/SiteFooter";
 import { CountryMarketCapTable } from "../components/markets/CountryMarketCapTable";
 import { COUNTRY_MARKET_CAP_DATA } from "../data/countryMarketCapData";
 import { WORLD_EXCHANGES } from "../data/exchangesData";
+import { usePageSeo } from "../hooks/usePageSeo";
 import {
   ExchangeLiveStatus,
   ExchangeRegion,
@@ -49,6 +50,18 @@ export default function ExchangesPage() {
     currentTabParam === "capitalization" || currentTabParam === "market-cap"
       ? "capitalization"
       : "sessions";
+
+  usePageSeo({
+    title:
+      activeTab === "capitalization"
+        ? "Global Stock Market Capitalization by Country 🌐 | MarketIndices"
+        : "World Stock Exchanges & Markets 🌐 | Live Sessions & Hours | MarketIndices",
+    description:
+      activeTab === "capitalization"
+        ? "Global stock market capitalization ranking across the world's top 30 economies, share of world equity value, and leading listed companies."
+        : "Real-time trading session status, open/close countdown timers, holidays, and country market capitalization across the world's top 30 stock exchanges.",
+    canonicalPath: "/markets/",
+  });
 
   const handleTabChange = (newTab: "sessions" | "capitalization") => {
     setSearchParams((prev) => {

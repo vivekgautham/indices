@@ -31,7 +31,7 @@ import {
   Tooltip,
   Typography,
 } from "@mui/material";
-import React, { useCallback, useEffect, useMemo, useState } from "react";
+import React, { useCallback, useMemo, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { InvestorDirectoryCards } from "../components/institutional/InvestorDirectoryCards";
 import {
@@ -46,6 +46,7 @@ import {
   SMART_MONEY_CONSENSUS_TOP_25,
   TOP_100_INSTITUTIONAL_INVESTORS,
 } from "../data/institutional13FData";
+import { usePageSeo } from "../hooks/usePageSeo";
 
 type ActiveSubTab = "directory" | "consensus";
 
@@ -60,41 +61,13 @@ const VALID_ARCHETYPES = new Set<string>([
 
 export const InstitutionalHoldings13FPage: React.FC = () => {
   // Set SEO page title, description, social tags, and canonical link
-  useEffect(() => {
-    const pageTitle =
-      "Top 100 Institutional 13F Filings & Smart Money Portfolios | MarketIndices";
-    const pageDesc =
-      "Quarterly SEC Form 13F-HR institutional equity holdings of the world's top 100 hedge funds and asset managers (Berkshire Hathaway, Citadel, Bridgewater, Renaissance Technologies, XTX Markets, Jane Street) and Smart Money consensus rankings.";
-    const canonicalUrl = "https://marketindices.xyz/13f/";
-
-    document.title = pageTitle;
-
-    const upsertMeta = (attr: "name" | "property", key: string, content: string) => {
-      let el = document.querySelector(`meta[${attr}="${key}"]`);
-      if (!el) {
-        el = document.createElement("meta");
-        el.setAttribute(attr, key);
-        document.head.appendChild(el);
-      }
-      el.setAttribute("content", content);
-    };
-
-    upsertMeta("name", "description", pageDesc);
-    upsertMeta("property", "og:title", pageTitle);
-    upsertMeta("property", "og:description", pageDesc);
-    upsertMeta("property", "og:url", canonicalUrl);
-    upsertMeta("name", "twitter:title", pageTitle);
-    upsertMeta("name", "twitter:description", pageDesc);
-    upsertMeta("name", "twitter:url", canonicalUrl);
-
-    let canonical = document.querySelector('link[rel="canonical"]');
-    if (!canonical) {
-      canonical = document.createElement("link");
-      canonical.setAttribute("rel", "canonical");
-      document.head.appendChild(canonical);
-    }
-    canonical.setAttribute("href", canonicalUrl);
-  }, []);
+  usePageSeo({
+    title:
+      "Top 100 Institutional 13F Filings & Smart Money Portfolios | MarketIndices",
+    description:
+      "Quarterly SEC Form 13F-HR institutional equity holdings of the world's top 100 hedge funds and asset managers (Berkshire Hathaway, Citadel, Bridgewater, Renaissance Technologies, XTX Markets, Jane Street) and Smart Money consensus rankings.",
+    canonicalPath: "/13f/",
+  });
 
   const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();

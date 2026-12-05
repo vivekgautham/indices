@@ -1,0 +1,70 @@
+# MarketIndices.xyz
+
+> Open financial benchmark directory and institutional market data hub covering 213+ global market indices across 19 index providers, 50 live U.S./international benchmark & U.S. Treasury yield feeds, Top 100 SEC Form 13F-HR institutional investor portfolios, institutional rebalance/FOMC/earnings calendars, and 30 world stock exchanges.
+
+Last Updated: 2026-12-05
+Canonical Site: https://marketindices.xyz/
+
+## Core Sections
+
+- [Global Market Indices Directory](https://marketindices.xyz/indices/): Browse 213+ equity, fixed income, commodity, volatility, and factor indices across 19 providers with tracking ETFs (US & UCITS), weighting methodologies, and rebalance rules.
+- [Live Benchmark & Treasury Yield Tracker](https://marketindices.xyz/tracker/): Daily and 5-year historical data for 50 benchmarks (S&P 500, Nasdaq 100, Russell 2000, 19 international indices, U.S. Treasury yield curve 3M–30Y, spreads, bond ETF proxies, and 11 S&P 500 sector ETFs).
+- [Top 100 Institutional 13F Filings & Smart Money Portfolios](https://marketindices.xyz/13f/): Quarterly SEC Form 13F-HR pure-equity holdings, portfolio weights, CIK filings, and Smart Money consensus across the world's top 100 hedge funds, quant firms, sovereign wealth funds, and mega asset managers.
+- [Market Events, Rebalance & Earnings Calendar](https://marketindices.xyz/events/): S&P DJI quarterly rebalances, FTSE Russell semi-annual reconstitutions (4th Friday of June & 2nd Friday of December starting 2026), MSCI reviews, Quadruple Witching, OPEX, VIX expiration, FOMC meetings, CPI/NFP macro dates, and Top 50 U.S. corporate earnings.
+- [World Stock Exchanges & Country Market Cap](https://marketindices.xyz/markets/): Real-time open/closed trading session status, MIC codes, lunch breaks, holidays, and country market capitalization across 30 global exchanges.
+- [Terms of Use & Disclaimers](https://marketindices.xyz/terms/): Educational non-advisory disclosures and trademark attributions.
+
+## Machine-Readable JSON Datasets & Full LLM Compendium
+
+- [Complete Markdown Reference (llms-full.txt)](https://marketindices.xyz/llms-full.txt): Full structured catalog of all 213 indices, 100 13F institutional filers, and 30 exchanges in a single Markdown file.
+- [Indices & Tracking ETFs Catalog JSON](https://marketindices.xyz/data/indices.json): Structured JSON of all 213 market indices, 19 providers, methodologies, and US/UCITS tracking ETFs.
+- [Live Benchmark & Treasury Tracker JSON](https://marketindices.xyz/data/fred-data.json): Daily observations, 52-week ranges, and daily returns for 50 U.S., international, macro, and Treasury/bond series plus 11 S&P 500 sector ETFs.
+- [Top 100 SEC Form 13F Filings JSON](https://marketindices.xyz/data/13f-filings.json): Quarterly SEC Form 13F-HR equity portfolios, top holdings, CIKs, and Smart Money Top 25 consensus.
+- [Corporate Earnings Calendar JSON](https://marketindices.xyz/data/corporate-earnings.json): Upcoming earnings dates and EPS estimates for top U.S. public companies.
+- [World Stock Exchanges JSON](https://marketindices.xyz/data/exchanges.json): Trading hours, timezones, MIC codes, and metadata for 30 major exchanges.
+
+## 13F Institutional Archetype Views
+
+- [Mega Asset Managers](https://marketindices.xyz/13f/?archetype=asset_manager)
+- [Hedge Funds / Quant](https://marketindices.xyz/13f/?archetype=hedge_fund)
+- [Family Offices / Value](https://marketindices.xyz/13f/?archetype=family_office)
+- [Activist / Catalyst](https://marketindices.xyz/13f/?archetype=activist)
+- [Tech & Growth](https://marketindices.xyz/13f/?archetype=tech_growth)
+- [Sovereign & Pensions](https://marketindices.xyz/13f/?archetype=pension_sovereign)
+
+## Featured Benchmark Indices
+
+- [S&P 500 Index (SPX)](https://marketindices.xyz/index/sp-500/): Large-Cap Equity | Weighting: Float-Adjusted Market Cap | Rebalance: Quarterly (March, June, September, December) | ETFs: SPY, VOO, IVV, SPYM
+- [S&P 500 Equal Weight Index (SPXEW)](https://marketindices.xyz/index/sp-500-equal-weight/): Smart Beta / Factor | Weighting: Equal Weighted (0.2% each at rebalance) | Rebalance: Quarterly (March, June, September, December) | ETFs: RSP, EWSP, ISPE
+- [Nasdaq-100 Index (NDX)](https://marketindices.xyz/index/nasdaq-100/): Large-Cap Tech & Innovation | Weighting: Modified Market Capitalization | Rebalance: Quarterly reweighting, Annual reconstitution (December) | ETFs: QQQ, QQQM, IQQ, QNDX
+- [Dow Jones Industrial Average (DJIA)](https://marketindices.xyz/index/djia/): Mega-Cap Equity | Weighting: Price-Weighted | Rebalance: As Needed by Averages Committee | ETFs: DIA, CIND
+- [Russell 1000 Index (RUI)](https://marketindices.xyz/index/russell-1000/): Large-Cap Equity | Weighting: Float-Adjusted Market Cap | Rebalance: Annual Reconstitution (June) | ETFs: IWB, AVLC, VONE
+- [Russell 2000 Index (RUT)](https://marketindices.xyz/index/russell-2000/): Small-Cap Equity | Weighting: Float-Adjusted Market Cap | Rebalance: Annual Reconstitution (June) | ETFs: IWM, VTWO, AVSC, TNA
+- [MSCI World Index (MSCI-WORLD)](https://marketindices.xyz/index/msci-world/): Developed Markets | Weighting: Float-Adjusted Market Cap | Rebalance: Quarterly Index Reviews | ETFs: URTH, SWDA
+- [MSCI ACWI (All Country World Index) (MSCI-ACWI)](https://marketindices.xyz/index/msci-acwi/): Global Equity | Weighting: Float-Adjusted Market Cap | Rebalance: Quarterly Index Reviews (Feb, May, Aug, Nov) | ETFs: ACWI, SPGM, SSAC, DFAW
+- [MSCI EAFE Index (MSCI-EAFE)](https://marketindices.xyz/index/msci-eafe/): International Developed | Weighting: Float-Adjusted Market Cap | Rebalance: Quarterly Index Reviews | ETFs: EFA, IEFA
+- [MSCI Emerging Markets Index (MSCI-EM)](https://marketindices.xyz/index/msci-emerging-markets/): Emerging Markets | Weighting: Float-Adjusted Market Cap | Rebalance: Quarterly Index Reviews | ETFs: EEM, AVES, AVEM
+- [FTSE 100 Index (UKX)](https://marketindices.xyz/index/ftse-100/): Large-Cap Equity | Weighting: Float-Adjusted Market Cap | Rebalance: Quarterly (March, June, September, December) | ETFs: ISF, VUKE
+- [Nikkei 225 Index (N225)](https://marketindices.xyz/index/nikkei-225/): Large-Cap Equity | Weighting: Price-Weighted (Modified by presumptive par value) | Rebalance: Semi-Annual (April & October) | ETFs: EWJ, 1321.T
+- [DAX 40 Index (DAX)](https://marketindices.xyz/index/dax-40/): Large-Cap Equity | Weighting: Free-Float Market Cap (10% single-stock cap) | Rebalance: Quarterly (March, June, September, December) | ETFs: EWG, DAXEX
+- [EURO STOXX 50 Index (SX5E)](https://marketindices.xyz/index/euro-stoxx-50/): Large-Cap Equity | Weighting: Free-Float Market Cap (10% single-stock cap) | Rebalance: Annual (September) with quarterly reviews | ETFs: FEZ, SX5E
+- [NIFTY 50 Index (NIFTY50)](https://marketindices.xyz/index/nifty-50/): Large-Cap Equity | Weighting: Free-Float Market Cap | Rebalance: Semi-Annual (March & September) | ETFs: INDY, NIFTYBEES
+- [KOSPI 200 Index (KOSPI200)](https://marketindices.xyz/index/kospi-200/): Large-Cap Equity | Weighting: Free-Float Market Cap | Rebalance: Annual (June) | ETFs: EWY, 069500.KS
+- [CSI 300 Index (000300)](https://marketindices.xyz/index/csi-300/): Large-Cap Equity | Weighting: Free-Float Market Cap | Rebalance: Semi-Annual (June & December) | ETFs: ASHR, 510300.SH
+- [Cboe Volatility Index (VIX) (VIX)](https://marketindices.xyz/index/cboe-vix/): Volatility & Derivatives | Weighting: Variance Swap Formula on SPX Options | Rebalance: Continuous Real-Time | ETFs: VXX, UVXY
+- [LBMA Gold Price PM (London Gold Fix) (GOLD)](https://marketindices.xyz/index/lbma-gold-price/): Physical Precious Metals | Weighting: Electronic Auction Equilibrium Price (USD per Troy Ounce) | Rebalance: Twice Daily (10:30 AM & 3:00 PM London Time) | ETFs: GLD, IAU, PHYS
+
+## Featured 13F Institutional Filers
+
+- [Berkshire Hathaway Inc.](https://marketindices.xyz/13f/berkshire-hathaway/): Manager: Warren Buffett | 13F AUM: $280.4 B | CIK: 0001067983 | Top Holdings: AAPL, AXP, BAC, KO, CVX
+- [Vanguard Group Inc.](https://marketindices.xyz/13f/vanguard-group/): Manager: Salim Ramji | 13F AUM: $5.62 T | CIK: 0000102909 | Top Holdings: AAPL, MSFT, NVDA, AMZN, META
+- [BlackRock, Inc.](https://marketindices.xyz/13f/blackrock-inc/): Manager: Larry Fink | 13F AUM: $4.48 T | CIK: 0001364742 | Top Holdings: NVDA, MSFT, AAPL, AMZN, META
+- [Citadel Advisors LLC](https://marketindices.xyz/13f/citadel-advisors/): Manager: Ken Griffin | 13F AUM: $105.8 B | CIK: 0001423053 | Top Holdings: NVDA, MSFT, AMZN, AAPL, META
+- [Renaissance Technologies LLC](https://marketindices.xyz/13f/renaissance-technologies/): Manager: Peter Brown (Simons Legacy) | 13F AUM: $64.2 B | CIK: 0001037389 | Top Holdings: PLTR, NVDA, META, AMZN, AAPL
+- [Hudson River Trading LLC](https://marketindices.xyz/13f/hudson-river-trading/): Manager: Jason Carroll | 13F AUM: $57.2 B | CIK: 0001475597 | Top Holdings: SPY, QQQ, IWM, AAPL, MSFT
+- [Jane Street Group, LLC](https://marketindices.xyz/13f/jane-street-group/): Manager: Rob Granieri | 13F AUM: $38.5 B | CIK: 0001595888 | Top Holdings: DIS, COST, AAPL, NVDA, INTC
+- [Bridgewater Associates, LP](https://marketindices.xyz/13f/bridgewater-associates/): Manager: Ray Dalio & Bob Prince | 13F AUM: $21.5 B | CIK: 0001350694 | Top Holdings: SPY, IVV, GOOGL, NVDA, META
+- [Pershing Square Capital Management](https://marketindices.xyz/13f/pershing-square/): Manager: Bill Ackman | 13F AUM: $12.8 B | CIK: 0001336528 | Top Holdings: QSR, HLT, GOOGL, CMG, GOOG
+- [XTX Markets (XTX Topco Ltd)](https://marketindices.xyz/13f/xtx-markets/): Manager: Alex Gerko | 13F AUM: $6.87 B | CIK: 0001828301 | Top Holdings: X-ENERGY, JPM, AAPL, IVV, AMZN
+- [Situational Awareness LP](https://marketindices.xyz/13f/situational-awareness/): Manager: Leopold Aschenbrenner | 13F AUM: $532.7 M | CIK: 0002045724 | Top Holdings: SHARONAI, CLSK, IREN, BTDR, FRMI
+- [Millennium Management LLC](https://marketindices.xyz/13f/millennium-management/): Manager: Israel Englander | 13F AUM: $86.4 B | CIK: 0001273087 | Top Holdings: NVDA, MSFT, AMZN, AAPL, META

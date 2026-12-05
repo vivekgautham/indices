@@ -40,6 +40,7 @@ import { ProviderLogo } from "../components/ProviderLogo";
 import { ProviderPresetBar } from "../components/ProviderPresetBar";
 import { StyleQuickFilter } from "../components/StyleQuickFilter";
 import { PROVIDERS_DATA } from "../data/providersData";
+import { usePageSeo } from "../hooks/usePageSeo";
 import { IndicesSubTab, ProviderId } from "../types";
 import { isActivelyManagedEtf } from "../utils/etfClassification";
 import { OTHER_PROVIDER_IDS } from "../utils/providerClassification";
@@ -429,19 +430,22 @@ export default function IndexListPage() {
 
   const isLoading = loadingProviders || loadingIndices;
 
-  // Set document title dynamically based on active subtab
-  useEffect(() => {
-    if (activeSubTab === "active-etfs") {
-      document.title =
-        "Active ETFs & Benchmark Strategies | Market Indices";
-    } else if (activeSubTab === "passive-etfs") {
-      document.title =
-        "Passive ETFs & Index Tracking Funds | Market Indices";
-    } else {
-      document.title =
-        "Market Indices Explorer | Global Benchmark Catalog & ETF Trackers";
-    }
-  }, [activeSubTab]);
+  // Set SEO title, description, and canonical URL dynamically based on active subtab
+  usePageSeo({
+    title:
+      activeSubTab === "active-etfs"
+        ? "Active ETFs & Benchmark Strategies | MarketIndices"
+        : activeSubTab === "passive-etfs"
+          ? "Passive ETFs & Index Tracking Funds | MarketIndices"
+          : "Global Market Indices Directory | Benchmarks & Tracking ETFs | MarketIndices",
+    description:
+      activeSubTab === "active-etfs"
+        ? "Explore actively managed ETFs, thematic funds, and factor strategies benchmarked against global equity and fixed-income indices."
+        : activeSubTab === "passive-etfs"
+          ? "Compare low-cost passive index ETFs and UCITS funds tracking S&P 500, Nasdaq-100, MSCI, FTSE Russell, and global market benchmarks."
+          : "Explore and compare 213+ global market benchmark indices across S&P, NASDAQ, MSCI, FTSE Russell, KRX, STOXX, Euronext, Nikkei, and tracking ETFs.",
+    canonicalPath: "/indices/",
+  });
 
   // Handle clicking on suggested search terms, integrating StyleFilter for Growth, Value, Factor
   const handleTermClick = (term: string) => {

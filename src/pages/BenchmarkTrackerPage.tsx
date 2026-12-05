@@ -34,6 +34,7 @@ import { InternationalBenchmarksCard } from "../components/tracker/International
 import { Sp500BreadthInsightCard } from "../components/tracker/Sp500BreadthInsightCard";
 import { Sp500SectorTrackerCard } from "../components/tracker/Sp500SectorTrackerCard";
 import { TreasuryYieldCurveCard } from "../components/tracker/TreasuryYieldCurveCard";
+import { usePageSeo } from "../hooks/usePageSeo";
 
 export default function BenchmarkTrackerPage() {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -182,15 +183,22 @@ export default function BenchmarkTrackerPage() {
     setHasApiKey(Boolean(getStoredFredApiKey()));
   }, [apiKeyDialogOpen]);
 
-  // Set document title
-  useEffect(() => {
-    document.title =
+  // Set SEO title, description, and canonical URL
+  usePageSeo({
+    title:
       activeTab === "international"
-        ? "International Benchmarks | FTSE 100, Nikkei 225, DAX, Euro Stoxx 50 | Market Indices Explorer"
+        ? "International Benchmarks | FTSE 100, Nikkei 225, DAX, Euro Stoxx 50 | MarketIndices"
         : activeTab === "bonds"
-          ? "U.S. Treasury Yields & Bond Benchmarks | 10-Year, 2-Year, Yield Curve, TIPS, AGG | Market Indices Explorer"
-          : "U.S. Equity Benchmark Tracker | S&P 500, NASDAQ 100, Dow Jones, Russell 1000, VIX | Market Indices Explorer";
-  }, [activeTab]);
+          ? "U.S. Treasury Yields & Bond Benchmarks | 10-Year, 2-Year, Yield Curve, TIPS, AGG | MarketIndices"
+          : "Live Benchmark Tracker: U.S. & Global Indexes, Treasury Yields & Bonds | MarketIndices",
+    description:
+      activeTab === "international"
+        ? "Daily performance and 5-year historical charts for 19 major international equity benchmarks including FTSE 100, Nikkei 225, DAX 40, Hang Seng, Nifty 50, KOSPI, TAIEX, and MSCI EAFE/EM."
+        : activeTab === "bonds"
+          ? "Daily U.S. Treasury yield curve (3M to 30Y), 10Y-2Y and 10Y-3M recession spreads, 10-Year TIPS real yields, MOVE volatility index, and bond ETF proxies (AGG, TLT, LQD, HYG)."
+          : "Live and historical tracking across 50 global market benchmarks: S&P 500, Nasdaq 100, Russell 2000, international indices, U.S. Treasury yield curves, and bond ETFs.",
+    canonicalPath: "/tracker/",
+  });
 
   // Active series for the featured top chart
   const activeSeries = useMemo(() => {

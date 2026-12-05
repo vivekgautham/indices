@@ -1,5 +1,38 @@
 # https://www.robotstxt.org/robotstxt.html
+# LLMs & AI Agents Guide: https://marketindices.xyz/llms.txt
+# Complete Markdown Catalog: https://marketindices.xyz/llms-full.txt
+
 User-agent: *
+Allow: /
+
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
 Allow: /
 
 Sitemap: https://marketindices.xyz/sitemap.xml

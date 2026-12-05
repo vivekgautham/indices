@@ -77,9 +77,57 @@ function applySeoMeta(html, { title, description, canonicalUrl, keywords }) {
   return out;
 }
 
-// 1. Generate robots.txt
+const PRERENDER_DARK_STYLE = `<style>[data-seo-prerender] h1,[data-seo-prerender] h2,[data-seo-prerender] h3,[data-seo-prerender] strong,[data-seo-prerender] dt{color:#f8fafc!important}[data-seo-prerender] p,[data-seo-prerender] li,[data-seo-prerender] dd,[data-seo-prerender] td,[data-seo-prerender] th{color:#cbd5e1!important}[data-seo-prerender] a{color:#00DD94!important}[data-seo-prerender] section,[data-seo-prerender] li,[data-seo-prerender] div[style*="background: #f8fafc"],[data-seo-prerender] div[style*="background: #ffffff"],[data-seo-prerender] tr[style*="background: #f8fafc"]{background-color:rgba(11,26,20,0.85)!important;border-color:rgba(0,221,148,0.18)!important}</style>`;
+
+/**
+ * Injects semantic HTML directly inside <div id="root"> so AI crawlers,
+ * non-JS fetchers (OAI-SearchBot, ClaudeBot, PerplexityBot, Readability),
+ * and search engines can read full page content immediately, while React 18's
+ * createRoot().render() cleanly replaces it on client mount.
+ */
+function injectPrerenderedRoot(html, contentHtml) {
+  return html.replace(
+    /<div id="root"><\/div>/i,
+    `<div id="root">\n      <div data-seo-prerender="true" style="background:#050D0A;color:#e2e8f0;min-height:100vh;">\n        ${PRERENDER_DARK_STYLE}\n${contentHtml.trim()}\n      </div>\n    </div>`
+  );
+}
+
+// 1. Generate robots.txt (explicitly welcoming search engines & AI citation crawlers)
 const robotsTxt = `# https://www.robotstxt.org/robotstxt.html
+# LLMs & AI Agents Guide: ${BASE_URL}/llms.txt
+# Complete Markdown Catalog: ${BASE_URL}/llms-full.txt
+
 User-agent: *
+Allow: /
+
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
 Allow: /
 
 Sitemap: ${BASE_URL}/sitemap.xml
@@ -90,6 +138,205 @@ console.log("✓ Generated public/robots.txt");
 if (fs.existsSync(distDir)) {
   fs.writeFileSync(path.join(distDir, "robots.txt"), robotsTxt, "utf8");
   console.log("✓ Generated dist/robots.txt");
+}
+
+// 1b. Export machine-readable JSON catalogs (indices.json & exchanges.json) for AI agents & developers
+const publicDataDir = path.join(publicDir, "data");
+const distDataDir = path.join(distDir, "data");
+fs.mkdirSync(publicDataDir, { recursive: true });
+if (fs.existsSync(distDir)) {
+  fs.mkdirSync(distDataDir, { recursive: true });
+}
+
+const indicesJsonPayload = JSON.stringify({
+  updatedAt: `${TODAY}T00:00:00.000Z`,
+  source: `${BASE_URL}/indices/`,
+  providersCount: Object.keys(PROVIDERS_DATA).length,
+  indicesCount: INDICES_DATA.length,
+  providers: Object.values(PROVIDERS_DATA),
+  indices: INDICES_DATA,
+});
+fs.writeFileSync(path.join(publicDataDir, "indices.json"), indicesJsonPayload + "\n", "utf8");
+console.log(`✓ Generated public/data/indices.json (${INDICES_DATA.length} indices, ${(Buffer.byteLength(indicesJsonPayload + "\n", "utf8") / 1024).toFixed(1)} KB)`);
+if (fs.existsSync(distDir)) {
+  fs.writeFileSync(path.join(distDataDir, "indices.json"), indicesJsonPayload + "\n", "utf8");
+  console.log("✓ Generated dist/data/indices.json");
+}
+
+const exchangesJsonPayload = JSON.stringify({
+  updatedAt: `${TODAY}T00:00:00.000Z`,
+  source: `${BASE_URL}/markets/`,
+  exchangesCount: WORLD_EXCHANGES.length,
+  exchanges: WORLD_EXCHANGES,
+});
+fs.writeFileSync(path.join(publicDataDir, "exchanges.json"), exchangesJsonPayload + "\n", "utf8");
+console.log(`✓ Generated public/data/exchanges.json (${WORLD_EXCHANGES.length} exchanges, ${(Buffer.byteLength(exchangesJsonPayload + "\n", "utf8") / 1024).toFixed(1)} KB)`);
+if (fs.existsSync(distDir)) {
+  fs.writeFileSync(path.join(distDataDir, "exchanges.json"), exchangesJsonPayload + "\n", "utf8");
+  console.log("✓ Generated dist/data/exchanges.json");
+}
+
+// 1c. Generate llms.txt & llms-full.txt (https://llmstxt.org/) for AI assistants, search agents & RAG pipelines
+const featuredIndexIds = [
+  "sp-500",
+  "sp-500-equal-weight",
+  "nasdaq-100",
+  "djia",
+  "russell-1000",
+  "russell-2000",
+  "msci-world",
+  "msci-acwi",
+  "msci-eafe",
+  "msci-emerging-markets",
+  "ftse-100",
+  "nikkei-225",
+  "dax-40",
+  "euro-stoxx-50",
+  "nifty-50",
+  "kospi-200",
+  "csi-300",
+  "bloomberg-us-aggregate-bond",
+  "cboe-vix",
+  "lbma-gold-price",
+];
+const featuredIndices = featuredIndexIds
+  .map((id) => INDICES_DATA.find((idx) => idx.id === id))
+  .filter(Boolean);
+
+const featured13FIds = [
+  "berkshire-hathaway",
+  "vanguard-group",
+  "blackrock-inc",
+  "citadel-advisors",
+  "renaissance-technologies",
+  "hudson-river-trading",
+  "jane-street-group",
+  "bridgewater-associates",
+  "pershing-square",
+  "xtx-markets",
+  "situational-awareness",
+  "millennium-management",
+  "two-sigma-investments",
+  "de-shaw",
+  "point72-asset-management",
+];
+const featured13F = featured13FIds
+  .map((id) => TOP_100_INSTITUTIONAL_INVESTORS.find((inv) => inv.id === id))
+  .filter(Boolean);
+
+const llmsTxt = `# MarketIndices.xyz
+
+> Open financial benchmark directory and institutional market data hub covering ${INDICES_DATA.length}+ global market indices across ${Object.keys(PROVIDERS_DATA).length} index providers, 50 live U.S./international benchmark & U.S. Treasury yield feeds, Top ${TOP_100_INSTITUTIONAL_INVESTORS.length} SEC Form 13F-HR institutional investor portfolios, institutional rebalance/FOMC/earnings calendars, and ${WORLD_EXCHANGES.length} world stock exchanges.
+
+Last Updated: ${TODAY}
+Canonical Site: ${BASE_URL}/
+
+## Core Sections
+
+- [Global Market Indices Directory](${BASE_URL}/indices/): Browse ${INDICES_DATA.length}+ equity, fixed income, commodity, volatility, and factor indices across ${Object.keys(PROVIDERS_DATA).length} providers with tracking ETFs (US & UCITS), weighting methodologies, and rebalance rules.
+- [Live Benchmark & Treasury Yield Tracker](${BASE_URL}/tracker/): Daily and 5-year historical data for 50 benchmarks (S&P 500, Nasdaq 100, Russell 2000, 19 international indices, U.S. Treasury yield curve 3M–30Y, spreads, bond ETF proxies, and 11 S&P 500 sector ETFs).
+- [Top 100 Institutional 13F Filings & Smart Money Portfolios](${BASE_URL}/13f/): Quarterly SEC Form 13F-HR pure-equity holdings, portfolio weights, CIK filings, and Smart Money consensus across the world's top ${TOP_100_INSTITUTIONAL_INVESTORS.length} hedge funds, quant firms, sovereign wealth funds, and mega asset managers.
+- [Market Events, Rebalance & Earnings Calendar](${BASE_URL}/events/): S&P DJI quarterly rebalances, FTSE Russell semi-annual reconstitutions (4th Friday of June & 2nd Friday of December starting 2026), MSCI reviews, Quadruple Witching, OPEX, VIX expiration, FOMC meetings, CPI/NFP macro dates, and Top 50 U.S. corporate earnings.
+- [World Stock Exchanges & Country Market Cap](${BASE_URL}/markets/): Real-time open/closed trading session status, MIC codes, lunch breaks, holidays, and country market capitalization across ${WORLD_EXCHANGES.length} global exchanges.
+- [Terms of Use & Disclaimers](${BASE_URL}/terms/): Educational non-advisory disclosures and trademark attributions.
+
+## Machine-Readable JSON Datasets & Full LLM Compendium
+
+- [Complete Markdown Reference (llms-full.txt)](${BASE_URL}/llms-full.txt): Full structured catalog of all ${INDICES_DATA.length} indices, ${TOP_100_INSTITUTIONAL_INVESTORS.length} 13F institutional filers, and ${WORLD_EXCHANGES.length} exchanges in a single Markdown file.
+- [Indices & Tracking ETFs Catalog JSON](${BASE_URL}/data/indices.json): Structured JSON of all ${INDICES_DATA.length} market indices, ${Object.keys(PROVIDERS_DATA).length} providers, methodologies, and US/UCITS tracking ETFs.
+- [Live Benchmark & Treasury Tracker JSON](${BASE_URL}/data/fred-data.json): Daily observations, 52-week ranges, and daily returns for 50 U.S., international, macro, and Treasury/bond series plus 11 S&P 500 sector ETFs.
+- [Top 100 SEC Form 13F Filings JSON](${BASE_URL}/data/13f-filings.json): Quarterly SEC Form 13F-HR equity portfolios, top holdings, CIKs, and Smart Money Top 25 consensus.
+- [Corporate Earnings Calendar JSON](${BASE_URL}/data/corporate-earnings.json): Upcoming earnings dates and EPS estimates for top U.S. public companies.
+- [World Stock Exchanges JSON](${BASE_URL}/data/exchanges.json): Trading hours, timezones, MIC codes, and metadata for ${WORLD_EXCHANGES.length} major exchanges.
+
+## 13F Institutional Archetype Views
+
+- [Mega Asset Managers](${BASE_URL}/13f/?archetype=asset_manager)
+- [Hedge Funds / Quant](${BASE_URL}/13f/?archetype=hedge_fund)
+- [Family Offices / Value](${BASE_URL}/13f/?archetype=family_office)
+- [Activist / Catalyst](${BASE_URL}/13f/?archetype=activist)
+- [Tech & Growth](${BASE_URL}/13f/?archetype=tech_growth)
+- [Sovereign & Pensions](${BASE_URL}/13f/?archetype=pension_sovereign)
+
+## Featured Benchmark Indices
+
+${featuredIndices
+  .map((idx) => {
+    const etfs = (idx.trackingEtfs || []).map((e) => e.ticker).slice(0, 4).join(", ");
+    return `- [${idx.name} (${idx.symbol})](${BASE_URL}/index/${idx.id}/): ${idx.category} | Weighting: ${idx.weightingMethodology} | Rebalance: ${idx.rebalanceFrequency}${etfs ? ` | ETFs: ${etfs}` : ""}`;
+  })
+  .join("\n")}
+
+## Featured 13F Institutional Filers
+
+${featured13F
+  .map((inv) => {
+    const top = (inv.topHoldings || []).slice(0, 5).map((h) => h.ticker).join(", ");
+    return `- [${inv.name}](${BASE_URL}/13f/${inv.id}/): Manager: ${inv.manager} | 13F AUM: ${inv.portfolioValue} | CIK: ${inv.cik}${top ? ` | Top Holdings: ${top}` : ""}`;
+  })
+  .join("\n")}
+`;
+
+fs.writeFileSync(path.join(publicDir, "llms.txt"), llmsTxt, "utf8");
+console.log("✓ Generated public/llms.txt");
+if (fs.existsSync(distDir)) {
+  fs.writeFileSync(path.join(distDir, "llms.txt"), llmsTxt, "utf8");
+  console.log("✓ Generated dist/llms.txt");
+}
+
+const llmsFullTxt = `# MarketIndices.xyz — Complete Machine-Readable Compendium
+
+> Canonical URL: ${BASE_URL}/
+> Generated: ${TODAY}
+> JSON Feeds: ${BASE_URL}/data/indices.json | ${BASE_URL}/data/fred-data.json | ${BASE_URL}/data/13f-filings.json | ${BASE_URL}/data/corporate-earnings.json | ${BASE_URL}/data/exchanges.json
+
+## 1. Index Providers (${Object.keys(PROVIDERS_DATA).length})
+
+${Object.values(PROVIDERS_DATA)
+  .map(
+    (p) =>
+      `- **${p.name}** (${p.shortName}) — HQ: ${p.headquarters || "Global"}, Founded: ${p.founded || "N/A"} | Filter: ${BASE_URL}/indices/?provider=${p.id}`
+  )
+  .join("\n")}
+
+## 2. Global Benchmark Indices Directory (${INDICES_DATA.length})
+
+${INDICES_DATA.map((idx) => {
+  const provider = PROVIDERS_DATA[idx.providerId]?.shortName || idx.providerId;
+  const etfs = (idx.trackingEtfs || []).map((e) => `${e.ticker}${e.aum ? ` (${e.aum})` : ""}`).join(", ");
+  return `- **${idx.name}** (\`${idx.symbol}\`) — ${provider} | Category: ${idx.category} | Constituents: ${idx.constituentsCount} | Weighting: ${idx.weightingMethodology} | Rebalance: ${idx.rebalanceFrequency} | ETFs: ${etfs || "None"} | URL: ${BASE_URL}/index/${idx.id}/`;
+}).join("\n")}
+
+## 3. Top ${TOP_100_INSTITUTIONAL_INVESTORS.length} SEC Form 13F Institutional Investors
+
+${TOP_100_INSTITUTIONAL_INVESTORS.map((inv, i) => {
+  const top = (inv.topHoldings || [])
+    .slice(0, 5)
+    .map((h) => `${h.ticker} (${h.portfolioWeight}%)`)
+    .join(", ");
+  return `${i + 1}. **${inv.name}** — Manager: ${inv.manager} | Archetype: ${inv.category} | 13F AUM: ${inv.portfolioValue} | CIK: ${inv.cik} | Period: ${inv.reportPeriod} | Top Holdings: ${top || "N/A"} | URL: ${BASE_URL}/13f/${inv.id}/`;
+}).join("\n")}
+
+## 4. World Stock Exchanges (${WORLD_EXCHANGES.length})
+
+${WORLD_EXCHANGES.map(
+  (ex) =>
+    `- **${ex.name}** (\`${ex.mic}\`) — ${ex.city}, ${ex.country} (${ex.region}) | Timezone: ${ex.timezone} | Regular Session: ${ex.regularHours?.open || "N/A"}–${ex.regularHours?.close || "N/A"} | Currency: ${ex.currency}`
+).join("\n")}
+
+## 5. Major Institutional Rebalance Schedules
+
+- **S&P Dow Jones Indices (S&P 500, 400, 600)**: Quarterly on the 3rd Friday of March, June, September, and December (announced 1st Friday).
+- **FTSE Russell US Indexes (Russell 1000, 2000, 3000)**: Semi-Annual starting 2026 — June Reconstitution (Rank Day: last business day of April; Effective: 4th Friday of June) and December Reconstitution (Rank Day: last business day of October; Preliminary Lists: 2nd Friday of November; Effective: 2nd Friday of December, e.g., Dec 11, 2026).
+- **MSCI Global Indexes (World, ACWI, EM)**: Semi-Annual Index Reviews (May & November) and Quarterly Index Reviews (February & August), effective last business day of the month.
+- **Nasdaq-100**: Annual Reconstitution effective 3rd Friday of December, plus quarterly weight/share adjustments in March, June, September, and December.
+`;
+
+fs.writeFileSync(path.join(publicDir, "llms-full.txt"), llmsFullTxt, "utf8");
+console.log(`✓ Generated public/llms-full.txt (${(Buffer.byteLength(llmsFullTxt, "utf8") / 1024).toFixed(1)} KB)`);
+if (fs.existsSync(distDir)) {
+  fs.writeFileSync(path.join(distDir, "llms-full.txt"), llmsFullTxt, "utf8");
+  console.log("✓ Generated dist/llms-full.txt");
 }
 
 // 2. Generate sitemap.xml (Only final canonical 200-OK URLs matching GitHub Pages trailing-slash directory routes)
@@ -228,12 +475,9 @@ if (fs.existsSync(distDir) && fs.existsSync(path.join(distDir, "index.html"))) {
         </section>
       </main>`;
 
-  const enhancedHomepageHtml = baseHtml.replace(
-    /<div id="root"><\/div>/i,
-    `<div id="root"></div>\n    <noscript>\n${homepagePrerender.trim()}\n    </noscript>`
-  );
+  const enhancedHomepageHtml = injectPrerenderedRoot(baseHtml, homepagePrerender);
   fs.writeFileSync(path.join(distDir, "index.html"), enhancedHomepageHtml, "utf8");
-  console.log("✓ Injected crawlable directory inside <noscript> into dist/index.html");
+  console.log("✓ Injected crawlable semantic directory into #root of dist/index.html");
 
   // Create dist/404.html with noindex, nofollow to prevent soft-404 indexing in Google Search Console
   const notFoundHtml = enhancedHomepageHtml
@@ -372,10 +616,7 @@ ${JSON.stringify(datasetSchema, null, 2)}
         <p><a href="/" style="color: #00DD94; text-decoration: none; font-weight: 700;">&larr; Back to Market Indices Explorer</a></p>
       </main>`;
 
-  trackerHtml = trackerHtml.replace(
-    /<div id="root"><\/div>/i,
-    `<div id="root"></div>\n    <noscript>\n${trackerPrerender.trim()}\n    </noscript>`
-  );
+  trackerHtml = injectPrerenderedRoot(trackerHtml, trackerPrerender);
   fs.writeFileSync(path.join(trackerDir, "index.html"), trackerHtml, "utf8");
   console.log("✓ Generated dist/tracker/index.html");
 
@@ -404,19 +645,17 @@ ${JSON.stringify(datasetSchema, null, 2)}
     ],
   };
 
-  const indicesHtml = applySeoMeta(baseHtml, {
-    title: indicesTitle,
-    description: indicesDesc,
-    canonicalUrl: `${BASE_URL}/indices/`,
-  })
-    .replace(
-      /<div id="root"><\/div>/i,
-      `<div id="root"></div>\n    <noscript>\n${homepagePrerender.trim()}\n    </noscript>`
-    )
-    .replace(
-      /<\/head>/i,
-      `  <script type="application/ld+json">\n${JSON.stringify(indicesBreadcrumbSchema, null, 2)}\n  </script>\n</head>`
-    );
+  const indicesHtml = injectPrerenderedRoot(
+    applySeoMeta(baseHtml, {
+      title: indicesTitle,
+      description: indicesDesc,
+      canonicalUrl: `${BASE_URL}/indices/`,
+    }),
+    homepagePrerender
+  ).replace(
+    /<\/head>/i,
+    `  <script type="application/ld+json">\n${JSON.stringify(indicesBreadcrumbSchema, null, 2)}\n  </script>\n</head>`
+  );
 
   fs.writeFileSync(path.join(indicesDir, "index.html"), indicesHtml, "utf8");
   console.log("✓ Generated dist/indices/index.html with self-referencing canonical & BreadcrumbList");
@@ -578,19 +817,17 @@ ${JSON.stringify(datasetSchema, null, 2)}
       </main>
   `;
 
-  let eventsHtml = applySeoMeta(baseHtml, {
-    title: eventsTitle,
-    description: eventsDesc,
-    canonicalUrl: `${BASE_URL}/events/`,
-  })
-    .replace(
-      /<div id="root"><\/div>/i,
-      `<div id="root"></div>\n    <noscript>\n${eventsSemanticHtml.trim()}\n    </noscript>`
-    )
-    .replace(
-      /<\/head>/i,
-      `  <script type="application/ld+json">\n${JSON.stringify(eventsBreadcrumbSchema, null, 2)}\n  </script>\n  <script type="application/ld+json">\n${JSON.stringify(eventsFaqSchema, null, 2)}\n  </script>\n</head>`
-    );
+  let eventsHtml = injectPrerenderedRoot(
+    applySeoMeta(baseHtml, {
+      title: eventsTitle,
+      description: eventsDesc,
+      canonicalUrl: `${BASE_URL}/events/`,
+    }),
+    eventsSemanticHtml
+  ).replace(
+    /<\/head>/i,
+    `  <script type="application/ld+json">\n${JSON.stringify(eventsBreadcrumbSchema, null, 2)}\n  </script>\n  <script type="application/ld+json">\n${JSON.stringify(eventsFaqSchema, null, 2)}\n  </script>\n</head>`
+  );
 
   fs.writeFileSync(path.join(eventsDir, "index.html"), eventsHtml, "utf8");
   console.log("✓ Generated dist/events/index.html with FAQ & Breadcrumb Structured Data");
@@ -747,20 +984,18 @@ ${JSON.stringify(datasetSchema, null, 2)}
     </article>
   `;
 
-  let thirteenFHtml = applySeoMeta(baseHtml, {
-    title: thirteenFTitle,
-    description: thirteenFDesc,
-    canonicalUrl: `${BASE_URL}/13f/`,
-    keywords: thirteenFKeywords,
-  })
-    .replace(
-      /<div id="root"><\/div>/i,
-      `<div id="root"></div>\n    <noscript>\n${thirteenFSemanticHtml.trim()}\n    </noscript>`
-    )
-    .replace(
-      /<\/head>/i,
-      `  <script type="application/ld+json">\n${JSON.stringify(thirteenFBreadcrumbSchema, null, 2)}\n  </script>\n  <script type="application/ld+json">\n${JSON.stringify(thirteenFFaqSchema, null, 2)}\n  </script>\n  <script type="application/ld+json">\n${JSON.stringify(thirteenFItemListSchema, null, 2)}\n  </script>\n  <script type="application/ld+json">\n${JSON.stringify(thirteenFDatasetSchema, null, 2)}\n  </script>\n</head>`
-    );
+  let thirteenFHtml = injectPrerenderedRoot(
+    applySeoMeta(baseHtml, {
+      title: thirteenFTitle,
+      description: thirteenFDesc,
+      canonicalUrl: `${BASE_URL}/13f/`,
+      keywords: thirteenFKeywords,
+    }),
+    thirteenFSemanticHtml
+  ).replace(
+    /<\/head>/i,
+    `  <script type="application/ld+json">\n${JSON.stringify(thirteenFBreadcrumbSchema, null, 2)}\n  </script>\n  <script type="application/ld+json">\n${JSON.stringify(thirteenFFaqSchema, null, 2)}\n  </script>\n  <script type="application/ld+json">\n${JSON.stringify(thirteenFItemListSchema, null, 2)}\n  </script>\n  <script type="application/ld+json">\n${JSON.stringify(thirteenFDatasetSchema, null, 2)}\n  </script>\n</head>`
+  );
 
   fs.writeFileSync(path.join(thirteenFDir, "index.html"), thirteenFHtml, "utf8");
   console.log("✓ Generated dist/13f/index.html with FAQ, Breadcrumb, ItemList & Dataset Structured Data");
@@ -822,19 +1057,17 @@ ${JSON.stringify(datasetSchema, null, 2)}
       </article>
     `;
 
-    const invHtml = applySeoMeta(baseHtml, {
-      title: invTitle,
-      description: invDesc,
-      canonicalUrl: `${BASE_URL}/13f/${inv.id}/`,
-    })
-      .replace(
-        /<div id="root"><\/div>/i,
-        `<div id="root"></div>\n    <noscript>\n${invSemanticHtml.trim()}\n    </noscript>`
-      )
-      .replace(
-        /<\/head>/i,
-        `  <script type="application/ld+json">\n${JSON.stringify(invBreadcrumbSchema, null, 2)}\n  </script>\n</head>`
-      );
+    const invHtml = injectPrerenderedRoot(
+      applySeoMeta(baseHtml, {
+        title: invTitle,
+        description: invDesc,
+        canonicalUrl: `${BASE_URL}/13f/${inv.id}/`,
+      }),
+      invSemanticHtml
+    ).replace(
+      /<\/head>/i,
+      `  <script type="application/ld+json">\n${JSON.stringify(invBreadcrumbSchema, null, 2)}\n  </script>\n</head>`
+    );
 
     fs.writeFileSync(path.join(invDir, "index.html"), invHtml, "utf8");
   }
@@ -940,19 +1173,17 @@ ${JSON.stringify(datasetSchema, null, 2)}
     </main>
   `;
 
-  const marketsHtml = applySeoMeta(baseHtml, {
-    title: marketsTitle,
-    description: marketsDesc,
-    canonicalUrl: `${BASE_URL}/markets/`,
-  })
-    .replace(
-      /<div id="root"><\/div>/i,
-      `<div id="root"></div>\n    <noscript>\n${marketsSemanticHtml.trim()}\n    </noscript>`
-    )
-    .replace(
-      /<\/head>/i,
-      `  <script type="application/ld+json">\n${JSON.stringify(marketsBreadcrumbSchema, null, 2)}\n  </script>\n  <script type="application/ld+json">\n${JSON.stringify(marketsFaqSchema, null, 2)}\n  </script>\n</head>`
-    );
+  const marketsHtml = injectPrerenderedRoot(
+    applySeoMeta(baseHtml, {
+      title: marketsTitle,
+      description: marketsDesc,
+      canonicalUrl: `${BASE_URL}/markets/`,
+    }),
+    marketsSemanticHtml
+  ).replace(
+    /<\/head>/i,
+    `  <script type="application/ld+json">\n${JSON.stringify(marketsBreadcrumbSchema, null, 2)}\n  </script>\n  <script type="application/ld+json">\n${JSON.stringify(marketsFaqSchema, null, 2)}\n  </script>\n</head>`
+  );
 
   fs.writeFileSync(path.join(marketsDir, "index.html"), marketsHtml, "utf8");
   console.log("✓ Generated dist/markets/index.html with FAQ, Breadcrumbs & 30 Exchanges Directory");
@@ -1017,19 +1248,17 @@ ${JSON.stringify(datasetSchema, null, 2)}
         </section>
       </main>`;
 
-  let termsHtml = applySeoMeta(baseHtml, {
-    title: termsTitle,
-    description: termsDesc,
-    canonicalUrl: `${BASE_URL}/terms/`,
-  })
-    .replace(
-      /<div id="root"><\/div>/i,
-      `<div id="root"></div>\n    <noscript>\n${termsPrerenderHtml.trim()}\n    </noscript>`
-    )
-    .replace(
-      /<\/head>/i,
-      `  <script type="application/ld+json">\n${JSON.stringify(termsBreadcrumbSchema, null, 2)}\n  </script>\n</head>`
-    );
+  let termsHtml = injectPrerenderedRoot(
+    applySeoMeta(baseHtml, {
+      title: termsTitle,
+      description: termsDesc,
+      canonicalUrl: `${BASE_URL}/terms/`,
+    }),
+    termsPrerenderHtml
+  ).replace(
+    /<\/head>/i,
+    `  <script type="application/ld+json">\n${JSON.stringify(termsBreadcrumbSchema, null, 2)}\n  </script>\n</head>`
+  );
 
   fs.writeFileSync(path.join(termsDir, "index.html"), termsHtml, "utf8");
   console.log("✓ Generated dist/terms/index.html with Terms of Use & Disclaimers");
@@ -1181,7 +1410,7 @@ ${JSON.stringify(datasetSchema, null, 2)}
           "@type": "ListItem",
           position: 2,
           name: providerName,
-          item: `${BASE_URL}/?provider=${index.providerId}`,
+          item: `${BASE_URL}/indices/?provider=${index.providerId}`,
         },
         {
           "@type": "ListItem",
@@ -1317,10 +1546,7 @@ ${JSON.stringify(faqSchema, null, 2)}
         </footer>
       </main>`;
 
-    pageHtml = pageHtml.replace(
-      /<div id="root"><\/div>/i,
-      `<div id="root"></div>\n    <noscript>\n${prerenderContent.trim()}\n    </noscript>`
-    );
+    pageHtml = injectPrerenderedRoot(pageHtml, prerenderContent);
 
     fs.writeFileSync(path.join(pageDir, "index.html"), pageHtml, "utf8");
     generatedPages++;

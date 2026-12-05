@@ -19,10 +19,11 @@ import {
   Tooltip,
   Typography,
 } from "@mui/material";
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { Link as RouterLink, useSearchParams } from "react-router-dom";
 import { CorporateEarningsCalendar } from "../components/events/CorporateEarningsCalendar";
 import SiteFooter from "../components/layout/SiteFooter";
+import { usePageSeo } from "../hooks/usePageSeo";
 import {
   CATEGORY_COLORS,
   CATEGORY_LABELS,
@@ -139,16 +140,18 @@ export default function EventsCalendarPage() {
   const [selectedDate, setSelectedDate] = useState<string>(() => todayIso);
   const [viewMode, setViewMode] = useState<"calendar" | "agenda">("calendar");
 
-  // Dynamic document title for client-side SEO
-  useEffect(() => {
-    if (activeTab === "earnings") {
-      document.title =
-        "Top 50 US Corporate Earnings Calendar 📊 | Market Indices";
-    } else {
-      document.title =
-        "Market Events & Index Rebalance Calendar 📅 | Market Indices";
-    }
-  }, [activeTab]);
+  // Dynamic SEO metadata for client-side navigation
+  usePageSeo({
+    title:
+      activeTab === "earnings"
+        ? "Top 50 US Corporate Earnings Calendar 📊 | MarketIndices"
+        : "Market Events & Index Rebalance Calendar 📅 | MarketIndices",
+    description:
+      activeTab === "earnings"
+        ? "Upcoming quarterly corporate earnings calendar, EPS estimates, and reporting dates for the top 50 U.S. public companies."
+        : "Institutional calendar tracking S&P 500, FTSE Russell semi-annual (June & December), and MSCI index rebalances, quadruple witching, OPEX, FOMC decisions, and CPI/NFP macro releases.",
+    canonicalPath: "/events/",
+  });
 
   // Fetch all events for the active month with defensive sanitization
   const safeYear = Number.isFinite(currentYear) ? currentYear : today.getFullYear();

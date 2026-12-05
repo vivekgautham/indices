@@ -17,6 +17,7 @@ import { useProvidersData } from "../api/indicesApi";
 import SiteFooter from "../components/layout/SiteFooter";
 import { ProviderLogo } from "../components/ProviderLogo";
 import { INDICES_DATA } from "../data/indicesData";
+import { usePageSeo } from "../hooks/usePageSeo";
 
 const TOTAL_INDICES = INDICES_DATA.length;
 
@@ -67,9 +68,11 @@ export default function HomePage() {
     }
   }, [searchParams, navigate]);
 
-  useEffect(() => {
-    document.title = `MarketIndices.xyz – ${TOTAL_INDICES}+ Global Benchmark Indices & Tracking ETFs 📊`;
-  }, []);
+  usePageSeo({
+    title: `MarketIndices.xyz – ${TOTAL_INDICES}+ Global Benchmark Indices & 13F Institutional Portfolios 📊`,
+    description: `Comprehensive directory and real-time ETF tracking guide for ${TOTAL_INDICES}+ global benchmark indices across 17 providers, live FRED & international market tracker, and Form 13F quarterly holdings for the top 100 institutional investors.`,
+    canonicalPath: "/",
+  });
 
   // Top streaming ticker strip data
   const tickerItems = useMemo(() => {
