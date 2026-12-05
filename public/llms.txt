@@ -1,13 +1,13 @@
 # MarketIndices.xyz
 
-> Open financial benchmark directory and institutional market data hub covering 213+ global market indices across 19 index providers, 50 live U.S./international benchmark & U.S. Treasury yield feeds, Top 100 SEC Form 13F-HR institutional investor portfolios, institutional rebalance/FOMC/earnings calendars, and 30 world stock exchanges.
+> Open financial benchmark directory and institutional market data hub covering 214+ global market indices across 19 index providers, 50 live U.S./international benchmark & U.S. Treasury yield feeds, Top 100 SEC Form 13F-HR institutional investor portfolios, institutional rebalance/FOMC/earnings calendars, and 30 world stock exchanges.
 
 Last Updated: 2026-12-05
 Canonical Site: https://marketindices.xyz/
 
 ## Core Sections
 
-- [Global Market Indices Directory](https://marketindices.xyz/indices/): Browse 213+ equity, fixed income, commodity, volatility, and factor indices across 19 providers with tracking ETFs (US & UCITS), weighting methodologies, and rebalance rules.
+- [Global Market Indices Directory](https://marketindices.xyz/indices/): Browse 214+ equity, fixed income, commodity, volatility, and factor indices across 19 providers with tracking ETFs (US & UCITS), weighting methodologies, and rebalance rules.
 - [Live Benchmark & Treasury Yield Tracker](https://marketindices.xyz/tracker/): Daily and 5-year historical data for 50 benchmarks (S&P 500, Nasdaq 100, Russell 2000, 19 international indices, U.S. Treasury yield curve 3M–30Y, spreads, bond ETF proxies, and 11 S&P 500 sector ETFs).
 - [Top 100 Institutional 13F Filings & Smart Money Portfolios](https://marketindices.xyz/13f/): Quarterly SEC Form 13F-HR pure-equity holdings, portfolio weights, CIK filings, and Smart Money consensus across the world's top 100 hedge funds, quant firms, sovereign wealth funds, and mega asset managers.
 - [Market Events, Rebalance & Earnings Calendar](https://marketindices.xyz/events/): S&P DJI quarterly rebalances, FTSE Russell semi-annual reconstitutions (4th Friday of June & 2nd Friday of December starting 2026), MSCI reviews, Quadruple Witching, OPEX, VIX expiration, FOMC meetings, CPI/NFP macro dates, and Top 50 U.S. corporate earnings.
@@ -16,8 +16,8 @@ Canonical Site: https://marketindices.xyz/
 
 ## Machine-Readable JSON Datasets & Full LLM Compendium
 
-- [Complete Markdown Reference (llms-full.txt)](https://marketindices.xyz/llms-full.txt): Full structured catalog of all 213 indices, 100 13F institutional filers, and 30 exchanges in a single Markdown file.
-- [Indices & Tracking ETFs Catalog JSON](https://marketindices.xyz/data/indices.json): Structured JSON of all 213 market indices, 19 providers, methodologies, and US/UCITS tracking ETFs.
+- [Complete Markdown Reference (llms-full.txt)](https://marketindices.xyz/llms-full.txt): Full structured catalog of all 214 indices, 100 13F institutional filers, and 30 exchanges in a single Markdown file.
+- [Indices & Tracking ETFs Catalog JSON](https://marketindices.xyz/data/indices.json): Structured JSON of all 214 market indices, 19 providers, methodologies, and US/UCITS tracking ETFs.
 - [Live Benchmark & Treasury Tracker JSON](https://marketindices.xyz/data/fred-data.json): Daily observations, 52-week ranges, and daily returns for 50 U.S., international, macro, and Treasury/bond series plus 11 S&P 500 sector ETFs.
 - [Top 100 SEC Form 13F Filings JSON](https://marketindices.xyz/data/13f-filings.json): Quarterly SEC Form 13F-HR equity portfolios, top holdings, CIKs, and Smart Money Top 25 consensus.
 - [Corporate Earnings Calendar JSON](https://marketindices.xyz/data/corporate-earnings.json): Upcoming earnings dates and EPS estimates for top U.S. public companies.

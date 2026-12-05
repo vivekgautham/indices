@@ -10646,6 +10646,75 @@ export const INDICES_DATA: MarketIndex[] = [
     officialUrl:
       "https://indexes.morningstar.com/our-indexes/details/morningstar-global-wide-moat-focus-FS0000DTR3",
   },
+  {
+    id: "morningstar-global-ai-select",
+    symbol: "MSGAIS",
+    altSymbols: [
+      "BAI Benchmark",
+      "ARTY Benchmark",
+      "Morningstar Global AI Select",
+      "F00001L1AW",
+    ],
+    name: "Morningstar Global Artificial Intelligence Select Index",
+    providerId: "morningstar",
+    category: "Thematic AI & Technology",
+    assetClass: "Equity",
+    region: "Global",
+    constituentsCount: 74,
+    weightingMethodology:
+      "Modified Free-Float Market Cap (5/25 Capped with Daily Breach Checks)",
+    rebalanceFrequency: "Quarterly Rebalance, Annual Reconstitution (December)",
+    launchYear: 2024,
+    trackingEtfs: [
+      {
+        ticker: "BAI",
+        name: "iShares A.I. Innovation and Tech Active ETF",
+        aum: "$11.76B+",
+        trackingType: "active",
+        strategyNote:
+          "Actively managed by BlackRock's Fundamental Equities Global Technology Team (Tony Kim & Reid Menge; 0.55% net ER), targeting ~50–70 high-conviction global equities across the AI tech stack (infrastructure, intelligence, and applications) and benchmarked against the Morningstar Global Artificial Intelligence Select Index.",
+      },
+      {
+        ticker: "ARTY",
+        name: "iShares Future AI & Tech ETF",
+        aum: "$3.41B+",
+        trackingType: "passive",
+        strategyNote:
+          "Passively tracks the Morningstar Global Artificial Intelligence Select Index across global generative AI, AI data & infrastructure, AI software, and AI services leaders (0.47% ER).",
+      },
+    ],
+    summary:
+      "Thematic global equity benchmark capturing pure-play leaders across generative AI, AI data & infrastructure, software, and services—benchmarking BlackRock's $11.7B+ iShares A.I. Innovation and Tech Active ETF (BAI) and directly tracked by iShares Future AI & Tech ETF (ARTY).",
+    description:
+      "The Morningstar Global Artificial Intelligence Select Index provides targeted global exposure to companies positioned to benefit from the advancement and adoption of artificial intelligence. Drawn from the Morningstar Global Markets Index and scored independently by Morningstar Equity Research across four core AI subthemes (Generative AI, AI Data & Infrastructure, AI Software, and AI Services), constituents are float-adjusted market-cap weighted with strict 5/25 diversification capping and daily breach checks. It serves as the official thematic performance benchmark for the $11.76B+ iShares A.I. Innovation and Tech Active ETF (BAI) and the direct underlying index for the $3.41B+ iShares Future AI & Tech ETF (ARTY).",
+    eligibilityCriteria: [
+      "Derived from the Morningstar Global Markets Index universe (top 97% of investable global equities, excluding China and India)",
+      "Assigned a positive thematic AI exposure score by Morningstar Equity Research across Generative AI, AI Data & Infrastructure, AI Software, or AI Services",
+      "Minimum float-adjusted market capitalization of $300 million and 3-month ADTV of at least $2 million",
+      "Subject to 5/25 issuer diversification capping with daily weight-breach monitoring",
+    ],
+    keyCharacteristics: [
+      "Official SEC prospectus thematic benchmark for BlackRock's flagship $11.76B+ iShares A.I. Innovation and Tech Active ETF (BAI)",
+      "Directly replicated by the $3.41B+ iShares Future AI & Tech ETF (ARTY)",
+      "Covers the full global AI value chain across semiconductors (NVDA, AMD, AVGO, TSMC, MU, MRVL), cloud infrastructure, and enterprise AI software",
+      "Reconstituted annually in December and rebalanced quarterly to maintain pure-play AI alignment",
+    ],
+    tags: [
+      "AI",
+      "Artificial Intelligence",
+      "Technology",
+      "BAI",
+      "ARTY",
+      "Morningstar",
+      "Semiconductors",
+      "Global",
+      "Active ETF",
+      "iShares",
+      "Thematic",
+    ],
+    officialUrl:
+      "https://indexes.morningstar.com/our-indexes/details/morningstar-global-artificial-intelligence-select-F00001L1AW",
+  },
 
   // ==========================================
   // Solactive AG Thematic & Benchmark Suite

@@ -26,7 +26,7 @@
 - **Solactive AG** (Solactive) — HQ: Frankfurt am Main, Germany, Founded: 2007 | Filter: https://marketindices.xyz/indices/?provider=solactive
 - **Morningstar Indexes** (Morningstar) — HQ: Chicago, IL, USA, Founded: 2002 | Filter: https://marketindices.xyz/indices/?provider=morningstar
 
-## 2. Global Benchmark Indices Directory (213)
+## 2. Global Benchmark Indices Directory (214)
 
 - **S&P 500 Index** (`SPX`) — S&P | Category: Large-Cap Equity | Constituents: 503 | Weighting: Float-Adjusted Market Cap | Rebalance: Quarterly (March, June, September, December) | ETFs: SPY ($815B+), VOO ($1.05T+), IVV ($887B+), SPYM ($157B+), CSPX ($100B+), VUAA ($15B+), VUSA ($45B+) | URL: https://marketindices.xyz/index/sp-500/
 - **Dow Jones Industrial Average** (`DJIA`) — S&P | Category: Mega-Cap Equity | Constituents: 30 | Weighting: Price-Weighted | Rebalance: As Needed by Averages Committee | ETFs: DIA ($35B+), CIND ($1.1B+) | URL: https://marketindices.xyz/index/djia/
@@ -226,6 +226,7 @@
 - **MSCI Saudi Arabia Index** (`M1SA`) — MSCI | Category: Emerging Markets Equity | Constituents: 40 | Weighting: Free-float adjusted market capitalization | Rebalance: Quarterly (February, May, August, November) | ETFs: KSA ($1.1B+) | URL: https://marketindices.xyz/index/msci-saudi-arabia/
 - **Morningstar US Market Index** (`MUSD`) — Morningstar | Category: Total Stock Market | Constituents: 1,600+ | Weighting: Free Float Market Capitalization Weighted | Rebalance: Semi-Annually in June and December | ETFs: MUSD ($4.5B+) | URL: https://marketindices.xyz/index/morningstar-us-market/
 - **Morningstar Global Wide Moat Focus Index** (`MGWMFTR`) — Morningstar | Category: Global Quality Equity | Constituents: 50 | Weighting: Equal-Weighted with Staggered Rebalancing | Rebalance: Semi-Annual (Staggered Quarterly Sub-Portfolios) | ETFs: MOTG ($550M+) | URL: https://marketindices.xyz/index/morningstar-global-wide-moat-focus/
+- **Morningstar Global Artificial Intelligence Select Index** (`MSGAIS`) — Morningstar | Category: Thematic AI & Technology | Constituents: 74 | Weighting: Modified Free-Float Market Cap (5/25 Capped with Daily Breach Checks) | Rebalance: Quarterly Rebalance, Annual Reconstitution (December) | ETFs: BAI ($11.76B+), ARTY ($3.41B+) | URL: https://marketindices.xyz/index/morningstar-global-ai-select/
 - **Solactive Global Lithium Index** (`SOLLIT`) — Solactive | Category: Thematic Clean Energy & Materials | Constituents: 40 | Weighting: Modified Free-Float Market Capitalization Weighted (20% Cap) | Rebalance: Semi-Annually in May and November | ETFs: LIT ($1.4B+) | URL: https://marketindices.xyz/index/solactive-global-lithium/
 - **Solactive Artificial Intelligence & Technology Index** (`SOLAITE`) — Solactive | Category: Artificial Intelligence & Technology | Constituents: 85 | Weighting: Modified Market Capitalization Weighted (3% Cap) | Rebalance: Semi-Annually in January and July | ETFs: AIQ ($2.4B+) | URL: https://marketindices.xyz/index/solactive-artificial-intelligence/
 - **Solactive Autonomous & Electric Vehicles Index** (`SOLDRIV`) — Solactive | Category: Autonomous Driving & Electric Vehicles | Constituents: 75 | Weighting: Modified Market Capitalization Weighted | Rebalance: Semi-Annually in January and July | ETFs: DRIV ($650M+) | URL: https://marketindices.xyz/index/solactive-autonomous-ev/

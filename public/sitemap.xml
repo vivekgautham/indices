@@ -1231,6 +1231,12 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://marketindices.xyz/index/morningstar-global-ai-select/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://marketindices.xyz/index/solactive-global-lithium/</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
