@@ -95,9 +95,12 @@ export function isFactorIndex(idx: MarketIndex): boolean {
     "sp-500-value",
     "sp-900-value",
     "dow-jones-us-large-cap-value",
+    "crsp-us-mega-cap-value",
     "crsp-us-large-cap-value",
     "crsp-us-mid-cap-value",
     "crsp-us-small-cap-value",
+    "crsp-us-small-mid-cap-value",
+    "crsp-us-core-cap-value",
     "russell-2000-value",
   ];
 

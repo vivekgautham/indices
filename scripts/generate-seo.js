@@ -467,7 +467,7 @@ if (fs.existsSync(distDir) && fs.existsSync(path.join(distDir, "index.html"))) {
                   ${escapeHtml(idx.name)} (${escapeHtml(idx.symbol)})
                 </a>
                 <div style="font-size: 13px; color: #64748b; margin-top: 4px;">
-                  ${escapeHtml(idx.category)} • ${(idx.trackingEtfs || []).map(e => e.ticker).slice(0, 3).join(", ")}
+                  ${escapeHtml(idx.category)}${(idx.trackingEtfs && idx.trackingEtfs.length > 0) ? ` • ${idx.trackingEtfs.map(e => e.ticker).slice(0, 3).join(", ")}` : ""}
                 </div>
               </li>
             `).join("")}
