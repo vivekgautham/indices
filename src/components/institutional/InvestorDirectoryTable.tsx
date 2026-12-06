@@ -1,4 +1,5 @@
 import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
+import LanguageIcon from "@mui/icons-material/Language";
 import LaunchIcon from "@mui/icons-material/Launch";
 import {
   Avatar,
@@ -48,6 +49,14 @@ function formatCategoryLabel(cat: string): string {
     case "pension_sovereign": return "Sovereign / Pension";
     case "tech_growth": return "Growth Tech";
     default: return cat;
+  }
+}
+
+function formatWebsiteDomain(url: string): string {
+  try {
+    return new URL(url).hostname.replace(/^www\./i, "");
+  } catch {
+    return url.replace(/^https?:\/\/(www\.)?/i, "").replace(/\/.*$/, "");
   }
 }
 
@@ -208,7 +217,7 @@ export const InvestorDirectoryTable: React.FC<InvestorDirectoryTableProps> = ({
                         {inv.name}
                       </Typography>
 
-                      <Stack direction="row" alignItems="center" spacing={0.75} sx={{ mt: 0.25 }}>
+                      <Stack direction="row" alignItems="center" flexWrap="wrap" spacing={0.75} sx={{ mt: 0.25, rowGap: 0.25 }}>
                         <Typography variant="caption" sx={{ color: "text.secondary", fontSize: "0.7rem" }}>
                           CIK: {inv.cik}
                         </Typography>
@@ -229,6 +238,38 @@ export const InvestorDirectoryTable: React.FC<InvestorDirectoryTableProps> = ({
                             <LaunchIcon sx={{ fontSize: 11 }} />
                           </Box>
                         </Tooltip>
+                        {inv.websiteUrl && (
+                          <>
+                            <Typography variant="caption" sx={{ color: "text.secondary", opacity: 0.4, fontSize: "0.7rem" }}>
+                              •
+                            </Typography>
+                            <Tooltip title={`Visit official website: ${inv.websiteUrl}`}>
+                              <Box
+                                component="a"
+                                href={inv.websiteUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                onClick={(e) => e.stopPropagation()}
+                                sx={{
+                                  display: "inline-flex",
+                                  alignItems: "center",
+                                  gap: 0.35,
+                                  color: "text.secondary",
+                                  fontSize: "0.7rem",
+                                  fontWeight: 600,
+                                  textDecoration: "none",
+                                  "&:hover": {
+                                    color: "#00DD94",
+                                    textDecoration: "underline",
+                                  },
+                                }}
+                              >
+                                <LanguageIcon sx={{ fontSize: 12 }} />
+                                <span>{formatWebsiteDomain(inv.websiteUrl)}</span>
+                              </Box>
+                            </Tooltip>
+                          </>
+                        )}
                       </Stack>
                     </Box>
                   </Stack>

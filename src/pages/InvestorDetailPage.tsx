@@ -1,6 +1,7 @@
 import AccountBalanceIcon from "@mui/icons-material/AccountBalance";
 import ArrowBackIcon from "@mui/icons-material/ArrowBack";
 import ClearIcon from "@mui/icons-material/Clear";
+import LanguageIcon from "@mui/icons-material/Language";
 import LaunchIcon from "@mui/icons-material/Launch";
 import OpenInNewIcon from "@mui/icons-material/OpenInNew";
 import SearchIcon from "@mui/icons-material/Search";
@@ -466,29 +467,64 @@ export const InvestorDetailPage: React.FC = () => {
             </Box>
           </Stack>
 
-          <Button
-            variant="contained"
-            component="a"
-            href={investor.secFilingUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            endIcon={<LaunchIcon />}
-            sx={{
-              py: 1.25,
-              px: 2.5,
-              borderRadius: 2.5,
-              fontWeight: 800,
-              fontSize: "0.86rem",
-              textTransform: "none",
-              color: "#050D0A",
-              backgroundColor: "#00DD94",
-              boxShadow: "0 4px 14px rgba(0, 221, 148, 0.3)",
-              "&:hover": { backgroundColor: "#00c483" },
-              alignSelf: { xs: "stretch", md: "center" },
-            }}
+          <Stack
+            direction={{ xs: "column", sm: "row" }}
+            spacing={1.25}
+            sx={{ alignSelf: { xs: "stretch", md: "center" }, flexShrink: 0 }}
           >
-            Open Official 13F-HR on SEC EDGAR
-          </Button>
+            {investor.websiteUrl && (
+              <Button
+                variant="outlined"
+                component="a"
+                href={investor.websiteUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                startIcon={<LanguageIcon />}
+                endIcon={<LaunchIcon sx={{ fontSize: "15px !important" }} />}
+                sx={{
+                  py: 1.25,
+                  px: 2.25,
+                  borderRadius: 2.5,
+                  fontWeight: 700,
+                  fontSize: "0.86rem",
+                  textTransform: "none",
+                  color: "text.primary",
+                  borderColor: "rgba(255, 255, 255, 0.2)",
+                  backgroundColor: "rgba(255, 255, 255, 0.03)",
+                  "&:hover": {
+                    borderColor: "#00DD94",
+                    color: "#00DD94",
+                    backgroundColor: "rgba(0, 221, 148, 0.08)",
+                  },
+                }}
+              >
+                Official Website
+              </Button>
+            )}
+
+            <Button
+              variant="contained"
+              component="a"
+              href={investor.secFilingUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              endIcon={<LaunchIcon />}
+              sx={{
+                py: 1.25,
+                px: 2.5,
+                borderRadius: 2.5,
+                fontWeight: 800,
+                fontSize: "0.86rem",
+                textTransform: "none",
+                color: "#050D0A",
+                backgroundColor: "#00DD94",
+                boxShadow: "0 4px 14px rgba(0, 221, 148, 0.3)",
+                "&:hover": { backgroundColor: "#00c483" },
+              }}
+            >
+              Open Official 13F-HR on SEC EDGAR
+            </Button>
+          </Stack>
         </Stack>
 
         <Divider sx={{ borderColor: "rgba(255, 255, 255, 0.08)", my: 2.5 }} />

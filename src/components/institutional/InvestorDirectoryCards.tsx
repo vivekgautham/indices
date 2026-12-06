@@ -1,4 +1,5 @@
 import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
+import LanguageIcon from "@mui/icons-material/Language";
 import LaunchIcon from "@mui/icons-material/Launch";
 import {
   Avatar,
@@ -232,30 +233,57 @@ export const InvestorDirectoryCards: React.FC<InvestorDirectoryCardsProps> = ({
                 </Stack>
               </Paper>
 
-              {/* Card Footer: CIK Link & Action */}
-              <Stack direction="row" alignItems="center" justifyContent="space-between" sx={{ pt: 0.5 }}>
-                <Tooltip title="View SEC EDGAR Form 13F-HR">
-                  <Box
-                    component="a"
-                    href={inv.secFilingUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onClick={(e) => e.stopPropagation()}
-                    sx={{
-                      display: "inline-flex",
-                      alignItems: "center",
-                      gap: 0.5,
-                      textDecoration: "none",
-                      color: "text.secondary",
-                      fontSize: "0.7rem",
-                      fontWeight: 600,
-                      "&:hover": { color: "#00DD94" },
-                    }}
-                  >
-                    <span>CIK {inv.cik}</span>
-                    <LaunchIcon sx={{ fontSize: 11 }} />
-                  </Box>
-                </Tooltip>
+              {/* Card Footer: CIK Link, Website Link & Action */}
+              <Stack direction="row" alignItems="center" justifyContent="space-between" sx={{ pt: 0.5, gap: 1 }}>
+                <Stack direction="row" alignItems="center" spacing={1.25}>
+                  <Tooltip title="View SEC EDGAR Form 13F-HR">
+                    <Box
+                      component="a"
+                      href={inv.secFilingUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={(e) => e.stopPropagation()}
+                      sx={{
+                        display: "inline-flex",
+                        alignItems: "center",
+                        gap: 0.4,
+                        textDecoration: "none",
+                        color: "text.secondary",
+                        fontSize: "0.7rem",
+                        fontWeight: 600,
+                        "&:hover": { color: "#00DD94" },
+                      }}
+                    >
+                      <span>CIK {inv.cik}</span>
+                      <LaunchIcon sx={{ fontSize: 11 }} />
+                    </Box>
+                  </Tooltip>
+
+                  {inv.websiteUrl && (
+                    <Tooltip title={`Visit official website: ${inv.websiteUrl}`}>
+                      <Box
+                        component="a"
+                        href={inv.websiteUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={(e) => e.stopPropagation()}
+                        sx={{
+                          display: "inline-flex",
+                          alignItems: "center",
+                          gap: 0.35,
+                          textDecoration: "none",
+                          color: "text.secondary",
+                          fontSize: "0.7rem",
+                          fontWeight: 600,
+                          "&:hover": { color: "#00DD94" },
+                        }}
+                      >
+                        <LanguageIcon sx={{ fontSize: 12 }} />
+                        <span>Website</span>
+                      </Box>
+                    </Tooltip>
+                  )}
+                </Stack>
 
                 <Stack direction="row" alignItems="center" spacing={0.5} sx={{ color: "#00DD94", fontSize: "0.76rem", fontWeight: 700 }}>
                   <span>Portfolio</span>

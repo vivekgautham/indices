@@ -1,7 +1,7 @@
 # MarketIndices.xyz — Complete Machine-Readable Compendium
 
 > Canonical URL: https://marketindices.xyz/
-> Generated: 2026-12-05
+> Generated: 2026-12-06
 > JSON Feeds: https://marketindices.xyz/data/indices.json | https://marketindices.xyz/data/fred-data.json | https://marketindices.xyz/data/13f-filings.json | https://marketindices.xyz/data/corporate-earnings.json | https://marketindices.xyz/data/exchanges.json
 
 ## 1. Index Providers (19)

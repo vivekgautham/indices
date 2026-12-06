@@ -43,6 +43,7 @@ export interface InstitutionalInvestor13F {
   top10ConcentrationPct: number;
   topHoldings: Holding13F[];
   secFilingUrl: string;
+  websiteUrl?: string;
   description: string;
   cityState?: string;
   avatarInitials?: string;

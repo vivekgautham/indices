@@ -121,7 +121,8 @@ export const TOP_100_INSTITUTIONAL_INVESTORS: InstitutionalInvestor13F[] = [
         "changePct": 0.5
       }
     ],
-    "secFilingUrl": "https://www.sec.gov/edgar/browse/?CIK=0000102909"
+    "secFilingUrl": "https://www.sec.gov/edgar/browse/?CIK=0000102909",
+    "websiteUrl": "https://investor.vanguard.com"
   },
   {
     "id": "blackrock-inc",
@@ -228,7 +229,8 @@ export const TOP_100_INSTITUTIONAL_INVESTORS: InstitutionalInvestor13F[] = [
         "changePct": -0.3
       }
     ],
-    "secFilingUrl": "https://www.sec.gov/edgar/browse/?CIK=0001364742"
+    "secFilingUrl": "https://www.sec.gov/edgar/browse/?CIK=0001364742",
+    "websiteUrl": "https://www.blackrock.com"
   },
   {
     "id": "state-street-corp",
@@ -336,7 +338,8 @@ export const TOP_100_INSTITUTIONAL_INVESTORS: InstitutionalInvestor13F[] = [
         "changePct": 2
       }
     ],
-    "secFilingUrl": "https://www.sec.gov/edgar/browse/?CIK=0000093751"
+    "secFilingUrl": "https://www.sec.gov/edgar/browse/?CIK=0000093751",
+    "websiteUrl": "https://www.statestreet.com"
   },
   {
     "id": "fidelity-investments",
@@ -444,7 +447,8 @@ export const TOP_100_INSTITUTIONAL_INVESTORS: InstitutionalInvestor13F[] = [
         "changePct": -3.5
       }
     ],
-    "secFilingUrl": "https://www.sec.gov/edgar/browse/?CIK=0000315066"
+    "secFilingUrl": "https://www.sec.gov/edgar/browse/?CIK=0000315066",
+    "websiteUrl": "https://www.fidelity.com"
   },
   {
     "id": "capital-research",
@@ -591,7 +595,8 @@ export const TOP_100_INSTITUTIONAL_INVESTORS: InstitutionalInvestor13F[] = [
     "secFilingUrl": "https://www.sec.gov/edgar/browse/?CIK=0001422848",
     "description": "Home of American Funds, specializing in proprietary bottom-up fundamental equity research with multi-manager system.",
     "cityState": "Los Angeles, CA",
-    "avatarInitials": "CR"
+    "avatarInitials": "CR",
+    "websiteUrl": "https://www.capitalgroup.com"
   },
   {
     "id": "geode-capital",
@@ -738,7 +743,8 @@ export const TOP_100_INSTITUTIONAL_INVESTORS: InstitutionalInvestor13F[] = [
     "secFilingUrl": "https://www.sec.gov/edgar/browse/?CIK=0001214717",
     "description": "Index manager running passive S&P 500 and total market index mandates for Fidelity and institutional partners.",
     "cityState": "Boston, MA",
-    "avatarInitials": "GC"
+    "avatarInitials": "GC",
+    "websiteUrl": "https://www.geodecapital.com"
   },
   {
     "id": "jpmorgan-chase-am",
@@ -887,7 +893,8 @@ export const TOP_100_INSTITUTIONAL_INVESTORS: InstitutionalInvestor13F[] = [
     "secFilingUrl": "https://www.sec.gov/edgar/browse/?CIK=0000019617",
     "description": "Institutional asset management division of JPMorgan Chase, issuer of premier active ETFs like JEPI and JEPQ.",
     "cityState": "New York, NY",
-    "avatarInitials": "JM"
+    "avatarInitials": "JM",
+    "websiteUrl": "https://am.jpmorgan.com"
   },
   {
     "id": "t-rowe-price",
@@ -1034,7 +1041,8 @@ export const TOP_100_INSTITUTIONAL_INVESTORS: InstitutionalInvestor13F[] = [
     "secFilingUrl": "https://www.sec.gov/edgar/browse/?CIK=0000080255",
     "description": "Leading active asset manager known for long-term growth and value stock selection and target-date retirement funds.",
     "cityState": "Baltimore, MD",
-    "avatarInitials": "TR"
+    "avatarInitials": "TR",
+    "websiteUrl": "https://www.troweprice.com"
   },
   {
     "id": "wellington-mgmt",
@@ -1183,7 +1191,8 @@ export const TOP_100_INSTITUTIONAL_INVESTORS: InstitutionalInvestor13F[] = [
     "secFilingUrl": "https://www.sec.gov/edgar/browse/?CIK=0000902219",
     "description": "Independent private partnership managing institutional mandates, including major active equity sub-advisory for Vanguard.",
     "cityState": "Boston, MA",
-    "avatarInitials": "WM"
+    "avatarInitials": "WM",
+    "websiteUrl": "https://www.wellington.com"
   },
   {
     "id": "northern-trust",
@@ -1328,7 +1337,8 @@ export const TOP_100_INSTITUTIONAL_INVESTORS: InstitutionalInvestor13F[] = [
     "secFilingUrl": "https://www.sec.gov/edgar/browse/?CIK=0000073124",
     "description": "Custody bank and institutional asset manager serving sovereign funds, foundations, and family offices.",
     "cityState": "Chicago, IL",
-    "avatarInitials": "NT"
+    "avatarInitials": "NT",
+    "websiteUrl": "https://www.northerntrust.com"
   },
   {
     "id": "goldman-sachs-am",
@@ -1476,7 +1486,8 @@ export const TOP_100_INSTITUTIONAL_INVESTORS: InstitutionalInvestor13F[] = [
     "secFilingUrl": "https://www.sec.gov/edgar/browse/?CIK=0000886982",
     "description": "Asset management and wealth solutions arm providing alternative assets, global equities, and quant strategies.",
     "cityState": "New York, NY",
-    "avatarInitials": "GS"
+    "avatarInitials": "GS",
+    "websiteUrl": "https://am.gs.com"
   },
   {
     "id": "morgan-stanley-am",
@@ -1623,7 +1634,8 @@ export const TOP_100_INSTITUTIONAL_INVESTORS: InstitutionalInvestor13F[] = [
     "secFilingUrl": "https://www.sec.gov/edgar/browse/?CIK=0000895421",
     "description": "Global investment platform including Eaton Vance, Calvert ESG, and Parametric systematic portfolio solutions.",
     "cityState": "New York, NY",
-    "avatarInitials": "MS"
+    "avatarInitials": "MS",
+    "websiteUrl": "https://www.morganstanley.com/im"
   },
   {
     "id": "invesco-ltd",
@@ -1773,7 +1785,8 @@ export const TOP_100_INSTITUTIONAL_INVESTORS: InstitutionalInvestor13F[] = [
     "secFilingUrl": "https://www.sec.gov/edgar/browse/?CIK=0000914208",
     "description": "Global investment firm managing QQQ and active factor strategies across equity, fixed income, and real assets.",
     "cityState": "Atlanta, GA",
-    "avatarInitials": "IL"
+    "avatarInitials": "IL",
+    "websiteUrl": "https://www.invesco.com"
   },
   {
     "id": "bny-mellon",
@@ -1921,7 +1934,8 @@ export const TOP_100_INSTITUTIONAL_INVESTORS: InstitutionalInvestor13F[] = [
     "secFilingUrl": "https://www.sec.gov/edgar/browse/?CIK=0001390777",
     "description": "America's oldest bank and the world's largest custodian, overseeing institutional liquidity and equity strategies.",
     "cityState": "New York, NY",
-    "avatarInitials": "BO"
+    "avatarInitials": "BO",
+    "websiteUrl": "https://www.bny.com"
   },
   {
     "id": "dimensional-fund-adv",
@@ -2069,7 +2083,8 @@ export const TOP_100_INSTITUTIONAL_INVESTORS: InstitutionalInvestor13F[] = [
     "secFilingUrl": "https://www.sec.gov/edgar/browse/?CIK=0000354204",
     "description": "Fama-French academic factor pioneer deploying systematic small-cap, value, and profitability tilts.",
     "cityState": "Austin, TX",
-    "avatarInitials": "DF"
+    "avatarInitials": "DF",
+    "websiteUrl": "https://www.dimensional.com"
   },
   {
     "id": "charles-schwab-im",
@@ -2213,7 +2228,8 @@ export const TOP_100_INSTITUTIONAL_INVESTORS: InstitutionalInvestor13F[] = [
     "secFilingUrl": "https://www.sec.gov/edgar/browse/?CIK=0000884546",
     "description": "Provider of low-cost Schwab ETFs including SCHD (dividend equity), large cap, and international funds.",
     "cityState": "Westlake, TX",
-    "avatarInitials": "CS"
+    "avatarInitials": "CS",
+    "websiteUrl": "https://www.schwabassetmanagement.com"
   },
   {
     "id": "franklin-resources",
@@ -2362,7 +2378,8 @@ export const TOP_100_INSTITUTIONAL_INVESTORS: InstitutionalInvestor13F[] = [
     "secFilingUrl": "https://www.sec.gov/edgar/browse/?CIK=0000038777",
     "description": "Franklin Templeton holding company with multi-boutique specialist investment managers.",
     "cityState": "San Mateo, CA",
-    "avatarInitials": "FR"
+    "avatarInitials": "FR",
+    "websiteUrl": "https://www.franklintempleton.com"
   },
   {
     "id": "norges-bank",
@@ -2469,7 +2486,8 @@ export const TOP_100_INSTITUTIONAL_INVESTORS: InstitutionalInvestor13F[] = [
         "changeStatus": "unmodified"
       }
     ],
-    "secFilingUrl": "https://www.sec.gov/edgar/browse/?CIK=0001374170"
+    "secFilingUrl": "https://www.sec.gov/edgar/browse/?CIK=0001374170",
+    "websiteUrl": "https://www.nbim.no"
   },
   {
     "id": "berkshire-hathaway",
@@ -2573,7 +2591,8 @@ export const TOP_100_INSTITUTIONAL_INVESTORS: InstitutionalInvestor13F[] = [
         "changeStatus": "new"
       }
     ],
-    "secFilingUrl": "https://www.sec.gov/edgar/browse/?CIK=0001067983"
+    "secFilingUrl": "https://www.sec.gov/edgar/browse/?CIK=0001067983",
+    "websiteUrl": "https://www.berkshirehathaway.com"
   },
   {
     "id": "fisher-asset-mgmt",
@@ -2716,7 +2735,8 @@ export const TOP_100_INSTITUTIONAL_INVESTORS: InstitutionalInvestor13F[] = [
     "secFilingUrl": "https://www.sec.gov/edgar/browse/?CIK=0000850529",
     "description": "Independent wealth management firm applying macroeconomic top-down global market forecasting.",
     "cityState": "Plano, TX",
-    "avatarInitials": "FA"
+    "avatarInitials": "FA",
+    "websiteUrl": "https://www.fisherinvestments.com"
   },
   {
     "id": "dodge-cox",
@@ -2863,7 +2883,8 @@ export const TOP_100_INSTITUTIONAL_INVESTORS: InstitutionalInvestor13F[] = [
     "secFilingUrl": "https://www.sec.gov/edgar/browse/?CIK=0000200217",
     "description": "Legendary employee-owned investment house utilizing independent committee-based fundamental research.",
     "cityState": "San Francisco, CA",
-    "avatarInitials": "D&"
+    "avatarInitials": "D&",
+    "websiteUrl": "https://www.dodgeandcox.com"
   },
   {
     "id": "calpers",
@@ -3010,7 +3031,8 @@ export const TOP_100_INSTITUTIONAL_INVESTORS: InstitutionalInvestor13F[] = [
     "secFilingUrl": "https://www.sec.gov/edgar/browse/?CIK=0000919079",
     "description": "Largest US public defined-benefit pension fund serving over 2 million California public workers.",
     "cityState": "Sacramento, CA",
-    "avatarInitials": "C("
+    "avatarInitials": "C(",
+    "websiteUrl": "https://www.calpers.ca.gov"
   },
   {
     "id": "baillie-gifford",
@@ -3162,7 +3184,8 @@ export const TOP_100_INSTITUTIONAL_INVESTORS: InstitutionalInvestor13F[] = [
     "secFilingUrl": "https://www.sec.gov/edgar/browse/?CIK=0001088875",
     "description": "115-year-old Scottish partnership focusing on extreme upside asymmetry in generational tech and biotech.",
     "cityState": "Edinburgh, Scotland",
-    "avatarInitials": "BG"
+    "avatarInitials": "BG",
+    "websiteUrl": "https://www.bailliegifford.com"
   },
   {
     "id": "alliancebernstein",
@@ -3310,7 +3333,8 @@ export const TOP_100_INSTITUTIONAL_INVESTORS: InstitutionalInvestor13F[] = [
     "secFilingUrl": "https://www.sec.gov/edgar/browse/?CIK=0001109448",
     "description": "Global investment firm providing research-driven active equity, fixed income, and wealth services.",
     "cityState": "Nashville, TN",
-    "avatarInitials": "AL"
+    "avatarInitials": "AL",
+    "websiteUrl": "https://www.alliancebernstein.com"
   },
   {
     "id": "ny-state-common",
@@ -3460,7 +3484,8 @@ export const TOP_100_INSTITUTIONAL_INVESTORS: InstitutionalInvestor13F[] = [
     "secFilingUrl": "https://www.sec.gov/edgar/browse/?CIK=0000810265",
     "description": "Pension fund for over one million state and local government employees in New York.",
     "cityState": "Albany, NY",
-    "avatarInitials": "NY"
+    "avatarInitials": "NY",
+    "websiteUrl": "https://www.osc.ny.gov/retirement"
   },
   {
     "id": "susquehanna-intl",
@@ -3569,7 +3594,8 @@ export const TOP_100_INSTITUTIONAL_INVESTORS: InstitutionalInvestor13F[] = [
         "changePct": 3.1
       }
     ],
-    "secFilingUrl": "https://www.sec.gov/edgar/browse/?CIK=0001446194"
+    "secFilingUrl": "https://www.sec.gov/edgar/browse/?CIK=0001446194",
+    "websiteUrl": "https://sig.com"
   },
   {
     "id": "citadel-advisors",
@@ -3677,7 +3703,8 @@ export const TOP_100_INSTITUTIONAL_INVESTORS: InstitutionalInvestor13F[] = [
         "changePct": 5.4
       }
     ],
-    "secFilingUrl": "https://www.sec.gov/edgar/browse/?CIK=0001423053"
+    "secFilingUrl": "https://www.sec.gov/edgar/browse/?CIK=0001423053",
+    "websiteUrl": "https://www.citadel.com"
   },
   {
     "id": "cppib-canada",
@@ -3823,7 +3850,8 @@ export const TOP_100_INSTITUTIONAL_INVESTORS: InstitutionalInvestor13F[] = [
     "secFilingUrl": "https://www.sec.gov/edgar/browse/?CIK=0001283718",
     "description": "CPPIB invests the funds of the Canada Pension Plan on behalf of 22 million contributors and beneficiaries.",
     "cityState": "Toronto, Canada",
-    "avatarInitials": "CP"
+    "avatarInitials": "CP",
+    "websiteUrl": "https://www.cppinvestments.com"
   },
   {
     "id": "neuberger-berman",
@@ -3968,7 +3996,8 @@ export const TOP_100_INSTITUTIONAL_INVESTORS: InstitutionalInvestor13F[] = [
     "secFilingUrl": "https://www.sec.gov/edgar/browse/?CIK=0001465109",
     "description": "100% employee-owned investment house founded in 1939 with independent equity, credit, and private equity teams.",
     "cityState": "New York, NY",
-    "avatarInitials": "NB"
+    "avatarInitials": "NB",
+    "websiteUrl": "https://www.nb.com"
   },
   {
     "id": "artisan-partners",
@@ -4119,7 +4148,8 @@ export const TOP_100_INSTITUTIONAL_INVESTORS: InstitutionalInvestor13F[] = [
     "secFilingUrl": "https://www.sec.gov/edgar/browse/?CIK=0001466153",
     "description": "High-conviction autonomous investment teams running Global Value and Sustainable Emerging Markets.",
     "cityState": "Milwaukee, WI",
-    "avatarInitials": "AP"
+    "avatarInitials": "AP",
+    "websiteUrl": "https://www.artisanpartners.com"
   },
   {
     "id": "millennium-management",
@@ -4227,7 +4257,8 @@ export const TOP_100_INSTITUTIONAL_INVESTORS: InstitutionalInvestor13F[] = [
         "changePct": 6.4
       }
     ],
-    "secFilingUrl": "https://www.sec.gov/edgar/browse/?CIK=0001273087"
+    "secFilingUrl": "https://www.sec.gov/edgar/browse/?CIK=0001273087",
+    "websiteUrl": "https://www.mlp.com"
   },
   {
     "id": "loomis-sayles",
@@ -4377,7 +4408,8 @@ export const TOP_100_INSTITUTIONAL_INVESTORS: InstitutionalInvestor13F[] = [
     "secFilingUrl": "https://www.sec.gov/edgar/browse/?CIK=0000312348",
     "description": "Affiliate of Natixis Investment Managers managing large-cap active growth and multi-sector credit.",
     "cityState": "Boston, MA",
-    "avatarInitials": "LS"
+    "avatarInitials": "LS",
+    "websiteUrl": "https://www.loomissayles.com"
   },
   {
     "id": "american-century",
@@ -4523,7 +4555,8 @@ export const TOP_100_INSTITUTIONAL_INVESTORS: InstitutionalInvestor13F[] = [
     "secFilingUrl": "https://www.sec.gov/edgar/browse/?CIK=0000748054",
     "description": "Independent asset manager directing over 40% of dividends to the Stowers Institute for Medical Research.",
     "cityState": "Kansas City, MO",
-    "avatarInitials": "AC"
+    "avatarInitials": "AC",
+    "websiteUrl": "https://www.americancentury.com"
   },
   {
     "id": "de-shaw-co",
@@ -4672,7 +4705,8 @@ export const TOP_100_INSTITUTIONAL_INVESTORS: InstitutionalInvestor13F[] = [
     "secFilingUrl": "https://www.sec.gov/edgar/browse/?CIK=0001009207",
     "description": "Computational quant powerhouse blending mathematical modeling with human qualitative fundamental research.",
     "cityState": "New York, NY",
-    "avatarInitials": "DS"
+    "avatarInitials": "DS",
+    "websiteUrl": "https://www.deshaw.com"
   },
   {
     "id": "gic-private-ltd",
@@ -4820,7 +4854,8 @@ export const TOP_100_INSTITUTIONAL_INVESTORS: InstitutionalInvestor13F[] = [
     "secFilingUrl": "https://www.sec.gov/edgar/browse/?CIK=0000936828",
     "description": "Singapore's sovereign wealth fund managing the nation's international foreign exchange reserves.",
     "cityState": "Singapore",
-    "avatarInitials": "GP"
+    "avatarInitials": "GP",
+    "websiteUrl": "https://www.gic.com.sg"
   },
   {
     "id": "federated-hermes",
@@ -4965,7 +5000,8 @@ export const TOP_100_INSTITUTIONAL_INVESTORS: InstitutionalInvestor13F[] = [
     "secFilingUrl": "https://www.sec.gov/edgar/browse/?CIK=0001056288",
     "description": "Pioneer in liquidity management, ESG-integrated responsible equity investing, and multi-asset funds.",
     "cityState": "Pittsburgh, PA",
-    "avatarInitials": "FH"
+    "avatarInitials": "FH",
+    "websiteUrl": "https://www.federatedhermes.com"
   },
   {
     "id": "renaissance-technologies",
@@ -5073,7 +5109,8 @@ export const TOP_100_INSTITUTIONAL_INVESTORS: InstitutionalInvestor13F[] = [
         "changePct": 15
       }
     ],
-    "secFilingUrl": "https://www.sec.gov/edgar/browse/?CIK=0001037389"
+    "secFilingUrl": "https://www.sec.gov/edgar/browse/?CIK=0001037389",
+    "websiteUrl": "https://www.rentec.com"
   },
   {
     "id": "gqg-partners",
@@ -5220,7 +5257,8 @@ export const TOP_100_INSTITUTIONAL_INVESTORS: InstitutionalInvestor13F[] = [
     "secFilingUrl": "https://www.sec.gov/edgar/browse/?CIK=0001684346",
     "description": "Rajiv Jain's quality-growth global boutique known for decisive contrarian shifts in energy, tech, and banking.",
     "cityState": "Fort Lauderdale, FL",
-    "avatarInitials": "GP"
+    "avatarInitials": "GP",
+    "websiteUrl": "https://gqg.com"
   },
   {
     "id": "aqr-capital-mgmt",
@@ -5370,7 +5408,8 @@ export const TOP_100_INSTITUTIONAL_INVESTORS: InstitutionalInvestor13F[] = [
     "secFilingUrl": "https://www.sec.gov/edgar/browse/?CIK=0001167557",
     "description": "Cliff Asness's systematic factor investing firm applying value, momentum, carry, and defensive styles.",
     "cityState": "Greenwich, CT",
-    "avatarInitials": "AC"
+    "avatarInitials": "AC",
+    "websiteUrl": "https://www.aqr.com"
   },
   {
     "id": "first-eagle-im",
@@ -5519,7 +5558,8 @@ export const TOP_100_INSTITUTIONAL_INVESTORS: InstitutionalInvestor13F[] = [
     "secFilingUrl": "https://www.sec.gov/edgar/browse/?CIK=0001325447",
     "description": "Independent firm tracing roots to 1864, applying classic Graham & Dodd deep-value with gold allocations.",
     "cityState": "New York, NY",
-    "avatarInitials": "FE"
+    "avatarInitials": "FE",
+    "websiteUrl": "https://www.firsteagle.com"
   },
   {
     "id": "hudson-river-trading",
@@ -5627,7 +5667,8 @@ export const TOP_100_INSTITUTIONAL_INVESTORS: InstitutionalInvestor13F[] = [
         "changePct": -1.8
       }
     ],
-    "secFilingUrl": "https://www.sec.gov/edgar/browse/?CIK=0001475597"
+    "secFilingUrl": "https://www.sec.gov/edgar/browse/?CIK=0001475597",
+    "websiteUrl": "https://www.hudsonrivertrading.com"
   },
   {
     "id": "oakmark-funds",
@@ -5769,7 +5810,8 @@ export const TOP_100_INSTITUTIONAL_INVESTORS: InstitutionalInvestor13F[] = [
     "secFilingUrl": "https://www.sec.gov/edgar/browse/?CIK=0000826477",
     "description": "Bill Nygren's classic value shop buying great businesses trading at sharp discounts to intrinsic business value.",
     "cityState": "Chicago, IL",
-    "avatarInitials": "HA"
+    "avatarInitials": "HA",
+    "websiteUrl": "https://oakmark.com"
   },
   {
     "id": "texas-teachers",
@@ -5915,7 +5957,8 @@ export const TOP_100_INSTITUTIONAL_INVESTORS: InstitutionalInvestor13F[] = [
     "secFilingUrl": "https://www.sec.gov/edgar/browse/?CIK=0000796848",
     "description": "Major US institutional retirement system investing in global public equities and private markets.",
     "cityState": "Austin, TX",
-    "avatarInitials": "TR"
+    "avatarInitials": "TR",
+    "websiteUrl": "https://www.trs.texas.gov"
   },
   {
     "id": "brown-advisory",
@@ -6063,7 +6106,8 @@ export const TOP_100_INSTITUTIONAL_INVESTORS: InstitutionalInvestor13F[] = [
     "secFilingUrl": "https://www.sec.gov/edgar/browse/?CIK=0001345929",
     "description": "Independent investment firm managing sustainable growth, large-cap equities, and flexible income.",
     "cityState": "Baltimore, MD",
-    "avatarInitials": "BA"
+    "avatarInitials": "BA",
+    "websiteUrl": "https://www.brownadvisory.com"
   },
   {
     "id": "two-sigma-inv",
@@ -6209,7 +6253,8 @@ export const TOP_100_INSTITUTIONAL_INVESTORS: InstitutionalInvestor13F[] = [
     "secFilingUrl": "https://www.sec.gov/edgar/browse/?CIK=0001179392",
     "description": "Technology-first systematic hedge fund using machine learning, big data analysis, and distributed computing.",
     "cityState": "New York, NY",
-    "avatarInitials": "TS"
+    "avatarInitials": "TS",
+    "websiteUrl": "https://www.twosigma.com"
   },
   {
     "id": "baron-capital",
@@ -6354,7 +6399,8 @@ export const TOP_100_INSTITUTIONAL_INVESTORS: InstitutionalInvestor13F[] = [
     "secFilingUrl": "https://www.sec.gov/edgar/browse/?CIK=0000793547",
     "description": "Ron Baron's long-term growth firm with iconic early concentrated investments in Tesla, SpaceX, and CoStar.",
     "cityState": "New York, NY",
-    "avatarInitials": "BC"
+    "avatarInitials": "BC",
+    "websiteUrl": "https://www.baroncapitalgroup.com"
   },
   {
     "id": "swib-wisconsin",
@@ -6503,7 +6549,8 @@ export const TOP_100_INSTITUTIONAL_INVESTORS: InstitutionalInvestor13F[] = [
     "secFilingUrl": "https://www.sec.gov/edgar/browse/?CIK=0000854157",
     "description": "Fiduciary agency managing the Wisconsin Retirement System trust funds with active and index allocations.",
     "cityState": "Madison, WI",
-    "avatarInitials": "SO"
+    "avatarInitials": "SO",
+    "websiteUrl": "https://www.swib.state.wi.us"
   },
   {
     "id": "point72-asset-mgmt",
@@ -6650,7 +6697,8 @@ export const TOP_100_INSTITUTIONAL_INVESTORS: InstitutionalInvestor13F[] = [
     "secFilingUrl": "https://www.sec.gov/edgar/browse/?CIK=0001603466",
     "description": "Steve Cohen's multi-manager hedge fund focused on discretionary long/short equity and macro strategies.",
     "cityState": "Stamford, CT",
-    "avatarInitials": "PA"
+    "avatarInitials": "PA",
+    "websiteUrl": "https://point72.com"
   },
   {
     "id": "william-blair",
@@ -6797,7 +6845,8 @@ export const TOP_100_INSTITUTIONAL_INVESTORS: InstitutionalInvestor13F[] = [
     "secFilingUrl": "https://www.sec.gov/edgar/browse/?CIK=0001644956",
     "description": "100% employee-owned boutique emphasizing fundamental global growth and small-mid cap companies.",
     "cityState": "Chicago, IL",
-    "avatarInitials": "WB"
+    "avatarInitials": "WB",
+    "websiteUrl": "https://www.williamblair.com"
   },
   {
     "id": "jane-street-group",
@@ -6946,7 +6995,8 @@ export const TOP_100_INSTITUTIONAL_INVESTORS: InstitutionalInvestor13F[] = [
     "secFilingUrl": "https://www.sec.gov/edgar/browse/?CIK=0001595888",
     "description": "Quantitative trading powerhouse and premier ETF market maker trading equities, bonds, and derivatives globally.",
     "cityState": "New York, NY",
-    "avatarInitials": "JS"
+    "avatarInitials": "JS",
+    "websiteUrl": "https://www.janestreet.com"
   },
   {
     "id": "ontario-teachers",
@@ -7092,7 +7142,8 @@ export const TOP_100_INSTITUTIONAL_INVESTORS: InstitutionalInvestor13F[] = [
     "secFilingUrl": "https://www.sec.gov/edgar/browse/?CIK=0000937567",
     "description": "Independent pension fund serving 340,000 active and retired teachers across Ontario.",
     "cityState": "Toronto, Canada",
-    "avatarInitials": "OT"
+    "avatarInitials": "OT",
+    "websiteUrl": "https://www.otpp.com"
   },
   {
     "id": "sanders-capital",
@@ -7242,7 +7293,8 @@ export const TOP_100_INSTITUTIONAL_INVESTORS: InstitutionalInvestor13F[] = [
     "secFilingUrl": "https://www.sec.gov/edgar/browse/?CIK=0001508097",
     "description": "Former AllianceBernstein CEO Lew Sanders applying quantitative discipline to fundamental valuation.",
     "cityState": "New York, NY",
-    "avatarInitials": "SC"
+    "avatarInitials": "SC",
+    "websiteUrl": "https://www.sanderscapital.com"
   },
   {
     "id": "harding-loevner",
@@ -7387,7 +7439,8 @@ export const TOP_100_INSTITUTIONAL_INVESTORS: InstitutionalInvestor13F[] = [
     "secFilingUrl": "https://www.sec.gov/edgar/browse/?CIK=0000928196",
     "description": "Global equity manager investing exclusively in high-quality, growing businesses with competitive moats.",
     "cityState": "Bridgewater, NJ",
-    "avatarInitials": "HL"
+    "avatarInitials": "HL",
+    "websiteUrl": "https://www.hardingloevner.com"
   },
   {
     "id": "temasek-holdings",
@@ -7535,7 +7588,8 @@ export const TOP_100_INSTITUTIONAL_INVESTORS: InstitutionalInvestor13F[] = [
     "secFilingUrl": "https://www.sec.gov/edgar/browse/?CIK=0001021944",
     "description": "Singapore state-owned commercial investment holding firm targeting global structural trends.",
     "cityState": "Singapore",
-    "avatarInitials": "TH"
+    "avatarInitials": "TH",
+    "websiteUrl": "https://www.temasek.com.sg"
   },
   {
     "id": "viking-global",
@@ -7683,7 +7737,8 @@ export const TOP_100_INSTITUTIONAL_INVESTORS: InstitutionalInvestor13F[] = [
     "secFilingUrl": "https://www.sec.gov/edgar/browse/?CIK=0001103804",
     "description": "Tiger Cub long/short equity fund applying deep fundamental research across technology, healthcare, and industrials.",
     "cityState": "Greenwich, CT",
-    "avatarInitials": "VG"
+    "avatarInitials": "VG",
+    "websiteUrl": "https://www.vikingglobal.com"
   },
   {
     "id": "marshall-wace",
@@ -7836,7 +7891,8 @@ export const TOP_100_INSTITUTIONAL_INVESTORS: InstitutionalInvestor13F[] = [
     "secFilingUrl": "https://www.sec.gov/edgar/browse/?CIK=0001318757",
     "description": "European hedge fund pioneer running TOPS (Trade Optimised Portfolio System) systematic alpha generation.",
     "cityState": "London, UK",
-    "avatarInitials": "MW"
+    "avatarInitials": "MW",
+    "websiteUrl": "https://www.mwam.com"
   },
   {
     "id": "coatue-management",
@@ -7985,7 +8041,8 @@ export const TOP_100_INSTITUTIONAL_INVESTORS: InstitutionalInvestor13F[] = [
     "secFilingUrl": "https://www.sec.gov/edgar/browse/?CIK=0001135730",
     "description": "Premier technology-focused investment manager founded by Tiger Cub Philippe Laffont.",
     "cityState": "New York, NY",
-    "avatarInitials": "CM"
+    "avatarInitials": "CM",
+    "websiteUrl": "https://www.coatue.com"
   },
   {
     "id": "polen-capital",
@@ -8131,7 +8188,8 @@ export const TOP_100_INSTITUTIONAL_INVESTORS: InstitutionalInvestor13F[] = [
     "secFilingUrl": "https://www.sec.gov/edgar/browse/?CIK=0001034524",
     "description": "Ultra-concentrated Focus Growth manager owning only 20-25 high-ROE secular market champions.",
     "cityState": "Boca Raton, FL",
-    "avatarInitials": "PC"
+    "avatarInitials": "PC",
+    "websiteUrl": "https://www.polencapital.com"
   },
   {
     "id": "balyasny-asset-mgmt",
@@ -8282,7 +8340,8 @@ export const TOP_100_INSTITUTIONAL_INVESTORS: InstitutionalInvestor13F[] = [
     "secFilingUrl": "https://www.sec.gov/edgar/browse/?CIK=0001218710",
     "description": "Global multi-strategy investment firm running long/short equity, commodities, and macro pods.",
     "cityState": "Chicago, IL",
-    "avatarInitials": "BA"
+    "avatarInitials": "BA",
+    "websiteUrl": "https://www.bamfunds.com"
   },
   {
     "id": "tudor-investment",
@@ -8391,7 +8450,8 @@ export const TOP_100_INSTITUTIONAL_INVESTORS: InstitutionalInvestor13F[] = [
         "changePct": 2.8
       }
     ],
-    "secFilingUrl": "https://www.sec.gov/edgar/browse/?CIK=0000923093"
+    "secFilingUrl": "https://www.sec.gov/edgar/browse/?CIK=0000923093",
+    "websiteUrl": "https://www.tudorfunds.com"
   },
   {
     "id": "alaska-permanent",
@@ -8536,7 +8596,8 @@ export const TOP_100_INSTITUTIONAL_INVESTORS: InstitutionalInvestor13F[] = [
     "secFilingUrl": "https://www.sec.gov/edgar/browse/?CIK=0001582681",
     "description": "State-owned constitutionally created fund converting non-renewable oil revenues into permanent investments.",
     "cityState": "Juneau, AK",
-    "avatarInitials": "AP"
+    "avatarInitials": "AP",
+    "websiteUrl": "https://apfc.org"
   },
   {
     "id": "bridgewater-associates",
@@ -8645,7 +8706,8 @@ export const TOP_100_INSTITUTIONAL_INVESTORS: InstitutionalInvestor13F[] = [
         "changePct": -7.5
       }
     ],
-    "secFilingUrl": "https://www.sec.gov/edgar/browse/?CIK=0001350694"
+    "secFilingUrl": "https://www.sec.gov/edgar/browse/?CIK=0001350694",
+    "websiteUrl": "https://www.bridgewater.com"
   },
   {
     "id": "elliott-investment",
@@ -8793,7 +8855,8 @@ export const TOP_100_INSTITUTIONAL_INVESTORS: InstitutionalInvestor13F[] = [
     "secFilingUrl": "https://www.sec.gov/edgar/browse/?CIK=0001791786",
     "description": "Paul Singer's multi-strategy activist manager with half a century of active corporate and sovereign restructurings.",
     "cityState": "West Palm Beach, FL",
-    "avatarInitials": "EI"
+    "avatarInitials": "EI",
+    "websiteUrl": "https://www.elliottmgmt.com"
   },
   {
     "id": "exoduspoint-capital",
@@ -8940,7 +9003,8 @@ export const TOP_100_INSTITUTIONAL_INVESTORS: InstitutionalInvestor13F[] = [
     "secFilingUrl": "https://www.sec.gov/edgar/browse/?CIK=0001736225",
     "description": "Multi-manager hedge fund founded by former Lehman and Millennium bond chief Michael Gelband.",
     "cityState": "New York, NY",
-    "avatarInitials": "EC"
+    "avatarInitials": "EC",
+    "websiteUrl": "https://www.exoduspoint.com"
   },
   {
     "id": "tiger-global-mgmt",
@@ -9085,7 +9149,8 @@ export const TOP_100_INSTITUTIONAL_INVESTORS: InstitutionalInvestor13F[] = [
     "secFilingUrl": "https://www.sec.gov/edgar/browse/?CIK=0001167483",
     "description": "Julian Robertson 'Tiger Cub' fund investing in global internet, software, and consumer tech leaders.",
     "cityState": "New York, NY",
-    "avatarInitials": "TG"
+    "avatarInitials": "TG",
+    "websiteUrl": "https://www.tigerglobal.com"
   },
   {
     "id": "lone-pine-capital",
@@ -9193,7 +9258,8 @@ export const TOP_100_INSTITUTIONAL_INVESTORS: InstitutionalInvestor13F[] = [
         "changePct": 4
       }
     ],
-    "secFilingUrl": "https://www.sec.gov/edgar/browse/?CIK=0001061165"
+    "secFilingUrl": "https://www.sec.gov/edgar/browse/?CIK=0001061165",
+    "websiteUrl": "https://www.lonepinecapital.com"
   },
   {
     "id": "schonfeld-strategic",
@@ -9338,7 +9404,8 @@ export const TOP_100_INSTITUTIONAL_INVESTORS: InstitutionalInvestor13F[] = [
     "secFilingUrl": "https://www.sec.gov/edgar/browse/?CIK=0001665241",
     "description": "Multi-strategy firm managing quantitative equity, fundamental equity, and tactical trading strategies.",
     "cityState": "New York, NY",
-    "avatarInitials": "SS"
+    "avatarInitials": "SS",
+    "websiteUrl": "https://www.schonfeld.com"
   },
   {
     "id": "ark-investment-mgmt",
@@ -9447,7 +9514,8 @@ export const TOP_100_INSTITUTIONAL_INVESTORS: InstitutionalInvestor13F[] = [
         "changePct": 24.5
       }
     ],
-    "secFilingUrl": "https://www.sec.gov/edgar/browse/?CIK=0001697748"
+    "secFilingUrl": "https://www.sec.gov/edgar/browse/?CIK=0001697748",
+    "websiteUrl": "https://www.ark-invest.com"
   },
   {
     "id": "maverick-capital",
@@ -9555,7 +9623,8 @@ export const TOP_100_INSTITUTIONAL_INVESTORS: InstitutionalInvestor13F[] = [
         "changePct": -2.3
       }
     ],
-    "secFilingUrl": "https://www.sec.gov/edgar/browse/?CIK=0000934639"
+    "secFilingUrl": "https://www.sec.gov/edgar/browse/?CIK=0000934639",
+    "websiteUrl": "https://www.maverickcapital.com"
   },
   {
     "id": "pershing-square",
@@ -9656,7 +9725,8 @@ export const TOP_100_INSTITUTIONAL_INVESTORS: InstitutionalInvestor13F[] = [
         "changeStatus": "new"
       }
     ],
-    "secFilingUrl": "https://www.sec.gov/edgar/browse/?CIK=0001336528"
+    "secFilingUrl": "https://www.sec.gov/edgar/browse/?CIK=0001336528",
+    "websiteUrl": "https://www.pershingsquareholdings.com"
   },
   {
     "id": "jump-trading",
@@ -9802,7 +9872,8 @@ export const TOP_100_INSTITUTIONAL_INVESTORS: InstitutionalInvestor13F[] = [
     "secFilingUrl": "https://www.sec.gov/edgar/browse/?CIK=0001831577",
     "description": "Proprietary research and algorithmic quantitative market maker in equities, futures, options, and FX (filing as Jump Financial, LLC).",
     "cityState": "Chicago, IL",
-    "avatarInitials": "JT"
+    "avatarInitials": "JT",
+    "websiteUrl": "https://www.jumptrading.com"
   },
   {
     "id": "icahn-enterprises",
@@ -9950,7 +10021,8 @@ export const TOP_100_INSTITUTIONAL_INVESTORS: InstitutionalInvestor13F[] = [
     "secFilingUrl": "https://www.sec.gov/edgar/browse/?CIK=0000921669",
     "description": "Iconic Wall Street activist pioneer seeking board representation to unlock shareholder equity value.",
     "cityState": "Sunny Isles Beach, FL",
-    "avatarInitials": "IE"
+    "avatarInitials": "IE",
+    "websiteUrl": "https://www.ielp.com"
   },
   {
     "id": "whale-rock-capital",
@@ -10058,7 +10130,8 @@ export const TOP_100_INSTITUTIONAL_INVESTORS: InstitutionalInvestor13F[] = [
         "changePct": 2.7
       }
     ],
-    "secFilingUrl": "https://www.sec.gov/edgar/browse/?CIK=0001387322"
+    "secFilingUrl": "https://www.sec.gov/edgar/browse/?CIK=0001387322",
+    "websiteUrl": "https://www.whalerockcapital.com"
   },
   {
     "id": "d1-capital-partners",
@@ -10204,7 +10277,8 @@ export const TOP_100_INSTITUTIONAL_INVESTORS: InstitutionalInvestor13F[] = [
     "secFilingUrl": "https://www.sec.gov/edgar/browse/?CIK=0001747057",
     "description": "Dan Sundheim's crossover fund investing in public and private tech, telecom, consumer, and industrials.",
     "cityState": "New York, NY",
-    "avatarInitials": "DC"
+    "avatarInitials": "DC",
+    "websiteUrl": "https://www.d1capital.com"
   },
   {
     "id": "markel-group",
@@ -10349,7 +10423,8 @@ export const TOP_100_INSTITUTIONAL_INVESTORS: InstitutionalInvestor13F[] = [
     "secFilingUrl": "https://www.sec.gov/edgar/browse/?CIK=0001096343",
     "description": "'Baby Berkshire' specialty insurer reinvesting underwriting float into high-return equity compounders.",
     "cityState": "Richmond, VA",
-    "avatarInitials": "MG"
+    "avatarInitials": "MG",
+    "websiteUrl": "https://www.mklgroup.com"
   },
   {
     "id": "altimeter-capital",
@@ -10457,7 +10532,8 @@ export const TOP_100_INSTITUTIONAL_INVESTORS: InstitutionalInvestor13F[] = [
         "changePct": 8.2
       }
     ],
-    "secFilingUrl": "https://www.sec.gov/edgar/browse/?CIK=0001541617"
+    "secFilingUrl": "https://www.sec.gov/edgar/browse/?CIK=0001541617",
+    "websiteUrl": "https://www.altimeter.com"
   },
   {
     "id": "valueact-capital",
@@ -10605,7 +10681,8 @@ export const TOP_100_INSTITUTIONAL_INVESTORS: InstitutionalInvestor13F[] = [
     "secFilingUrl": "https://www.sec.gov/edgar/browse/?CIK=0001418814",
     "description": "Constructive activist investor working collaboratively with boards on strategic technology transitions.",
     "cityState": "San Francisco, CA",
-    "avatarInitials": "VC"
+    "avatarInitials": "VC",
+    "websiteUrl": "https://www.valueact.com"
   },
   {
     "id": "durable-capital",
@@ -10756,7 +10833,8 @@ export const TOP_100_INSTITUTIONAL_INVESTORS: InstitutionalInvestor13F[] = [
     "secFilingUrl": "https://www.sec.gov/edgar/browse/?CIK=0001798849",
     "description": "Former T. Rowe Price New Horizons manager Henry Ellenbogen investing in small-to-mid cap compounders.",
     "cityState": "Chevy Chase, MD",
-    "avatarInitials": "DC"
+    "avatarInitials": "DC",
+    "websiteUrl": "https://www.durablecap.com"
   },
   {
     "id": "third-point-llc",
@@ -10906,7 +10984,8 @@ export const TOP_100_INSTITUTIONAL_INVESTORS: InstitutionalInvestor13F[] = [
     "secFilingUrl": "https://www.sec.gov/edgar/browse/?CIK=0001040273",
     "description": "Dan Loeb's event-driven activist hedge fund targeting corporate spinoffs, capital returns, and governance fixes.",
     "cityState": "New York, NY",
-    "avatarInitials": "TP"
+    "avatarInitials": "TP",
+    "websiteUrl": "https://www.thirdpoint.com"
   },
   {
     "id": "fairfax-financial",
@@ -11054,7 +11133,8 @@ export const TOP_100_INSTITUTIONAL_INVESTORS: InstitutionalInvestor13F[] = [
     "secFilingUrl": "https://www.sec.gov/edgar/browse/?CIK=0000915191",
     "description": "Canadian financial holding company led by value investor Prem Watsa, known as the 'Warren Buffett of Canada'.",
     "cityState": "Toronto, Canada",
-    "avatarInitials": "FF"
+    "avatarInitials": "FF",
+    "websiteUrl": "https://www.fairfax.ca"
   },
   {
     "id": "matrix-capital",
@@ -11203,7 +11283,8 @@ export const TOP_100_INSTITUTIONAL_INVESTORS: InstitutionalInvestor13F[] = [
     "secFilingUrl": "https://www.sec.gov/edgar/browse/?CIK=0001410830",
     "description": "Tiger Cub technology fund holding massive concentrated stakes in semiconductor leaders like NVIDIA and Qualcomm.",
     "cityState": "Waltham, MA",
-    "avatarInitials": "MC"
+    "avatarInitials": "MC",
+    "websiteUrl": "https://adviserinfo.sec.gov/firm/summary/160066"
   },
   {
     "id": "xtx-markets",
@@ -11312,7 +11393,8 @@ export const TOP_100_INSTITUTIONAL_INVESTORS: InstitutionalInvestor13F[] = [
         "changePct": -4.1
       }
     ],
-    "secFilingUrl": "https://www.sec.gov/edgar/browse/?CIK=0001828301"
+    "secFilingUrl": "https://www.sec.gov/edgar/browse/?CIK=0001828301",
+    "websiteUrl": "https://www.xtxmarkets.com"
   },
   {
     "id": "appaloosa-management",
@@ -11418,7 +11500,8 @@ export const TOP_100_INSTITUTIONAL_INVESTORS: InstitutionalInvestor13F[] = [
         "changeStatus": "new"
       }
     ],
-    "secFilingUrl": "https://www.sec.gov/edgar/browse/?CIK=0001006438"
+    "secFilingUrl": "https://www.sec.gov/edgar/browse/?CIK=0001006438",
+    "websiteUrl": "https://www.amlp.com"
   },
   {
     "id": "starboard-value",
@@ -11566,7 +11649,8 @@ export const TOP_100_INSTITUTIONAL_INVESTORS: InstitutionalInvestor13F[] = [
     "secFilingUrl": "https://www.sec.gov/edgar/browse/?CIK=0001517137",
     "description": "Premier operational activist investor famous for comprehensive turnaround plans (Darden, Papa John's, Marvell).",
     "cityState": "New York, NY",
-    "avatarInitials": "SV"
+    "avatarInitials": "SV",
+    "websiteUrl": "https://www.starboardvalue.com"
   },
   {
     "id": "soros-fund-mgmt",
@@ -11712,7 +11796,8 @@ export const TOP_100_INSTITUTIONAL_INVESTORS: InstitutionalInvestor13F[] = [
     "secFilingUrl": "https://www.sec.gov/edgar/browse/?CIK=0001029160",
     "description": "Family office of George Soros investing across global equities, macro thematic trends, and venture.",
     "cityState": "New York, NY",
-    "avatarInitials": "SF"
+    "avatarInitials": "SF",
+    "websiteUrl": "https://www.sorosfundmgmt.com"
   },
   {
     "id": "baupost-group",
@@ -11862,7 +11947,8 @@ export const TOP_100_INSTITUTIONAL_INVESTORS: InstitutionalInvestor13F[] = [
     "secFilingUrl": "https://www.sec.gov/edgar/browse/?CIK=0001061768",
     "description": "Seth Klarman's renowned value fund emphasizing deep margin of safety, distressed debt, and cash discipline.",
     "cityState": "Boston, MA",
-    "avatarInitials": "BG"
+    "avatarInitials": "BG",
+    "websiteUrl": "https://www.baupost.com"
   },
   {
     "id": "trian-fund-mgmt",
@@ -12011,7 +12097,8 @@ export const TOP_100_INSTITUTIONAL_INVESTORS: InstitutionalInvestor13F[] = [
     "secFilingUrl": "https://www.sec.gov/edgar/browse/?CIK=0001345471",
     "description": "Nelson Peltz's collaborative activist firm targeting consumer, industrial, and financial blue chips.",
     "cityState": "New York, NY",
-    "avatarInitials": "TF"
+    "avatarInitials": "TF",
+    "websiteUrl": "https://trianpartners.com"
   },
   {
     "id": "dragoneer-investment",
@@ -12158,7 +12245,8 @@ export const TOP_100_INSTITUTIONAL_INVESTORS: InstitutionalInvestor13F[] = [
     "secFilingUrl": "https://www.sec.gov/edgar/browse/?CIK=0001602189",
     "description": "Growth-oriented technology investor across enterprise cloud infrastructure and payments.",
     "cityState": "San Francisco, CA",
-    "avatarInitials": "DI"
+    "avatarInitials": "DI",
+    "websiteUrl": "https://www.dragoneer.com"
   },
   {
     "id": "duquesne-family-office",
@@ -12262,7 +12350,8 @@ export const TOP_100_INSTITUTIONAL_INVESTORS: InstitutionalInvestor13F[] = [
         "changePct": -25
       }
     ],
-    "secFilingUrl": "https://www.sec.gov/edgar/browse/?CIK=0001536411"
+    "secFilingUrl": "https://www.sec.gov/edgar/browse/?CIK=0001536411",
+    "websiteUrl": "https://www.duquesne.com"
   },
   {
     "id": "sachem-head-capital",
@@ -12413,7 +12502,8 @@ export const TOP_100_INSTITUTIONAL_INVESTORS: InstitutionalInvestor13F[] = [
     "secFilingUrl": "https://www.sec.gov/edgar/browse/?CIK=0001582090",
     "description": "Activist hedge fund founded by Pershing Square partner Scott Ferguson.",
     "cityState": "New York, NY",
-    "avatarInitials": "SH"
+    "avatarInitials": "SH",
+    "websiteUrl": "https://www.sachemhead.com"
   },
   {
     "id": "corvex-management",
@@ -12561,7 +12651,8 @@ export const TOP_100_INSTITUTIONAL_INVESTORS: InstitutionalInvestor13F[] = [
     "secFilingUrl": "https://www.sec.gov/edgar/browse/?CIK=0001535472",
     "description": "Keith Meister's activist hedge fund focused on telecom, media, energy, and retail transformations.",
     "cityState": "New York, NY",
-    "avatarInitials": "CM"
+    "avatarInitials": "CM",
+    "websiteUrl": "https://www.corvexmanagementlp.com"
   },
   {
     "id": "himalaya-capital",
@@ -12708,7 +12799,8 @@ export const TOP_100_INSTITUTIONAL_INVESTORS: InstitutionalInvestor13F[] = [
     "secFilingUrl": "https://www.sec.gov/edgar/browse/?CIK=0001709323",
     "description": "Li Lu's fund (Charlie Munger's partner), practicing deep value compounding across US and Asian blue-chip leaders.",
     "cityState": "Seattle, WA",
-    "avatarInitials": "HC"
+    "avatarInitials": "HC",
+    "websiteUrl": "https://www.himcap.com"
   },
   {
     "id": "greenlight-capital",
@@ -12856,7 +12948,8 @@ export const TOP_100_INSTITUTIONAL_INVESTORS: InstitutionalInvestor13F[] = [
     "secFilingUrl": "https://www.sec.gov/edgar/browse/?CIK=0001079114",
     "description": "David Einhorn's value-oriented hedge fund focused on forensic accounting, undervalued companies, and macro hedges.",
     "cityState": "New York, NY",
-    "avatarInitials": "GC"
+    "avatarInitials": "GC",
+    "websiteUrl": "https://www.greenlightcapital.com"
   },
   {
     "id": "jana-partners",
@@ -13004,7 +13097,8 @@ export const TOP_100_INSTITUTIONAL_INVESTORS: InstitutionalInvestor13F[] = [
     "secFilingUrl": "https://www.sec.gov/edgar/browse/?CIK=0001159159",
     "description": "Event-driven activist investor pursuing corporate governance and strategic sales catalysts.",
     "cityState": "New York, NY",
-    "avatarInitials": "JP"
+    "avatarInitials": "JP",
+    "websiteUrl": "https://www.janapartners.com"
   },
   {
     "id": "light-street-capital",
@@ -13151,7 +13245,8 @@ export const TOP_100_INSTITUTIONAL_INVESTORS: InstitutionalInvestor13F[] = [
     "secFilingUrl": "https://www.sec.gov/edgar/browse/?CIK=0001569049",
     "description": "Tiger-affiliated tech specialist focusing on artificial intelligence hardware and platform software.",
     "cityState": "San Francisco, CA",
-    "avatarInitials": "LS"
+    "avatarInitials": "LS",
+    "websiteUrl": "https://www.lightstreet.com"
   },
   {
     "id": "shawspring-partners",
@@ -13296,7 +13391,8 @@ export const TOP_100_INSTITUTIONAL_INVESTORS: InstitutionalInvestor13F[] = [
     "secFilingUrl": "https://www.sec.gov/edgar/browse/?CIK=0001766908",
     "description": "Long-term concentrated investor in dominant platform businesses with network effects.",
     "cityState": "Boston, MA",
-    "avatarInitials": "SP"
+    "avatarInitials": "SP",
+    "websiteUrl": "https://shawspring.com"
   },
   {
     "id": "situational-awareness",
@@ -13360,7 +13456,8 @@ export const TOP_100_INSTITUTIONAL_INVESTORS: InstitutionalInvestor13F[] = [
         "changePct": 0
       }
     ],
-    "secFilingUrl": "https://www.sec.gov/edgar/browse/?CIK=0002045724"
+    "secFilingUrl": "https://www.sec.gov/edgar/browse/?CIK=0002045724",
+    "websiteUrl": "https://situationalawarenesslp.com"
   },
   {
     "id": "pabrai-investments",
@@ -13505,7 +13602,8 @@ export const TOP_100_INSTITUTIONAL_INVESTORS: InstitutionalInvestor13F[] = [
     "secFilingUrl": "https://www.sec.gov/edgar/browse/?CIK=0001549575",
     "description": "Buffett-disciple Mohnish Pabrai applying 'heads I win, tails I don't lose much' asymmetric deep-value bets.",
     "cityState": "Austin, TX",
-    "avatarInitials": "PI"
+    "avatarInitials": "PI",
+    "websiteUrl": "https://pabraifunds.com"
   },
   {
     "id": "scion-asset-management",
@@ -13608,7 +13706,8 @@ export const TOP_100_INSTITUTIONAL_INVESTORS: InstitutionalInvestor13F[] = [
         "changePct": -18
       }
     ],
-    "secFilingUrl": "https://www.sec.gov/edgar/browse/?CIK=0001649339"
+    "secFilingUrl": "https://www.sec.gov/edgar/browse/?CIK=0001649339",
+    "websiteUrl": "https://www.scionasset.com"
   },
   {
     "id": "daily-journal-corp",
@@ -13757,7 +13856,8 @@ export const TOP_100_INSTITUTIONAL_INVESTORS: InstitutionalInvestor13F[] = [
     "secFilingUrl": "https://www.sec.gov/edgar/browse/?CIK=0000783412",
     "description": "Publishing and legal technology company holding Charlie Munger's concentrated bank and consumer portfolio.",
     "cityState": "Los Angeles, CA",
-    "avatarInitials": "DJ"
+    "avatarInitials": "DJ",
+    "websiteUrl": "https://www.dailyjournal.com"
   }
 ];
 
