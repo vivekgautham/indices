@@ -82,8 +82,9 @@ const PRERENDER_DARK_STYLE = `<style>[data-seo-prerender] h1,[data-seo-prerender
 /**
  * Injects semantic HTML directly inside <div id="root"> so AI crawlers,
  * non-JS fetchers (OAI-SearchBot, ClaudeBot, PerplexityBot, Readability),
- * and search engines can read full page content immediately, while React 18's
- * createRoot().render() cleanly replaces it on client mount.
+ * and search engines can read full page content immediately. JS-enabled
+ * browsers hide [data-seo-prerender] before first paint via html.js-enabled
+ * in index.html to prevent reload flicker until React mounts cleanly.
  */
 function injectPrerenderedRoot(html, contentHtml) {
   return html.replace(
