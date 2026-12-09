@@ -90,11 +90,11 @@ export const NAV_ITEMS: NavItem[] = [
   },
 ];
 
-// Display first 5 primary tabs directly; additional sections go into the "..." More dropdown
-export const PRIMARY_NAV_ITEMS: NavItem[] = NAV_ITEMS.slice(0, 5);
+// Display first 4 primary tabs directly; additional sections go into the "..." More dropdown
+export const PRIMARY_NAV_ITEMS: NavItem[] = NAV_ITEMS.slice(0, 4);
 
 export const MORE_NAV_ITEMS: NavItem[] = [
-  ...NAV_ITEMS.slice(5),
+  ...NAV_ITEMS.slice(4),
   {
     id: "terms",
     label: "Terms & Legal",
@@ -271,7 +271,7 @@ export const AppNavbar: React.FC = () => {
             </Box>
           </Box>
 
-          {/* Center (Desktop md+ only): Morningstar-Style 5 Primary Tabs + "..." More */}
+          {/* Center (Desktop md+ only): 4 Primary Tabs + "..." More */}
           <Stack
             direction="row"
             alignItems="center"
@@ -360,7 +360,7 @@ export const AppNavbar: React.FC = () => {
               );
             })}
 
-            {/* Desktop "..." More Button for 6th+ Tabs (Markets, Terms, etc.) */}
+            {/* Desktop "..." More Button for 5th+ Tabs (Events, Markets, Terms, etc.) */}
             <Button
               onClick={handleOpenMoreMenu}
               startIcon={<MoreHorizIcon sx={{ fontSize: 18 }} />}
@@ -454,7 +454,7 @@ export const AppNavbar: React.FC = () => {
               mx: "auto",
               width: "100%",
               display: "grid",
-              gridTemplateColumns: "repeat(6, 1fr)",
+              gridTemplateColumns: `repeat(${PRIMARY_NAV_ITEMS.length + 1}, 1fr)`,
               gap: { xs: 0.25, sm: 0.6 },
               p: 0.4,
               borderRadius: 2.5,
@@ -566,7 +566,7 @@ export const AppNavbar: React.FC = () => {
         </Box>
       </Container>
 
-      {/* Shared Dropdown Menu for Overflowing Tabs (Markets, Terms & Legal) */}
+      {/* Shared Dropdown Menu for Overflowing Tabs (Events, Markets, Terms & Legal) */}
       <Menu
         anchorEl={moreMenuAnchor}
         open={isMoreMenuOpen}
