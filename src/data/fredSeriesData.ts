@@ -922,15 +922,15 @@ export const FRED_SERIES_CATALOG: Record<string, FredSeriesMeta> = {
     badgeColor: "#ec4899",
     icon: "🛡️",
   },
-  FEDFUNDS: {
-    id: "FEDFUNDS",
+  EFFR: {
+    id: "EFFR",
     name: "Federal Funds Effective Rate",
     shortName: "Fed Funds Rate",
     category: "bond",
     subcategory: "Monetary Policy",
     units: "%",
-    frequency: "Monthly / Daily",
-    source: "Federal Reserve Board",
+    frequency: "Daily",
+    source: "Federal Reserve Bank of New York",
     description:
       "The volume-weighted median interest rate at which depository institutions trade federal funds (balances held at Federal Reserve Banks) overnight.",
     marketSignificance:

@@ -219,7 +219,7 @@ const SERIES = [
     category: "bond",
   },
   {
-    id: "FEDFUNDS",
+    id: "EFFR",
     name: "Federal Funds Effective Rate",
     category: "bond",
   },
@@ -710,15 +710,6 @@ async function main() {
     } else if (existingData.series && existingData.series[item.id]) {
       seriesData[item.id] = existingData.series[item.id];
       console.log(`ℹ️ Preserved existing data for ${item.id}`);
-    }
-  }
-
-  // Preserve any other existing series
-  if (existingData.series) {
-    for (const [key, val] of Object.entries(existingData.series)) {
-      if (!seriesData[key]) {
-        seriesData[key] = val;
-      }
     }
   }
 

@@ -56,7 +56,7 @@ export const TreasuryYieldCurveCard: React.FC<TreasuryYieldCurveCardProps> = ({
   const t10y2y = seriesList.find((s) => s.id === "T10Y2Y");
   const t10y3m = seriesList.find((s) => s.id === "T10Y3M");
   const dfii10 = seriesList.find((s) => s.id === "DFII10");
-  const fedfunds = seriesList.find((s) => s.id === "FEDFUNDS");
+  const fedfunds = seriesList.find((s) => s.id === "EFFR");
 
   // Filter series based on sub-tabs
   const filteredSeries = useMemo(() => {
@@ -67,7 +67,7 @@ export const TreasuryYieldCurveCard: React.FC<TreasuryYieldCurveCardProps> = ({
     }
     if (selectedFilter === "spreads") {
       return seriesList.filter((s) =>
-        ["T10Y2Y", "T10Y3M", "DFII10", "FEDFUNDS", "BAMLH0A0HYM2"].includes(
+        ["T10Y2Y", "T10Y3M", "DFII10", "EFFR", "BAMLH0A0HYM2"].includes(
           s.id,
         ),
       );

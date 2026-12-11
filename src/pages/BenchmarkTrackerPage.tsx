@@ -266,7 +266,7 @@ export default function BenchmarkTrackerPage() {
       "T10Y2Y",
       "T10Y3M",
       "DFII10",
-      "FEDFUNDS",
+      "EFFR",
       "BAMLH0A0HYM2",
       "MOVE_INDEX",
     ];

@@ -604,7 +604,7 @@ ${JSON.stringify(datasetSchema, null, 2)}
             <li><strong>10-Year minus 2-Year Yield Spread (T10Y2Y)</strong> – Premier yield curve slope and economic recession indicator.</li>
             <li><strong>10-Year minus 3-Month Yield Spread (T10Y3M)</strong> – Academic benchmark recession probability indicator.</li>
             <li><strong>10-Year TIPS Real Yield (DFII10)</strong> – Inflation-adjusted risk-free return on U.S. capital.</li>
-            <li><strong>Federal Funds Effective Rate (FEDFUNDS)</strong> – Central bank overnight policy target rate.</li>
+            <li><strong>Federal Funds Effective Rate (EFFR)</strong> – Central bank overnight policy rate (daily effective rate).</li>
             <li><strong>High Yield Credit Spread (BAMLH0A0HYM2)</strong> – Corporate credit risk premium and default probability barometer.</li>
             <li><strong>Bloomberg U.S. Aggregate Bond (AGG_BOND)</strong> – Institutional broad fixed income benchmark (Proxy: AGG).</li>
             <li><strong>ICE U.S. Treasury 20+ Year Bond (TLT_BOND)</strong> – Long-duration sovereign benchmark (Proxy: TLT).</li>
