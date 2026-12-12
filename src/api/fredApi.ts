@@ -249,8 +249,7 @@ export type TimeRange =
   | "2Y"
   | "3Y"
   | "4Y"
-  | "5Y"
-  | "MAX";
+  | "5Y";
 
 export interface RangeStats {
   points: [string, number][];
@@ -330,12 +329,9 @@ export function filterObservationsByRange(
       cutoffDate.setFullYear(cutoffDate.getFullYear() - 4);
       break;
     case "5Y":
+    default:
       cutoffDate = new Date(latestDate);
       cutoffDate.setFullYear(cutoffDate.getFullYear() - 5);
-      break;
-    case "MAX":
-    default:
-      cutoffDate = new Date("1900-01-01");
       break;
   }
 

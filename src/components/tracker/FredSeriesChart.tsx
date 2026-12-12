@@ -95,7 +95,6 @@ const RANGES: TimeRange[] = [
   "3Y",
   "4Y",
   "5Y",
-  "MAX",
 ];
 
 type DropThreshold = 1.5 | 2.0 | 3.0;

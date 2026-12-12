@@ -43,7 +43,6 @@ export const COMPARE_US_EQUITY_IDS = [
   "DJIA",
   "RUI",
   "RUT",
-  "MSCI_USA",
 ] as const;
 
 export const COMPARE_GOLD_IDS = ["GOLD"] as const;
@@ -64,7 +63,6 @@ export const COMPARE_SERIES_COLORS: Record<string, string> = {
   RUT: "#F97316",
   RUI: "#60A5FA",
   NASDAQCOM: "#2DD4BF",
-  MSCI_USA: "#E879F9",
 };
 
 const RANGES: TimeRange[] = [
@@ -78,7 +76,6 @@ const RANGES: TimeRange[] = [
   "3Y",
   "4Y",
   "5Y",
-  "MAX",
 ];
 
 const MONO_FONT =
@@ -167,8 +164,7 @@ function formatAxisTickDate(ts: number, range: TimeRange): string {
     range === "2Y" ||
     range === "3Y" ||
     range === "4Y" ||
-    range === "5Y" ||
-    range === "MAX"
+    range === "5Y"
   ) {
     return `${m} '${yr}`;
   }
@@ -419,12 +415,10 @@ export const BenchmarkCompareView: React.FC<BenchmarkCompareViewProps> = ({
       const d = new Date(endDateObj);
       d.setUTCFullYear(d.getUTCFullYear() - 4);
       cutoffTs = d.getTime();
-    } else if (selectedRange === "5Y") {
+    } else {
       const d = new Date(endDateObj);
       d.setUTCFullYear(d.getUTCFullYear() - 5);
       cutoffTs = d.getTime();
-    } else {
-      cutoffTs = earliestCommonTs;
     }
 
     const windowStartTs = Math.max(cutoffTs, earliestCommonTs);
