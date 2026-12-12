@@ -84,7 +84,19 @@ function getWeekKey(dateStr: string): string {
   return `${d.getUTCFullYear()}-W${String(weekNo).padStart(2, "0")}`;
 }
 
-const RANGES: TimeRange[] = ["5D", "1M", "3M", "6M", "YTD", "1Y", "5Y", "MAX"];
+const RANGES: TimeRange[] = [
+  "5D",
+  "1M",
+  "3M",
+  "6M",
+  "YTD",
+  "1Y",
+  "2Y",
+  "3Y",
+  "4Y",
+  "5Y",
+  "MAX",
+];
 
 type DropThreshold = 1.5 | 2.0 | 3.0;
 

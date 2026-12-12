@@ -67,7 +67,19 @@ export const COMPARE_SERIES_COLORS: Record<string, string> = {
   MSCI_USA: "#E879F9",
 };
 
-const RANGES: TimeRange[] = ["5D", "1M", "3M", "6M", "YTD", "1Y", "5Y", "MAX"];
+const RANGES: TimeRange[] = [
+  "5D",
+  "1M",
+  "3M",
+  "6M",
+  "YTD",
+  "1Y",
+  "2Y",
+  "3Y",
+  "4Y",
+  "5Y",
+  "MAX",
+];
 
 const MONO_FONT =
   'ui-monospace, "JetBrains Mono", "Roboto Mono", "SF Mono", Menlo, Consolas, monospace';
@@ -151,7 +163,13 @@ function formatAxisTickDate(ts: number, range: TimeRange): string {
   const m = months[d.getUTCMonth()];
   const day = d.getUTCDate();
   const yr = String(d.getUTCFullYear()).slice(-2);
-  if (range === "5Y" || range === "MAX") {
+  if (
+    range === "2Y" ||
+    range === "3Y" ||
+    range === "4Y" ||
+    range === "5Y" ||
+    range === "MAX"
+  ) {
     return `${m} '${yr}`;
   }
   if (range === "1Y" || range === "YTD" || range === "6M") {
@@ -388,6 +406,18 @@ export const BenchmarkCompareView: React.FC<BenchmarkCompareViewProps> = ({
     } else if (selectedRange === "1Y") {
       const d = new Date(endDateObj);
       d.setUTCFullYear(d.getUTCFullYear() - 1);
+      cutoffTs = d.getTime();
+    } else if (selectedRange === "2Y") {
+      const d = new Date(endDateObj);
+      d.setUTCFullYear(d.getUTCFullYear() - 2);
+      cutoffTs = d.getTime();
+    } else if (selectedRange === "3Y") {
+      const d = new Date(endDateObj);
+      d.setUTCFullYear(d.getUTCFullYear() - 3);
+      cutoffTs = d.getTime();
+    } else if (selectedRange === "4Y") {
+      const d = new Date(endDateObj);
+      d.setUTCFullYear(d.getUTCFullYear() - 4);
       cutoffTs = d.getTime();
     } else if (selectedRange === "5Y") {
       const d = new Date(endDateObj);
@@ -1302,10 +1332,16 @@ export const BenchmarkCompareView: React.FC<BenchmarkCompareViewProps> = ({
                 variant="outlined"
                 aria-label="Comparison timeframe"
                 sx={{
+                  maxWidth: "100%",
+                  overflowX: "auto",
+                  WebkitOverflowScrolling: "touch",
+                  scrollbarWidth: "none",
+                  "&::-webkit-scrollbar": { display: "none" },
                   "& .MuiButton-root": {
-                    px: { xs: 0.85, sm: 1.1 },
+                    px: { xs: 0.75, sm: 1.0 },
                     py: 0.35,
-                    minWidth: 34,
+                    minWidth: 32,
+                    flexShrink: 0,
                     fontSize: "0.72rem",
                     fontWeight: 700,
                     borderColor: "rgba(255, 255, 255, 0.14)",

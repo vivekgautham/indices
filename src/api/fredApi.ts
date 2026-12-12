@@ -239,7 +239,18 @@ export function useFredSeries(seriesId: string) {
   return data?.series[seriesId];
 }
 
-export type TimeRange = "5D" | "1M" | "3M" | "6M" | "YTD" | "1Y" | "5Y" | "MAX";
+export type TimeRange =
+  | "5D"
+  | "1M"
+  | "3M"
+  | "6M"
+  | "YTD"
+  | "1Y"
+  | "2Y"
+  | "3Y"
+  | "4Y"
+  | "5Y"
+  | "MAX";
 
 export interface RangeStats {
   points: [string, number][];
@@ -305,6 +316,18 @@ export function filterObservationsByRange(
     case "1Y":
       cutoffDate = new Date(latestDate);
       cutoffDate.setFullYear(cutoffDate.getFullYear() - 1);
+      break;
+    case "2Y":
+      cutoffDate = new Date(latestDate);
+      cutoffDate.setFullYear(cutoffDate.getFullYear() - 2);
+      break;
+    case "3Y":
+      cutoffDate = new Date(latestDate);
+      cutoffDate.setFullYear(cutoffDate.getFullYear() - 3);
+      break;
+    case "4Y":
+      cutoffDate = new Date(latestDate);
+      cutoffDate.setFullYear(cutoffDate.getFullYear() - 4);
       break;
     case "5Y":
       cutoffDate = new Date(latestDate);
