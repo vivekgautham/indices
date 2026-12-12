@@ -495,3 +495,252 @@ export function exportChartAsPng(params: ExportChartParams): boolean {
     return false;
   }
 }
+
+export interface CompareExportSeries {
+  id: string;
+  shortName: string;
+  color: string;
+  returnPct: number;
+  endDisplayValue: string;
+  points: { x: number; y: number }[];
+}
+
+export interface ExportCompareChartParams {
+  selectedRange: string;
+  mode: "pct" | "growth10k";
+  startDate: string;
+  endDate: string;
+  series: CompareExportSeries[];
+  gridLines: { y: number; label: string }[];
+  zeroY: number | null;
+  dateTicks: { x: number; label: string }[];
+  plotW: number;
+  plotH: number;
+}
+
+/**
+ * Renders a high-resolution 1400x800 branded PNG snapshot of the multi-series comparison chart
+ * and triggers an instant browser download.
+ */
+export function exportCompareChartAsPng(
+  params: ExportCompareChartParams,
+): boolean {
+  if (typeof document === "undefined" || params.series.length === 0) {
+    return false;
+  }
+
+  try {
+    const W = 1400;
+    const H = 800;
+
+    const canvas = document.createElement("canvas");
+    canvas.width = W;
+    canvas.height = H;
+
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return false;
+
+    // 1. Background
+    ctx.fillStyle = "#050D0A";
+    ctx.fillRect(0, 0, W, H);
+
+    const glow = ctx.createRadialGradient(80, 80, 10, 80, 80, 620);
+    glow.addColorStop(0, "rgba(0, 221, 148, 0.14)");
+    glow.addColorStop(1, "rgba(5, 13, 10, 0)");
+    ctx.fillStyle = glow;
+    ctx.fillRect(0, 0, W, H);
+
+    drawRoundedRect(ctx, 12, 12, W - 24, H - 24, 16);
+    ctx.strokeStyle = "rgba(0, 221, 148, 0.18)";
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+
+    // 2. Header
+    ctx.font =
+      '700 11px ui-monospace, SFMono-Regular, "Roboto Mono", monospace';
+    ctx.fillStyle = "#00DD94";
+    ctx.textAlign = "left";
+    ctx.fillText("MARKETINDICES.XYZ • BENCHMARK COMPARISON", 64, 52);
+
+    ctx.font = "bold 26px system-ui, -apple-system, sans-serif";
+    ctx.fillStyle = "#FFFFFF";
+    ctx.fillText("U.S. Equity & Gold Performance Comparison", 64, 84);
+
+    ctx.font = "500 13px system-ui, -apple-system, sans-serif";
+    ctx.fillStyle = "#8FA399";
+    const modeLabel =
+      params.mode === "pct"
+        ? "Normalized % Return (Rebased to 0.00%)"
+        : "Hypothetical $10,000 Investment Growth";
+    ctx.fillText(
+      `Timeframe: ${params.selectedRange} (${params.startDate} → ${params.endDate})   •   Scale: ${modeLabel}`,
+      64,
+      108,
+    );
+
+    // 3. Legend pills
+    let legendX = 64;
+    let legendY = 124;
+    ctx.font =
+      'bold 11px ui-monospace, SFMono-Regular, "Roboto Mono", monospace';
+    for (const s of params.series) {
+      const sign = s.returnPct >= 0 ? "+" : "";
+      const text = `${s.shortName}  ${sign}${s.returnPct.toFixed(2)}%`;
+      const pillW = ctx.measureText(text).width + 30;
+      if (legendX + pillW > W - 64) {
+        legendX = 64;
+        legendY += 28;
+      }
+      drawRoundedRect(ctx, legendX, legendY, pillW, 22, 6);
+      ctx.fillStyle = "rgba(15, 23, 42, 0.72)";
+      ctx.fill();
+      ctx.strokeStyle = s.color;
+      ctx.lineWidth = 1;
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.arc(legendX + 11, legendY + 11, 4, 0, Math.PI * 2);
+      ctx.fillStyle = s.color;
+      ctx.fill();
+
+      ctx.fillStyle = "#FFFFFF";
+      ctx.textAlign = "left";
+      ctx.fillText(text, legendX + 21, legendY + 15);
+      legendX += pillW + 8;
+    }
+
+    // 4. Plot geometry
+    const plotX = 64;
+    const plotY = legendY + 38;
+    const plotWidth = 1170;
+    const plotHeight = 700 - plotY;
+
+    const mapX = (x: number) => plotX + (x / params.plotW) * plotWidth;
+    const mapY = (y: number) => plotY + (y / params.plotH) * plotHeight;
+
+    // Gridlines & Y labels
+    ctx.textAlign = "left";
+    ctx.font =
+      '600 11px ui-monospace, SFMono-Regular, "Roboto Mono", monospace';
+    for (const line of params.gridLines) {
+      const cy = mapY(line.y);
+      if (cy < plotY || cy > plotY + plotHeight) continue;
+      ctx.beginPath();
+      ctx.setLineDash([4, 6]);
+      ctx.strokeStyle = "rgba(255, 255, 255, 0.08)";
+      ctx.lineWidth = 1;
+      ctx.moveTo(plotX, cy);
+      ctx.lineTo(plotX + plotWidth, cy);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      ctx.fillStyle = "#8FA399";
+      ctx.fillText(line.label, plotX + plotWidth + 12, cy + 4);
+    }
+
+    // Zero baseline
+    if (params.zeroY !== null) {
+      const zy = mapY(params.zeroY);
+      if (zy >= plotY && zy <= plotY + plotHeight) {
+        ctx.beginPath();
+        ctx.setLineDash([5, 5]);
+        ctx.strokeStyle = "rgba(255, 255, 255, 0.28)";
+        ctx.lineWidth = 1.2;
+        ctx.moveTo(plotX, zy);
+        ctx.lineTo(plotX + plotWidth, zy);
+        ctx.stroke();
+        ctx.setLineDash([]);
+      }
+    }
+
+    // X-Axis ticks
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#8FA399";
+    for (const tick of params.dateTicks) {
+      const cx = mapX(tick.x);
+      if (cx < plotX || cx > plotX + plotWidth) continue;
+      ctx.beginPath();
+      ctx.strokeStyle = "rgba(255, 255, 255, 0.16)";
+      ctx.moveTo(cx, plotY + plotHeight);
+      ctx.lineTo(cx, plotY + plotHeight + 6);
+      ctx.stroke();
+      ctx.fillText(tick.label, cx, plotY + plotHeight + 22);
+    }
+
+    // Plot frame
+    ctx.strokeStyle = "rgba(255, 255, 255, 0.12)";
+    ctx.lineWidth = 1;
+    ctx.strokeRect(plotX, plotY, plotWidth, plotHeight);
+
+    // 5. Draw all comparison series
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(plotX, plotY, plotWidth, plotHeight);
+    ctx.clip();
+
+    for (const s of params.series) {
+      if (s.points.length < 2) continue;
+      ctx.beginPath();
+      for (let i = 0; i < s.points.length; i++) {
+        const x = mapX(s.points[i].x);
+        const y = mapY(s.points[i].y);
+        if (i === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      ctx.strokeStyle = s.color;
+      ctx.lineWidth = 2.6;
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+      ctx.stroke();
+
+      const last = s.points[s.points.length - 1];
+      ctx.beginPath();
+      ctx.arc(mapX(last.x), mapY(last.y), 4.5, 0, Math.PI * 2);
+      ctx.fillStyle = s.color;
+      ctx.fill();
+      ctx.strokeStyle = "#FFFFFF";
+      ctx.lineWidth = 1.4;
+      ctx.stroke();
+    }
+
+    ctx.restore();
+
+    // 6. Footer watermark
+    ctx.beginPath();
+    ctx.strokeStyle = "rgba(255, 255, 255, 0.1)";
+    ctx.moveTo(64, 738);
+    ctx.lineTo(W - 64, 738);
+    ctx.stroke();
+
+    ctx.textAlign = "left";
+    ctx.font = "600 13px system-ui, -apple-system, sans-serif";
+    ctx.fillStyle = "#8FA399";
+    ctx.fillText(
+      "MarketIndices.xyz  •  Interactive U.S. Equity & Gold Benchmark Comparator",
+      64,
+      766,
+    );
+
+    ctx.textAlign = "right";
+    ctx.font = "bold 14px system-ui, -apple-system, sans-serif";
+    ctx.fillStyle = "#00DD94";
+    ctx.fillText("📊 https://marketindices.xyz/tracker?tab=compare", W - 64, 766);
+
+    canvas.toBlob((blob) => {
+      if (!blob) return;
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      const cleanDate = params.endDate.replace(/[^a-zA-Z0-9]/g, "-");
+      a.download = `marketindices-compare-${params.selectedRange.toLowerCase()}-${cleanDate}.png`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }, "image/png");
+
+    return true;
+  } catch (err) {
+    console.error("Failed to export comparison chart image:", err);
+    return false;
+  }
+}

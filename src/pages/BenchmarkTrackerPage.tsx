@@ -1,4 +1,5 @@
 import AccountBalanceIcon from "@mui/icons-material/AccountBalance";
+import CompareArrowsIcon from "@mui/icons-material/CompareArrows";
 import KeyIcon from "@mui/icons-material/Key";
 import PublicIcon from "@mui/icons-material/Public";
 import RefreshIcon from "@mui/icons-material/Refresh";
@@ -25,6 +26,11 @@ import {
   useFredData,
 } from "../api/fredApi";
 import SiteFooter from "../components/layout/SiteFooter";
+import {
+  BenchmarkCompareView,
+  COMPARE_ELIGIBLE_IDS,
+  DEFAULT_COMPARE_IDS,
+} from "../components/tracker/BenchmarkCompareView";
 import { FredApiKeyDialog } from "../components/tracker/FredApiKeyDialog";
 import {
   formatSeriesValue,
@@ -47,6 +53,22 @@ export default function BenchmarkTrackerPage() {
 
   const seriesParam = searchParams.get("series");
   const tabParam = searchParams.get("tab");
+  const compareParam = searchParams.get("compare");
+
+  const compareIds = useMemo(() => {
+    if (compareParam === null) return DEFAULT_COMPARE_IDS;
+    if (compareParam === "" || compareParam === "none") return [];
+    const seen = new Set<string>();
+    const parsed: string[] = [];
+    for (const raw of compareParam.split(",")) {
+      const id = raw.trim().toUpperCase();
+      if (COMPARE_ELIGIBLE_IDS.includes(id) && !seen.has(id)) {
+        seen.add(id);
+        parsed.push(id);
+      }
+    }
+    return parsed;
+  }, [compareParam]);
 
   // Normalize seriesParam if passed as relatedIndexId (e.g. russell-1000) or case-insensitive ID
   const normalizedSeriesId = useMemo(() => {
@@ -85,18 +107,20 @@ export default function BenchmarkTrackerPage() {
     );
   }, [normalizedSeriesId, dataset.equitySeries, dataset.macroSeries]);
 
-  const activeTab: "us" | "international" | "bonds" =
-    isSelectedInternational
-      ? "international"
-      : isSelectedBond
-        ? "bonds"
-        : isSelectedUS
-          ? "us"
-          : tabParam === "international"
-            ? "international"
-            : tabParam === "bonds"
-              ? "bonds"
-              : "us";
+  const activeTab: "us" | "international" | "bonds" | "compare" =
+    tabParam === "compare"
+      ? "compare"
+      : isSelectedInternational
+        ? "international"
+        : isSelectedBond
+          ? "bonds"
+          : isSelectedUS
+            ? "us"
+            : tabParam === "international"
+              ? "international"
+              : tabParam === "bonds"
+                ? "bonds"
+                : "us";
 
   const selectedSeriesId =
     normalizedSeriesId ||
@@ -112,12 +136,18 @@ export default function BenchmarkTrackerPage() {
     }
   }, [seriesParam]);
 
-  const handleTabChange = (newTab: "us" | "international" | "bonds") => {
+  const handleTabChange = (
+    newTab: "us" | "international" | "bonds" | "compare",
+  ) => {
     setSearchParams(
       (prev) => {
         const next = new URLSearchParams(prev);
-        if (newTab === "international") {
+        if (newTab === "compare") {
+          next.set("tab", "compare");
+          next.delete("series");
+        } else if (newTab === "international") {
           next.set("tab", "international");
+          next.delete("compare");
           const isIntl = dataset.internationalSeries.some(
             (s) => s.id === selectedSeriesId,
           );
@@ -126,6 +156,7 @@ export default function BenchmarkTrackerPage() {
           }
         } else if (newTab === "bonds") {
           next.set("tab", "bonds");
+          next.delete("compare");
           const isBond = dataset.bondSeries.some(
             (s) => s.id === selectedSeriesId,
           );
@@ -134,6 +165,7 @@ export default function BenchmarkTrackerPage() {
           }
         } else {
           next.delete("tab");
+          next.delete("compare");
           const isUS =
             dataset.equitySeries.some((s) => s.id === selectedSeriesId) ||
             dataset.macroSeries.some((s) => s.id === selectedSeriesId);
@@ -147,10 +179,28 @@ export default function BenchmarkTrackerPage() {
     );
   };
 
+  const handleChangeCompareIds = (nextIds: string[]) => {
+    setSearchParams(
+      (prev) => {
+        const next = new URLSearchParams(prev);
+        next.set("tab", "compare");
+        next.delete("series");
+        if (nextIds.length === 0) {
+          next.set("compare", "none");
+        } else {
+          next.set("compare", nextIds.join(","));
+        }
+        return next;
+      },
+      { replace: true },
+    );
+  };
+
   const handleSelectSeries = (seriesId: string) => {
     setSearchParams(
       (prev) => {
         const next = new URLSearchParams(prev);
+        next.delete("compare");
         const isIntl = dataset.internationalSeries.some((s) => s.id === seriesId);
         const isBond = dataset.bondSeries.some((s) => s.id === seriesId);
 
@@ -186,17 +236,21 @@ export default function BenchmarkTrackerPage() {
   // Set SEO title, description, and canonical URL
   usePageSeo({
     title:
-      activeTab === "international"
-        ? "International Benchmarks | FTSE 100, Nikkei 225, DAX, Euro Stoxx 50 | MarketIndices"
-        : activeTab === "bonds"
-          ? "U.S. Treasury Yields & Bond Benchmarks | 10-Year, 2-Year, Yield Curve, TIPS, AGG | MarketIndices"
-          : "Live Benchmark Tracker: U.S. & Global Indexes, Treasury Yields & Bonds | MarketIndices",
+      activeTab === "compare"
+        ? "Compare U.S. Equity & Gold Benchmarks | Side-by-Side Chart | MarketIndices"
+        : activeTab === "international"
+          ? "International Benchmarks | FTSE 100, Nikkei 225, DAX, Euro Stoxx 50 | MarketIndices"
+          : activeTab === "bonds"
+            ? "U.S. Treasury Yields & Bond Benchmarks | 10-Year, 2-Year, Yield Curve, TIPS, AGG | MarketIndices"
+            : "Live Benchmark Tracker: U.S. & Global Indexes, Treasury Yields & Bonds | MarketIndices",
     description:
-      activeTab === "international"
-        ? "Daily performance and 5-year historical charts for 19 major international equity benchmarks including FTSE 100, Nikkei 225, DAX 40, Hang Seng, Nifty 50, KOSPI, TAIEX, and MSCI EAFE/EM."
-        : activeTab === "bonds"
-          ? "Daily U.S. Treasury yield curve (3M to 30Y), 10Y-2Y and 10Y-3M recession spreads, 10-Year TIPS real yields, MOVE volatility index, and bond ETF proxies (AGG, TLT, LQD, HYG)."
-          : "Live and historical tracking across 50 global market benchmarks: S&P 500, Nasdaq 100, Russell 2000, international indices, U.S. Treasury yield curves, and bond ETFs.",
+      activeTab === "compare"
+        ? "Pick and drop U.S. equity benchmarks (S&P 500, Equal Weight, Nasdaq-100, Nasdaq Composite, Dow 30, Russell 1000, Russell 2000, MSCI USA) and Gold to compare normalized performance on a single interactive chart."
+        : activeTab === "international"
+          ? "Daily performance and 5-year historical charts for 19 major international equity benchmarks including FTSE 100, Nikkei 225, DAX 40, Hang Seng, Nifty 50, KOSPI, TAIEX, and MSCI EAFE/EM."
+          : activeTab === "bonds"
+            ? "Daily U.S. Treasury yield curve (3M to 30Y), 10Y-2Y and 10Y-3M recession spreads, 10-Year TIPS real yields, MOVE volatility index, and bond ETF proxies (AGG, TLT, LQD, HYG)."
+            : "Live and historical tracking across 50 global market benchmarks: S&P 500, Nasdaq 100, Russell 2000, international indices, U.S. Treasury yield curves, and bond ETFs.",
     canonicalPath: "/tracker/",
   });
 
@@ -411,6 +465,27 @@ export default function BenchmarkTrackerPage() {
               }
               value="bonds"
             />
+            <Tab
+              icon={<CompareArrowsIcon sx={{ fontSize: { xs: 15, sm: 16 } }} />}
+              iconPosition="start"
+              label={
+                <span>
+                  <Box
+                    component="span"
+                    sx={{ display: { xs: "none", sm: "inline" } }}
+                  >
+                    Compare (U.S. Equity &amp; Gold)
+                  </Box>
+                  <Box
+                    component="span"
+                    sx={{ display: { xs: "inline", sm: "none" } }}
+                  >
+                    Compare
+                  </Box>
+                </span>
+              }
+              value="compare"
+            />
           </Tabs>
 
           {/* Action buttons */}
@@ -480,17 +555,21 @@ export default function BenchmarkTrackerPage() {
             p: { xs: 2.5, sm: 3.5 },
             borderRadius: 3.5,
             background:
-              activeTab === "bonds"
-                ? "linear-gradient(135deg, rgba(99, 102, 241, 0.14) 0%, rgba(16, 185, 129, 0.08) 50%, rgba(245, 158, 11, 0.04) 100%)"
-                : activeTab === "international"
-                  ? "linear-gradient(135deg, rgba(14, 165, 233, 0.12) 0%, rgba(99, 102, 241, 0.08) 50%, rgba(16, 185, 129, 0.04) 100%)"
-                  : "linear-gradient(135deg, rgba(79, 70, 229, 0.12) 0%, rgba(124, 58, 237, 0.06) 50%, rgba(236, 72, 153, 0.04) 100%)",
+              activeTab === "compare"
+                ? "linear-gradient(135deg, rgba(0, 221, 148, 0.14) 0%, rgba(250, 204, 21, 0.08) 55%, rgba(56, 189, 248, 0.05) 100%)"
+                : activeTab === "bonds"
+                  ? "linear-gradient(135deg, rgba(99, 102, 241, 0.14) 0%, rgba(16, 185, 129, 0.08) 50%, rgba(245, 158, 11, 0.04) 100%)"
+                  : activeTab === "international"
+                    ? "linear-gradient(135deg, rgba(14, 165, 233, 0.12) 0%, rgba(99, 102, 241, 0.08) 50%, rgba(16, 185, 129, 0.04) 100%)"
+                    : "linear-gradient(135deg, rgba(79, 70, 229, 0.12) 0%, rgba(124, 58, 237, 0.06) 50%, rgba(236, 72, 153, 0.04) 100%)",
             border:
-              activeTab === "bonds"
-                ? "1px solid rgba(99, 102, 241, 0.28)"
-                : activeTab === "international"
-                  ? "1px solid rgba(14, 165, 233, 0.25)"
-                  : "1px solid rgba(99, 102, 241, 0.22)",
+              activeTab === "compare"
+                ? "1px solid rgba(0, 221, 148, 0.3)"
+                : activeTab === "bonds"
+                  ? "1px solid rgba(99, 102, 241, 0.28)"
+                  : activeTab === "international"
+                    ? "1px solid rgba(14, 165, 233, 0.25)"
+                    : "1px solid rgba(99, 102, 241, 0.22)",
             position: "relative",
             overflow: "hidden",
           }}
@@ -506,11 +585,13 @@ export default function BenchmarkTrackerPage() {
             >
               <Chip
                 label={
-                  activeTab === "bonds"
-                    ? "Federal Reserve (FRED®) & U.S. Treasury"
-                    : activeTab === "international"
-                      ? "Global Equity Closes"
-                      : "FRED® Market Data (T-1)"
+                  activeTab === "compare"
+                    ? "Pick & Drop Comparator"
+                    : activeTab === "bonds"
+                      ? "Federal Reserve (FRED®) & U.S. Treasury"
+                      : activeTab === "international"
+                        ? "Global Equity Closes"
+                        : "FRED® Market Data (T-1)"
                 }
                 size="small"
                 sx={{
@@ -518,32 +599,40 @@ export default function BenchmarkTrackerPage() {
                   fontSize: "0.72rem",
                   height: 22,
                   backgroundColor:
-                    activeTab === "bonds"
-                      ? "rgba(99, 102, 241, 0.15)"
-                      : activeTab === "international"
-                        ? "rgba(14, 165, 233, 0.15)"
-                        : "rgba(16, 185, 129, 0.15)",
+                    activeTab === "compare"
+                      ? "rgba(250, 204, 21, 0.15)"
+                      : activeTab === "bonds"
+                        ? "rgba(99, 102, 241, 0.15)"
+                        : activeTab === "international"
+                          ? "rgba(14, 165, 233, 0.15)"
+                          : "rgba(16, 185, 129, 0.15)",
                   color:
-                    activeTab === "bonds"
-                      ? "#818cf8"
-                      : activeTab === "international"
-                        ? "#0ea5e9"
-                        : "#10b981",
+                    activeTab === "compare"
+                      ? "#FACC15"
+                      : activeTab === "bonds"
+                        ? "#818cf8"
+                        : activeTab === "international"
+                          ? "#0ea5e9"
+                          : "#10b981",
                   border:
-                    activeTab === "bonds"
-                      ? "1px solid rgba(99, 102, 241, 0.35)"
-                      : activeTab === "international"
-                        ? "1px solid rgba(14, 165, 233, 0.35)"
-                        : "1px solid rgba(16, 185, 129, 0.35)",
+                    activeTab === "compare"
+                      ? "1px solid rgba(250, 204, 21, 0.4)"
+                      : activeTab === "bonds"
+                        ? "1px solid rgba(99, 102, 241, 0.35)"
+                        : activeTab === "international"
+                          ? "1px solid rgba(14, 165, 233, 0.35)"
+                          : "1px solid rgba(16, 185, 129, 0.35)",
                 }}
               />
               <Typography
                 variant="caption"
                 sx={{ color: "text.secondary", fontSize: "0.78rem" }}
               >
-                {activeTab === "international"
-                  ? "Global Financial Exchanges & Index Providers"
-                  : "Federal Reserve Bank of St. Louis"}
+                {activeTab === "compare"
+                  ? "U.S. Equity Indices & Gold (COMEX / LBMA)"
+                  : activeTab === "international"
+                    ? "Global Financial Exchanges & Index Providers"
+                    : "Federal Reserve Bank of St. Louis"}
                 {" • Updated: "}
                 {new Date(dataset.updatedAt).toLocaleDateString()}
               </Typography>
@@ -559,11 +648,13 @@ export default function BenchmarkTrackerPage() {
                 lineHeight: 1.2,
               }}
             >
-              {activeTab === "bonds"
-                ? "U.S. Treasury Yields & Bond Benchmarks"
-                : activeTab === "international"
-                  ? "International Benchmark Tracker"
-                  : "U.S. Equity Benchmark Tracker"}
+              {activeTab === "compare"
+                ? "Compare U.S. Equity & Gold Benchmarks"
+                : activeTab === "bonds"
+                  ? "U.S. Treasury Yields & Bond Benchmarks"
+                  : activeTab === "international"
+                    ? "International Benchmark Tracker"
+                    : "U.S. Equity Benchmark Tracker"}
             </Typography>
 
             <Typography
@@ -574,7 +665,17 @@ export default function BenchmarkTrackerPage() {
                 lineHeight: 1.55,
               }}
             >
-              {activeTab === "bonds" ? (
+              {activeTab === "compare" ? (
+                <>
+                  Pick and drop any combination of <strong>U.S. Equity indices</strong>{" "}
+                  (<strong>S&amp;P 500</strong>, <strong>Equal Weight</strong>,{" "}
+                  <strong>Nasdaq-100</strong>, <strong>Nasdaq Composite</strong>,{" "}
+                  <strong>Dow 30</strong>, <strong>Russell 1000</strong>,{" "}
+                  <strong>Russell 2000</strong>, <strong>MSCI USA</strong>) alongside{" "}
+                  <strong>Gold</strong> to compare normalized <strong>% returns</strong>{" "}
+                  and <strong>$10k growth</strong> on a single interactive chart.
+                </>
+              ) : activeTab === "bonds" ? (
                 <>
                   Daily sovereign yield curve (<strong>3M</strong>, <strong>2Y</strong>,{" "}
                   <strong>5Y</strong>, <strong>10Y</strong>, <strong>30Y</strong>),
@@ -607,8 +708,8 @@ export default function BenchmarkTrackerPage() {
             </Typography>
           </Stack>
 
-          {/* Quick Benchmark Bar */}
-          {activeTab === "us" ? (
+          {/* Quick Benchmark Bar (Hidden on Compare tab which has its own Pick & Drop Palette) */}
+          {activeTab === "compare" ? null : activeTab === "us" ? (
             /* U.S. Quick Benchmark Bar */
             <Box
               sx={{
@@ -1377,55 +1478,68 @@ export default function BenchmarkTrackerPage() {
           )}
         </Box>
 
-        {/* Featured Interactive Benchmark Chart */}
-        <Box sx={{ mb: 3.5 }}>
-          <FredSeriesChart series={activeSeries} initialRange="3M" />
-        </Box>
-
-        {/* Tab-Specific Content */}
-        {activeTab === "us" ? (
+        {activeTab === "compare" ? (
+          <Box sx={{ mb: 4 }}>
+            <BenchmarkCompareView
+              seriesMap={dataset.series}
+              selectedIds={compareIds}
+              onChangeSelectedIds={handleChangeCompareIds}
+              onInspectSeries={handleSelectSeries}
+            />
+          </Box>
+        ) : (
           <>
-            {/* S&P 500 Market Breadth & Concentration Insight Card */}
-            {dataset.series.SP500 && dataset.series.SP500EW && (
+            {/* Featured Interactive Benchmark Chart */}
+            <Box sx={{ mb: 3.5 }}>
+              <FredSeriesChart series={activeSeries} initialRange="3M" />
+            </Box>
+
+            {/* Tab-Specific Content */}
+            {activeTab === "us" ? (
+              <>
+                {/* S&P 500 Market Breadth & Concentration Insight Card */}
+                {dataset.series.SP500 && dataset.series.SP500EW && (
+                  <Box sx={{ mb: 4 }}>
+                    <Sp500BreadthInsightCard
+                      sp500={dataset.series.SP500}
+                      sp500ew={dataset.series.SP500EW}
+                      onSelectSeries={handleSelectSeries}
+                    />
+                  </Box>
+                )}
+
+                {/* S&P 500 Sector Composition & Rotation Tracker (Active when S&P 500 is selected) */}
+                {selectedSeriesId === "SP500" && (
+                  <Box sx={{ mb: 4 }}>
+                    <Sp500SectorTrackerCard
+                      sectors={dataset.sectors}
+                      updatedAt={dataset.updatedAt}
+                    />
+                  </Box>
+                )}
+              </>
+            ) : activeTab === "international" ? (
+              /* International Benchmarks & Regional Overview Section */
               <Box sx={{ mb: 4 }}>
-                <Sp500BreadthInsightCard
-                  sp500={dataset.series.SP500}
-                  sp500ew={dataset.series.SP500EW}
+                <InternationalBenchmarksCard
+                  seriesList={dataset.internationalSeries}
+                  selectedSeriesId={selectedSeriesId}
                   onSelectSeries={handleSelectSeries}
+                  updatedAt={dataset.updatedAt}
                 />
               </Box>
-            )}
-
-            {/* S&P 500 Sector Composition & Rotation Tracker (Active when S&P 500 is selected) */}
-            {selectedSeriesId === "SP500" && (
+            ) : (
+              /* U.S. Treasury Yields & Bond Benchmarks Section */
               <Box sx={{ mb: 4 }}>
-                <Sp500SectorTrackerCard
-                  sectors={dataset.sectors}
+                <TreasuryYieldCurveCard
+                  seriesList={dataset.bondSeries}
+                  selectedSeriesId={selectedSeriesId}
+                  onSelectSeries={handleSelectSeries}
                   updatedAt={dataset.updatedAt}
                 />
               </Box>
             )}
           </>
-        ) : activeTab === "international" ? (
-          /* International Benchmarks & Regional Overview Section */
-          <Box sx={{ mb: 4 }}>
-            <InternationalBenchmarksCard
-              seriesList={dataset.internationalSeries}
-              selectedSeriesId={selectedSeriesId}
-              onSelectSeries={handleSelectSeries}
-              updatedAt={dataset.updatedAt}
-            />
-          </Box>
-        ) : (
-          /* U.S. Treasury Yields & Bond Benchmarks Section */
-          <Box sx={{ mb: 4 }}>
-            <TreasuryYieldCurveCard
-              seriesList={dataset.bondSeries}
-              selectedSeriesId={selectedSeriesId}
-              onSelectSeries={handleSelectSeries}
-              updatedAt={dataset.updatedAt}
-            />
-          </Box>
         )}
       </Container>
 
