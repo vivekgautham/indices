@@ -53,12 +53,18 @@ export function isValueIndex(idx: MarketIndex): boolean {
   return (
     id.includes("-value") ||
     id.includes("-garp") ||
+    id.includes("-rafi-") ||
+    id.includes("-cash-cows") ||
+    id.includes("high-dividend") ||
+    id.includes("select-dividend") ||
+    id.includes("dividend-aristocrats") ||
     id === "ftse-high-dividend-yield" ||
     id === "ftse-all-world-ex-us-high-dividend-yield" ||
     id === "morningstar-wide-moat-focus" ||
     id === "morningstar-us-dividend-yield-focus" ||
     id === "russell-rafi-developed-ex-us-large" ||
     id === "dow-jones-us-dividend-100" ||
+    id === "dow-jones-international-dividend-100" ||
     id === "sp-500-dividend-aristocrats" ||
     cat.includes("value") ||
     cat.includes("garp") ||
@@ -94,6 +100,8 @@ export function isFactorIndex(idx: MarketIndex): boolean {
   const pureValue = [
     "sp-500-value",
     "sp-900-value",
+    "sp-midcap-400-value",
+    "sp-smallcap-600-value",
     "dow-jones-us-large-cap-value",
     "crsp-us-mega-cap-value",
     "crsp-us-large-cap-value",
@@ -126,10 +134,25 @@ export function isFactorIndex(idx: MarketIndex): boolean {
     id.includes("-momentum") ||
     id.includes("-quality") ||
     id.includes("-garp") ||
+    id.includes("-rafi-") ||
+    id.includes("-cash-cows") ||
+    id.includes("-enhanced-value") ||
+    id.includes("-pure-value") ||
+    id.includes("dividend-aristocrats") ||
+    id.includes("rising-dividend") ||
+    id.includes("low-volatility") ||
     id.includes("dorsey-wright") ||
     id.includes("-equal-weight") ||
     id.includes("-buywrite") ||
     id.includes("intellidex") ||
+    id === "sp-us-dividend-growers" ||
+    id === "russell-2000-dividend-growers" ||
+    id === "sp-500-high-dividend" ||
+    id === "dow-jones-us-select-dividend" ||
+    id === "dow-jones-international-dividend-100" ||
+    id === "dow-jones-epac-select-dividend" ||
+    id === "wisdomtree-us-quality-dividend" ||
+    id === "fidelity-us-high-dividend" ||
     id === "morningstar-wide-moat-focus" ||
     id === "morningstar-us-dividend-yield-focus" ||
     id === "russell-rafi-developed-ex-us-large" ||

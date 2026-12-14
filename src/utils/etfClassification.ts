@@ -14,7 +14,8 @@ export function isActivelyManagedEtf(etf: TrackingEtf): boolean {
  * Determines the fund issuer/sponsor from ETF name or ticker.
  */
 export function getEtfIssuer(name: string, ticker: string): string {
-  if (/dimensional/i.test(name) || /^DFA/i.test(ticker)) return "Dimensional";
+  if (/dimensional/i.test(name) || /^(DFA|DF[A-Z]{2}|DISV)/i.test(ticker))
+    return "Dimensional";
   if (/avantis/i.test(name)) return "Avantis";
   if (/vanguard/i.test(name)) return "Vanguard";
   if (/ishares/i.test(name)) return "iShares (BlackRock)";
@@ -22,8 +23,17 @@ export function getEtfIssuer(name: string, ticker: string): string {
   if (/invesco/i.test(name)) return "Invesco";
   if (/schwab/i.test(name)) return "Charles Schwab";
   if (/fidelity/i.test(name)) return "Fidelity";
-  if (/jpmorgan|j\.p\. morgan/i.test(name) || /^(JEPI|JEPQ)$/i.test(ticker))
+  if (
+    /jpmorgan|j\.p\. morgan/i.test(name) ||
+    /^(JEPI|JEPQ|JVAL|JQUA)$/i.test(ticker)
+  )
     return "JPMorgan";
+  if (/wisdomtree/i.test(name)) return "WisdomTree";
+  if (/pacer/i.test(name)) return "Pacer";
+  if (/capital group/i.test(name)) return "Capital Group";
+  if (/amplify/i.test(name)) return "Amplify";
+  if (/neos/i.test(name)) return "NEOS";
+  if (/cambria/i.test(name)) return "Cambria";
   if (/direxion/i.test(name)) return "Direxion";
   if (/proshares/i.test(name)) return "ProShares";
   if (/vaneck/i.test(name)) return "VanEck";
