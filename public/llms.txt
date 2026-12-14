@@ -1,13 +1,13 @@
 # MarketIndices.xyz
 
-> Open financial benchmark directory and institutional market data hub covering 217+ global market indices across 19 index providers, 50 live U.S./international benchmark & U.S. Treasury yield feeds, Top 100 SEC Form 13F-HR institutional investor portfolios, institutional rebalance/FOMC/earnings calendars, and 30 world stock exchanges.
+> Open financial benchmark directory and institutional market data hub covering 243+ global market indices across 19 index providers, 50 live U.S./international benchmark & U.S. Treasury yield feeds, Top 100 SEC Form 13F-HR institutional investor portfolios, institutional rebalance/FOMC/earnings calendars, and 30 world stock exchanges.
 
-Last Updated: 2026-12-12
+Last Updated: 2026-12-14
 Canonical Site: https://marketindices.xyz/
 
 ## Core Sections
 
-- [Global Market Indices Directory](https://marketindices.xyz/indices/): Browse 217+ equity, fixed income, commodity, volatility, and factor indices across 19 providers with tracking ETFs (US & UCITS), weighting methodologies, and rebalance rules.
+- [Global Market Indices Directory](https://marketindices.xyz/indices/): Browse 243+ equity, fixed income, commodity, volatility, and factor indices across 19 providers with tracking ETFs (US & UCITS), weighting methodologies, and rebalance rules.
 - [Live Benchmark & Treasury Yield Tracker](https://marketindices.xyz/tracker/): Daily and 5-year historical data for 50 benchmarks (S&P 500, Nasdaq 100, Russell 2000, 19 international indices, U.S. Treasury yield curve 3M–30Y, spreads, bond ETF proxies, and 11 S&P 500 sector ETFs).
 - [Top 100 Institutional 13F Filings & Smart Money Portfolios](https://marketindices.xyz/13f/): Quarterly SEC Form 13F-HR pure-equity holdings, portfolio weights, CIK filings, and Smart Money consensus across the world's top 100 hedge funds, quant firms, sovereign wealth funds, and mega asset managers.
 - [Market Events, Rebalance & Earnings Calendar](https://marketindices.xyz/events/): S&P DJI quarterly rebalances, FTSE Russell semi-annual reconstitutions (4th Friday of June & 2nd Friday of December starting 2026), MSCI reviews, Quadruple Witching, OPEX, VIX expiration, FOMC meetings, CPI/NFP macro dates, and Top 50 U.S. corporate earnings.
@@ -16,8 +16,8 @@ Canonical Site: https://marketindices.xyz/
 
 ## Machine-Readable JSON Datasets & Full LLM Compendium
 
-- [Complete Markdown Reference (llms-full.txt)](https://marketindices.xyz/llms-full.txt): Full structured catalog of all 217 indices, 100 13F institutional filers, and 30 exchanges in a single Markdown file.
-- [Indices & Tracking ETFs Catalog JSON](https://marketindices.xyz/data/indices.json): Structured JSON of all 217 market indices, 19 providers, methodologies, and US/UCITS tracking ETFs.
+- [Complete Markdown Reference (llms-full.txt)](https://marketindices.xyz/llms-full.txt): Full structured catalog of all 243 indices, 100 13F institutional filers, and 30 exchanges in a single Markdown file.
+- [Indices & Tracking ETFs Catalog JSON](https://marketindices.xyz/data/indices.json): Structured JSON of all 243 market indices, 19 providers, methodologies, and US/UCITS tracking ETFs.
 - [Live Benchmark & Treasury Tracker JSON](https://marketindices.xyz/data/fred-data.json): Daily observations, 52-week ranges, and daily returns for 50 U.S., international, macro, and Treasury/bond series plus 11 S&P 500 sector ETFs.
 - [Top 100 SEC Form 13F Filings JSON](https://marketindices.xyz/data/13f-filings.json): Quarterly SEC Form 13F-HR equity portfolios, top holdings, CIKs, and Smart Money Top 25 consensus.
 - [Corporate Earnings Calendar JSON](https://marketindices.xyz/data/corporate-earnings.json): Upcoming earnings dates and EPS estimates for top U.S. public companies.
@@ -43,7 +43,7 @@ Canonical Site: https://marketindices.xyz/
 - [MSCI World Index (MSCI-WORLD)](https://marketindices.xyz/index/msci-world/): Developed Markets | Weighting: Float-Adjusted Market Cap | Rebalance: Quarterly Index Reviews | ETFs: URTH, SWDA
 - [MSCI ACWI (All Country World Index) (MSCI-ACWI)](https://marketindices.xyz/index/msci-acwi/): Global Equity | Weighting: Float-Adjusted Market Cap | Rebalance: Quarterly Index Reviews (Feb, May, Aug, Nov) | ETFs: ACWI, SPGM, SSAC, DFAW
 - [MSCI EAFE Index (MSCI-EAFE)](https://marketindices.xyz/index/msci-eafe/): International Developed | Weighting: Float-Adjusted Market Cap | Rebalance: Quarterly Index Reviews | ETFs: EFA, IEFA
-- [MSCI Emerging Markets Index (MSCI-EM)](https://marketindices.xyz/index/msci-emerging-markets/): Emerging Markets | Weighting: Float-Adjusted Market Cap | Rebalance: Quarterly Index Reviews | ETFs: EEM, AVES, AVEM
+- [MSCI Emerging Markets Index (MSCI-EM)](https://marketindices.xyz/index/msci-emerging-markets/): Emerging Markets | Weighting: Float-Adjusted Market Cap | Rebalance: Quarterly Index Reviews | ETFs: EEM, AVES, AVEM, DFEV
 - [FTSE 100 Index (UKX)](https://marketindices.xyz/index/ftse-100/): Large-Cap Equity | Weighting: Float-Adjusted Market Cap | Rebalance: Quarterly (March, June, September, December) | ETFs: ISF, VUKE
 - [Nikkei 225 Index (N225)](https://marketindices.xyz/index/nikkei-225/): Large-Cap Equity | Weighting: Price-Weighted (Modified by presumptive par value) | Rebalance: Semi-Annual (April & October) | ETFs: EWJ, 1321.T
 - [DAX 40 Index (DAX)](https://marketindices.xyz/index/dax-40/): Large-Cap Equity | Weighting: Free-Float Market Cap (10% single-stock cap) | Rebalance: Quarterly (March, June, September, December) | ETFs: EWG, DAXEX
