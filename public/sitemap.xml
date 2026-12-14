@@ -1477,7 +1477,7 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/index/sp-500-enhanced-value/</loc>
+    <loc>https://marketindices.xyz/index/sp-500-qvm-multifactor/</loc>
     <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
