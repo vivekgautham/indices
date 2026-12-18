@@ -276,10 +276,9 @@ export default function BenchmarkTrackerPage() {
     const rui = dataset.series.RUI;
     const rut = dataset.series.RUT;
     const vix = dataset.series.VIXCLS;
-    const move = dataset.series.MOVE_INDEX;
     const gold = dataset.series.GOLD;
 
-    return { sp, spew, ndx, nasdaqCom, djia, rui, rut, vix, move, gold };
+    return { sp, spew, ndx, nasdaqCom, djia, rui, rut, vix, gold };
   }, [dataset]);
 
   // International Quick KPI benchmarks
@@ -700,7 +699,7 @@ export default function BenchmarkTrackerPage() {
                   <strong>S&amp;P 500 Equal Weight</strong>,{" "}
                   <strong>NASDAQ 100</strong>, <strong>Nasdaq Composite</strong>,{" "}
                   <strong>Dow Jones</strong>, <strong>Russell 1000</strong>,{" "}
-                  <strong>Russell 2000</strong>, <strong>CBOE VIX</strong>, <strong>MOVE</strong>, and <strong>Gold</strong>. Click any benchmark to inspect its
+                  <strong>Russell 2000</strong>, <strong>CBOE VIX</strong>, and <strong>Gold</strong>. Click any benchmark to inspect its
                   detailed performance graph.
                 </>
               )}
@@ -715,9 +714,9 @@ export default function BenchmarkTrackerPage() {
                 display: "grid",
                 gridTemplateColumns: {
                   xs: "repeat(2, 1fr)",
-                  sm: "repeat(5, 1fr)",
+                  sm: "repeat(3, 1fr)",
                   md: "repeat(5, 1fr)",
-                  lg: "repeat(10, 1fr)",
+                  lg: "repeat(9, 1fr)",
                 },
                 gap: 1,
                 mt: 2.5,
@@ -1139,57 +1138,6 @@ export default function BenchmarkTrackerPage() {
                   >
                     {usKpiSummary.vix.change >= 0 ? "+" : ""}
                     {usKpiSummary.vix.change.toFixed(2)} pts
-                  </Typography>
-                </Paper>
-              )}
-
-              {usKpiSummary.move && (
-                <Paper
-                  variant="outlined"
-                  onClick={() => handleSelectSeries("MOVE_INDEX")}
-                  sx={{
-                    p: 1,
-                    borderRadius: 2,
-                    cursor: "pointer",
-                    minWidth: 0,
-                    overflow: "hidden",
-                    backgroundColor:
-                      selectedSeriesId === "MOVE_INDEX"
-                        ? "rgba(245, 158, 11, 0.15)"
-                        : "var(--indices-card-bg, rgba(15, 23, 42, 0.4))",
-                    borderColor:
-                      selectedSeriesId === "MOVE_INDEX"
-                        ? "#f59e0b"
-                        : "var(--indices-border, rgba(255, 255, 255, 0.08))",
-                    "&:hover": { borderColor: "#f59e0b" },
-                  }}
-                >
-                  <Typography
-                    sx={{
-                      color: "text.secondary",
-                      fontWeight: 700,
-                      fontSize: "0.72rem",
-                    }}
-                  >
-                    MOVE (Bond Vol)
-                  </Typography>
-                  <Typography
-                    sx={{ fontWeight: 800, fontSize: "0.92rem", my: 0.1 }}
-                  >
-                    {usKpiSummary.move.latestValue.toFixed(1)}
-                  </Typography>
-                  <Typography
-                    sx={{
-                      color:
-                        usKpiSummary.move.latestValue > 115
-                          ? "#ef4444"
-                          : "#10b981",
-                      fontWeight: 700,
-                      fontSize: "0.72rem",
-                    }}
-                  >
-                    {usKpiSummary.move.change >= 0 ? "+" : ""}
-                    {usKpiSummary.move.change.toFixed(1)} pts
                   </Typography>
                 </Paper>
               )}
