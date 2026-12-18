@@ -461,13 +461,15 @@ async function fetchLegislatorPartyMaps() {
             ? "R"
             : "I";
       const distCode = `${term.state}${String(term.district ?? 0).padStart(2, "0")}`;
-      byDistrict.set(distCode, {
+      const last = (leg.name?.last || "").toLowerCase().trim();
+      const info = {
         party: partyChar,
         officialName: leg.name?.official_full || "",
-      });
-      const last = (leg.name?.last || "").toLowerCase().trim();
+        lastName: last,
+      };
+      byDistrict.set(distCode, info);
       if (last) {
-        byLastNameState.set(`${last}:${term.state}`, partyChar);
+        byLastNameState.set(`${last}:${term.state}`, info);
       }
     }
   } catch (err) {
@@ -583,15 +585,28 @@ async function main() {
   const scannedFilingsRaw = dedupedFilings.filter((f) => !f.isElectronic);
   const targetFilings = electronicFilings.slice(0, MAX_FILINGS_TO_PARSE);
 
-  const scannedFilings = scannedFilingsRaw.map((filing) => {
+  const resolveLegislator = (filing) => {
+    const filingLast = (filing.lastName || "").toLowerCase().trim();
+    const byName = byLastNameState.get(`${filingLast}:${filing.state}`);
+    if (byName) return byName;
     const distInfo = byDistrict.get(filing.stateDst);
-    const party =
-      distInfo?.party ||
-      byLastNameState.get(
-        `${filing.lastName.toLowerCase()}:${filing.state}`,
-      ) ||
-      "U";
-    const officialName = distInfo?.officialName || "";
+    if (
+      distInfo &&
+      filingLast &&
+      distInfo.lastName &&
+      (distInfo.lastName === filingLast ||
+        distInfo.lastName.includes(filingLast) ||
+        filingLast.includes(distInfo.lastName))
+    ) {
+      return distInfo;
+    }
+    return { party: "U", officialName: "" };
+  };
+
+  const scannedFilings = scannedFilingsRaw.map((filing) => {
+    const legInfo = resolveLegislator(filing);
+    const party = legInfo.party || "U";
+    const officialName = legInfo.officialName || "";
     return {
       docId: filing.docId,
       year: filing.year,
@@ -622,13 +637,8 @@ async function main() {
     const batch = targetFilings.slice(i, i + CONCURRENCY);
     const batchResults = await Promise.all(
       batch.map(async (filing) => {
-        const distInfo = byDistrict.get(filing.stateDst);
-        const party =
-          distInfo?.party ||
-          byLastNameState.get(
-            `${filing.lastName.toLowerCase()}:${filing.state}`,
-          ) ||
-          "U";
+        const legInfo = resolveLegislator(filing);
+        const party = legInfo.party || "U";
 
         if (cachedByDocId.has(filing.docId)) {
           reusedFromCache++;

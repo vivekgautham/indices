@@ -160,12 +160,7 @@ function formatAxisTickDate(ts: number, range: TimeRange): string {
   const m = months[d.getUTCMonth()];
   const day = d.getUTCDate();
   const yr = String(d.getUTCFullYear()).slice(-2);
-  if (
-    range === "2Y" ||
-    range === "3Y" ||
-    range === "4Y" ||
-    range === "5Y"
-  ) {
+  if (range === "2Y" || range === "3Y" || range === "4Y" || range === "5Y") {
     return `${m} '${yr}`;
   }
   if (range === "1Y" || range === "YTD" || range === "6M") {
@@ -715,10 +710,7 @@ export const BenchmarkCompareView: React.FC<BenchmarkCompareViewProps> = ({
       else hi = mid;
     }
     let bestIdx = lo;
-    if (
-      lo > 0 &&
-      Math.abs(tl[lo - 1].x - relX) < Math.abs(tl[lo].x - relX)
-    ) {
+    if (lo > 0 && Math.abs(tl[lo - 1].x - relX) < Math.abs(tl[lo].x - relX)) {
       bestIdx = lo - 1;
     }
 
@@ -856,7 +848,9 @@ export const BenchmarkCompareView: React.FC<BenchmarkCompareViewProps> = ({
                 flexShrink: 0,
               }}
             />
-            <Typography sx={{ fontSize: "0.9rem", lineHeight: 1, flexShrink: 0 }}>
+            <Typography
+              sx={{ fontSize: "0.9rem", lineHeight: 1, flexShrink: 0 }}
+            >
               {item.icon}
             </Typography>
             <Typography
@@ -1249,7 +1243,10 @@ export const BenchmarkCompareView: React.FC<BenchmarkCompareViewProps> = ({
                 <AutoGraphIcon sx={{ fontSize: 20, color: "primary.main" }} />
                 <Typography
                   variant="h6"
-                  sx={{ fontWeight: 800, fontSize: { xs: "1rem", sm: "1.15rem" } }}
+                  sx={{
+                    fontWeight: 800,
+                    fontSize: { xs: "1rem", sm: "1.15rem" },
+                  }}
                 >
                   Unified Comparison Chart
                 </Typography>
@@ -1387,9 +1384,7 @@ export const BenchmarkCompareView: React.FC<BenchmarkCompareViewProps> = ({
 
               {/* Fullscreen Toggle */}
               <Tooltip
-                title={
-                  isFullscreen ? "Exit Fullscreen (Esc)" : "Expand Chart"
-                }
+                title={isFullscreen ? "Exit Fullscreen (Esc)" : "Expand Chart"}
               >
                 <IconButton
                   size="small"
@@ -1714,8 +1709,7 @@ export const BenchmarkCompareView: React.FC<BenchmarkCompareViewProps> = ({
                   {activeHover &&
                     activeHover.items.map((item) => {
                       const isDimmed =
-                        focusedSeriesId !== null &&
-                        focusedSeriesId !== item.id;
+                        focusedSeriesId !== null && focusedSeriesId !== item.id;
                       return (
                         <Box
                           key={`hover-${item.id}`}
@@ -2046,8 +2040,7 @@ export const BenchmarkCompareView: React.FC<BenchmarkCompareViewProps> = ({
                                 idx === 0
                                   ? "rgba(250, 204, 21, 0.18)"
                                   : "rgba(255, 255, 255, 0.06)",
-                              color:
-                                idx === 0 ? "#FACC15" : "text.secondary",
+                              color: idx === 0 ? "#FACC15" : "text.secondary",
                             }}
                           />
                         </TableCell>
@@ -2128,8 +2121,7 @@ export const BenchmarkCompareView: React.FC<BenchmarkCompareViewProps> = ({
                           sx={{
                             fontFamily: MONO_FONT,
                             fontWeight: 800,
-                            color:
-                              item.returnPct >= 0 ? "#10b981" : "#ef4444",
+                            color: item.returnPct >= 0 ? "#10b981" : "#ef4444",
                           }}
                         >
                           {item.returnPct >= 0 ? "+" : ""}
@@ -2140,8 +2132,7 @@ export const BenchmarkCompareView: React.FC<BenchmarkCompareViewProps> = ({
                           align="right"
                           sx={{ fontFamily: MONO_FONT, fontWeight: 700 }}
                         >
-                          $
-                          {Math.round(item.growth10k).toLocaleString("en-US")}
+                          ${Math.round(item.growth10k).toLocaleString("en-US")}
                         </TableCell>
 
                         <TableCell

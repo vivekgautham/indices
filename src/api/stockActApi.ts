@@ -48,7 +48,8 @@ export function formatEstVolume(val: number): string {
   if (!val || isNaN(val)) return "$0";
   if (val >= 1_000_000_000) return `$${(val / 1_000_000_000).toFixed(2)}B`;
   if (val >= 1_000_000) return `$${(val / 1_000_000).toFixed(2)}M`;
-  if (val >= 1_000) return `$${Math.round(val / 1_000).toLocaleString("en-US")}K`;
+  if (val >= 1_000)
+    return `$${Math.round(val / 1_000).toLocaleString("en-US")}K`;
   return `$${Math.round(val).toLocaleString("en-US")}`;
 }
 

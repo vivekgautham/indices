@@ -90,6 +90,7 @@ export const StockActPage: React.FC = () => {
   const [minAmount, setMinAmount] = useState<MinAmountFilter>("all");
   const [sortBy, setSortBy] = useState<SortOption>("filingDate");
   const [visibleCount, setVisibleCount] = useState<number>(PAGE_SIZE);
+  const [visibleTickersCount, setVisibleTickersCount] = useState<number>(80);
   const [selectedMemberName, setSelectedMemberName] = useState<string | null>(
     null,
   );
@@ -212,9 +213,14 @@ export const StockActPage: React.FC = () => {
       } else if (assetFilter === "Other") {
         list = list.filter(
           (t) =>
-            !["Stock", "ETF", "Option", "Treasury / Govt", "Corporate Bond", "Bond"].includes(
-              t.assetType,
-            ),
+            ![
+              "Stock",
+              "ETF",
+              "Option",
+              "Treasury / Govt",
+              "Corporate Bond",
+              "Bond",
+            ].includes(t.assetType),
         );
       } else {
         list = list.filter((t) => t.assetType === assetFilter);
@@ -223,7 +229,7 @@ export const StockActPage: React.FC = () => {
 
     if (minAmount !== "all") {
       const floor = Number(minAmount);
-      list = list.filter((t) => t.amountMax >= floor);
+      list = list.filter((t) => t.amountMin >= floor);
     }
 
     const q = searchTerm.trim().toLowerCase();
@@ -238,7 +244,13 @@ export const StockActPage: React.FC = () => {
           t.state,
           t.assetType,
           t.docId,
-          t.party === "D" ? "democrat" : t.party === "R" ? "republican" : "",
+          t.party === "D"
+            ? "democrat"
+            : t.party === "R"
+              ? "republican"
+              : t.party === "I"
+                ? "independent"
+                : "",
         ]
           .join(" ")
           .toLowerCase();
@@ -350,6 +362,7 @@ export const StockActPage: React.FC = () => {
     setMinAmount("all");
     setSortBy("filingDate");
     setVisibleCount(PAGE_SIZE);
+    setVisibleTickersCount(80);
   };
 
   const hasActiveFilters =
@@ -371,7 +384,10 @@ export const StockActPage: React.FC = () => {
         color: "text.primary",
       }}
     >
-      <Container maxWidth="xl" sx={{ flex: 1, pt: { xs: 2.5, sm: 3.5 }, pb: 4 }}>
+      <Container
+        maxWidth="xl"
+        sx={{ flex: 1, pt: { xs: 2.5, sm: 3.5 }, pb: 4 }}
+      >
         {/* Spotlight Hero Banner */}
         <Paper
           variant="outlined"
@@ -395,7 +411,9 @@ export const StockActPage: React.FC = () => {
               useFlexGap
             >
               <Chip
-                icon={<GavelOutlinedIcon sx={{ fontSize: "1rem !important" }} />}
+                icon={
+                  <GavelOutlinedIcon sx={{ fontSize: "1rem !important" }} />
+                }
                 label="Official STOCK act PTR Disclosures"
                 size="small"
                 sx={{
@@ -423,7 +441,11 @@ export const StockActPage: React.FC = () => {
               />
               <Typography
                 variant="caption"
-                sx={{ color: "text.secondary", fontWeight: 600, fontSize: "0.78rem" }}
+                sx={{
+                  color: "text.secondary",
+                  fontWeight: 600,
+                  fontSize: "0.78rem",
+                }}
               >
                 Source:{" "}
                 <Box
@@ -529,11 +551,17 @@ export const StockActPage: React.FC = () => {
                   {kpis.totalTrades.toLocaleString("en-US")}
                 </Typography>
                 <Typography sx={{ fontSize: "0.72rem", fontFamily: MONO_FONT }}>
-                  <Box component="span" sx={{ color: "#10b981", fontWeight: 700 }}>
+                  <Box
+                    component="span"
+                    sx={{ color: "#10b981", fontWeight: 700 }}
+                  >
                     {kpis.buys} Buys
                   </Box>
                   {" • "}
-                  <Box component="span" sx={{ color: "#ef4444", fontWeight: 700 }}>
+                  <Box
+                    component="span"
+                    sx={{ color: "#ef4444", fontWeight: 700 }}
+                  >
                     {kpis.sells} Sells
                   </Box>
                 </Typography>
@@ -630,11 +658,17 @@ export const StockActPage: React.FC = () => {
                   {dataset.uniqueMembersCount}
                 </Typography>
                 <Typography sx={{ fontSize: "0.72rem", fontFamily: MONO_FONT }}>
-                  <Box component="span" sx={{ color: "#60a5fa", fontWeight: 700 }}>
+                  <Box
+                    component="span"
+                    sx={{ color: "#60a5fa", fontWeight: 700 }}
+                  >
                     {kpis.dMembersCount} D
                   </Box>
                   {" • "}
-                  <Box component="span" sx={{ color: "#f87171", fontWeight: 700 }}>
+                  <Box
+                    component="span"
+                    sx={{ color: "#f87171", fontWeight: 700 }}
+                  >
                     {kpis.rMembersCount} R
                   </Box>
                   {" • "}
@@ -647,7 +681,9 @@ export const StockActPage: React.FC = () => {
               {/* KPI 4: Most Traded Ticker & Avg Delay */}
               <Paper
                 variant="outlined"
-                onClick={() => topTicker && handleJumpToTicker(topTicker.ticker)}
+                onClick={() =>
+                  topTicker && handleJumpToTicker(topTicker.ticker)
+                }
                 sx={{
                   p: 1.5,
                   borderRadius: 2.5,
@@ -679,7 +715,9 @@ export const StockActPage: React.FC = () => {
                 >
                   {topTicker ? topTicker.ticker : "—"}
                 </Typography>
-                <Typography sx={{ fontSize: "0.72rem", color: "text.secondary" }}>
+                <Typography
+                  sx={{ fontSize: "0.72rem", color: "text.secondary" }}
+                >
                   {topTicker
                     ? `${topTicker.totalTrades} trades • Avg delay ${kpis.avgDelay}d`
                     : `Avg delay ${kpis.avgDelay}d`}
@@ -741,19 +779,19 @@ export const StockActPage: React.FC = () => {
               value="tickers"
               icon={<WhatshotOutlinedIcon sx={{ fontSize: 16 }} />}
               iconPosition="start"
-              label={`Most Active Tickers (${tickerSummaries.length})`}
+              label={`Most Active Tickers (${filteredTickers.length})`}
             />
             <Tab
               value="members"
               icon={<GroupsOutlinedIcon sx={{ fontSize: 16 }} />}
               iconPosition="start"
-              label={`Active Members (${memberSummaries.length})`}
+              label={`Active Members (${filteredMembers.length})`}
             />
             <Tab
               value="scanned"
               icon={<PictureAsPdfOutlinedIcon sx={{ fontSize: 16 }} />}
               iconPosition="start"
-              label={`Scanned Paper PTRs (${scannedFilings.length})`}
+              label={`Scanned Paper PTRs (${filteredScannedFilings.length})`}
             />
           </Tabs>
         </Box>
@@ -790,7 +828,9 @@ export const StockActPage: React.FC = () => {
                 borderColor: "rgba(255, 255, 255, 0.12)",
               }}
             >
-              <SearchIcon sx={{ fontSize: 18, color: "text.secondary", mr: 1 }} />
+              <SearchIcon
+                sx={{ fontSize: 18, color: "text.secondary", mr: 1 }}
+              />
               <InputBase
                 fullWidth
                 value={searchTerm}
@@ -1335,176 +1375,216 @@ export const StockActPage: React.FC = () => {
                   </TableRow>
                 </TableHead>
                 <TableBody>
-                  {filteredTickers.slice(0, 80).map((item, idx) => {
-                    const totalBS = item.buys + item.sells || 1;
-                    const buyPct = Math.round((item.buys / totalBS) * 100);
-                    const sentiment =
-                      item.buys > item.sells
-                        ? "Net Buying"
-                        : item.sells > item.buys
-                          ? "Net Selling"
-                          : "Balanced";
-
-                    return (
-                      <TableRow
-                        key={item.ticker}
-                        hover
-                        onClick={() => handleJumpToTicker(item.ticker)}
-                        sx={{
-                          cursor: "pointer",
-                          "& td": {
-                            py: 1.25,
-                            borderColor: "rgba(255, 255, 255, 0.06)",
-                            fontSize: "0.78rem",
-                          },
-                        }}
+                  {filteredTickers.length === 0 ? (
+                    <TableRow>
+                      <TableCell
+                        colSpan={7}
+                        align="center"
+                        sx={{ py: 5, color: "text.secondary" }}
                       >
-                        <TableCell>
-                          <Chip
-                            label={`#${idx + 1}`}
-                            size="small"
-                            sx={{
-                              height: 20,
-                              fontFamily: MONO_FONT,
-                              fontSize: "0.68rem",
-                              fontWeight: 800,
-                              backgroundColor:
-                                idx < 3
-                                  ? "rgba(250, 204, 21, 0.18)"
-                                  : "rgba(255, 255, 255, 0.06)",
-                              color: idx < 3 ? "#FACC15" : "text.secondary",
-                            }}
-                          />
-                        </TableCell>
+                        No tickers match your current search.
+                      </TableCell>
+                    </TableRow>
+                  ) : (
+                    filteredTickers
+                      .slice(0, visibleTickersCount)
+                      .map((item, idx) => {
+                        const totalBS = item.buys + item.sells || 1;
+                        const buyPct = Math.round((item.buys / totalBS) * 100);
+                        const sentiment =
+                          item.buys > item.sells
+                            ? "Net Buying"
+                            : item.sells > item.buys
+                              ? "Net Selling"
+                              : "Balanced";
 
-                        <TableCell>
-                          <Stack
-                            direction="row"
-                            alignItems="center"
-                            spacing={0.75}
-                            flexWrap="wrap"
-                            useFlexGap
+                        return (
+                          <TableRow
+                            key={item.ticker}
+                            hover
+                            onClick={() => handleJumpToTicker(item.ticker)}
+                            sx={{
+                              cursor: "pointer",
+                              "& td": {
+                                py: 1.25,
+                                borderColor: "rgba(255, 255, 255, 0.06)",
+                                fontSize: "0.78rem",
+                              },
+                            }}
                           >
-                            <Typography
+                            <TableCell>
+                              <Chip
+                                label={`#${idx + 1}`}
+                                size="small"
+                                sx={{
+                                  height: 20,
+                                  fontFamily: MONO_FONT,
+                                  fontSize: "0.68rem",
+                                  fontWeight: 800,
+                                  backgroundColor:
+                                    idx < 3
+                                      ? "rgba(250, 204, 21, 0.18)"
+                                      : "rgba(255, 255, 255, 0.06)",
+                                  color: idx < 3 ? "#FACC15" : "text.secondary",
+                                }}
+                              />
+                            </TableCell>
+
+                            <TableCell>
+                              <Stack
+                                direction="row"
+                                alignItems="center"
+                                spacing={0.75}
+                                flexWrap="wrap"
+                                useFlexGap
+                              >
+                                <Typography
+                                  sx={{
+                                    fontFamily: MONO_FONT,
+                                    fontWeight: 800,
+                                    fontSize: "0.84rem",
+                                    color: "#00DD94",
+                                  }}
+                                >
+                                  {item.ticker}
+                                </Typography>
+                              </Stack>
+                              <Typography
+                                noWrap
+                                sx={{
+                                  fontSize: "0.72rem",
+                                  color: "text.secondary",
+                                  maxWidth: 320,
+                                }}
+                              >
+                                {item.assetName}
+                              </Typography>
+                            </TableCell>
+
+                            <TableCell
+                              align="right"
+                              sx={{ fontFamily: MONO_FONT, fontWeight: 800 }}
+                            >
+                              {item.totalTrades}
+                            </TableCell>
+
+                            <TableCell
+                              align="right"
+                              sx={{ fontFamily: MONO_FONT, fontWeight: 700 }}
+                            >
+                              {item.uniqueMembers}
+                            </TableCell>
+
+                            <TableCell sx={{ minWidth: 185 }}>
+                              <Stack spacing={0.4}>
+                                <Stack
+                                  direction="row"
+                                  justifyContent="space-between"
+                                  alignItems="center"
+                                >
+                                  <Typography
+                                    sx={{
+                                      fontFamily: MONO_FONT,
+                                      fontSize: "0.7rem",
+                                      fontWeight: 700,
+                                    }}
+                                  >
+                                    <Box
+                                      component="span"
+                                      sx={{ color: "#10b981" }}
+                                    >
+                                      {item.buys}B
+                                    </Box>
+                                    {" / "}
+                                    <Box
+                                      component="span"
+                                      sx={{ color: "#ef4444" }}
+                                    >
+                                      {item.sells}S
+                                    </Box>
+                                  </Typography>
+                                  <Typography
+                                    sx={{
+                                      fontSize: "0.66rem",
+                                      fontWeight: 700,
+                                      color:
+                                        sentiment === "Net Buying"
+                                          ? "#10b981"
+                                          : sentiment === "Net Selling"
+                                            ? "#f87171"
+                                            : "text.secondary",
+                                    }}
+                                  >
+                                    {sentiment}
+                                  </Typography>
+                                </Stack>
+                                <Box
+                                  sx={{
+                                    height: 6,
+                                    borderRadius: 3,
+                                    overflow: "hidden",
+                                    display: "flex",
+                                    backgroundColor: "rgba(239, 68, 68, 0.65)",
+                                  }}
+                                >
+                                  <Box
+                                    sx={{
+                                      width: `${buyPct}%`,
+                                      backgroundColor: "#10b981",
+                                    }}
+                                  />
+                                </Box>
+                              </Stack>
+                            </TableCell>
+
+                            <TableCell
+                              align="right"
                               sx={{
                                 fontFamily: MONO_FONT,
-                                fontWeight: 800,
-                                fontSize: "0.84rem",
+                                fontWeight: 700,
                                 color: "#00DD94",
                               }}
                             >
-                              {item.ticker}
-                            </Typography>
-                          </Stack>
-                          <Typography
-                            noWrap
-                            sx={{
-                              fontSize: "0.72rem",
-                              color: "text.secondary",
-                              maxWidth: 320,
-                            }}
-                          >
-                            {item.assetName}
-                          </Typography>
-                        </TableCell>
+                              {formatEstVolume(item.totalVolumeMid)}
+                            </TableCell>
 
-                        <TableCell
-                          align="right"
-                          sx={{ fontFamily: MONO_FONT, fontWeight: 800 }}
-                        >
-                          {item.totalTrades}
-                        </TableCell>
-
-                        <TableCell
-                          align="right"
-                          sx={{ fontFamily: MONO_FONT, fontWeight: 700 }}
-                        >
-                          {item.uniqueMembers}
-                        </TableCell>
-
-                        <TableCell sx={{ minWidth: 185 }}>
-                          <Stack spacing={0.4}>
-                            <Stack
-                              direction="row"
-                              justifyContent="space-between"
-                              alignItems="center"
-                            >
-                              <Typography
-                                sx={{
-                                  fontFamily: MONO_FONT,
-                                  fontSize: "0.7rem",
-                                  fontWeight: 700,
-                                }}
-                              >
-                                <Box component="span" sx={{ color: "#10b981" }}>
-                                  {item.buys}B
-                                </Box>
-                                {" / "}
-                                <Box component="span" sx={{ color: "#ef4444" }}>
-                                  {item.sells}S
-                                </Box>
-                              </Typography>
-                              <Typography
-                                sx={{
-                                  fontSize: "0.66rem",
-                                  fontWeight: 700,
-                                  color:
-                                    sentiment === "Net Buying"
-                                      ? "#10b981"
-                                      : sentiment === "Net Selling"
-                                        ? "#f87171"
-                                        : "text.secondary",
-                                }}
-                              >
-                                {sentiment}
-                              </Typography>
-                            </Stack>
-                            <Box
+                            <TableCell
+                              align="right"
                               sx={{
-                                height: 6,
-                                borderRadius: 3,
-                                overflow: "hidden",
-                                display: "flex",
-                                backgroundColor: "rgba(239, 68, 68, 0.65)",
+                                fontFamily: MONO_FONT,
+                                fontSize: "0.74rem",
+                                color: "text.secondary",
                               }}
                             >
-                              <Box
-                                sx={{
-                                  width: `${buyPct}%`,
-                                  backgroundColor: "#10b981",
-                                }}
-                              />
-                            </Box>
-                          </Stack>
-                        </TableCell>
-
-                        <TableCell
-                          align="right"
-                          sx={{
-                            fontFamily: MONO_FONT,
-                            fontWeight: 700,
-                            color: "#00DD94",
-                          }}
-                        >
-                          {formatEstVolume(item.totalVolumeMid)}
-                        </TableCell>
-
-                        <TableCell
-                          align="right"
-                          sx={{
-                            fontFamily: MONO_FONT,
-                            fontSize: "0.74rem",
-                            color: "text.secondary",
-                          }}
-                        >
-                          {item.latestFilingDate}
-                        </TableCell>
-                      </TableRow>
-                    );
-                  })}
+                              {item.latestFilingDate}
+                            </TableCell>
+                          </TableRow>
+                        );
+                      })
+                  )}
                 </TableBody>
               </Table>
             </TableContainer>
+
+            {visibleTickersCount < filteredTickers.length && (
+              <Box
+                sx={{
+                  p: 2,
+                  textAlign: "center",
+                  borderTop: "1px solid rgba(255, 255, 255, 0.06)",
+                }}
+              >
+                <Button
+                  variant="outlined"
+                  size="small"
+                  onClick={() => setVisibleTickersCount((c) => c + 80)}
+                  sx={{ borderRadius: 2, px: 3, fontWeight: 700 }}
+                >
+                  Load More Tickers (Showing {visibleTickersCount} of{" "}
+                  {filteredTickers.length})
+                </Button>
+              </Box>
+            )}
           </Paper>
         )}
 
@@ -1547,160 +1627,175 @@ export const StockActPage: React.FC = () => {
                   </TableRow>
                 </TableHead>
                 <TableBody>
-                  {filteredMembers.map((member) => {
-                    const partyStyle = getPartyColor(member.party);
-                    return (
-                      <TableRow
-                        key={member.memberName}
-                        hover
-                        onClick={() => setSelectedMemberName(member.memberName)}
-                        sx={{
-                          cursor: "pointer",
-                          "& td": {
-                            py: 1.25,
-                            borderColor: "rgba(255, 255, 255, 0.06)",
-                            fontSize: "0.78rem",
-                          },
-                        }}
+                  {filteredMembers.length === 0 ? (
+                    <TableRow>
+                      <TableCell
+                        colSpan={8}
+                        align="center"
+                        sx={{ py: 5, color: "text.secondary" }}
                       >
-                        <TableCell>
-                          <Stack
-                            direction="row"
-                            spacing={0.85}
-                            alignItems="center"
-                          >
-                            <Chip
-                              label={member.party}
-                              size="small"
-                              sx={{
-                                height: 19,
-                                fontSize: "0.65rem",
-                                fontWeight: 800,
-                                backgroundColor: partyStyle.bg,
-                                color: partyStyle.color,
-                                border: `1px solid ${partyStyle.border}`,
-                              }}
-                            />
-                            <Typography
-                              sx={{
-                                fontWeight: 700,
-                                fontSize: "0.8rem",
-                                color: "#ffffff",
-                              }}
+                        No members match your current filters.
+                      </TableCell>
+                    </TableRow>
+                  ) : (
+                    filteredMembers.map((member) => {
+                      const partyStyle = getPartyColor(member.party);
+                      return (
+                        <TableRow
+                          key={member.memberName}
+                          hover
+                          onClick={() =>
+                            setSelectedMemberName(member.memberName)
+                          }
+                          sx={{
+                            cursor: "pointer",
+                            "& td": {
+                              py: 1.25,
+                              borderColor: "rgba(255, 255, 255, 0.06)",
+                              fontSize: "0.78rem",
+                            },
+                          }}
+                        >
+                          <TableCell>
+                            <Stack
+                              direction="row"
+                              spacing={0.85}
+                              alignItems="center"
                             >
-                              {member.memberName}
-                            </Typography>
-                          </Stack>
-                        </TableCell>
-
-                        <TableCell
-                          sx={{
-                            fontFamily: MONO_FONT,
-                            fontSize: "0.74rem",
-                            color: "text.secondary",
-                          }}
-                        >
-                          {member.district}
-                        </TableCell>
-
-                        <TableCell
-                          align="right"
-                          sx={{ fontFamily: MONO_FONT, fontWeight: 800 }}
-                        >
-                          {member.totalTrades}
-                        </TableCell>
-
-                        <TableCell
-                          align="right"
-                          sx={{ fontFamily: MONO_FONT, fontWeight: 700 }}
-                        >
-                          <Box component="span" sx={{ color: "#10b981" }}>
-                            {member.buys}
-                          </Box>
-                          {" / "}
-                          <Box component="span" sx={{ color: "#ef4444" }}>
-                            {member.sells}
-                          </Box>
-                        </TableCell>
-
-                        <TableCell
-                          align="right"
-                          sx={{
-                            fontFamily: MONO_FONT,
-                            fontWeight: 700,
-                            color: "#00DD94",
-                          }}
-                        >
-                          {formatEstVolume(member.totalVolumeMid)}
-                        </TableCell>
-
-                        <TableCell
-                          align="right"
-                          sx={{
-                            fontFamily: MONO_FONT,
-                            fontWeight: 700,
-                            color:
-                              member.avgDelayDays > 45
-                                ? "#f59e0b"
-                                : "text.secondary",
-                          }}
-                        >
-                          {member.avgDelayDays}d
-                        </TableCell>
-
-                        <TableCell>
-                          <Stack
-                            direction="row"
-                            spacing={0.5}
-                            flexWrap="wrap"
-                            useFlexGap
-                          >
-                            {member.topTickers.length > 0 ? (
-                              member.topTickers.map((tk) => (
-                                <Chip
-                                  key={tk}
-                                  label={tk}
-                                  size="small"
-                                  onClick={(e) => {
-                                    e.stopPropagation();
-                                    handleJumpToTicker(tk);
-                                  }}
-                                  sx={{
-                                    height: 19,
-                                    fontFamily: MONO_FONT,
-                                    fontSize: "0.66rem",
-                                    fontWeight: 700,
-                                    backgroundColor: "rgba(99, 102, 241, 0.18)",
-                                    color: "#a5b4fc",
-                                  }}
-                                />
-                              ))
-                            ) : (
+                              <Chip
+                                label={member.party}
+                                size="small"
+                                sx={{
+                                  height: 19,
+                                  fontSize: "0.65rem",
+                                  fontWeight: 800,
+                                  backgroundColor: partyStyle.bg,
+                                  color: partyStyle.color,
+                                  border: `1px solid ${partyStyle.border}`,
+                                }}
+                              />
                               <Typography
                                 sx={{
-                                  fontSize: "0.7rem",
-                                  color: "text.secondary",
+                                  fontWeight: 700,
+                                  fontSize: "0.8rem",
+                                  color: "#ffffff",
                                 }}
                               >
-                                Bonds / Other
+                                {member.memberName}
                               </Typography>
-                            )}
-                          </Stack>
-                        </TableCell>
+                            </Stack>
+                          </TableCell>
 
-                        <TableCell
-                          align="right"
-                          sx={{
-                            fontFamily: MONO_FONT,
-                            fontSize: "0.74rem",
-                            color: "text.secondary",
-                          }}
-                        >
-                          {member.latestFilingDate}
-                        </TableCell>
-                      </TableRow>
-                    );
-                  })}
+                          <TableCell
+                            sx={{
+                              fontFamily: MONO_FONT,
+                              fontSize: "0.74rem",
+                              color: "text.secondary",
+                            }}
+                          >
+                            {member.district}
+                          </TableCell>
+
+                          <TableCell
+                            align="right"
+                            sx={{ fontFamily: MONO_FONT, fontWeight: 800 }}
+                          >
+                            {member.totalTrades}
+                          </TableCell>
+
+                          <TableCell
+                            align="right"
+                            sx={{ fontFamily: MONO_FONT, fontWeight: 700 }}
+                          >
+                            <Box component="span" sx={{ color: "#10b981" }}>
+                              {member.buys}
+                            </Box>
+                            {" / "}
+                            <Box component="span" sx={{ color: "#ef4444" }}>
+                              {member.sells}
+                            </Box>
+                          </TableCell>
+
+                          <TableCell
+                            align="right"
+                            sx={{
+                              fontFamily: MONO_FONT,
+                              fontWeight: 700,
+                              color: "#00DD94",
+                            }}
+                          >
+                            {formatEstVolume(member.totalVolumeMid)}
+                          </TableCell>
+
+                          <TableCell
+                            align="right"
+                            sx={{
+                              fontFamily: MONO_FONT,
+                              fontWeight: 700,
+                              color:
+                                member.avgDelayDays > 45
+                                  ? "#f59e0b"
+                                  : "text.secondary",
+                            }}
+                          >
+                            {member.avgDelayDays}d
+                          </TableCell>
+
+                          <TableCell>
+                            <Stack
+                              direction="row"
+                              spacing={0.5}
+                              flexWrap="wrap"
+                              useFlexGap
+                            >
+                              {member.topTickers.length > 0 ? (
+                                member.topTickers.map((tk) => (
+                                  <Chip
+                                    key={tk}
+                                    label={tk}
+                                    size="small"
+                                    onClick={(e) => {
+                                      e.stopPropagation();
+                                      handleJumpToTicker(tk);
+                                    }}
+                                    sx={{
+                                      height: 19,
+                                      fontFamily: MONO_FONT,
+                                      fontSize: "0.66rem",
+                                      fontWeight: 700,
+                                      backgroundColor:
+                                        "rgba(99, 102, 241, 0.18)",
+                                      color: "#a5b4fc",
+                                    }}
+                                  />
+                                ))
+                              ) : (
+                                <Typography
+                                  sx={{
+                                    fontSize: "0.7rem",
+                                    color: "text.secondary",
+                                  }}
+                                >
+                                  Bonds / Other
+                                </Typography>
+                              )}
+                            </Stack>
+                          </TableCell>
+
+                          <TableCell
+                            align="right"
+                            sx={{
+                              fontFamily: MONO_FONT,
+                              fontSize: "0.74rem",
+                              color: "text.secondary",
+                            }}
+                          >
+                            {member.latestFilingDate}
+                          </TableCell>
+                        </TableRow>
+                      );
+                    })
+                  )}
                 </TableBody>
               </Table>
             </TableContainer>
@@ -1727,16 +1822,23 @@ export const StockActPage: React.FC = () => {
               }}
             >
               <Typography
-                sx={{ fontSize: "0.78rem", color: "text.secondary", lineHeight: 1.5 }}
+                sx={{
+                  fontSize: "0.78rem",
+                  color: "text.secondary",
+                  lineHeight: 1.5,
+                }}
               >
-                <Box component="span" sx={{ color: "#FACC15", fontWeight: 700 }}>
+                <Box
+                  component="span"
+                  sx={{ color: "#FACC15", fontWeight: 700 }}
+                >
                   Why are these listed separately?
                 </Box>{" "}
                 Some members (including Rep. Ro Khanna, Rep. Michael McCaul, and
                 Rep. Diana Harshbarger) submit PTRs as{" "}
                 <strong>scanned image-only paper PDFs</strong> without embedded
-                machine-readable text. Every official filing is indexed here with
-                a direct link to the source PDF on{" "}
+                machine-readable text. Every official filing is indexed here
+                with a direct link to the source PDF on{" "}
                 <strong>disclosures-clerk.house.gov</strong>.
               </Typography>
             </Box>
@@ -1932,7 +2034,11 @@ export const StockActPage: React.FC = () => {
           >
             <Typography
               variant="caption"
-              sx={{ color: "text.secondary", fontSize: "0.73rem", lineHeight: 1.55 }}
+              sx={{
+                color: "text.secondary",
+                fontSize: "0.73rem",
+                lineHeight: 1.55,
+              }}
             >
               <strong>Official Data Sources &amp; Refresh Schedule:</strong>{" "}
               Refreshed daily via automated pipeline from{" "}
@@ -1943,7 +2049,8 @@ export const StockActPage: React.FC = () => {
                 rel="noopener noreferrer"
                 sx={{ color: "#00DD94", fontWeight: 700 }}
               >
-                Office of the Clerk, U.S. House of Representatives (Financial Disclosure PTR XML &amp; PDFs)
+                Office of the Clerk, U.S. House of Representatives (Financial
+                Disclosure PTR XML &amp; PDFs)
               </Box>{" "}
               under the STOCK act (Pub. L. 112-105), with party and district
               metadata from{" "}
@@ -1956,9 +2063,9 @@ export const StockActPage: React.FC = () => {
               >
                 unitedstates/congress-legislators
               </Box>
-              . Trade sizes are disclosed in statutory dollar brackets; estimated
-              volumes use bracket midpoints for informational comparison only and
-              do not constitute investment advice.
+              . Trade sizes are disclosed in statutory dollar brackets;
+              estimated volumes use bracket midpoints for informational
+              comparison only and do not constitute investment advice.
             </Typography>
             <Button
               component="a"

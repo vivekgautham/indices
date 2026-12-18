@@ -79,7 +79,8 @@ export default function BenchmarkTrackerPage() {
     const match = Object.values(dataset.series).find(
       (s) =>
         s.id.toLowerCase() === seriesParam.toLowerCase() ||
-        (s.relatedIndexId && s.relatedIndexId.toLowerCase() === seriesParam.toLowerCase()),
+        (s.relatedIndexId &&
+          s.relatedIndexId.toLowerCase() === seriesParam.toLowerCase()),
     );
     return match ? match.id : seriesParam;
   }, [seriesParam, dataset.series]);
@@ -201,7 +202,9 @@ export default function BenchmarkTrackerPage() {
       (prev) => {
         const next = new URLSearchParams(prev);
         next.delete("compare");
-        const isIntl = dataset.internationalSeries.some((s) => s.id === seriesId);
+        const isIntl = dataset.internationalSeries.some(
+          (s) => s.id === seriesId,
+        );
         const isBond = dataset.bondSeries.some((s) => s.id === seriesId);
 
         if (isIntl) {
@@ -443,7 +446,9 @@ export default function BenchmarkTrackerPage() {
               value="international"
             />
             <Tab
-              icon={<AccountBalanceIcon sx={{ fontSize: { xs: 15, sm: 16 } }} />}
+              icon={
+                <AccountBalanceIcon sx={{ fontSize: { xs: 15, sm: 16 } }} />
+              }
               iconPosition="start"
               label={
                 <span>
@@ -665,23 +670,26 @@ export default function BenchmarkTrackerPage() {
             >
               {activeTab === "compare" ? (
                 <>
-                  Pick and drop any combination of <strong>U.S. Equity indices</strong>{" "}
-                  (<strong>S&amp;P 500</strong>, <strong>Equal Weight</strong>,{" "}
-                  <strong>Nasdaq-100</strong>, <strong>Nasdaq Composite</strong>,{" "}
-                  <strong>Dow 30</strong>, <strong>Russell 1000</strong>,{" "}
-                  <strong>Russell 2000</strong>) alongside{" "}
-                  <strong>Gold</strong> to compare normalized <strong>% returns</strong>{" "}
-                  and <strong>$10k growth</strong> on a single interactive chart.
+                  Pick and drop any combination of{" "}
+                  <strong>U.S. Equity indices</strong> (
+                  <strong>S&amp;P 500</strong>, <strong>Equal Weight</strong>,{" "}
+                  <strong>Nasdaq-100</strong>, <strong>Nasdaq Composite</strong>
+                  , <strong>Dow 30</strong>, <strong>Russell 1000</strong>,{" "}
+                  <strong>Russell 2000</strong>) alongside <strong>Gold</strong>{" "}
+                  to compare normalized <strong>% returns</strong> and{" "}
+                  <strong>$10k growth</strong> on a single interactive chart.
                 </>
               ) : activeTab === "bonds" ? (
                 <>
-                  Daily sovereign yield curve (<strong>3M</strong>, <strong>2Y</strong>,{" "}
-                  <strong>5Y</strong>, <strong>10Y</strong>, <strong>30Y</strong>),
-                  recession-warning yield spreads (<strong>10Y - 2Y</strong>,{" "}
-                  <strong>10Y - 3M</strong>), 10-year real yields (<strong>TIPS</strong>),
-                  and institutional fixed-income proxies (<strong>AGG</strong>,{" "}
-                  <strong>TLT</strong>, <strong>LQD</strong>, <strong>HYG</strong>,{" "}
-                  <strong>TIP</strong>). Click any rate to inspect its 5-year interactive graph.
+                  Daily sovereign yield curve (<strong>3M</strong>,{" "}
+                  <strong>2Y</strong>, <strong>5Y</strong>, <strong>10Y</strong>
+                  , <strong>30Y</strong>), recession-warning yield spreads (
+                  <strong>10Y - 2Y</strong>, <strong>10Y - 3M</strong>), 10-year
+                  real yields (<strong>TIPS</strong>), and institutional
+                  fixed-income proxies (<strong>AGG</strong>,{" "}
+                  <strong>TLT</strong>, <strong>LQD</strong>,{" "}
+                  <strong>HYG</strong>, <strong>TIP</strong>). Click any rate to
+                  inspect its 5-year interactive graph.
                 </>
               ) : activeTab === "international" ? (
                 <>
@@ -689,17 +697,19 @@ export default function BenchmarkTrackerPage() {
                   global equity benchmarks: <strong>FTSE 100 🇬🇧</strong>,{" "}
                   <strong>Nikkei 225 🇯🇵</strong>, <strong>DAX 40 🇩🇪</strong>,{" "}
                   <strong>Euro Stoxx 50 🇪🇺</strong>, <strong>CAC 40 🇫🇷</strong>,{" "}
-                  <strong>Hang Seng 🇭🇰</strong>, <strong>TSX Composite 🇨🇦</strong>,{" "}
-                  <strong>ASX 200 🇦🇺</strong>, <strong>Nifty 50 🇮🇳</strong>,{" "}
-                  <strong>KOSPI 🇰🇷</strong>, and global factor benchmarks.
+                  <strong>Hang Seng 🇭🇰</strong>,{" "}
+                  <strong>TSX Composite 🇨🇦</strong>, <strong>ASX 200 🇦🇺</strong>
+                  , <strong>Nifty 50 🇮🇳</strong>, <strong>KOSPI 🇰🇷</strong>, and
+                  global factor benchmarks.
                 </>
               ) : (
                 <>
                   Daily barometer tracking <strong>S&amp;P 500</strong>,{" "}
                   <strong>S&amp;P 500 Equal Weight</strong>,{" "}
-                  <strong>NASDAQ 100</strong>, <strong>Nasdaq Composite</strong>,{" "}
-                  <strong>Dow Jones</strong>, <strong>Russell 1000</strong>,{" "}
-                  <strong>Russell 2000</strong>, <strong>CBOE VIX</strong>, and <strong>Gold</strong>. Click any benchmark to inspect its
+                  <strong>NASDAQ 100</strong>, <strong>Nasdaq Composite</strong>
+                  , <strong>Dow Jones</strong>, <strong>Russell 1000</strong>,{" "}
+                  <strong>Russell 2000</strong>, <strong>CBOE VIX</strong>, and{" "}
+                  <strong>Gold</strong>. Click any benchmark to inspect its
                   detailed performance graph.
                 </>
               )}
@@ -755,7 +765,11 @@ export default function BenchmarkTrackerPage() {
                   <Typography
                     sx={{ fontWeight: 800, fontSize: "0.92rem", my: 0.1 }}
                   >
-                    {formatSeriesValue(usKpiSummary.sp.latestValue, "number", 2)}
+                    {formatSeriesValue(
+                      usKpiSummary.sp.latestValue,
+                      "number",
+                      2,
+                    )}
                   </Typography>
                   <Typography
                     sx={{
@@ -1245,7 +1259,13 @@ export default function BenchmarkTrackerPage() {
                         overflow: "hidden",
                       }}
                     >
-                      <Typography sx={{ fontSize: "0.95rem", lineHeight: 1, flexShrink: 0 }}>
+                      <Typography
+                        sx={{
+                          fontSize: "0.95rem",
+                          lineHeight: 1,
+                          flexShrink: 0,
+                        }}
+                      >
                         {item.icon}
                       </Typography>
                       <Typography
@@ -1329,7 +1349,14 @@ export default function BenchmarkTrackerPage() {
                         minWidth: 0,
                       }}
                     >
-                      <Typography sx={{ fontSize: "0.95rem", lineHeight: 1.2, flexShrink: 0, mt: "1px" }}>
+                      <Typography
+                        sx={{
+                          fontSize: "0.95rem",
+                          lineHeight: 1.2,
+                          flexShrink: 0,
+                          mt: "1px",
+                        }}
+                      >
                         {item.icon}
                       </Typography>
                       <Typography

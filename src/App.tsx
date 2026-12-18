@@ -77,10 +77,7 @@ export default function App() {
                 path="/congress-trades"
                 element={<Navigate to="/stock-act" replace />}
               />
-              <Route
-                path="/filings"
-                element={<Navigate to="/13f" replace />}
-              />
+              <Route path="/filings" element={<Navigate to="/13f" replace />} />
               <Route
                 path="/institutional"
                 element={<Navigate to="/13f" replace />}

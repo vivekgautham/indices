@@ -75,7 +75,7 @@ export const NAV_ITEMS: NavItem[] = [
   },
   {
     id: "stock-act",
-    label: "STOCK act",
+    label: "STOCK",
     to: "/stock-act",
     icon: <GavelOutlinedIcon sx={{ fontSize: 18 }} />,
     isActive: (pathname) =>
@@ -135,7 +135,9 @@ export const AppNavbar: React.FC = () => {
   const activeMoreNavItems = isMdUp ? DESKTOP_MORE_NAV_ITEMS : MORE_NAV_ITEMS;
 
   // More menu anchor state (shared for desktop "More" button and mobile "More" tab)
-  const [moreMenuAnchor, setMoreMenuAnchor] = useState<null | HTMLElement>(null);
+  const [moreMenuAnchor, setMoreMenuAnchor] = useState<null | HTMLElement>(
+    null,
+  );
   const isMoreMenuOpen = Boolean(moreMenuAnchor);
 
   const handleOpenMoreMenu = (event: React.MouseEvent<HTMLElement>) => {
@@ -167,7 +169,8 @@ export const AppNavbar: React.FC = () => {
       location.pathname.startsWith("/filings")
     ) {
       return {
-        title: "Top 100 Institutional 13F Filings & Smart Money Portfolios | Market Indices",
+        title:
+          "Top 100 Institutional 13F Filings & Smart Money Portfolios | Market Indices",
         text: "Explore Form 13F-HR quarterly equity holdings of the world's premier 100 institutional managers and hedge funds.",
         path: fullPath,
       };
@@ -177,7 +180,8 @@ export const AppNavbar: React.FC = () => {
       location.pathname.startsWith("/congress")
     ) {
       return {
-        title: "Congressional Stock Trades (STOCK act PTR Disclosures) | Market Indices",
+        title:
+          "Congressional Stock Trades (STOCK act PTR Disclosures) | Market Indices",
         text: "Track official U.S. House STOCK act Periodic Transaction Reports (PTRs), most active tickers, and direct source PDFs.",
         path: fullPath,
       };
@@ -534,7 +538,10 @@ export const AppNavbar: React.FC = () => {
                       mr: { xs: 0.35, sm: 0.75 },
                       ml: 0,
                       "& .MuiSvgIcon-root": {
-                        fontSize: { xs: "15px !important", sm: "17px !important" },
+                        fontSize: {
+                          xs: "15px !important",
+                          sm: "17px !important",
+                        },
                       },
                     },
                     "&:hover": {
@@ -637,7 +644,9 @@ export const AppNavbar: React.FC = () => {
                 px: 1.5,
                 my: 0.3,
                 color: active ? "#00DD94" : "text.primary",
-                backgroundColor: active ? "rgba(0, 221, 148, 0.1)" : "transparent",
+                backgroundColor: active
+                  ? "rgba(0, 221, 148, 0.1)"
+                  : "transparent",
                 fontWeight: active ? 800 : 600,
                 transition: "all 0.15s ease",
                 "&:hover": {
@@ -645,7 +654,12 @@ export const AppNavbar: React.FC = () => {
                 },
               }}
             >
-              <ListItemIcon sx={{ color: active ? "#00DD94" : "text.secondary", minWidth: 32 }}>
+              <ListItemIcon
+                sx={{
+                  color: active ? "#00DD94" : "text.secondary",
+                  minWidth: 32,
+                }}
+              >
                 {item.icon}
               </ListItemIcon>
               <ListItemText
