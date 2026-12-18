@@ -80,6 +80,18 @@ export const SiteFooter: React.FC<SiteFooterProps> = ({ sx = {} }) => {
         </Typography>
         <Typography
           component={RouterLink}
+          to="/stock-act"
+          sx={{
+            color: "text.secondary",
+            textDecoration: "none",
+            transition: "color 0.2s ease",
+            "&:hover": { color: "#00DD94" },
+          }}
+        >
+          STOCK act Trades
+        </Typography>
+        <Typography
+          component={RouterLink}
           to="/events"
           sx={{
             color: "text.secondary",

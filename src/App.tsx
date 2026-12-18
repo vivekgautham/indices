@@ -18,6 +18,8 @@ const InstitutionalHoldings13FPage = lazyWithRetry(
   () => import("./pages/InstitutionalHoldings13FPage"),
 );
 
+const StockActPage = lazyWithRetry(() => import("./pages/StockActPage"));
+
 const InvestorDetailPage = lazyWithRetry(
   () => import("./pages/InvestorDetailPage"),
 );
@@ -66,6 +68,15 @@ export default function App() {
               />
               <Route path="/13f" element={<InstitutionalHoldings13FPage />} />
               <Route path="/13f/:investorId" element={<InvestorDetailPage />} />
+              <Route path="/stock-act" element={<StockActPage />} />
+              <Route
+                path="/congress"
+                element={<Navigate to="/stock-act" replace />}
+              />
+              <Route
+                path="/congress-trades"
+                element={<Navigate to="/stock-act" replace />}
+              />
               <Route
                 path="/filings"
                 element={<Navigate to="/13f" replace />}

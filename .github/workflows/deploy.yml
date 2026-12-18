@@ -5,7 +5,7 @@ on:
     branches:
       - main
   workflow_run:
-    workflows: ["Update Benchmark Tracker Data"]
+    workflows: ["Update Benchmark Tracker Data", "Update STOCK act Filings Data"]
     types:
       - completed
   workflow_dispatch:

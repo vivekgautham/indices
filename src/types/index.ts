@@ -106,3 +106,4 @@ export interface FlatEtfItem {
 }
 
 export * from "./institutional13F";
+export * from "./stockAct";

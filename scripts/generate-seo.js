@@ -368,6 +368,12 @@ let sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>
     <priority>0.95</priority>
   </url>
   <url>
+    <loc>${BASE_URL}/stock-act/</loc>
+    <lastmod>${TODAY}</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
     <loc>${BASE_URL}/events/</loc>
     <lastmod>${TODAY}</lastmod>
     <changefreq>daily</changefreq>
@@ -1301,6 +1307,34 @@ ${JSON.stringify(datasetSchema, null, 2)}
   fs.mkdirSync(filingsDir, { recursive: true });
   fs.writeFileSync(path.join(filingsDir, "index.html"), generateRedirectPage("/13f/", "13F Institutional Filings"), "utf8");
   console.log("✓ Generated dist/filings/index.html (redirect to /13f/ with noindex)");
+
+  // Generate dist/stock-act/index.html for STOCK act Congressional Trades
+  const stockActDir = path.join(distDir, "stock-act");
+  fs.mkdirSync(stockActDir, { recursive: true });
+  let stockActHtml = applySeoMeta(baseHtml, {
+    title: "Congressional Stock Trades (STOCK act PTR Disclosures) | MarketIndices",
+    description:
+      "Track official U.S. House of Representatives STOCK act Periodic Transaction Reports (PTRs), most active congressional stock trades, 13F overlap, and direct source PDFs.",
+    canonicalUrl: `${BASE_URL}/stock-act/`,
+    ogTitle: "Congressional Stock Trades (STOCK act PTRs) | MarketIndices",
+    ogDescription:
+      "Official U.S. House STOCK act Periodic Transaction Reports (PTRs) sourced from disclosures-clerk.house.gov, refreshed daily.",
+    url: `${BASE_URL}/stock-act/`,
+  });
+  stockActHtml = injectPrerenderedRoot(
+    stockActHtml,
+    `<div style="max-width:960px;margin:40px auto;padding:20px;font-family:system-ui,sans-serif;color:#f8fafc;">
+      <h1>Congressional Stock Trades (STOCK act PTR Disclosures)</h1>
+      <p>Official U.S. House of Representatives Periodic Transaction Reports (PTRs) disclosed under the STOCK act of 2012, sourced directly from disclosures-clerk.house.gov and refreshed daily.</p>
+    </div>`,
+  );
+  fs.writeFileSync(path.join(stockActDir, "index.html"), stockActHtml, "utf8");
+  console.log("✓ Generated dist/stock-act/index.html");
+
+  const congressDir = path.join(distDir, "congress");
+  fs.mkdirSync(congressDir, { recursive: true });
+  fs.writeFileSync(path.join(congressDir, "index.html"), generateRedirectPage("/stock-act/", "Congressional Stock Trades (STOCK act)"), "utf8");
+  console.log("✓ Generated dist/congress/index.html (redirect to /stock-act/ with noindex)");
 
   const institutionalDir = path.join(distDir, "institutional");
   fs.mkdirSync(institutionalDir, { recursive: true });

@@ -1,5 +1,6 @@
 import AccountBalanceOutlinedIcon from "@mui/icons-material/AccountBalanceOutlined";
 import CalendarMonthOutlinedIcon from "@mui/icons-material/CalendarMonthOutlined";
+import GavelOutlinedIcon from "@mui/icons-material/GavelOutlined";
 import HomeOutlinedIcon from "@mui/icons-material/HomeOutlined";
 import InfoOutlinedIcon from "@mui/icons-material/InfoOutlined";
 import LayersOutlinedIcon from "@mui/icons-material/LayersOutlined";
@@ -73,6 +74,14 @@ export const NAV_ITEMS: NavItem[] = [
       pathname.startsWith("/13f") || pathname.startsWith("/filings"),
   },
   {
+    id: "stock-act",
+    label: "STOCK act",
+    to: "/stock-act",
+    icon: <GavelOutlinedIcon sx={{ fontSize: 18 }} />,
+    isActive: (pathname) =>
+      pathname.startsWith("/stock-act") || pathname.startsWith("/congress"),
+  },
+  {
     id: "events",
     label: "Events",
     to: "/events",
@@ -90,28 +99,40 @@ export const NAV_ITEMS: NavItem[] = [
   },
 ];
 
-// Display first 4 primary tabs directly; additional sections go into the "..." More dropdown
+// Desktop shows first 5 primary tabs directly (Home, Indices, Tracker, 13F, STOCK Act) + More;
+// Mobile keeps 4 primary tabs + More (with STOCK Act at the top of More) so tabs never cramp.
+export const DESKTOP_PRIMARY_NAV_ITEMS: NavItem[] = NAV_ITEMS.slice(0, 5);
 export const PRIMARY_NAV_ITEMS: NavItem[] = NAV_ITEMS.slice(0, 4);
+
+const TERMS_NAV_ITEM: NavItem = {
+  id: "terms",
+  label: "Terms & Legal",
+  to: "/terms",
+  icon: <InfoOutlinedIcon sx={{ fontSize: 18 }} />,
+  isActive: (pathname) =>
+    pathname.startsWith("/terms") ||
+    pathname.startsWith("/disclaimer") ||
+    pathname.startsWith("/terms-of-use"),
+};
+
+export const DESKTOP_MORE_NAV_ITEMS: NavItem[] = [
+  ...NAV_ITEMS.slice(5),
+  TERMS_NAV_ITEM,
+];
 
 export const MORE_NAV_ITEMS: NavItem[] = [
   ...NAV_ITEMS.slice(4),
-  {
-    id: "terms",
-    label: "Terms & Legal",
-    to: "/terms",
-    icon: <InfoOutlinedIcon sx={{ fontSize: 18 }} />,
-    isActive: (pathname) =>
-      pathname.startsWith("/terms") ||
-      pathname.startsWith("/disclaimer") ||
-      pathname.startsWith("/terms-of-use"),
-  },
+  TERMS_NAV_ITEM,
 ];
 
 export const AppNavbar: React.FC = () => {
   const theme = useTheme();
   const location = useLocation();
   const isSmUp = useMediaQuery(theme.breakpoints.up("sm"));
+  const isMdUp = useMediaQuery(theme.breakpoints.up("md"));
   const isLgUp = useMediaQuery(theme.breakpoints.up("lg"));
+
+  const activeMoreNavItems = isMdUp ? DESKTOP_MORE_NAV_ITEMS : MORE_NAV_ITEMS;
 
   // More menu anchor state (shared for desktop "More" button and mobile "More" tab)
   const [moreMenuAnchor, setMoreMenuAnchor] = useState<null | HTMLElement>(null);
@@ -126,8 +147,8 @@ export const AppNavbar: React.FC = () => {
   };
 
   const isMoreActive = useMemo(() => {
-    return MORE_NAV_ITEMS.some((item) => item.isActive(location.pathname));
-  }, [location.pathname]);
+    return activeMoreNavItems.some((item) => item.isActive(location.pathname));
+  }, [activeMoreNavItems, location.pathname]);
 
   const shareItem = useMemo(() => {
     const fullPath = `${location.pathname}${location.search}`;
@@ -148,6 +169,16 @@ export const AppNavbar: React.FC = () => {
       return {
         title: "Top 100 Institutional 13F Filings & Smart Money Portfolios | Market Indices",
         text: "Explore Form 13F-HR quarterly equity holdings of the world's premier 100 institutional managers and hedge funds.",
+        path: fullPath,
+      };
+    }
+    if (
+      location.pathname.startsWith("/stock-act") ||
+      location.pathname.startsWith("/congress")
+    ) {
+      return {
+        title: "Congressional Stock Trades (STOCK act PTR Disclosures) | Market Indices",
+        text: "Track official U.S. House STOCK act Periodic Transaction Reports (PTRs), most active tickers, and 13F overlap.",
         path: fullPath,
       };
     }
@@ -271,7 +302,7 @@ export const AppNavbar: React.FC = () => {
             </Box>
           </Box>
 
-          {/* Center (Desktop md+ only): 4 Primary Tabs + "..." More */}
+          {/* Center (Desktop md+ only): 5 Primary Tabs + "..." More */}
           <Stack
             direction="row"
             alignItems="center"
@@ -283,7 +314,7 @@ export const AppNavbar: React.FC = () => {
               minWidth: 0,
             }}
           >
-            {PRIMARY_NAV_ITEMS.map((item) => {
+            {DESKTOP_PRIMARY_NAV_ITEMS.map((item) => {
               const active = item.isActive(location.pathname);
               return (
                 <Button
@@ -589,7 +620,7 @@ export const AppNavbar: React.FC = () => {
           },
         }}
       >
-        {MORE_NAV_ITEMS.map((item) => {
+        {activeMoreNavItems.map((item) => {
           const active = item.isActive(location.pathname);
           return (
             <MenuItem
