@@ -1069,6 +1069,12 @@ export const FredSeriesChart: React.FC<FredSeriesChartProps> = ({
   const handleRangeChange = (rng: TimeRange) => {
     setSelectedRange(rng);
     setSelectedPointIndex(null);
+    if (rafIdRef.current) {
+      cancelAnimationFrame(rafIdRef.current);
+      rafIdRef.current = null;
+    }
+    hoverIndexRef.current = null;
+    setHoverIndex(null);
   };
 
   const [isExporting, setIsExporting] = useState<boolean>(false);

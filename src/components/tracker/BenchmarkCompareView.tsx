@@ -1354,6 +1354,11 @@ export const BenchmarkCompareView: React.FC<BenchmarkCompareViewProps> = ({
                     className={selectedRange === rng ? "active" : ""}
                     onClick={() => {
                       setSelectedRange(rng);
+                      if (rafIdRef.current) {
+                        cancelAnimationFrame(rafIdRef.current);
+                        rafIdRef.current = null;
+                      }
+                      hoverIdxRef.current = null;
                       setHoverIdx(null);
                     }}
                   >

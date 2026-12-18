@@ -289,49 +289,42 @@ export function filterObservationsByRange(
   }
 
   const latest = observations[observations.length - 1];
-  const latestDate = new Date(latest[0]);
-  let cutoffDate: Date;
+  const [yr, mo, dy] = latest[0].split("-").map(Number);
+  const latestUtcMs =
+    yr && mo && dy ? Date.UTC(yr, mo - 1, dy) : new Date(latest[0]).getTime();
+  const cutoffDate = new Date(latestUtcMs);
 
   switch (range) {
     case "5D":
-      cutoffDate = new Date(latestDate);
-      cutoffDate.setDate(cutoffDate.getDate() - 7);
+      cutoffDate.setUTCDate(cutoffDate.getUTCDate() - 7);
       break;
     case "1M":
-      cutoffDate = new Date(latestDate);
-      cutoffDate.setMonth(cutoffDate.getMonth() - 1);
+      cutoffDate.setUTCMonth(cutoffDate.getUTCMonth() - 1);
       break;
     case "3M":
-      cutoffDate = new Date(latestDate);
-      cutoffDate.setMonth(cutoffDate.getMonth() - 3);
+      cutoffDate.setUTCMonth(cutoffDate.getUTCMonth() - 3);
       break;
     case "6M":
-      cutoffDate = new Date(latestDate);
-      cutoffDate.setMonth(cutoffDate.getMonth() - 6);
+      cutoffDate.setUTCMonth(cutoffDate.getUTCMonth() - 6);
       break;
     case "YTD":
-      cutoffDate = new Date(latestDate.getFullYear(), 0, 1);
+      cutoffDate.setTime(Date.UTC(cutoffDate.getUTCFullYear(), 0, 1));
       break;
     case "1Y":
-      cutoffDate = new Date(latestDate);
-      cutoffDate.setFullYear(cutoffDate.getFullYear() - 1);
+      cutoffDate.setUTCFullYear(cutoffDate.getUTCFullYear() - 1);
       break;
     case "2Y":
-      cutoffDate = new Date(latestDate);
-      cutoffDate.setFullYear(cutoffDate.getFullYear() - 2);
+      cutoffDate.setUTCFullYear(cutoffDate.getUTCFullYear() - 2);
       break;
     case "3Y":
-      cutoffDate = new Date(latestDate);
-      cutoffDate.setFullYear(cutoffDate.getFullYear() - 3);
+      cutoffDate.setUTCFullYear(cutoffDate.getUTCFullYear() - 3);
       break;
     case "4Y":
-      cutoffDate = new Date(latestDate);
-      cutoffDate.setFullYear(cutoffDate.getFullYear() - 4);
+      cutoffDate.setUTCFullYear(cutoffDate.getUTCFullYear() - 4);
       break;
     case "5Y":
     default:
-      cutoffDate = new Date(latestDate);
-      cutoffDate.setFullYear(cutoffDate.getFullYear() - 5);
+      cutoffDate.setUTCFullYear(cutoffDate.getUTCFullYear() - 5);
       break;
   }
 

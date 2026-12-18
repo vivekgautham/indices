@@ -24,9 +24,24 @@ const SERIES = [
     category: "equity",
     yahooTicker: "^SPXEW",
   },
-  { id: "NASDAQ100", name: "NASDAQ 100", category: "equity" },
-  { id: "NASDAQCOM", name: "NASDAQ Composite", category: "equity" },
-  { id: "DJIA", name: "Dow Jones Industrial Average", category: "equity" },
+  {
+    id: "NASDAQ100",
+    name: "NASDAQ 100",
+    category: "equity",
+    yahooTicker: "^NDX",
+  },
+  {
+    id: "NASDAQCOM",
+    name: "NASDAQ Composite",
+    category: "equity",
+    yahooTicker: "^IXIC",
+  },
+  {
+    id: "DJIA",
+    name: "Dow Jones Industrial Average",
+    category: "equity",
+    yahooTicker: "^DJI",
+  },
   { id: "RUI", name: "Russell 1000", category: "equity", yahooTicker: "^RUI" },
   { id: "RUT", name: "Russell 2000", category: "equity", yahooTicker: "^RUT" },
   {
@@ -35,7 +50,12 @@ const SERIES = [
     category: "equity",
     yahooTicker: "PBUS",
   },
-  { id: "VIXCLS", name: "CBOE Volatility Index (VIX)", category: "equity" },
+  {
+    id: "VIXCLS",
+    name: "CBOE Volatility Index (VIX)",
+    category: "equity",
+    yahooTicker: "^VIX",
+  },
 
   // Economic, Global & Macro Indexes
   {
@@ -565,9 +585,33 @@ async function fetchSeries(id, yahooTicker, existingObservations = null) {
     }
   }
 
+  // Fallback: if a FRED-primary series failed but has a Yahoo ticker mapping, fetch full 5y history
+  const recentTicker = yahooTicker || YAHOO_BENCHMARK_MAP[id];
+  if ((!points || points.length === 0) && recentTicker) {
+    const yahoo5yFallback = await fetchYahooChart(recentTicker, "5y");
+    if (yahoo5yFallback && yahoo5yFallback.points.length > 0) {
+      points = yahoo5yFallback.points;
+    }
+  }
+
+  // Never allow a transient upstream failure to wipe out multi-year history:
+  // preserve existingObservations as the historical base before overlaying recent points.
+  if (
+    existingObservations &&
+    existingObservations.length > 0 &&
+    (!points ||
+      points.length === 0 ||
+      (existingObservations.length > 60 && points.length < 60))
+  ) {
+    points =
+      points && points.length > 0
+        ? mergePointSeries(existingObservations, points)
+        : existingObservations;
+    alreadyDownsampled = true;
+  }
+
   // Overlay recent short-range Yahoo points so lagging 5y caches or FRED publication lags
   // never hold back US, international, or ETF proxy benchmarks.
-  const recentTicker = yahooTicker || YAHOO_BENCHMARK_MAP[id];
   if (recentTicker) {
     const recentYahoo = await fetchRecentYahooPoints(recentTicker);
     if (recentYahoo.length > 0) {
