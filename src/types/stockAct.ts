@@ -30,6 +30,19 @@ export interface StockActTrade {
   pdfUrl: string;
 }
 
+export interface StockActScannedFiling {
+  docId: string;
+  year: number;
+  chamber: "House" | "Senate";
+  memberName: string;
+  officialName?: string;
+  party: StockActParty;
+  state: string;
+  district: string;
+  filingDate: string;
+  pdfUrl: string;
+}
+
 export interface StockActDataset {
   updatedAt: string;
   source: string;
@@ -37,10 +50,12 @@ export interface StockActDataset {
   latestFilingDate: string;
   oldestFilingDate: string;
   filingsCount: number;
+  scannedFilingsCount?: number;
   tradesCount: number;
   uniqueMembersCount: number;
   uniqueTickersCount: number;
   trades: StockActTrade[];
+  scannedFilings?: StockActScannedFiling[];
 }
 
 export interface StockActTickerSummary {
@@ -56,7 +71,6 @@ export interface StockActTickerSummary {
   uniqueMembers: number;
   memberNames: string[];
   latestFilingDate: string;
-  is13FConsensus: boolean;
 }
 
 export interface StockActMemberSummary {

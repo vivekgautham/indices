@@ -1,5 +1,4 @@
 import { useQuery } from "@tanstack/react-query";
-import { SMART_MONEY_CONSENSUS_TOP_25 } from "../data/institutional13FData";
 import localStockActData from "../data/stockActData.json";
 import type {
   StockActDataset,
@@ -52,10 +51,6 @@ export function formatEstVolume(val: number): string {
   if (val >= 1_000) return `$${Math.round(val / 1_000).toLocaleString("en-US")}K`;
   return `$${Math.round(val).toLocaleString("en-US")}`;
 }
-
-export const CONSENSUS_13F_TICKER_SET = new Set(
-  SMART_MONEY_CONSENSUS_TOP_25.map((c) => c.ticker.toUpperCase()),
-);
 
 export function buildTickerSummaries(
   trades: StockActTrade[],
@@ -127,7 +122,6 @@ export function buildTickerSummaries(
       uniqueMembers: e.members.size,
       memberNames: Array.from(e.members),
       latestFilingDate: e.latestFilingDate,
-      is13FConsensus: CONSENSUS_13F_TICKER_SET.has(e.ticker),
     }))
     .sort(
       (a, b) =>

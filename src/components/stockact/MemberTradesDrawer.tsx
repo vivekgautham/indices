@@ -15,11 +15,7 @@ import {
   Typography,
 } from "@mui/material";
 import React from "react";
-import {
-  CONSENSUS_13F_TICKER_SET,
-  formatEstVolume,
-  isPurchaseTrade,
-} from "../../api/stockActApi";
+import { formatEstVolume, isPurchaseTrade } from "../../api/stockActApi";
 import type { StockActMemberSummary } from "../../types/stockAct";
 
 const MONO_FONT =
@@ -71,6 +67,12 @@ export const MemberTradesDrawer: React.FC<MemberTradesDrawerProps> = ({
   }
 
   const partyStyle = getPartyColor(member.party);
+  const titlePrefix =
+    member.state === "PR"
+      ? "Res. Comm."
+      : ["DC", "GU", "VI", "AS", "MP"].includes(member.state)
+        ? "Del."
+        : "Rep.";
 
   return (
     <Drawer
@@ -138,7 +140,7 @@ export const MemberTradesDrawer: React.FC<MemberTradesDrawerProps> = ({
               variant="h5"
               sx={{ fontWeight: 800, fontSize: "1.3rem", lineHeight: 1.2 }}
             >
-              Rep. {member.memberName}
+              {titlePrefix} {member.memberName}
             </Typography>
             <Typography
               variant="caption"
@@ -336,9 +338,6 @@ export const MemberTradesDrawer: React.FC<MemberTradesDrawerProps> = ({
         <Stack spacing={1.25}>
           {member.trades.map((trade) => {
             const isBuy = isPurchaseTrade(trade.transactionType);
-            const is13F =
-              trade.ticker &&
-              CONSENSUS_13F_TICKER_SET.has(trade.ticker.toUpperCase());
 
             return (
               <Paper
@@ -422,19 +421,6 @@ export const MemberTradesDrawer: React.FC<MemberTradesDrawerProps> = ({
                           color: "text.secondary",
                         }}
                       />
-                      {is13F && (
-                        <Chip
-                          label="13F Consensus"
-                          size="small"
-                          sx={{
-                            height: 20,
-                            fontSize: "0.64rem",
-                            fontWeight: 800,
-                            backgroundColor: "rgba(250, 204, 21, 0.16)",
-                            color: "#FACC15",
-                          }}
-                        />
-                      )}
                     </Stack>
 
                     <Typography

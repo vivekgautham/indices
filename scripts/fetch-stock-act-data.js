@@ -33,12 +33,18 @@ const ASSET_TYPE_LABELS = {
   GS: "Treasury / Govt",
   CS: "Corporate Bond",
   CT: "Crypto / Trust",
+  DC: "Digital Asset",
   OT: "Other",
   MF: "Mutual Fund",
   RE: "REIT",
+  RP: "Real Estate",
+  OL: "Business / LLC",
+  OI: "Business / LLC",
   AB: "Asset-Backed",
   BD: "Bond",
   HN: "Hedge / Private",
+  HE: "Hedge / Private",
+  PE: "Private Equity",
   PS: "Preferred Stock",
   SA: "Stock Appreciation",
   TR: "Trust",
@@ -70,6 +76,19 @@ function parseAmountRange(raw) {
   for (const b of AMOUNT_BRACKETS) {
     if (b.match.test(cleaned)) {
       return { label: b.label, min: b.min, max: b.max, mid: b.mid };
+    }
+  }
+  // Exact dollar amount (e.g. "$710.52" or "$344.99" for fractional share sales)
+  const exactMatch = cleaned.match(/^\$([\d,]+(?:\.\d{1,2})?)$/);
+  if (exactMatch) {
+    const val = Number(exactMatch[1].replace(/,/g, ""));
+    if (!isNaN(val) && val > 0) {
+      return {
+        label: cleaned,
+        min: val,
+        max: val,
+        mid: Math.round(val),
+      };
     }
   }
   return { label: cleaned || "$1,001 - $15,000", min: 1001, max: 15000, mid: 8000 };
@@ -477,8 +496,7 @@ async function fetchHouseIndexForYear(year) {
       "";
     const filingType = get("FilingType");
     const docId = get("DocID");
-    // Only electronic PTR filings (DocID 200* are machine-readable PDFs; 8* are scanned images)
-    if (filingType !== "P" || !docId.startsWith("200")) continue;
+    if (filingType !== "P" || !docId) continue;
     const filingDate = parseUsDateToIso(get("FilingDate"));
     if (!filingDate) continue;
 
@@ -491,6 +509,7 @@ async function fetchHouseIndexForYear(year) {
     filings.push({
       year,
       docId,
+      isElectronic: docId.startsWith("200"),
       memberName: fullName,
       lastName: last,
       stateDst,
@@ -513,13 +532,17 @@ async function main() {
     fs.mkdirSync(publicDataDir, { recursive: true });
 
   // Load existing parsed trades by docId to avoid re-downloading unchanged PDFs
+  const useCache = !process.argv.includes("--no-cache");
   const existingPath = path.join(srcDataDir, "stockActData.json");
   const cachedByDocId = new Map();
-  if (fs.existsSync(existingPath)) {
+  if (useCache && fs.existsSync(existingPath)) {
     try {
       const prev = JSON.parse(fs.readFileSync(existingPath, "utf8"));
+      const oldestBoundaryDate = prev.oldestFilingDate || "";
       for (const t of prev.trades || []) {
         if (!t.docId) continue;
+        // Skip oldest boundary date so a filing clipped by MAX_TRADES_TO_KEEP is always re-parsed in full
+        if (oldestBoundaryDate && t.filingDate === oldestBoundaryDate) continue;
         if (!cachedByDocId.has(t.docId)) cachedByDocId.set(t.docId, []);
         cachedByDocId.get(t.docId).push(t);
       }
@@ -546,19 +569,48 @@ async function main() {
     allFilings = [...allFilings, ...prevYearFilings];
   }
 
-  // Sort newest filingDate first and deduplicate docId
+  // Separate electronic PTRs (machine-readable) and scanned image-only paper PTRs
   const seenDoc = new Set();
-  const targetFilings = allFilings
+  const dedupedFilings = allFilings
     .sort((a, b) => b.filingDate.localeCompare(a.filingDate))
     .filter((f) => {
       if (seenDoc.has(f.docId)) return false;
       seenDoc.add(f.docId);
       return true;
-    })
-    .slice(0, MAX_FILINGS_TO_PARSE);
+    });
+
+  const electronicFilings = dedupedFilings.filter((f) => f.isElectronic);
+  const scannedFilingsRaw = dedupedFilings.filter((f) => !f.isElectronic);
+  const targetFilings = electronicFilings.slice(0, MAX_FILINGS_TO_PARSE);
+
+  const scannedFilings = scannedFilingsRaw.map((filing) => {
+    const distInfo = byDistrict.get(filing.stateDst);
+    const party =
+      distInfo?.party ||
+      byLastNameState.get(
+        `${filing.lastName.toLowerCase()}:${filing.state}`,
+      ) ||
+      "U";
+    const officialName = distInfo?.officialName || "";
+    return {
+      docId: filing.docId,
+      year: filing.year,
+      chamber: "House",
+      memberName: filing.memberName,
+      ...(officialName &&
+      officialName.toLowerCase() !== filing.memberName.toLowerCase()
+        ? { officialName }
+        : {}),
+      party,
+      state: filing.state,
+      district: filing.stateDst,
+      filingDate: filing.filingDate,
+      pdfUrl: filing.pdfUrl,
+    };
+  });
 
   console.log(
-    `📋 Found ${allFilings.length} electronic PTR filings; processing latest ${targetFilings.length}`,
+    `📋 Found ${electronicFilings.length} electronic PTRs & ${scannedFilings.length} scanned paper PTRs; parsing latest ${targetFilings.length} electronic`,
   );
 
   const allTrades = [];
@@ -667,10 +719,12 @@ async function main() {
     oldestFilingDate:
       trimmedTrades[trimmedTrades.length - 1]?.filingDate || "",
     filingsCount: uniqueFilings.size,
+    scannedFilingsCount: scannedFilings.length,
     tradesCount: trimmedTrades.length,
     uniqueMembersCount: uniqueMembers.size,
     uniqueTickersCount: uniqueTickers.size,
     trades: trimmedTrades,
+    scannedFilings,
   };
 
   const jsonStr = JSON.stringify(payload) + "\n";

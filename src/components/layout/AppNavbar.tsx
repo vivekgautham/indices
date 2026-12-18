@@ -178,7 +178,7 @@ export const AppNavbar: React.FC = () => {
     ) {
       return {
         title: "Congressional Stock Trades (STOCK act PTR Disclosures) | Market Indices",
-        text: "Track official U.S. House STOCK act Periodic Transaction Reports (PTRs), most active tickers, and 13F overlap.",
+        text: "Track official U.S. House STOCK act Periodic Transaction Reports (PTRs), most active tickers, and direct source PDFs.",
         path: fullPath,
       };
     }

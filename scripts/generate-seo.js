@@ -237,6 +237,7 @@ Canonical Site: ${BASE_URL}/
 - [Global Market Indices Directory](${BASE_URL}/indices/): Browse ${INDICES_DATA.length}+ equity, fixed income, commodity, volatility, and factor indices across ${Object.keys(PROVIDERS_DATA).length} providers with tracking ETFs (US & UCITS), weighting methodologies, and rebalance rules.
 - [Live Benchmark & Treasury Yield Tracker](${BASE_URL}/tracker/): Daily and 5-year historical data for 50 benchmarks (S&P 500, Nasdaq 100, Russell 2000, 19 international indices, U.S. Treasury yield curve 3M–30Y, spreads, bond ETF proxies, and 11 S&P 500 sector ETFs).
 - [Top 100 Institutional 13F Filings & Smart Money Portfolios](${BASE_URL}/13f/): Quarterly SEC Form 13F-HR pure-equity holdings, portfolio weights, CIK filings, and Smart Money consensus across the world's top ${TOP_100_INSTITUTIONAL_INVESTORS.length} hedge funds, quant firms, sovereign wealth funds, and mega asset managers.
+- [Congressional Stock Trades (STOCK act PTR Disclosures)](${BASE_URL}/stock-act/): Daily-refreshed official U.S. House of Representatives STOCK act Periodic Transaction Reports (PTRs) sourced from disclosures-clerk.house.gov, with most active tickers, member disclosures, and direct source PDF links.
 - [Market Events, Rebalance & Earnings Calendar](${BASE_URL}/events/): S&P DJI quarterly rebalances, FTSE Russell semi-annual reconstitutions (4th Friday of June & 2nd Friday of December starting 2026), MSCI reviews, Quadruple Witching, OPEX, VIX expiration, FOMC meetings, CPI/NFP macro dates, and Top 50 U.S. corporate earnings.
 - [World Stock Exchanges & Country Market Cap](${BASE_URL}/markets/): Real-time open/closed trading session status, MIC codes, lunch breaks, holidays, and country market capitalization across ${WORLD_EXCHANGES.length} global exchanges.
 - [Terms of Use & Disclaimers](${BASE_URL}/terms/): Educational non-advisory disclosures and trademark attributions.
@@ -416,7 +417,7 @@ for (const inv of TOP_100_INSTITUTIONAL_INVESTORS) {
 sitemapXml += `</urlset>\n`;
 
 fs.writeFileSync(path.join(publicDir, "sitemap.xml"), sitemapXml, "utf8");
-console.log(`✓ Generated public/sitemap.xml (${INDICES_DATA.length + TOP_100_INSTITUTIONAL_INVESTORS.length + 7} URLs)`);
+console.log(`✓ Generated public/sitemap.xml (${INDICES_DATA.length + TOP_100_INSTITUTIONAL_INVESTORS.length + 8} URLs)`);
 if (fs.existsSync(distDir)) {
   fs.writeFileSync(path.join(distDir, "sitemap.xml"), sitemapXml, "utf8");
   console.log(`✓ Generated dist/sitemap.xml`);
@@ -1314,7 +1315,7 @@ ${JSON.stringify(datasetSchema, null, 2)}
   let stockActHtml = applySeoMeta(baseHtml, {
     title: "Congressional Stock Trades (STOCK act PTR Disclosures) | MarketIndices",
     description:
-      "Track official U.S. House of Representatives STOCK act Periodic Transaction Reports (PTRs), most active congressional stock trades, 13F overlap, and direct source PDFs.",
+      "Track official U.S. House of Representatives STOCK act Periodic Transaction Reports (PTRs), most active congressional stock trades, member disclosures, and direct source PDFs.",
     canonicalUrl: `${BASE_URL}/stock-act/`,
     ogTitle: "Congressional Stock Trades (STOCK act PTRs) | MarketIndices",
     ogDescription:

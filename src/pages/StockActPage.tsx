@@ -1,4 +1,3 @@
-import AutoAwesomeIcon from "@mui/icons-material/AutoAwesome";
 import ClearIcon from "@mui/icons-material/Clear";
 import GavelOutlinedIcon from "@mui/icons-material/GavelOutlined";
 import GroupsOutlinedIcon from "@mui/icons-material/GroupsOutlined";
@@ -38,7 +37,6 @@ import { useSearchParams } from "react-router-dom";
 import {
   buildMemberSummaries,
   buildTickerSummaries,
-  CONSENSUS_13F_TICKER_SET,
   formatEstVolume,
   isPurchaseTrade,
   isSaleTrade,
@@ -52,10 +50,17 @@ import {
 import { usePageSeo } from "../hooks/usePageSeo";
 import type { StockActMemberSummary } from "../types/stockAct";
 
-type ActiveSubTab = "filings" | "tickers" | "members";
+type ActiveSubTab = "filings" | "tickers" | "members" | "scanned";
 type TxFilter = "all" | "buy" | "sell";
 type PartyFilter = "all" | "D" | "R";
-type AssetFilter = "all" | "Stock" | "Option" | "Treasury / Govt" | "Bond";
+type AssetFilter =
+  | "all"
+  | "Stock"
+  | "ETF"
+  | "Option"
+  | "Treasury / Govt"
+  | "Bond"
+  | "Other";
 type MinAmountFilter = "all" | "50000" | "100000" | "250000";
 type SortOption = "filingDate" | "transactionDate" | "amount" | "delay";
 
@@ -70,7 +75,9 @@ export const StockActPage: React.FC = () => {
 
   const initialSubTab = (searchParams.get("view") || "filings") as ActiveSubTab;
   const activeSubTab: ActiveSubTab =
-    initialSubTab === "tickers" || initialSubTab === "members"
+    initialSubTab === "tickers" ||
+    initialSubTab === "members" ||
+    initialSubTab === "scanned"
       ? initialSubTab
       : "filings";
 
@@ -82,7 +89,6 @@ export const StockActPage: React.FC = () => {
   const [assetFilter, setAssetFilter] = useState<AssetFilter>("all");
   const [minAmount, setMinAmount] = useState<MinAmountFilter>("all");
   const [sortBy, setSortBy] = useState<SortOption>("filingDate");
-  const [only13FOverlap, setOnly13FOverlap] = useState<boolean>(false);
   const [visibleCount, setVisibleCount] = useState<number>(PAGE_SIZE);
   const [selectedMemberName, setSelectedMemberName] = useState<string | null>(
     null,
@@ -92,7 +98,7 @@ export const StockActPage: React.FC = () => {
     title:
       "Congressional Stock Trades (STOCK act PTR Disclosures) | MarketIndices",
     description:
-      "Track official U.S. House of Representatives STOCK act Periodic Transaction Reports (PTRs): latest congressional stock purchases and sales, most active tickers, 13F institutional overlap, and direct PDF filings.",
+      "Track official U.S. House of Representatives STOCK act Periodic Transaction Reports (PTRs): latest congressional stock purchases and sales, most active tickers, member disclosures, and direct PDF filings.",
     canonicalPath: "/stock-act/",
   });
 
@@ -109,6 +115,10 @@ export const StockActPage: React.FC = () => {
   };
 
   const trades = useMemo(() => dataset?.trades || [], [dataset]);
+  const scannedFilings = useMemo(
+    () => dataset?.scannedFilings || [],
+    [dataset],
+  );
 
   // Global KPI summary metrics
   const kpis = useMemo(() => {
@@ -199,6 +209,13 @@ export const StockActPage: React.FC = () => {
             t.assetType === "Bond" ||
             t.assetType === "Treasury / Govt",
         );
+      } else if (assetFilter === "Other") {
+        list = list.filter(
+          (t) =>
+            !["Stock", "ETF", "Option", "Treasury / Govt", "Corporate Bond", "Bond"].includes(
+              t.assetType,
+            ),
+        );
       } else {
         list = list.filter((t) => t.assetType === assetFilter);
       }
@@ -207,13 +224,6 @@ export const StockActPage: React.FC = () => {
     if (minAmount !== "all") {
       const floor = Number(minAmount);
       list = list.filter((t) => t.amountMax >= floor);
-    }
-
-    if (only13FOverlap) {
-      list = list.filter(
-        (t) =>
-          t.ticker && CONSENSUS_13F_TICKER_SET.has(t.ticker.toUpperCase()),
-      );
     }
 
     const q = searchTerm.trim().toLowerCase();
@@ -265,16 +275,12 @@ export const StockActPage: React.FC = () => {
     partyFilter,
     assetFilter,
     minAmount,
-    only13FOverlap,
     searchTerm,
     sortBy,
   ]);
 
   const filteredTickers = useMemo(() => {
     let list = tickerSummaries;
-    if (only13FOverlap) {
-      list = list.filter((t) => t.is13FConsensus);
-    }
     const q = searchTerm.trim().toLowerCase();
     if (q) {
       list = list.filter(
@@ -285,7 +291,7 @@ export const StockActPage: React.FC = () => {
       );
     }
     return list;
-  }, [tickerSummaries, only13FOverlap, searchTerm]);
+  }, [tickerSummaries, searchTerm]);
 
   const filteredMembers = useMemo(() => {
     let list = memberSummaries;
@@ -304,6 +310,31 @@ export const StockActPage: React.FC = () => {
     return list;
   }, [memberSummaries, partyFilter, searchTerm]);
 
+  const filteredScannedFilings = useMemo(() => {
+    let list = scannedFilings;
+    if (partyFilter !== "all") {
+      list = list.filter((f) => f.party === partyFilter);
+    }
+    const q = searchTerm.trim().toLowerCase();
+    if (q) {
+      const tokens = q.split(/\s+/).filter(Boolean);
+      list = list.filter((f) => {
+        const hay = [
+          f.memberName,
+          f.officialName || "",
+          f.district,
+          f.state,
+          f.docId,
+          f.party === "D" ? "democrat" : f.party === "R" ? "republican" : "",
+        ]
+          .join(" ")
+          .toLowerCase();
+        return tokens.every((tok) => hay.includes(tok));
+      });
+    }
+    return list;
+  }, [scannedFilings, partyFilter, searchTerm]);
+
   const handleJumpToTicker = (ticker: string) => {
     setSearchTerm(ticker);
     setVisibleCount(PAGE_SIZE);
@@ -318,7 +349,6 @@ export const StockActPage: React.FC = () => {
     setAssetFilter("all");
     setMinAmount("all");
     setSortBy("filingDate");
-    setOnly13FOverlap(false);
     setVisibleCount(PAGE_SIZE);
   };
 
@@ -327,8 +357,7 @@ export const StockActPage: React.FC = () => {
     txFilter !== "all" ||
     partyFilter !== "all" ||
     assetFilter !== "all" ||
-    minAmount !== "all" ||
-    only13FOverlap;
+    minAmount !== "all";
 
   const topTicker = tickerSummaries[0];
 
@@ -454,8 +483,7 @@ export const StockActPage: React.FC = () => {
               >
                 Office of the Clerk, U.S. House of Representatives
               </Box>{" "}
-              and refreshed daily, with direct source PDF links on every row and{" "}
-              <strong>13F Smart Money</strong> overlap highlights.
+              and refreshed daily, with direct source PDF links on every row.
             </Typography>
 
             {/* 4 KPI Summary Cards */}
@@ -721,29 +749,13 @@ export const StockActPage: React.FC = () => {
               iconPosition="start"
               label={`Active Members (${memberSummaries.length})`}
             />
+            <Tab
+              value="scanned"
+              icon={<PictureAsPdfOutlinedIcon sx={{ fontSize: 16 }} />}
+              iconPosition="start"
+              label={`Scanned Paper PTRs (${scannedFilings.length})`}
+            />
           </Tabs>
-
-          <Chip
-            icon={<AutoAwesomeIcon sx={{ fontSize: "15px !important" }} />}
-            label="13F Smart Money Overlap Only"
-            clickable
-            onClick={() => {
-              setOnly13FOverlap((prev) => !prev);
-              setVisibleCount(PAGE_SIZE);
-            }}
-            sx={{
-              height: 32,
-              fontSize: "0.75rem",
-              fontWeight: 700,
-              backgroundColor: only13FOverlap
-                ? "rgba(250, 204, 21, 0.22)"
-                : "rgba(255, 255, 255, 0.05)",
-              color: only13FOverlap ? "#FACC15" : "text.secondary",
-              border: only13FOverlap
-                ? "1px solid rgba(250, 204, 21, 0.55)"
-                : "1px solid rgba(255, 255, 255, 0.12)",
-            }}
-          />
         </Box>
 
         {/* Search & Filter Controls Bar */}
@@ -836,9 +848,11 @@ export const StockActPage: React.FC = () => {
                     >
                       <MenuItem value="all">All Assets</MenuItem>
                       <MenuItem value="Stock">Stocks</MenuItem>
+                      <MenuItem value="ETF">ETFs</MenuItem>
                       <MenuItem value="Option">Options</MenuItem>
                       <MenuItem value="Treasury / Govt">Treasuries</MenuItem>
                       <MenuItem value="Bond">Bonds / Fixed Inc</MenuItem>
+                      <MenuItem value="Other">Other Assets</MenuItem>
                     </Select>
                   </FormControl>
 
@@ -907,6 +921,56 @@ export const StockActPage: React.FC = () => {
           </Stack>
         </Paper>
 
+        {/* Cross-tab notice when search matches Scanned Paper PTRs (e.g., Ro Khanna, Michael McCaul) */}
+        {activeSubTab !== "scanned" &&
+          searchTerm.trim().length >= 2 &&
+          filteredScannedFilings.length > 0 && (
+            <Paper
+              variant="outlined"
+              sx={{
+                px: 2,
+                py: 1.25,
+                mb: 2,
+                borderRadius: 2.5,
+                borderColor: "rgba(250, 204, 21, 0.4)",
+                backgroundColor: "rgba(250, 204, 21, 0.08)",
+              }}
+            >
+              <Stack
+                direction={{ xs: "column", sm: "row" }}
+                alignItems={{ xs: "flex-start", sm: "center" }}
+                justifyContent="space-between"
+                gap={1}
+              >
+                <Typography sx={{ fontSize: "0.8rem", color: "#fde68a" }}>
+                  <strong>{filteredScannedFilings.length}</strong> official{" "}
+                  <strong>scanned paper PTR PDFs</strong> match &ldquo;
+                  {searchTerm.trim()}&rdquo; (submitted as image-only PDFs on
+                  disclosures-clerk.house.gov).
+                </Typography>
+                <Button
+                  size="small"
+                  variant="outlined"
+                  onClick={() => handleSubTabChange("scanned")}
+                  sx={{
+                    flexShrink: 0,
+                    fontSize: "0.73rem",
+                    fontWeight: 700,
+                    borderRadius: 2,
+                    borderColor: "rgba(250, 204, 21, 0.55)",
+                    color: "#FACC15",
+                    "&:hover": {
+                      borderColor: "#FACC15",
+                      backgroundColor: "rgba(250, 204, 21, 0.14)",
+                    },
+                  }}
+                >
+                  View Scanned PTRs ({filteredScannedFilings.length})
+                </Button>
+              </Stack>
+            </Paper>
+          )}
+
         {/* TAB 1: LATEST FILINGS FEED */}
         {activeSubTab === "filings" && (
           <Paper
@@ -961,11 +1025,6 @@ export const StockActPage: React.FC = () => {
                     filteredTrades.slice(0, visibleCount).map((trade) => {
                       const partyStyle = getPartyColor(trade.party);
                       const isBuy = isPurchaseTrade(trade.transactionType);
-                      const is13F =
-                        trade.ticker &&
-                        CONSENSUS_13F_TICKER_SET.has(
-                          trade.ticker.toUpperCase(),
-                        );
 
                       return (
                         <TableRow
@@ -1073,22 +1132,6 @@ export const StockActPage: React.FC = () => {
                                   color: "text.secondary",
                                 }}
                               />
-                              {is13F && (
-                                <Tooltip title="Also in Top 25 Institutional 13F Smart Money Consensus">
-                                  <Chip
-                                    label="13F"
-                                    size="small"
-                                    sx={{
-                                      height: 18,
-                                      fontSize: "0.6rem",
-                                      fontWeight: 800,
-                                      backgroundColor:
-                                        "rgba(250, 204, 21, 0.18)",
-                                      color: "#FACC15",
-                                    }}
-                                  />
-                                </Tooltip>
-                              )}
                             </Stack>
                             <Typography
                               noWrap
@@ -1352,19 +1395,6 @@ export const StockActPage: React.FC = () => {
                             >
                               {item.ticker}
                             </Typography>
-                            {item.is13FConsensus && (
-                              <Chip
-                                label="13F Consensus"
-                                size="small"
-                                sx={{
-                                  height: 18,
-                                  fontSize: "0.62rem",
-                                  fontWeight: 800,
-                                  backgroundColor: "rgba(250, 204, 21, 0.18)",
-                                  color: "#FACC15",
-                                }}
-                              />
-                            )}
                           </Stack>
                           <Typography
                             noWrap
@@ -1671,6 +1701,212 @@ export const StockActPage: React.FC = () => {
                       </TableRow>
                     );
                   })}
+                </TableBody>
+              </Table>
+            </TableContainer>
+          </Paper>
+        )}
+
+        {/* TAB 4: SCANNED PAPER PTR FILINGS (IMAGE-ONLY PDFs) */}
+        {activeSubTab === "scanned" && (
+          <Paper
+            variant="outlined"
+            sx={{
+              borderRadius: 3.5,
+              overflow: "hidden",
+              borderColor: "var(--indices-border, rgba(0, 221, 148, 0.16))",
+              backgroundColor: "var(--indices-card-bg, rgba(11, 26, 20, 0.72))",
+            }}
+          >
+            <Box
+              sx={{
+                px: 2.25,
+                py: 1.5,
+                borderBottom: "1px solid rgba(255, 255, 255, 0.08)",
+                backgroundColor: "rgba(250, 204, 21, 0.06)",
+              }}
+            >
+              <Typography
+                sx={{ fontSize: "0.78rem", color: "text.secondary", lineHeight: 1.5 }}
+              >
+                <Box component="span" sx={{ color: "#FACC15", fontWeight: 700 }}>
+                  Why are these listed separately?
+                </Box>{" "}
+                Some members (including Rep. Ro Khanna, Rep. Michael McCaul, and
+                Rep. Diana Harshbarger) submit PTRs as{" "}
+                <strong>scanned image-only paper PDFs</strong> without embedded
+                machine-readable text. Every official filing is indexed here with
+                a direct link to the source PDF on{" "}
+                <strong>disclosures-clerk.house.gov</strong>.
+              </Typography>
+            </Box>
+
+            <TableContainer>
+              <Table size="small">
+                <TableHead>
+                  <TableRow
+                    sx={{
+                      backgroundColor: "rgba(5, 13, 10, 0.65)",
+                      "& th": {
+                        fontSize: "0.69rem",
+                        fontWeight: 800,
+                        color: "text.secondary",
+                        textTransform: "uppercase",
+                        letterSpacing: "0.05em",
+                        py: 1.35,
+                        borderColor: "rgba(255, 255, 255, 0.08)",
+                      },
+                    }}
+                  >
+                    <TableCell>Member</TableCell>
+                    <TableCell>District</TableCell>
+                    <TableCell>Filing Date</TableCell>
+                    <TableCell>Format</TableCell>
+                    <TableCell>Filing ID</TableCell>
+                    <TableCell align="right">Official PDF</TableCell>
+                  </TableRow>
+                </TableHead>
+                <TableBody>
+                  {filteredScannedFilings.length === 0 ? (
+                    <TableRow>
+                      <TableCell
+                        colSpan={6}
+                        align="center"
+                        sx={{ py: 5, color: "text.secondary" }}
+                      >
+                        No scanned paper PTR filings match your current search.
+                      </TableCell>
+                    </TableRow>
+                  ) : (
+                    filteredScannedFilings.map((filing) => {
+                      const partyStyle = getPartyColor(filing.party);
+                      return (
+                        <TableRow
+                          key={filing.docId}
+                          hover
+                          sx={{
+                            "& td": {
+                              py: 1.2,
+                              borderColor: "rgba(255, 255, 255, 0.06)",
+                              fontSize: "0.78rem",
+                            },
+                          }}
+                        >
+                          <TableCell>
+                            <Stack
+                              direction="row"
+                              spacing={0.85}
+                              alignItems="center"
+                              flexWrap="wrap"
+                              useFlexGap
+                            >
+                              <Chip
+                                label={filing.party}
+                                size="small"
+                                sx={{
+                                  height: 19,
+                                  fontSize: "0.65rem",
+                                  fontWeight: 800,
+                                  backgroundColor: partyStyle.bg,
+                                  color: partyStyle.color,
+                                  border: `1px solid ${partyStyle.border}`,
+                                }}
+                              />
+                              <Box>
+                                <Typography
+                                  sx={{
+                                    fontWeight: 700,
+                                    fontSize: "0.8rem",
+                                    color: "#ffffff",
+                                  }}
+                                >
+                                  {filing.officialName || filing.memberName}
+                                </Typography>
+                                {filing.officialName && (
+                                  <Typography
+                                    sx={{
+                                      fontSize: "0.68rem",
+                                      color: "text.secondary",
+                                    }}
+                                  >
+                                    Filed as: {filing.memberName}
+                                  </Typography>
+                                )}
+                              </Box>
+                            </Stack>
+                          </TableCell>
+
+                          <TableCell
+                            sx={{
+                              fontFamily: MONO_FONT,
+                              fontSize: "0.74rem",
+                              color: "text.secondary",
+                            }}
+                          >
+                            House • {filing.district}
+                          </TableCell>
+
+                          <TableCell
+                            sx={{
+                              fontFamily: MONO_FONT,
+                              fontWeight: 700,
+                              fontSize: "0.76rem",
+                            }}
+                          >
+                            {filing.filingDate}
+                          </TableCell>
+
+                          <TableCell>
+                            <Chip
+                              label="Scanned Image PDF"
+                              size="small"
+                              sx={{
+                                height: 20,
+                                fontSize: "0.66rem",
+                                fontWeight: 700,
+                                backgroundColor: "rgba(250, 204, 21, 0.14)",
+                                color: "#FACC15",
+                              }}
+                            />
+                          </TableCell>
+
+                          <TableCell
+                            sx={{
+                              fontFamily: MONO_FONT,
+                              fontSize: "0.74rem",
+                              color: "text.secondary",
+                            }}
+                          >
+                            #{filing.docId}
+                          </TableCell>
+
+                          <TableCell align="right">
+                            <Button
+                              component="a"
+                              href={filing.pdfUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              size="small"
+                              variant="outlined"
+                              startIcon={
+                                <PictureAsPdfOutlinedIcon
+                                  sx={{ fontSize: 15 }}
+                                />
+                              }
+                              sx={{
+                                fontSize: "0.72rem",
+                                fontWeight: 700,
+                                borderRadius: 2,
+                                py: 0.3,
+                              }}
+                            >
+                              Open PDF
+                            </Button>
+                          </TableCell>
+                        </TableRow>
+                      );
+                    })
+                  )}
                 </TableBody>
               </Table>
             </TableContainer>
