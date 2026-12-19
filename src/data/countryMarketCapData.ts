@@ -39,9 +39,9 @@ export interface CountryMarketCapDataset {
 }
 
 export const COUNTRY_MARKET_CAP_DATA: CountryMarketCapDataset = {
-  "updatedAt": "2026-12-18T22:11:06.516Z",
+  "updatedAt": "2026-12-19T01:31:29.727Z",
   "source": "CompaniesMarketCap (companiesmarketcap.com/all-countries/)",
-  "top30TotalUsd": 141853387738749,
+  "top30TotalUsd": 141853387737203,
   "top30TotalFormatted": "$141.85 T",
   "countriesCount": 30,
   "countries": [
@@ -90,7 +90,7 @@ export const COUNTRY_MARKET_CAP_DATA: CountryMarketCapDataset = {
       "country": "Japan",
       "countryCode": "JP",
       "flag": "🇯🇵",
-      "marketCapUsd": 7390073101628,
+      "marketCapUsd": 7390073100082,
       "formattedMarketCap": "$7.39 T",
       "shareOfGlobalPct": 5.21,
       "companiesCount": 972,
