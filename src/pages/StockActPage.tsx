@@ -751,6 +751,9 @@ export const StockActPage: React.FC = () => {
               borderRadius: 3,
               border:
                 "1px solid var(--indices-border, rgba(255, 255, 255, 0.08))",
+              "& .MuiTabs-flexContainer": {
+                gap: { xs: 0.75, sm: 1.25 },
+              },
               "& .MuiTabs-indicator": { display: "none" },
               "& .MuiTab-root": {
                 minHeight: 32,

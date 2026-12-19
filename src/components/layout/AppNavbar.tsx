@@ -310,7 +310,7 @@ export const AppNavbar: React.FC = () => {
           <Stack
             direction="row"
             alignItems="center"
-            spacing={{ md: 0.5, lg: 0.75 }}
+            spacing={{ md: 1.1, lg: 1.75 }}
             sx={{
               display: { xs: "none", md: "flex" },
               py: 0.5,
@@ -335,7 +335,7 @@ export const AppNavbar: React.FC = () => {
                     fontWeight: active ? 800 : 600,
                     fontSize: { md: "0.82rem", lg: "0.85rem" },
                     letterSpacing: "-0.01em",
-                    px: { md: 1.1, lg: 1.5 },
+                    px: { md: 1.35, lg: 1.75 },
                     py: 0.7,
                     borderRadius: 2,
                     color: active ? "text.primary" : "text.secondary",
@@ -405,7 +405,7 @@ export const AppNavbar: React.FC = () => {
                 fontWeight: isMoreActive ? 800 : 600,
                 fontSize: { md: "0.82rem", lg: "0.85rem" },
                 letterSpacing: "-0.01em",
-                px: { md: 1, lg: 1.35 },
+                px: { md: 1.25, lg: 1.6 },
                 py: 0.7,
                 borderRadius: 2,
                 color: isMoreActive ? "text.primary" : "text.secondary",
@@ -490,8 +490,8 @@ export const AppNavbar: React.FC = () => {
               width: "100%",
               display: "grid",
               gridTemplateColumns: `repeat(${PRIMARY_NAV_ITEMS.length + 1}, 1fr)`,
-              gap: { xs: 0.25, sm: 0.6 },
-              p: 0.4,
+              gap: { xs: 0.5, sm: 1 },
+              p: 0.45,
               borderRadius: 2.5,
               backgroundColor:
                 "var(--indices-subtle-bg, rgba(255, 255, 255, 0.04))",
