@@ -128,6 +128,73 @@ export const SiteFooter: React.FC<SiteFooterProps> = ({ sx = {} }) => {
         </Typography>
       </Stack>
 
+      {/* Popular 13F Portfolios Cross-Links for Discovery & Crawl Depth */}
+      <Stack
+        direction="row"
+        alignItems="center"
+        spacing={{ xs: 1.25, sm: 1.75 }}
+        flexWrap="wrap"
+        useFlexGap
+        sx={{
+          fontSize: { xs: "0.72rem", sm: "0.76rem" },
+        }}
+      >
+        <Typography
+          variant="caption"
+          sx={{
+            color: "text.secondary",
+            fontWeight: 800,
+            textTransform: "uppercase",
+            letterSpacing: "0.05em",
+            fontSize: "0.68rem",
+          }}
+        >
+          Popular 13F Filings:
+        </Typography>
+        {[
+          { id: "berkshire-hathaway", label: "Berkshire Hathaway" },
+          { id: "blackrock-inc", label: "BlackRock" },
+          { id: "vanguard-group", label: "Vanguard" },
+          { id: "citadel-advisors", label: "Citadel" },
+          { id: "bridgewater-associates", label: "Bridgewater" },
+          { id: "renaissance-technologies", label: "Renaissance" },
+          { id: "jane-street-group", label: "Jane Street" },
+          { id: "hudson-river-trading", label: "Hudson River Trading" },
+          { id: "pershing-square", label: "Pershing Square" },
+          { id: "duquesne-family-office", label: "Duquesne" },
+          { id: "scion-asset-management", label: "Scion (Burry)" },
+        ].map((fund) => (
+          <Typography
+            key={fund.id}
+            component={RouterLink}
+            to={`/13f/${fund.id}/`}
+            sx={{
+              color: "text.secondary",
+              textDecoration: "none",
+              fontWeight: 600,
+              fontSize: "inherit",
+              transition: "color 0.2s ease",
+              "&:hover": { color: "#00DD94" },
+            }}
+          >
+            {fund.label}
+          </Typography>
+        ))}
+        <Typography
+          component={RouterLink}
+          to="/13f/"
+          sx={{
+            color: "#00DD94",
+            textDecoration: "none",
+            fontWeight: 700,
+            fontSize: "inherit",
+            "&:hover": { textDecoration: "underline" },
+          }}
+        >
+          All 100 13F Portfolios →
+        </Typography>
+      </Stack>
+
       {/* Bottom Bar: Badges on Left, Back to Top on Right */}
       <Box
         sx={{

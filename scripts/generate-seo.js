@@ -5,7 +5,11 @@ import { INDICES_DATA } from "../src/data/indicesData.ts";
 import { PROVIDERS_DATA } from "../src/data/providersData.ts";
 import { WORLD_EXCHANGES } from "../src/data/exchangesData.ts";
 import { isActivelyManagedEtf } from "../src/utils/etfClassification.ts";
-import { TOP_100_INSTITUTIONAL_INVESTORS } from "../src/data/institutional13FData.ts";
+import {
+  FILING_SEASON_INFO,
+  SMART_MONEY_CONSENSUS_TOP_25,
+  TOP_100_INSTITUTIONAL_INVESTORS,
+} from "../src/data/institutional13FData.ts";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -206,20 +210,26 @@ const featuredIndices = featuredIndexIds
 
 const featured13FIds = [
   "berkshire-hathaway",
-  "vanguard-group",
   "blackrock-inc",
+  "vanguard-group",
   "citadel-advisors",
   "renaissance-technologies",
   "hudson-river-trading",
   "jane-street-group",
   "bridgewater-associates",
-  "pershing-square",
-  "xtx-markets",
-  "situational-awareness",
   "millennium-management",
-  "two-sigma-investments",
-  "de-shaw",
-  "point72-asset-management",
+  "de-shaw-co",
+  "two-sigma-inv",
+  "point72-asset-mgmt",
+  "susquehanna-intl",
+  "pershing-square",
+  "duquesne-family-office",
+  "appaloosa-management",
+  "ark-investment-mgmt",
+  "norges-bank",
+  "xtx-markets",
+  "scion-asset-management",
+  "situational-awareness",
 ];
 const featured13F = featured13FIds
   .map((id) => TOP_100_INSTITUTIONAL_INVESTORS.find((inv) => inv.id === id))
@@ -236,7 +246,7 @@ Canonical Site: ${BASE_URL}/
 
 - [Global Market Indices Directory](${BASE_URL}/indices/): Browse ${INDICES_DATA.length}+ equity, fixed income, commodity, volatility, and factor indices across ${Object.keys(PROVIDERS_DATA).length} providers with tracking ETFs (US & UCITS), weighting methodologies, and rebalance rules.
 - [Live Benchmark & Treasury Yield Tracker](${BASE_URL}/tracker/): Daily and 5-year historical data for 50 benchmarks (S&P 500, Nasdaq 100, Russell 2000, 19 international indices, U.S. Treasury yield curve 3M–30Y, spreads, bond ETF proxies, and 11 S&P 500 sector ETFs).
-- [Top 100 Institutional 13F Filings & Smart Money Portfolios](${BASE_URL}/13f/): Quarterly SEC Form 13F-HR pure-equity holdings, portfolio weights, CIK filings, and Smart Money consensus across the world's top ${TOP_100_INSTITUTIONAL_INVESTORS.length} hedge funds, quant firms, sovereign wealth funds, and mega asset managers.
+- [Top 100 Institutional 13F Filings & Smart Money Portfolios](${BASE_URL}/13f/): Quarterly SEC Form 13F-HR Top 50 pure-equity holdings, quarter-over-quarter share changes, portfolio weights, CIK filings, and Smart Money Top 25 consensus across ${FILING_SEASON_INFO.totalCapitalTracked} managed by the world's top ${TOP_100_INSTITUTIONAL_INVESTORS.length} hedge funds, quant firms, sovereign wealth funds, and mega asset managers.
 - [Congressional Stock Trades (STOCK act PTR Disclosures)](${BASE_URL}/stock-act/): Daily-refreshed official U.S. House of Representatives STOCK act Periodic Transaction Reports (PTRs) sourced from disclosures-clerk.house.gov, with most active tickers, member disclosures, and direct source PDF links.
 - [Market Events, Rebalance & Earnings Calendar](${BASE_URL}/events/): S&P DJI quarterly rebalances, FTSE Russell semi-annual reconstitutions (4th Friday of June & 2nd Friday of December starting 2026), MSCI reviews, Quadruple Witching, OPEX, VIX expiration, FOMC meetings, CPI/NFP macro dates, and Top 50 U.S. corporate earnings.
 - [World Stock Exchanges & Country Market Cap](${BASE_URL}/markets/): Real-time open/closed trading session status, MIC codes, lunch breaks, holidays, and country market capitalization across ${WORLD_EXCHANGES.length} global exchanges.
@@ -269,13 +279,19 @@ ${featuredIndices
   })
   .join("\n")}
 
-## Featured 13F Institutional Filers
+## Featured 13F Institutional Filers (Top 50 Pure-Equity Holdings Each)
 
 ${featured13F
   .map((inv) => {
-    const top = (inv.topHoldings || []).slice(0, 5).map((h) => h.ticker).join(", ");
-    return `- [${inv.name}](${BASE_URL}/13f/${inv.id}/): Manager: ${inv.manager} | 13F AUM: ${inv.portfolioValue} | CIK: ${inv.cik}${top ? ` | Top Holdings: ${top}` : ""}`;
+    const top = (inv.topHoldings || []).slice(0, 8).map((h) => `${h.ticker} (${h.portfolioWeight}%)`).join(", ");
+    return `- [${inv.name}](${BASE_URL}/13f/${inv.id}/): Manager: ${inv.manager} | 13F AUM: ${inv.portfolioValue} | Period: ${inv.reportPeriod} | CIK: ${inv.cik}${top ? ` | Top Holdings: ${top}` : ""}`;
   })
+  .join("\n")}
+
+## Smart Money Consensus Top 10 (Most Held Across Top 100 13F Filers)
+
+${SMART_MONEY_CONSENSUS_TOP_25.slice(0, 10)
+  .map((c) => `${c.rank}. **${c.ticker}** (${c.name}) — Held by ${c.holdersCount} of Top 100 funds | Aggregate Value: $${(c.totalValue / 1e9).toFixed(1)}B | Avg Weight: ${c.avgWeightPct}% | Signal: ${c.sentiment}`)
   .join("\n")}
 `;
 
@@ -309,15 +325,22 @@ ${INDICES_DATA.map((idx) => {
   return `- **${idx.name}** (\`${idx.symbol}\`) — ${provider} | Category: ${idx.category} | Constituents: ${idx.constituentsCount} | Weighting: ${idx.weightingMethodology} | Rebalance: ${idx.rebalanceFrequency} | ETFs: ${etfs || "None"} | URL: ${BASE_URL}/index/${idx.id}/`;
 }).join("\n")}
 
-## 3. Top ${TOP_100_INSTITUTIONAL_INVESTORS.length} SEC Form 13F Institutional Investors
+## 3. Top ${TOP_100_INSTITUTIONAL_INVESTORS.length} SEC Form 13F Institutional Investors (${FILING_SEASON_INFO.currentQuarter} • ${FILING_SEASON_INFO.totalCapitalTracked})
 
 ${TOP_100_INSTITUTIONAL_INVESTORS.map((inv, i) => {
   const top = (inv.topHoldings || [])
-    .slice(0, 5)
+    .slice(0, 10)
     .map((h) => `${h.ticker} (${h.portfolioWeight}%)`)
     .join(", ");
-  return `${i + 1}. **${inv.name}** — Manager: ${inv.manager} | Archetype: ${inv.category} | 13F AUM: ${inv.portfolioValue} | CIK: ${inv.cik} | Period: ${inv.reportPeriod} | Top Holdings: ${top || "N/A"} | URL: ${BASE_URL}/13f/${inv.id}/`;
+  return `${i + 1}. **${inv.name}** — Manager: ${inv.manager} | Archetype: ${inv.category} | 13F AUM: ${inv.portfolioValue} | Equities: ${inv.holdingsCount} (Top ${inv.topHoldings.length} listed) | CIK: ${inv.cik} | Period: ${inv.reportPeriod} (Filed ${inv.filingDate}) | Top Holdings: ${top || "N/A"} | URL: ${BASE_URL}/13f/${inv.id}/`;
 }).join("\n")}
+
+### Smart Money Consensus Top 25 Most Held 13F Stocks
+
+${SMART_MONEY_CONSENSUS_TOP_25.map(
+  (c) =>
+    `${c.rank}. **${c.ticker}** — ${c.name} (${c.sector}) | Holders: ${c.holdersCount}/100 | Aggregate 13F Value: $${(c.totalValue / 1e9).toFixed(1)}B | Avg Weight: ${c.avgWeightPct}% | Sentiment: ${c.sentiment}`
+).join("\n")}
 
 ## 4. World Stock Exchanges (${WORLD_EXCHANGES.length})
 
@@ -366,7 +389,7 @@ let sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>
     <loc>${BASE_URL}/13f/</loc>
     <lastmod>${TODAY}</lastmod>
     <changefreq>daily</changefreq>
-    <priority>0.95</priority>
+    <priority>1.0</priority>
   </url>
   <url>
     <loc>${BASE_URL}/stock-act/</loc>
@@ -408,8 +431,8 @@ for (const inv of TOP_100_INSTITUTIONAL_INVESTORS) {
   sitemapXml += `  <url>
     <loc>${BASE_URL}/13f/${inv.id}/</loc>
     <lastmod>${TODAY}</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.75</priority>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
   </url>
 `;
 }
@@ -445,13 +468,37 @@ if (fs.existsSync(distDir) && fs.existsSync(path.join(distDir, "index.html"))) {
         </header>
 
         <section style="margin-bottom: 32px; padding: 20px; border: 1px solid #e2e8f0; border-radius: 12px; background: #f8fafc;">
-          <h2 style="font-size: 22px; font-weight: 700; color: #0f172a; margin-bottom: 8px;">Top 100 Institutional 13F Filings &amp; Smart Money Portfolios</h2>
+          <h2 style="font-size: 22px; font-weight: 700; color: #0f172a; margin-bottom: 8px;">Top 100 Institutional 13F Filings &amp; Smart Money Portfolios (${escapeHtml(FILING_SEASON_INFO.currentQuarter)} • ${escapeHtml(FILING_SEASON_INFO.totalCapitalTracked)})</h2>
           <p style="font-size: 15px; color: #475569; line-height: 1.6; margin: 0 0 12px 0;">
-            Track quarterly SEC Form 13F-HR equity portfolios, hedge fund holdings, and Smart Money consensus trends across the world&apos;s premier institutional managers including Berkshire Hathaway, Citadel, Bridgewater, Renaissance Technologies, XTX Markets, Jane Street, and Hudson River Trading.
+            Track quarterly SEC Form 13F-HR Top 50 pure-equity holdings, quarter-over-quarter position changes, and Smart Money consensus rankings across the world&apos;s premier 100 institutional managers including Berkshire Hathaway, BlackRock, Vanguard, Citadel Advisors, Bridgewater, Renaissance Technologies, Jane Street, Hudson River Trading, Millennium, D.E. Shaw, and XTX Markets.
           </p>
-          <a href="/13f/" style="display: inline-block; padding: 8px 16px; background: #00DD94; color: #050D0A; font-weight: 700; border-radius: 6px; text-decoration: none; font-size: 14px;">
-            Explore 13F Institutional Directory →
-          </a>
+          <div style="margin-bottom: 14px; display: flex; flex-wrap: wrap; gap: 10px; font-size: 13px;">
+            <a href="/13f/" style="display: inline-block; padding: 8px 16px; background: #00DD94; color: #050D0A; font-weight: 700; border-radius: 6px; text-decoration: none; font-size: 14px;">
+              Explore All 100 SEC Form 13F Portfolios →
+            </a>
+            <a href="/13f/?archetype=hedge_fund" style="color: #00DD94; align-self: center; font-weight: 600;">Hedge Funds &amp; Quant</a>
+            <a href="/13f/?archetype=asset_manager" style="color: #00DD94; align-self: center; font-weight: 600;">Mega Asset Managers</a>
+            <a href="/13f/?archetype=family_office" style="color: #00DD94; align-self: center; font-weight: 600;">Family Offices &amp; Value</a>
+            <a href="/13f/?archetype=activist" style="color: #00DD94; align-self: center; font-weight: 600;">Activist Investors</a>
+            <a href="/13f/?archetype=tech_growth" style="color: #00DD94; align-self: center; font-weight: 600;">Tech &amp; Growth</a>
+            <a href="/13f/?archetype=pension_sovereign" style="color: #00DD94; align-self: center; font-weight: 600;">Sovereign &amp; Pensions</a>
+          </div>
+          <ul style="display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px; list-style-type: none; padding-left: 0; margin: 12px 0 0 0;">
+            ${featured13F
+              .map(
+                (inv) => `
+              <li style="padding: 10px 12px; border: 1px solid #e2e8f0; border-radius: 8px; background: #ffffff;">
+                <a href="/13f/${inv.id}/" style="font-size: 14px; font-weight: 700; color: #00DD94; text-decoration: none;">
+                  ${escapeHtml(inv.name)} 13F Holdings
+                </a>
+                <div style="font-size: 12px; color: #64748b; margin-top: 2px;">
+                  ${escapeHtml(inv.manager)} • ${escapeHtml(inv.portfolioValue)} • Top: ${(inv.topHoldings || []).slice(0, 4).map((h) => escapeHtml(h.ticker)).join(", ")}
+                </div>
+              </li>
+            `
+              )
+              .join("")}
+          </ul>
         </section>
 
         <section style="margin-bottom: 32px;">
@@ -843,9 +890,9 @@ ${JSON.stringify(datasetSchema, null, 2)}
   // Generate dist/13f/index.html with 13F institutional directory prerender & structured data
   const thirteenFDir = path.join(distDir, "13f");
   fs.mkdirSync(thirteenFDir, { recursive: true });
-  const thirteenFTitle = `Top 100 Institutional 13F Filings & Smart Money Portfolios 🏛️ | MarketIndices`;
-  const thirteenFDesc = `Quarterly SEC Form 13F-HR institutional equity holdings of the world's top 100 hedge funds and asset managers (Berkshire Hathaway, Citadel, Bridgewater, Renaissance Technologies, XTX Markets, Jane Street) and Smart Money consensus rankings.`;
-  const thirteenFKeywords = `13F filings, SEC Form 13F, institutional holdings, hedge fund portfolios, smart money consensus, Berkshire Hathaway 13F, Citadel 13F, Bridgewater 13F, Renaissance Technologies, XTX Markets, Jane Street, Hudson River Trading, top 100 institutional investors, hedge fund stock picks`;
+  const thirteenFTitle = `Top 100 Institutional SEC Form 13F Filings (${FILING_SEASON_INFO.currentQuarter}) – Top 50 Holdings & Smart Money Portfolios 🏛️ | MarketIndices`;
+  const thirteenFDesc = `Live SEC EDGAR Form 13F-HR Top 50 pure-equity holdings, quarter-over-quarter share changes, and Smart Money Top 25 consensus across ${FILING_SEASON_INFO.totalCapitalTracked} managed by the world's top 100 hedge funds and asset managers (Berkshire Hathaway, BlackRock, Vanguard, Citadel, Bridgewater, Renaissance Technologies, Jane Street, Hudson River Trading, XTX Markets).`;
+  const thirteenFKeywords = `13F filings, SEC Form 13F, 13F-HR holdings, top 50 13F holdings, institutional investors, hedge fund portfolios, smart money consensus, Berkshire Hathaway 13F, Warren Buffett stock picks, BlackRock 13F, Vanguard 13F, Citadel Advisors 13F, Bridgewater Associates 13F, Renaissance Technologies 13F, Jane Street 13F, Hudson River Trading 13F, XTX Markets 13F, Pershing Square 13F, Duquesne Family Office 13F, Michael Burry Scion 13F, ${FILING_SEASON_INFO.currentQuarter} 13F filings`;
 
   const thirteenFBreadcrumbSchema = {
     "@context": "https://schema.org",
@@ -927,6 +974,22 @@ ${JSON.stringify(datasetSchema, null, 2)}
           text: "The Smart Money Consensus aggregates the most widely held equity positions across the top 100 institutional managers, ranking them by total institutional capital invested, average portfolio weighting, and quarterly accumulation trends.",
         },
       },
+      {
+        "@type": "Question",
+        name: "How many holdings are shown per institutional 13F filing and are options excluded?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "MarketIndices displays up to the Top 50 pure-equity holdings for every institutional manager (or 100% of reported equity positions for concentrated funds with fewer than 50 stocks), parsed directly from official SEC EDGAR Form 13F-HR XML Information Tables with Call/Put options and debt instruments filtered out.",
+        },
+      },
+      {
+        "@type": "Question",
+        name: "How often is SEC Form 13F data refreshed?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "Our automated SEC EDGAR synchronization pipeline checks all 100 institutional CIKs daily for newly submitted Form 13F-HR filings and amendments, updating Top 50 holdings, portfolio weights, and quarter-over-quarter share changes automatically.",
+        },
+      },
     ],
   };
 
@@ -959,6 +1022,37 @@ ${JSON.stringify(datasetSchema, null, 2)}
           <a href="/13f/?archetype=pension_sovereign" style="color: #00DD94;">Sovereign &amp; Pensions</a>
         </nav>
       </header>
+
+      <section style="margin-top: 28px;">
+        <h2 style="color: #fff; font-size: 1.3rem;">Smart Money Consensus — Top 25 Most Held 13F Stocks (${escapeHtml(FILING_SEASON_INFO.currentQuarter)})</h2>
+        <p style="color: #94a3b8; font-size: 0.95rem;">Highest-conviction public equities aggregated across the Top 100 SEC Form 13F-HR institutional portfolios (${escapeHtml(FILING_SEASON_INFO.totalCapitalTracked)} tracked):</p>
+        <table style="width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 0.88rem;">
+          <thead>
+            <tr style="border-bottom: 1px solid rgba(255, 255, 255, 0.15); text-align: left;">
+              <th style="padding: 8px;">Rank</th>
+              <th style="padding: 8px;">Ticker &amp; Company</th>
+              <th style="padding: 8px;">Sector</th>
+              <th style="padding: 8px;">Funds Holding</th>
+              <th style="padding: 8px;">Aggregate 13F Value</th>
+              <th style="padding: 8px;">Avg Weight</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${SMART_MONEY_CONSENSUS_TOP_25.map(
+              (c) => `
+              <tr style="border-bottom: 1px solid rgba(255, 255, 255, 0.08);">
+                <td style="padding: 8px;">#${c.rank}</td>
+                <td style="padding: 8px;"><strong>${escapeHtml(c.ticker)}</strong> — ${escapeHtml(c.name)}</td>
+                <td style="padding: 8px;">${escapeHtml(c.sector)}</td>
+                <td style="padding: 8px;">${c.holdersCount} / 100</td>
+                <td style="padding: 8px;">$${(c.totalValue / 1e9).toFixed(1)}B</td>
+                <td style="padding: 8px;">${c.avgWeightPct}%</td>
+              </tr>
+            `
+            ).join("")}
+          </tbody>
+        </table>
+      </section>
 
       <section style="margin-top: 28px;">
         <h2 style="color: #fff; font-size: 1.3rem;">Institutional 13F Directory (${TOP_100_INSTITUTIONAL_INVESTORS.length} Premier Managers)</h2>
@@ -1013,8 +1107,18 @@ ${JSON.stringify(datasetSchema, null, 2)}
     const invDir = path.join(thirteenFDir, inv.id);
     fs.mkdirSync(invDir, { recursive: true });
 
-    const invTitle = `${inv.name} (${inv.manager}) 13F Portfolio Holdings & Stock Picks 🏛️ | MarketIndices`;
-    const invDesc = `Explore ${inv.name}'s official SEC Form 13F portfolio holdings, top positions (${inv.topHoldings.slice(0, 5).map((h) => h.ticker).join(", ")}), AUM of ${inv.portfolioValue}, and CIK ${inv.cik}.`;
+    const top5Tickers = (inv.topHoldings || []).slice(0, 5).map((h) => h.ticker);
+    const top3Text = (inv.topHoldings || [])
+      .slice(0, 3)
+      .map((h) => `${h.name} (${h.ticker}, ${h.portfolioWeight}%)`)
+      .join(", ");
+    const invTitle = `${inv.name} (${inv.manager}) 13F Holdings & Top ${inv.topHoldings.length} Stock Picks (${inv.reportPeriod}) 🏛️ | MarketIndices`;
+    const invDesc = `Explore ${inv.name}'s official ${inv.reportPeriod} SEC Form 13F-HR Top ${inv.topHoldings.length} pure-equity holdings managed by ${inv.manager}. Largest stakes: ${top5Tickers.join(", ")}. Total 13F AUM: ${inv.portfolioValue} across ${inv.holdingsCount.toLocaleString()} equities (SEC CIK ${inv.cik}, filed ${inv.filingDate}).`;
+    const invKeywords = `${inv.name} 13F, ${inv.name} holdings, ${inv.name} portfolio, ${inv.manager} portfolio, ${inv.manager} stock picks, CIK ${inv.cik}, ${inv.reportPeriod} 13F, ${top5Tickers.join(", ")}, SEC Form 13F-HR`;
+
+    const peerManagers = TOP_100_INSTITUTIONAL_INVESTORS.filter(
+      (other) => other.id !== inv.id && other.category === inv.category
+    ).slice(0, 6);
 
     const invBreadcrumbSchema = {
       "@context": "https://schema.org",
@@ -1041,27 +1145,144 @@ ${JSON.stringify(datasetSchema, null, 2)}
       ],
     };
 
+    const invFaqSchema = {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      mainEntity: [
+        {
+          "@type": "Question",
+          name: `What are ${inv.name}'s largest 13F stock holdings?`,
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: `As of its ${inv.reportPeriod} SEC Form 13F-HR filing (submitted ${inv.filingDate}), ${inv.name}'s largest pure-equity positions are ${top3Text}. Its Top 10 positions represent ${inv.top10ConcentrationPct}% of its disclosed U.S. equity portfolio.`,
+          },
+        },
+        {
+          "@type": "Question",
+          name: `Who manages ${inv.name} and what is its SEC Form 13F portfolio value?`,
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: `${inv.name} is led by ${inv.manager} and reports ${inv.portfolioValue} across ${inv.holdingsCount.toLocaleString()} Section 13(f) equity holdings under SEC EDGAR CIK ${inv.cik}.`,
+          },
+        },
+        {
+          "@type": "Question",
+          name: `When did ${inv.name} last file Form 13F-HR with the SEC?`,
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: `${inv.name} filed its ${inv.reportPeriod} Form 13F-HR report on ${inv.filingDate} under CIK ${inv.cik}. MarketIndices parses the official SEC EDGAR XML Information Table to display up to its Top 50 pure-equity holdings and quarter-over-quarter share changes.`,
+          },
+        },
+      ],
+    };
+
+    const invDatasetSchema = {
+      "@context": "https://schema.org",
+      "@type": "Dataset",
+      name: `${inv.name} (${inv.manager}) SEC Form 13F-HR Equity Holdings (${inv.reportPeriod})`,
+      description: invDesc,
+      url: `${BASE_URL}/13f/${inv.id}/`,
+      identifier: inv.cik,
+      keywords: [
+        `${inv.name} 13F`,
+        `${inv.manager} portfolio`,
+        "SEC Form 13F-HR",
+        `CIK ${inv.cik}`,
+        ...top5Tickers,
+      ],
+      creator: {
+        "@type": "Organization",
+        name: "MarketIndices.xyz",
+        url: `${BASE_URL}/`,
+      },
+      temporalCoverage: inv.reportPeriod,
+      distribution: [
+        {
+          "@type": "DataDownload",
+          encodingFormat: "application/json",
+          contentUrl: `${BASE_URL}/data/13f-filings.json`,
+        },
+      ],
+    };
+
     const invSemanticHtml = `
-      <article style="max-width: 900px; margin: 0 auto; padding: 24px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
+      <article style="max-width: 960px; margin: 0 auto; padding: 24px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
         <nav style="margin-bottom: 16px;">
-          <a href="/13f/" style="color: #00DD94; text-decoration: none; font-weight: 600; font-size: 0.9rem;">← Back to 13F Institutional Directory</a>
+          <a href="/13f/" style="color: #00DD94; text-decoration: none; font-weight: 600; font-size: 0.9rem;">← Back to Top 100 13F Institutional Directory</a>
         </nav>
         <header>
-          <h1 style="color: #00DD94;">${escapeHtml(inv.name)} – 13F Portfolio Holdings</h1>
-          <p style="color: #94a3b8; font-size: 1.1rem;">Managed by ${escapeHtml(inv.manager)} • Total 13F AUM: ${escapeHtml(inv.portfolioValue)} • SEC CIK: ${escapeHtml(inv.cik)}</p>
+          <h1 style="color: #00DD94;">${escapeHtml(inv.name)} – ${escapeHtml(inv.reportPeriod)} SEC Form 13F Portfolio Holdings</h1>
+          <p style="color: #94a3b8; font-size: 1.05rem;">
+            Lead Manager: <strong style="color: #fff;">${escapeHtml(inv.manager)}</strong> • Total 13F Equity AUM: <strong style="color: #00DD94;">${escapeHtml(inv.portfolioValue)}</strong> • ${inv.holdingsCount.toLocaleString()} Total Equities • Top 10 Concentration: ${inv.top10ConcentrationPct}% • SEC CIK: ${escapeHtml(inv.cik)} • Filed: ${escapeHtml(inv.filingDate)}
+          </p>
+          ${inv.description ? `<p style="color: #cbd5e1; line-height: 1.6; margin-top: 10px;">${escapeHtml(inv.description)}</p>` : ""}
         </header>
         <section style="margin-top: 24px;">
-          <h2 style="color: #fff;">Reported Holdings</h2>
-          <ol style="color: #cbd5e1; line-height: 1.8;">
-            ${inv.topHoldings
+          <h2 style="color: #fff;">Top ${inv.topHoldings.length} Reported Pure-Equity Holdings (${escapeHtml(inv.reportPeriod)})</h2>
+          <table style="width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 0.88rem;">
+            <thead>
+              <tr style="border-bottom: 1px solid rgba(255, 255, 255, 0.15); text-align: left;">
+                <th style="padding: 8px;">#</th>
+                <th style="padding: 8px;">Ticker</th>
+                <th style="padding: 8px;">Company</th>
+                <th style="padding: 8px;">Weight</th>
+                <th style="padding: 8px;">Market Value</th>
+                <th style="padding: 8px;">Shares</th>
+                <th style="padding: 8px;">QoQ Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${inv.topHoldings
+                .map(
+                  (h, idx) => `
+                <tr style="border-bottom: 1px solid rgba(255, 255, 255, 0.08);">
+                  <td style="padding: 8px;">#${idx + 1}</td>
+                  <td style="padding: 8px;"><strong>${escapeHtml(h.ticker)}</strong></td>
+                  <td style="padding: 8px;">${escapeHtml(h.name)}</td>
+                  <td style="padding: 8px;">${h.portfolioWeight}%</td>
+                  <td style="padding: 8px;">$${(h.value / 1e6).toFixed(1)}M</td>
+                  <td style="padding: 8px;">${Number(h.shares || 0).toLocaleString("en-US")}</td>
+                  <td style="padding: 8px;">${escapeHtml(h.changeStatus)}${h.changePct !== undefined ? ` (${h.changePct > 0 ? "+" : ""}${h.changePct}%)` : ""}</td>
+                </tr>
+              `
+                )
+                .join("")}
+            </tbody>
+          </table>
+        </section>
+        <section style="margin-top: 28px;">
+          <h2 style="color: #fff; font-size: 1.2rem;">Frequently Asked Questions About ${escapeHtml(inv.name)}'s 13F Filing</h2>
+          ${invFaqSchema.mainEntity
+            .map(
+              (faq) => `
+            <div style="margin-bottom: 14px;">
+              <h3 style="color: #38bdf8; font-size: 1rem;">${escapeHtml(faq.name)}</h3>
+              <p style="color: #94a3b8; font-size: 0.9rem; line-height: 1.5;">${escapeHtml(faq.acceptedAnswer.text)}</p>
+            </div>
+          `
+            )
+            .join("")}
+        </section>
+        ${
+          peerManagers.length > 0
+            ? `
+        <section style="margin-top: 28px;">
+          <h2 style="color: #fff; font-size: 1.2rem;">Related Institutional 13F Portfolios</h2>
+          <ul style="display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px; list-style-type: none; padding-left: 0; margin-top: 12px;">
+            ${peerManagers
               .map(
-                (h) => `
-              <li><strong>${escapeHtml(h.ticker)}</strong>: ${escapeHtml(h.name)} – ${h.portfolioWeight}% of fund ($${(h.value / 1e6).toFixed(1)}M)</li>
+                (peer) => `
+              <li style="padding: 10px 12px; border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 8px;">
+                <a href="/13f/${peer.id}/" style="color: #00DD94; font-weight: 700; text-decoration: none;">${escapeHtml(peer.name)}</a>
+                <div style="font-size: 0.82rem; color: #94a3b8; margin-top: 2px;">${escapeHtml(peer.manager)} • ${escapeHtml(peer.portfolioValue)}</div>
+              </li>
             `
               )
               .join("")}
-          </ol>
-        </section>
+          </ul>
+        </section>`
+            : ""
+        }
       </article>
     `;
 
@@ -1070,16 +1291,17 @@ ${JSON.stringify(datasetSchema, null, 2)}
         title: invTitle,
         description: invDesc,
         canonicalUrl: `${BASE_URL}/13f/${inv.id}/`,
+        keywords: invKeywords,
       }),
       invSemanticHtml
     ).replace(
       /<\/head>/i,
-      `  <script type="application/ld+json">\n${JSON.stringify(invBreadcrumbSchema, null, 2)}\n  </script>\n</head>`
+      `  <script type="application/ld+json">\n${JSON.stringify(invBreadcrumbSchema, null, 2)}\n  </script>\n  <script type="application/ld+json">\n${JSON.stringify(invFaqSchema, null, 2)}\n  </script>\n  <script type="application/ld+json">\n${JSON.stringify(invDatasetSchema, null, 2)}\n  </script>\n</head>`
     );
 
     fs.writeFileSync(path.join(invDir, "index.html"), invHtml, "utf8");
   }
-  console.log(`✓ Generated dist/13f/:investorId/index.html for ${TOP_100_INSTITUTIONAL_INVESTORS.length} institutional managers`);
+  console.log(`✓ Generated dist/13f/:investorId/index.html for ${TOP_100_INSTITUTIONAL_INVESTORS.length} institutional managers with FAQ, Dataset & Breadcrumb schemas`);
 
   // Generate dist/markets/index.html with markets directory prerender & structured data
   const marketsDir = path.join(distDir, "markets");

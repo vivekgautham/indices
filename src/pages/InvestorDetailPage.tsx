@@ -231,6 +231,14 @@ export const InvestorDetailPage: React.FC = () => {
     );
   }, [investorId]);
 
+  // Peer managers in the same archetype for internal discovery & cross-linking
+  const relatedInvestors = useMemo(() => {
+    if (!investor) return [];
+    return TOP_100_INSTITUTIONAL_INVESTORS.filter(
+      (other) => other.id !== investor.id && other.category === investor.category
+    ).slice(0, 6);
+  }, [investor]);
+
   // Scroll to top when investor changes
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -240,11 +248,11 @@ export const InvestorDetailPage: React.FC = () => {
   usePageSeo(
     investor
       ? {
-          title: `${investor.name} (${investor.manager}) 13F Portfolio Holdings & Stock Picks | MarketIndices`,
-          description: `Explore ${investor.name}'s official SEC Form 13F portfolio holdings, top positions (${investor.topHoldings
+          title: `${investor.name} (${investor.manager}) 13F Holdings & Top ${investor.topHoldings.length} Stock Picks (${investor.reportPeriod}) | MarketIndices`,
+          description: `Explore ${investor.name}'s official ${investor.reportPeriod} SEC Form 13F-HR Top ${investor.topHoldings.length} pure-equity holdings managed by ${investor.manager}, largest stakes (${investor.topHoldings
             .slice(0, 5)
             .map((h) => h.ticker)
-            .join(", ")}), AUM of ${investor.portfolioValue}, and CIK ${investor.cik}.`,
+            .join(", ")}), AUM of ${investor.portfolioValue}, and SEC CIK ${investor.cik}.`,
           canonicalPath: `/13f/${investor.id}/`,
         }
       : {
@@ -1066,6 +1074,101 @@ export const InvestorDetailPage: React.FC = () => {
           ? ` Last refreshed against SEC EDGAR: ${formattedRefreshDateTime}.`
           : ""}
       </Alert>
+
+      {/* Related Institutional 13F Portfolios (Peer Cross-Links) */}
+      {relatedInvestors.length > 0 && (
+        <Paper
+          variant="outlined"
+          sx={{
+            p: { xs: 2, sm: 3 },
+            mb: 4,
+            borderRadius: 3,
+            backgroundColor: "rgba(15, 23, 42, 0.45)",
+            borderColor: "rgba(255, 255, 255, 0.08)",
+          }}
+        >
+          <Stack
+            direction={{ xs: "column", sm: "row" }}
+            justifyContent="space-between"
+            alignItems={{ xs: "flex-start", sm: "center" }}
+            spacing={1}
+            sx={{ mb: 2 }}
+          >
+            <Box>
+              <Typography variant="h6" component="h2" sx={{ fontWeight: 800, fontSize: "1.05rem", color: "text.primary" }}>
+                Related {formatCategoryLabel(investor.category)} 13F Portfolios
+              </Typography>
+              <Typography variant="caption" sx={{ color: "text.secondary" }}>
+                Compare quarterly SEC Form 13F-HR Top 50 holdings across peer institutional managers
+              </Typography>
+            </Box>
+            <Button
+              component={RouterLink}
+              to={`/13f/?archetype=${investor.category}`}
+              size="small"
+              sx={{ textTransform: "none", fontWeight: 700, color: "#00DD94", fontSize: "0.8rem" }}
+            >
+              View All {formatCategoryLabel(investor.category)} Funds →
+            </Button>
+          </Stack>
+
+          <Box
+            sx={{
+              display: "grid",
+              gridTemplateColumns: { xs: "1fr", sm: "repeat(2, 1fr)", md: "repeat(3, 1fr)" },
+              gap: 1.5,
+            }}
+          >
+            {relatedInvestors.map((peer) => (
+              <Paper
+                key={peer.id}
+                component={RouterLink}
+                to={`/13f/${peer.id}/`}
+                variant="outlined"
+                sx={{
+                  p: 1.75,
+                  borderRadius: 2.25,
+                  textDecoration: "none",
+                  backgroundColor: "rgba(0, 0, 0, 0.25)",
+                  borderColor: "rgba(255, 255, 255, 0.08)",
+                  transition: "all 0.2s ease",
+                  "&:hover": {
+                    borderColor: "#00DD94",
+                    backgroundColor: "rgba(0, 221, 148, 0.06)",
+                  },
+                }}
+              >
+                <Stack direction="row" justifyContent="space-between" alignItems="flex-start" spacing={1}>
+                  <Box sx={{ minWidth: 0 }}>
+                    <Typography
+                      variant="subtitle2"
+                      sx={{
+                        fontWeight: 800,
+                        color: "text.primary",
+                        fontSize: "0.86rem",
+                        overflow: "hidden",
+                        textOverflow: "ellipsis",
+                        whiteSpace: "nowrap",
+                      }}
+                    >
+                      {peer.name}
+                    </Typography>
+                    <Typography variant="caption" sx={{ color: "text.secondary", display: "block" }}>
+                      {peer.manager}
+                    </Typography>
+                  </Box>
+                  <Typography variant="caption" sx={{ fontWeight: 800, color: "#00DD94", flexShrink: 0 }}>
+                    {peer.portfolioValue}
+                  </Typography>
+                </Stack>
+                <Typography variant="caption" sx={{ color: "text.secondary", display: "block", mt: 0.75, fontSize: "0.72rem" }}>
+                  Top: {peer.topHoldings.slice(0, 4).map((h) => h.ticker).join(", ")}
+                </Typography>
+              </Paper>
+            ))}
+          </Box>
+        </Paper>
+      )}
 
       {/* Site Footer */}
       <SiteFooter />

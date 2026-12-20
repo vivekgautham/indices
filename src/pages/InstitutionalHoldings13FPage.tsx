@@ -63,10 +63,8 @@ const VALID_ARCHETYPES = new Set<string>([
 export const InstitutionalHoldings13FPage: React.FC = () => {
   // Set SEO page title, description, social tags, and canonical link
   usePageSeo({
-    title:
-      "Top 100 Institutional 13F Filings & Smart Money Portfolios | MarketIndices",
-    description:
-      "Quarterly SEC Form 13F-HR institutional equity holdings of the world's top 100 hedge funds and asset managers (Berkshire Hathaway, Citadel, Bridgewater, Renaissance Technologies, XTX Markets, Jane Street) and Smart Money consensus rankings.",
+    title: `Top 100 Institutional SEC Form 13F Filings (${FILING_SEASON_INFO.currentQuarter}) – Top 50 Holdings & Smart Money | MarketIndices`,
+    description: `Live SEC EDGAR Form 13F-HR Top 50 pure-equity holdings, quarter-over-quarter share changes, and Smart Money Top 25 consensus across ${FILING_SEASON_INFO.totalCapitalTracked} managed by the world's top 100 hedge funds and asset managers (Berkshire Hathaway, BlackRock, Vanguard, Citadel, Bridgewater, Renaissance Technologies, XTX Markets, Jane Street).`,
     canonicalPath: "/13f/",
   });
 
@@ -825,6 +823,58 @@ export const InstitutionalHoldings13FPage: React.FC = () => {
       {activeSubTab === "consensus" && (
         <SmartMoneyConsensusView consensusHoldings={SMART_MONEY_CONSENSUS_TOP_25} />
       )}
+
+      {/* SEO & Investor Reference Guide: About SEC Form 13F-HR Filings */}
+      <Paper
+        variant="outlined"
+        sx={{
+          mt: 5,
+          p: { xs: 2.5, sm: 3.5 },
+          borderRadius: 3,
+          backgroundColor: "rgba(15, 23, 42, 0.45)",
+          borderColor: "rgba(255, 255, 255, 0.08)",
+        }}
+      >
+        <Typography
+          variant="h6"
+          component="h2"
+          sx={{ fontWeight: 800, color: "text.primary", mb: 1.5, fontSize: "1.08rem" }}
+        >
+          About SEC Form 13F-HR Institutional Filings &amp; Top 50 Holdings Methodology
+        </Typography>
+        <Box
+          sx={{
+            display: "grid",
+            gridTemplateColumns: { xs: "1fr", md: "repeat(3, 1fr)" },
+            gap: 2.5,
+          }}
+        >
+          <Box>
+            <Typography variant="subtitle2" sx={{ fontWeight: 800, color: "#00DD94", mb: 0.5 }}>
+              What Is SEC Form 13F?
+            </Typography>
+            <Typography variant="body2" sx={{ color: "text.secondary", lineHeight: 1.6, fontSize: "0.84rem" }}>
+              Under SEC Rule 13f-1, institutional investment managers exercising discretion over $100 million or more in Section 13(f) securities must disclose their U.S.-listed equity holdings within 45 days after each calendar quarter end.
+            </Typography>
+          </Box>
+          <Box>
+            <Typography variant="subtitle2" sx={{ fontWeight: 800, color: "#00DD94", mb: 0.5 }}>
+              Top 50 Pure-Equity Parsing
+            </Typography>
+            <Typography variant="body2" sx={{ color: "text.secondary", lineHeight: 1.6, fontSize: "0.84rem" }}>
+              We parse official SEC EDGAR XML Information Tables directly for each manager, filter out Call/Put options and debt instruments, and display up to the Top 50 pure-equity stakes with quarter-over-quarter share changes.
+            </Typography>
+          </Box>
+          <Box>
+            <Typography variant="subtitle2" sx={{ fontWeight: 800, color: "#00DD94", mb: 0.5 }}>
+              Automated Daily EDGAR Verification
+            </Typography>
+            <Typography variant="body2" sx={{ color: "text.secondary", lineHeight: 1.6, fontSize: "0.84rem" }}>
+              All {FILING_SEASON_INFO.activeFilersCount} institutional CIKs ({FILING_SEASON_INFO.totalCapitalTracked} tracked for {FILING_SEASON_INFO.currentQuarter}) are verified against SEC EDGAR automatically so newly submitted quarterly 13F-HR filings and restatements appear promptly.
+            </Typography>
+          </Box>
+        </Box>
+      </Paper>
 
       {/* Site Footer */}
       <SiteFooter />

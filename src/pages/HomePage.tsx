@@ -23,12 +23,21 @@ const TOTAL_INDICES = INDICES_DATA.length;
 
 const FEATURED_13F_MANAGERS = [
   { id: "berkshire-hathaway", label: "Berkshire Hathaway (Warren Buffett)" },
+  { id: "blackrock-inc", label: "BlackRock (Larry Fink)" },
+  { id: "vanguard-group", label: "Vanguard Group" },
   { id: "citadel-advisors", label: "Citadel Advisors (Ken Griffin)" },
   { id: "renaissance-technologies", label: "Renaissance Technologies" },
   { id: "hudson-river-trading", label: "Hudson River Trading" },
   { id: "jane-street-group", label: "Jane Street Group" },
   { id: "bridgewater-associates", label: "Bridgewater Associates" },
+  { id: "millennium-management", label: "Millennium Management" },
+  { id: "de-shaw-co", label: "D.E. Shaw & Co." },
+  { id: "susquehanna-intl", label: "Susquehanna (SIG)" },
   { id: "pershing-square", label: "Pershing Square (Bill Ackman)" },
+  { id: "duquesne-family-office", label: "Duquesne (Druckenmiller)" },
+  { id: "appaloosa-management", label: "Appaloosa (David Tepper)" },
+  { id: "ark-investment-mgmt", label: "ARK Invest (Cathie Wood)" },
+  { id: "scion-asset-management", label: "Scion (Michael Burry)" },
   { id: "xtx-markets", label: "XTX Markets (Alex Gerko)" },
   { id: "situational-awareness", label: "Situational Awareness LP" },
 ];
@@ -520,7 +529,7 @@ export default function HomePage() {
                 fontSize: { xs: "0.9rem", sm: "0.98rem" },
               }}
             >
-              Inspect quarterly equity holdings, top stock picks, and concentration metrics across the world&apos;s leading hedge funds, quant firms, sovereign wealth funds, and asset managers.
+              Inspect Top 50 pure-equity holdings, quarter-over-quarter position changes, and Smart Money consensus across $36T+ in SEC EDGAR Form 13F-HR filings from the world&apos;s top 100 hedge funds, quant firms, sovereign wealth funds, and asset managers.
             </Typography>
             <Button
               component={RouterLink}
