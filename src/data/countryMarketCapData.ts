@@ -39,7 +39,7 @@ export interface CountryMarketCapDataset {
 }
 
 export const COUNTRY_MARKET_CAP_DATA: CountryMarketCapDataset = {
-  "updatedAt": "2026-12-19T23:16:02.229Z",
+  "updatedAt": "2026-12-20T05:08:10.805Z",
   "source": "CompaniesMarketCap (companiesmarketcap.com/all-countries/)",
   "top30TotalUsd": 141853387737203,
   "top30TotalFormatted": "$141.85 T",
