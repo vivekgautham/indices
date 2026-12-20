@@ -1,3 +1,4 @@
+import AccessTimeIcon from "@mui/icons-material/AccessTime";
 import AccountBalanceIcon from "@mui/icons-material/AccountBalance";
 import AutoAwesomeIcon from "@mui/icons-material/AutoAwesome";
 import ClearIcon from "@mui/icons-material/Clear";
@@ -197,6 +198,30 @@ export const InstitutionalHoldings13FPage: React.FC = () => {
     return counts;
   }, []);
 
+  const { formattedRefreshDate, formattedRefreshDateTime } = useMemo(() => {
+    const parsed = FILING_SEASON_INFO.updatedAt
+      ? new Date(FILING_SEASON_INFO.updatedAt)
+      : null;
+    if (!parsed || Number.isNaN(parsed.getTime())) {
+      return { formattedRefreshDate: "", formattedRefreshDateTime: "" };
+    }
+    return {
+      formattedRefreshDate: parsed.toLocaleDateString("en-US", {
+        month: "short",
+        day: "numeric",
+        year: "numeric",
+      }),
+      formattedRefreshDateTime: parsed.toLocaleString("en-US", {
+        month: "short",
+        day: "numeric",
+        year: "numeric",
+        hour: "numeric",
+        minute: "2-digit",
+        timeZoneName: "short",
+      }),
+    };
+  }, []);
+
   return (
     <Container maxWidth="xl" sx={{ pt: { xs: 2.5, sm: 3.5 }, pb: 8 }}>
       {/* Spotlight KPI Header Banner */}
@@ -220,7 +245,14 @@ export const InstitutionalHoldings13FPage: React.FC = () => {
           gap={2.5}
         >
           <Box>
-            <Stack direction="row" alignItems="center" spacing={1.25} sx={{ mb: 1 }}>
+            <Stack
+              direction="row"
+              alignItems="center"
+              spacing={1.25}
+              flexWrap="wrap"
+              useFlexGap
+              sx={{ mb: 1 }}
+            >
               <Chip
                 icon={<ShieldOutlinedIcon sx={{ fontSize: "1rem !important" }} />}
                 label="SEC Form 13F-HR Disclosures"
@@ -236,8 +268,35 @@ export const InstitutionalHoldings13FPage: React.FC = () => {
                   border: "1px solid rgba(0, 221, 148, 0.4)",
                 }}
               />
+              {formattedRefreshDate && (
+                <Tooltip
+                  title={`Last verified against SEC EDGAR on ${formattedRefreshDateTime}`}
+                >
+                  <Chip
+                    icon={
+                      <AccessTimeIcon
+                        sx={{
+                          fontSize: "0.9rem !important",
+                          color: "text.secondary",
+                        }}
+                      />
+                    }
+                    label={`Last Refreshed: ${formattedRefreshDate}`}
+                    size="small"
+                    variant="outlined"
+                    sx={{
+                      fontWeight: 700,
+                      fontSize: "0.72rem",
+                      borderRadius: 1.75,
+                      color: "text.secondary",
+                      borderColor: "rgba(255, 255, 255, 0.16)",
+                      backgroundColor: "rgba(255, 255, 255, 0.04)",
+                    }}
+                  />
+                </Tooltip>
+              )}
               <Typography variant="caption" sx={{ color: "text.secondary", fontWeight: 700, fontSize: "0.78rem" }}>
-                100 Institutional Managers
+                {FILING_SEASON_INFO.activeFilersCount} Institutional Managers
               </Typography>
             </Stack>
 

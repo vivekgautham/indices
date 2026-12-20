@@ -1,3 +1,4 @@
+import AccessTimeIcon from "@mui/icons-material/AccessTime";
 import AccountBalanceIcon from "@mui/icons-material/AccountBalance";
 import ArrowBackIcon from "@mui/icons-material/ArrowBack";
 import ClearIcon from "@mui/icons-material/Clear";
@@ -39,7 +40,10 @@ import React, { useEffect, useMemo, useState } from "react";
 import { Link as RouterLink, useParams } from "react-router-dom";
 import { SiteFooter } from "../components/layout/SiteFooter";
 import ShareButton from "../components/ShareButton";
-import { TOP_100_INSTITUTIONAL_INVESTORS } from "../data/institutional13FData";
+import {
+  FILING_SEASON_INFO,
+  TOP_100_INSTITUTIONAL_INVESTORS,
+} from "../data/institutional13FData";
 import { usePageSeo } from "../hooks/usePageSeo";
 import { PositionChangeStatus } from "../types/institutional13F";
 import { getStockAnalysisHoldingUrl } from "../utils/stockAnalysis";
@@ -194,6 +198,30 @@ export const InvestorDetailPage: React.FC = () => {
   const [statusFilter, setStatusFilter] = useState<string>("all");
   const [sortField, setSortField] = useState<SortField>("rank");
   const [sortOrder, setSortOrder] = useState<SortOrder>("asc");
+
+  const { formattedRefreshDate, formattedRefreshDateTime } = useMemo(() => {
+    const parsed = FILING_SEASON_INFO.updatedAt
+      ? new Date(FILING_SEASON_INFO.updatedAt)
+      : null;
+    if (!parsed || Number.isNaN(parsed.getTime())) {
+      return { formattedRefreshDate: "", formattedRefreshDateTime: "" };
+    }
+    return {
+      formattedRefreshDate: parsed.toLocaleDateString("en-US", {
+        month: "short",
+        day: "numeric",
+        year: "numeric",
+      }),
+      formattedRefreshDateTime: parsed.toLocaleString("en-US", {
+        month: "short",
+        day: "numeric",
+        year: "numeric",
+        hour: "numeric",
+        minute: "2-digit",
+        timeZoneName: "short",
+      }),
+    };
+  }, []);
 
   // Lookup investor
   const investor = useMemo(() => {
@@ -455,6 +483,32 @@ export const InvestorDetailPage: React.FC = () => {
                     "&:hover": { color: "#00DD94" },
                   }}
                 />
+                {formattedRefreshDate && (
+                  <Tooltip
+                    title={`Last verified against SEC EDGAR on ${formattedRefreshDateTime}`}
+                  >
+                    <Chip
+                      icon={
+                        <AccessTimeIcon
+                          sx={{
+                            fontSize: "13px !important",
+                            color: "text.secondary",
+                          }}
+                        />
+                      }
+                      label={`Refreshed ${formattedRefreshDate}`}
+                      size="small"
+                      variant="outlined"
+                      sx={{
+                        fontWeight: 700,
+                        fontSize: "0.72rem",
+                        backgroundColor: "rgba(255, 255, 255, 0.04)",
+                        color: "text.secondary",
+                        borderColor: "rgba(255, 255, 255, 0.14)",
+                      }}
+                    />
+                  </Tooltip>
+                )}
               </Stack>
 
               <Typography variant="h4" component="h1" sx={{ fontWeight: 900, color: "text.primary", letterSpacing: "-0.02em", lineHeight: 1.2 }}>
@@ -994,6 +1048,9 @@ export const InvestorDetailPage: React.FC = () => {
           About SEC Form 13F Filings &amp; Data Integrity
         </Typography>
         Institutional investment managers managing over $100 million in Section 13(f) securities are mandated by the U.S. Securities &amp; Exchange Commission (SEC) to file Form 13F within 45 days after the close of each calendar quarter. Reported holdings represent long U.S. equity positions, options (calls/puts), and ADRs. Short positions and foreign non-ADR securities are not required to be reported under 13F rules. All links point directly to {investor.name}&apos;s authenticated SEC EDGAR CIK record ({investor.cik}).
+        {formattedRefreshDateTime
+          ? ` Last refreshed against SEC EDGAR: ${formattedRefreshDateTime}.`
+          : ""}
       </Alert>
 
       {/* Site Footer */}

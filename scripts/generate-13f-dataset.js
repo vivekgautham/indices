@@ -1173,6 +1173,7 @@ export const FILING_SEASON_INFO = {
   totalCapitalTracked: "$18.4+ Trillion",
   activeFilersCount: ${allInvestors.length},
   dataSource: "SEC EDGAR Form 13F-HR Disclosures",
+  updatedAt: "${publicPayload.updatedAt}",
 };
 
 export const TOP_100_INSTITUTIONAL_INVESTORS: InstitutionalInvestor13F[] = ${JSON.stringify(allInvestors, null, 2)};

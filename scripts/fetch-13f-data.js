@@ -170,10 +170,12 @@ async function main() {
   console.log(`Loaded ${investors.length} institutional filers from catalog.`);
 
   let updatedCount = 0;
+  let checkedCount = 0;
   for (let i = 0; i < investors.length; i++) {
     const inv = investors[i];
     const latest = await checkSecFiling(inv.cik);
     if (latest && latest.filingDate) {
+      checkedCount++;
       const isNewer = latest.filingDate > (inv.filingDate || "");
       if (isNewer) {
         const qtr = formatQuarter(latest.reportDate) || inv.reportPeriod;
@@ -189,7 +191,7 @@ async function main() {
     await new Promise((r) => setTimeout(r, 120));
   }
 
-  if (updatedCount > 0) {
+  if (updatedCount > 0 || checkedCount > 0) {
     payload.updatedAt = new Date().toISOString();
     fs.writeFileSync(dataFile, JSON.stringify(payload, null, 2) + "\n", "utf8");
 
@@ -209,6 +211,7 @@ export const FILING_SEASON_INFO = {
   totalCapitalTracked: "${payload.totalCapitalTracked || "$18.4+ Trillion"}",
   activeFilersCount: ${investors.length},
   dataSource: "SEC EDGAR Form 13F-HR Disclosures",
+  updatedAt: "${payload.updatedAt}",
 };
 
 export const TOP_100_INSTITUTIONAL_INVESTORS: InstitutionalInvestor13F[] = ${JSON.stringify(investors, null, 2)};
@@ -219,14 +222,20 @@ export const SMART_MONEY_CONSENSUS_TOP_25: ConsensusHolding[] = ${JSON.stringify
     }
 
     console.log("==================================================");
-    console.log(
-      `🎉 13F Sync Complete: Updated ${updatedCount} institutional manager filings.`
-    );
+    if (updatedCount > 0) {
+      console.log(
+        `🎉 13F Sync Complete: Updated ${updatedCount} institutional manager filings (verified ${checkedCount}/${investors.length}).`
+      );
+    } else {
+      console.log(
+        `✓ 13F Sync Complete: Verified ${checkedCount}/${investors.length} institutional managers against SEC EDGAR. Updated refresh timestamp.`
+      );
+    }
     console.log("==================================================");
   } else {
     console.log("==================================================");
     console.log(
-      `✓ 13F Sync Complete: All ${investors.length} institutional managers are up-to-date with SEC EDGAR. No changes needed.`
+      `⚠️ 13F Sync Warning: Unable to verify filings against SEC EDGAR (0/${investors.length} reachable). Preserved existing timestamp.`
     );
     console.log("==================================================");
   }
