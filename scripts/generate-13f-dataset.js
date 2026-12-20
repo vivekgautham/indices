@@ -826,11 +826,33 @@ const BLUE_CHIP_POOL = [
   { ticker: "CAT", name: "Caterpillar Inc.", basePrice: 385 },
   { ticker: "GS", name: "The Goldman Sachs Group", basePrice: 580 },
   { ticker: "MS", name: "Morgan Stanley", basePrice: 130 },
+  { ticker: "XOM", name: "Exxon Mobil Corporation", basePrice: 118 },
+  { ticker: "TMO", name: "Thermo Fisher Scientific", basePrice: 560 },
+  { ticker: "LIN", name: "Linde plc", basePrice: 465 },
+  { ticker: "ACN", name: "Accenture plc", basePrice: 355 },
+  { ticker: "MCD", name: "McDonald's Corporation", basePrice: 295 },
+  { ticker: "TXN", name: "Texas Instruments Inc.", basePrice: 205 },
+  { ticker: "GE", name: "GE Aerospace", basePrice: 182 },
+  { ticker: "DHR", name: "Danaher Corporation", basePrice: 248 },
+  { ticker: "SPGI", name: "S&P Global Inc.", basePrice: 510 },
+  { ticker: "AXP", name: "American Express Co.", basePrice: 295 },
+  { ticker: "BKNG", name: "Booking Holdings Inc.", basePrice: 4950 },
+  { ticker: "INTU", name: "Intuit Inc.", basePrice: 645 },
+  { ticker: "ISRG", name: "Intuitive Surgical Inc.", basePrice: 540 },
+  { ticker: "BLK", name: "BlackRock, Inc.", basePrice: 1020 },
+  { ticker: "LOW", name: "Lowe's Companies Inc.", basePrice: 268 },
+  { ticker: "HON", name: "Honeywell International", basePrice: 225 },
+  { ticker: "AMGN", name: "Amgen Inc.", basePrice: 292 },
+  { ticker: "PGR", name: "The Progressive Corp.", basePrice: 255 },
+  { ticker: "SCHW", name: "Charles Schwab Corp.", basePrice: 82 },
+  { ticker: "UNP", name: "Union Pacific Corp.", basePrice: 242 },
+  { ticker: "SYK", name: "Stryker Corporation", basePrice: 375 },
+  { ticker: "PANW", name: "Palo Alto Networks Inc.", basePrice: 385 },
 ];
 
 function generateHoldingsForInvestor(seedNum, totalValue) {
   // Use deterministic pseudo-random distribution based on seed
-  const numHoldings = 15;
+  const numHoldings = 50;
   const pool = [...BLUE_CHIP_POOL];
   // Deterministic shuffle
   let currentIndex = pool.length, randomIndex;
@@ -847,12 +869,14 @@ function generateHoldingsForInvestor(seedNum, totalValue) {
   }
 
   const selected = pool.slice(0, numHoldings);
-  // Weight distribution: decreasing geometric weights
+  // Weight distribution: decreasing geometric weights across top 50
   const totalTop10Pct = 25 + Math.floor(random() * 25); // 25% to 50%
-  const total15Pct = totalTop10Pct + 8 + Math.floor(random() * 6); // Top 15 weights
-  const rawWeights = [18, 14, 11, 9, 8, 7, 6, 5, 4, 3, 2.4, 2.0, 1.6, 1.3, 1.0];
+  const total50Pct = Math.min(92, totalTop10Pct + 24 + Math.floor(random() * 14));
+  const rawWeights = Array.from({ length: numHoldings }, (_, idx) =>
+    Number((22 / Math.pow(idx + 1, 0.78)).toFixed(4))
+  );
   const weightSum = rawWeights.reduce((a, b) => a + b, 0);
-  const normalizedWeights = rawWeights.map(w => Number(((w / weightSum) * total15Pct).toFixed(2)));
+  const normalizedWeights = rawWeights.map(w => Number(((w / weightSum) * total50Pct).toFixed(2)));
 
   const changeStatuses = ["increased", "increased", "unmodified", "reduced", "new"];
 
@@ -877,6 +901,10 @@ function generateHoldingsForInvestor(seedNum, totalValue) {
 
 // Master registry of verified SEC CIKs ensuring 100% active, error-free SEC EDGAR filing URLs
 const VERIFIED_CIKS = {
+  "vanguard-group": "0002100119",
+  "blackrock-inc": "0002012383",
+  "appaloosa-management": "0001656456",
+  "jana-partners": "0001998597",
   "jump-trading": "0001831577",
   "jpmorgan-chase-am": "0000019617",
   "capital-research": "0001422848",
@@ -930,9 +958,9 @@ const VERIFIED_CIKS = {
   "ontario-teachers": "0000937567",
   "alaska-permanent": "0001582681",
   "norges-bank": "0001374170",
-  "oakmark-funds": "0000826477",
-  "baron-capital": "0000793547",
-  "gqg-partners": "0001684346",
+  "oakmark-funds": "0000813917",
+  "baron-capital": "0001017918",
+  "gqg-partners": "0001697233",
   "xtx-markets": "0001828301",
   "situational-awareness": "0002045724",
   "susquehanna-intl": "0001446194",

@@ -349,10 +349,10 @@ export const InvestorDetailDrawer: React.FC<InvestorDetailDrawerProps> = ({
       <Stack direction="row" alignItems="center" justifyContent="space-between" sx={{ mb: 1, flexWrap: "wrap", gap: 1 }}>
         <Box>
           <Typography variant="subtitle1" sx={{ fontWeight: 800, color: "text.primary" }}>
-            Top 10 Holdings ({investor.topHoldings.length} Positions)
+            Top {investor.topHoldings.length} Holdings
           </Typography>
           <Typography variant="caption" sx={{ color: "text.secondary" }}>
-            {investor.top10ConcentrationPct}% of total portfolio • Combined value: {formatDollar(top10Stats.totalVal)}
+            {investor.top10ConcentrationPct}% in Top 10 • Combined displayed value: {formatDollar(top10Stats.totalVal)}
           </Typography>
         </Box>
 

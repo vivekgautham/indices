@@ -1507,13 +1507,13 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/13f/vanguard-group/</loc>
+    <loc>https://marketindices.xyz/13f/blackrock-inc/</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/13f/blackrock-inc/</loc>
+    <loc>https://marketindices.xyz/13f/vanguard-group/</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
@@ -1531,7 +1531,7 @@
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/13f/capital-research/</loc>
+    <loc>https://marketindices.xyz/13f/morgan-stanley-am/</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
@@ -1549,61 +1549,7 @@
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/13f/t-rowe-price/</loc>
-    <lastmod>2026-12-20</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.75</priority>
-  </url>
-  <url>
-    <loc>https://marketindices.xyz/13f/wellington-mgmt/</loc>
-    <lastmod>2026-12-20</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.75</priority>
-  </url>
-  <url>
-    <loc>https://marketindices.xyz/13f/northern-trust/</loc>
-    <lastmod>2026-12-20</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.75</priority>
-  </url>
-  <url>
-    <loc>https://marketindices.xyz/13f/goldman-sachs-am/</loc>
-    <lastmod>2026-12-20</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.75</priority>
-  </url>
-  <url>
-    <loc>https://marketindices.xyz/13f/morgan-stanley-am/</loc>
-    <lastmod>2026-12-20</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.75</priority>
-  </url>
-  <url>
     <loc>https://marketindices.xyz/13f/invesco-ltd/</loc>
-    <lastmod>2026-12-20</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.75</priority>
-  </url>
-  <url>
-    <loc>https://marketindices.xyz/13f/bny-mellon/</loc>
-    <lastmod>2026-12-20</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.75</priority>
-  </url>
-  <url>
-    <loc>https://marketindices.xyz/13f/dimensional-fund-adv/</loc>
-    <lastmod>2026-12-20</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.75</priority>
-  </url>
-  <url>
-    <loc>https://marketindices.xyz/13f/charles-schwab-im/</loc>
-    <lastmod>2026-12-20</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.75</priority>
-  </url>
-  <url>
-    <loc>https://marketindices.xyz/13f/franklin-resources/</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
@@ -1615,7 +1561,55 @@
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/13f/berkshire-hathaway/</loc>
+    <loc>https://marketindices.xyz/13f/t-rowe-price/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://marketindices.xyz/13f/goldman-sachs-am/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://marketindices.xyz/13f/northern-trust/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://marketindices.xyz/13f/charles-schwab-im/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://marketindices.xyz/13f/capital-research/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://marketindices.xyz/13f/bny-mellon/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://marketindices.xyz/13f/wellington-mgmt/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://marketindices.xyz/13f/dimensional-fund-adv/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://marketindices.xyz/13f/franklin-resources/</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
@@ -1627,19 +1621,7 @@
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/13f/dodge-cox/</loc>
-    <lastmod>2026-12-20</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.75</priority>
-  </url>
-  <url>
-    <loc>https://marketindices.xyz/13f/calpers/</loc>
-    <lastmod>2026-12-20</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.75</priority>
-  </url>
-  <url>
-    <loc>https://marketindices.xyz/13f/baillie-gifford/</loc>
+    <loc>https://marketindices.xyz/13f/aqr-capital-mgmt/</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
@@ -1651,49 +1633,7 @@
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/13f/ny-state-common/</loc>
-    <lastmod>2026-12-20</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.75</priority>
-  </url>
-  <url>
-    <loc>https://marketindices.xyz/13f/susquehanna-intl/</loc>
-    <lastmod>2026-12-20</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.75</priority>
-  </url>
-  <url>
-    <loc>https://marketindices.xyz/13f/citadel-advisors/</loc>
-    <lastmod>2026-12-20</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.75</priority>
-  </url>
-  <url>
-    <loc>https://marketindices.xyz/13f/cppib-canada/</loc>
-    <lastmod>2026-12-20</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.75</priority>
-  </url>
-  <url>
-    <loc>https://marketindices.xyz/13f/neuberger-berman/</loc>
-    <lastmod>2026-12-20</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.75</priority>
-  </url>
-  <url>
-    <loc>https://marketindices.xyz/13f/artisan-partners/</loc>
-    <lastmod>2026-12-20</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.75</priority>
-  </url>
-  <url>
-    <loc>https://marketindices.xyz/13f/millennium-management/</loc>
-    <lastmod>2026-12-20</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.75</priority>
-  </url>
-  <url>
-    <loc>https://marketindices.xyz/13f/loomis-sayles/</loc>
+    <loc>https://marketindices.xyz/13f/berkshire-hathaway/</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
@@ -1705,67 +1645,37 @@
     <priority>0.75</priority>
   </url>
   <url>
+    <loc>https://marketindices.xyz/13f/calpers/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://marketindices.xyz/13f/dodge-cox/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://marketindices.xyz/13f/cppib-canada/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://marketindices.xyz/13f/citadel-advisors/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
     <loc>https://marketindices.xyz/13f/de-shaw-co/</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/13f/gic-private-ltd/</loc>
-    <lastmod>2026-12-20</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.75</priority>
-  </url>
-  <url>
-    <loc>https://marketindices.xyz/13f/federated-hermes/</loc>
-    <lastmod>2026-12-20</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.75</priority>
-  </url>
-  <url>
-    <loc>https://marketindices.xyz/13f/renaissance-technologies/</loc>
-    <lastmod>2026-12-20</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.75</priority>
-  </url>
-  <url>
-    <loc>https://marketindices.xyz/13f/gqg-partners/</loc>
-    <lastmod>2026-12-20</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.75</priority>
-  </url>
-  <url>
-    <loc>https://marketindices.xyz/13f/aqr-capital-mgmt/</loc>
-    <lastmod>2026-12-20</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.75</priority>
-  </url>
-  <url>
-    <loc>https://marketindices.xyz/13f/first-eagle-im/</loc>
-    <lastmod>2026-12-20</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.75</priority>
-  </url>
-  <url>
-    <loc>https://marketindices.xyz/13f/hudson-river-trading/</loc>
-    <lastmod>2026-12-20</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.75</priority>
-  </url>
-  <url>
-    <loc>https://marketindices.xyz/13f/oakmark-funds/</loc>
-    <lastmod>2026-12-20</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.75</priority>
-  </url>
-  <url>
-    <loc>https://marketindices.xyz/13f/texas-teachers/</loc>
-    <lastmod>2026-12-20</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.75</priority>
-  </url>
-  <url>
-    <loc>https://marketindices.xyz/13f/brown-advisory/</loc>
+    <loc>https://marketindices.xyz/13f/neuberger-berman/</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
@@ -1777,25 +1687,13 @@
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/13f/baron-capital/</loc>
+    <loc>https://marketindices.xyz/13f/millennium-management/</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/13f/swib-wisconsin/</loc>
-    <lastmod>2026-12-20</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.75</priority>
-  </url>
-  <url>
-    <loc>https://marketindices.xyz/13f/point72-asset-mgmt/</loc>
-    <lastmod>2026-12-20</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.75</priority>
-  </url>
-  <url>
-    <loc>https://marketindices.xyz/13f/william-blair/</loc>
+    <loc>https://marketindices.xyz/13f/susquehanna-intl/</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
@@ -1807,7 +1705,13 @@
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/13f/ontario-teachers/</loc>
+    <loc>https://marketindices.xyz/13f/baillie-gifford/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://marketindices.xyz/13f/marshall-wace/</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
@@ -1819,7 +1723,103 @@
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/13f/harding-loevner/</loc>
+    <loc>https://marketindices.xyz/13f/loomis-sayles/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://marketindices.xyz/13f/oakmark-funds/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://marketindices.xyz/13f/renaissance-technologies/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://marketindices.xyz/13f/federated-hermes/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://marketindices.xyz/13f/ny-state-common/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://marketindices.xyz/13f/gic-private-ltd/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://marketindices.xyz/13f/brown-advisory/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://marketindices.xyz/13f/first-eagle-im/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://marketindices.xyz/13f/point72-asset-mgmt/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://marketindices.xyz/13f/baron-capital/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://marketindices.xyz/13f/coatue-management/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://marketindices.xyz/13f/artisan-partners/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://marketindices.xyz/13f/gqg-partners/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://marketindices.xyz/13f/swib-wisconsin/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://marketindices.xyz/13f/balyasny-asset-mgmt/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://marketindices.xyz/13f/texas-teachers/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://marketindices.xyz/13f/hudson-river-trading/</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
@@ -1837,37 +1837,13 @@
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/13f/marshall-wace/</loc>
+    <loc>https://marketindices.xyz/13f/d1-capital-partners/</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/13f/coatue-management/</loc>
-    <lastmod>2026-12-20</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.75</priority>
-  </url>
-  <url>
-    <loc>https://marketindices.xyz/13f/polen-capital/</loc>
-    <lastmod>2026-12-20</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.75</priority>
-  </url>
-  <url>
-    <loc>https://marketindices.xyz/13f/balyasny-asset-mgmt/</loc>
-    <lastmod>2026-12-20</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.75</priority>
-  </url>
-  <url>
-    <loc>https://marketindices.xyz/13f/tudor-investment/</loc>
-    <lastmod>2026-12-20</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.75</priority>
-  </url>
-  <url>
-    <loc>https://marketindices.xyz/13f/alaska-permanent/</loc>
+    <loc>https://marketindices.xyz/13f/william-blair/</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
@@ -1879,25 +1855,13 @@
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/13f/elliott-investment/</loc>
-    <lastmod>2026-12-20</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.75</priority>
-  </url>
-  <url>
-    <loc>https://marketindices.xyz/13f/exoduspoint-capital/</loc>
+    <loc>https://marketindices.xyz/13f/tudor-investment/</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://marketindices.xyz/13f/tiger-global-mgmt/</loc>
-    <lastmod>2026-12-20</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.75</priority>
-  </url>
-  <url>
-    <loc>https://marketindices.xyz/13f/lone-pine-capital/</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
@@ -1915,7 +1879,13 @@
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/13f/maverick-capital/</loc>
+    <loc>https://marketindices.xyz/13f/elliott-investment/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://marketindices.xyz/13f/lone-pine-capital/</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
@@ -1927,13 +1897,25 @@
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/13f/jump-trading/</loc>
+    <loc>https://marketindices.xyz/13f/markel-group/</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/13f/icahn-enterprises/</loc>
+    <loc>https://marketindices.xyz/13f/exoduspoint-capital/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://marketindices.xyz/13f/maverick-capital/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://marketindices.xyz/13f/jump-trading/</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
@@ -1945,13 +1927,7 @@
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/13f/d1-capital-partners/</loc>
-    <lastmod>2026-12-20</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.75</priority>
-  </url>
-  <url>
-    <loc>https://marketindices.xyz/13f/markel-group/</loc>
+    <loc>https://marketindices.xyz/13f/ontario-teachers/</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
@@ -1963,37 +1939,25 @@
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/13f/valueact-capital/</loc>
-    <lastmod>2026-12-20</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.75</priority>
-  </url>
-  <url>
     <loc>https://marketindices.xyz/13f/durable-capital/</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/13f/third-point-llc/</loc>
+    <loc>https://marketindices.xyz/13f/icahn-enterprises/</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/13f/fairfax-financial/</loc>
+    <loc>https://marketindices.xyz/13f/polen-capital/</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/13f/matrix-capital/</loc>
-    <lastmod>2026-12-20</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.75</priority>
-  </url>
-  <url>
-    <loc>https://marketindices.xyz/13f/xtx-markets/</loc>
+    <loc>https://marketindices.xyz/13f/harding-loevner/</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
@@ -2005,7 +1969,19 @@
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/13f/starboard-value/</loc>
+    <loc>https://marketindices.xyz/13f/xtx-markets/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://marketindices.xyz/13f/valueact-capital/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://marketindices.xyz/13f/dragoneer-investment/</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
@@ -2023,13 +1999,13 @@
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/13f/trian-fund-mgmt/</loc>
+    <loc>https://marketindices.xyz/13f/starboard-value/</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/13f/dragoneer-investment/</loc>
+    <loc>https://marketindices.xyz/13f/third-point-llc/</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
@@ -2047,13 +2023,25 @@
     <priority>0.75</priority>
   </url>
   <url>
+    <loc>https://marketindices.xyz/13f/himalaya-capital/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
     <loc>https://marketindices.xyz/13f/corvex-management/</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/13f/himalaya-capital/</loc>
+    <loc>https://marketindices.xyz/13f/fairfax-financial/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://marketindices.xyz/13f/trian-fund-mgmt/</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
@@ -2071,13 +2059,13 @@
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/13f/light-street-capital/</loc>
+    <loc>https://marketindices.xyz/13f/alaska-permanent/</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/13f/shawspring-partners/</loc>
+    <loc>https://marketindices.xyz/13f/light-street-capital/</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
@@ -2095,13 +2083,25 @@
     <priority>0.75</priority>
   </url>
   <url>
+    <loc>https://marketindices.xyz/13f/daily-journal-corp/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://marketindices.xyz/13f/shawspring-partners/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
     <loc>https://marketindices.xyz/13f/scion-asset-management/</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://marketindices.xyz/13f/daily-journal-corp/</loc>
+    <loc>https://marketindices.xyz/13f/matrix-capital/</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>

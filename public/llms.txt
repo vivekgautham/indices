@@ -57,15 +57,15 @@ Canonical Site: https://marketindices.xyz/
 
 ## Featured 13F Institutional Filers
 
-- [Berkshire Hathaway Inc.](https://marketindices.xyz/13f/berkshire-hathaway/): Manager: Warren Buffett | 13F AUM: $280.4 B | CIK: 0001067983 | Top Holdings: AAPL, AXP, BAC, KO, CVX
-- [Vanguard Group Inc.](https://marketindices.xyz/13f/vanguard-group/): Manager: Salim Ramji | 13F AUM: $5.62 T | CIK: 0000102909 | Top Holdings: AAPL, MSFT, NVDA, AMZN, META
-- [BlackRock, Inc.](https://marketindices.xyz/13f/blackrock-inc/): Manager: Larry Fink | 13F AUM: $4.48 T | CIK: 0001364742 | Top Holdings: NVDA, MSFT, AAPL, AMZN, META
-- [Citadel Advisors LLC](https://marketindices.xyz/13f/citadel-advisors/): Manager: Ken Griffin | 13F AUM: $105.8 B | CIK: 0001423053 | Top Holdings: NVDA, MSFT, AMZN, AAPL, META
-- [Renaissance Technologies LLC](https://marketindices.xyz/13f/renaissance-technologies/): Manager: Peter Brown (Simons Legacy) | 13F AUM: $64.2 B | CIK: 0001037389 | Top Holdings: PLTR, NVDA, META, AMZN, AAPL
-- [Hudson River Trading LLC](https://marketindices.xyz/13f/hudson-river-trading/): Manager: Jason Carroll | 13F AUM: $57.2 B | CIK: 0001475597 | Top Holdings: SPY, QQQ, IWM, AAPL, MSFT
-- [Jane Street Group, LLC](https://marketindices.xyz/13f/jane-street-group/): Manager: Rob Granieri | 13F AUM: $38.5 B | CIK: 0001595888 | Top Holdings: DIS, COST, AAPL, NVDA, INTC
-- [Bridgewater Associates, LP](https://marketindices.xyz/13f/bridgewater-associates/): Manager: Ray Dalio & Bob Prince | 13F AUM: $21.5 B | CIK: 0001350694 | Top Holdings: SPY, IVV, GOOGL, NVDA, META
-- [Pershing Square Capital Management](https://marketindices.xyz/13f/pershing-square/): Manager: Bill Ackman | 13F AUM: $12.8 B | CIK: 0001336528 | Top Holdings: QSR, HLT, GOOGL, CMG, GOOG
-- [XTX Markets (XTX Topco Ltd)](https://marketindices.xyz/13f/xtx-markets/): Manager: Alex Gerko | 13F AUM: $6.87 B | CIK: 0001828301 | Top Holdings: X-ENERGY, JPM, AAPL, IVV, AMZN
-- [Situational Awareness LP](https://marketindices.xyz/13f/situational-awareness/): Manager: Leopold Aschenbrenner | 13F AUM: $532.7 M | CIK: 0002045724 | Top Holdings: SHARONAI, CLSK, IREN, BTDR, FRMI
-- [Millennium Management LLC](https://marketindices.xyz/13f/millennium-management/): Manager: Israel Englander | 13F AUM: $86.4 B | CIK: 0001273087 | Top Holdings: NVDA, MSFT, AMZN, AAPL, META
+- [Berkshire Hathaway Inc.](https://marketindices.xyz/13f/berkshire-hathaway/): Manager: Warren Buffett | 13F AUM: $304.2 B | CIK: 0001067983 | Top Holdings: AAPL, AXP, KO, GOOGL, BAC
+- [Vanguard Group Inc.](https://marketindices.xyz/13f/vanguard-group/): Manager: Salim Ramji | 13F AUM: $4.76 T | CIK: 0002100119 | Top Holdings: NVDA, AAPL, MSFT, AMZN, GOOGL
+- [BlackRock, Inc.](https://marketindices.xyz/13f/blackrock-inc/): Manager: Larry Fink | 13F AUM: $6.77 T | CIK: 0002012383 | Top Holdings: NVDA, AAPL, MSFT, AMZN, GOOGL
+- [Citadel Advisors LLC](https://marketindices.xyz/13f/citadel-advisors/): Manager: Ken Griffin | 13F AUM: $180.3 B | CIK: 0001423053 | Top Holdings: IVV, MSFT, NVDA, SPY, MA
+- [Renaissance Technologies LLC](https://marketindices.xyz/13f/renaissance-technologies/): Manager: Peter Brown (Simons Legacy) | 13F AUM: $73.4 B | CIK: 0001037389 | Top Holdings: MU, AMD, UTHR, INTC, GOOGL
+- [Hudson River Trading LLC](https://marketindices.xyz/13f/hudson-river-trading/): Manager: Jason Carroll | 13F AUM: $37.5 B | CIK: 0001475597 | Top Holdings: SPY, QQQ, IWM, AAPL, MSFT
+- [Jane Street Group, LLC](https://marketindices.xyz/13f/jane-street-group/): Manager: Rob Granieri | 13F AUM: $106.5 B | CIK: 0001595888 | Top Holdings: SPY, NVDA, SOXX, AMZN, MSFT
+- [Bridgewater Associates, LP](https://marketindices.xyz/13f/bridgewater-associates/): Manager: Ray Dalio & Bob Prince | 13F AUM: $23.0 B | CIK: 0001350694 | Top Holdings: SPY, IVV, NVDA, AVGO, LRCX
+- [Pershing Square Capital Management](https://marketindices.xyz/13f/pershing-square/): Manager: Bill Ackman | 13F AUM: $13.7 B | CIK: 0001336528 | Top Holdings: BN, AMZN, UBER, MSFT, QSR
+- [XTX Markets (XTX Topco Ltd)](https://marketindices.xyz/13f/xtx-markets/): Manager: Alex Gerko | 13F AUM: $6.87 B | CIK: 0001828301 | Top Holdings: XE, JPM, AAPL, SOXX, AMZN
+- [Situational Awareness LP](https://marketindices.xyz/13f/situational-awareness/): Manager: Leopold Aschenbrenner | 13F AUM: $533 M | CIK: 0002045724 | Top Holdings: SHAZ, CLSK, IREN, BTDR, FRMI
+- [Millennium Management LLC](https://marketindices.xyz/13f/millennium-management/): Manager: Israel Englander | 13F AUM: $132.2 B | CIK: 0001273087 | Top Holdings: IVV, NVDA, VOO, SPY, WBD

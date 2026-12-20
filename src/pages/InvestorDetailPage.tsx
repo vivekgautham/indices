@@ -314,6 +314,18 @@ export const InvestorDetailPage: React.FC = () => {
     return { totalVal, totalWeight, maxWeight };
   }, [filteredHoldings, investor]);
 
+  const statusCounts = useMemo(() => {
+    const counts = { increased: 0, new: 0, reduced: 0, unmodified: 0 };
+    if (!investor) return counts;
+    for (const h of investor.topHoldings) {
+      if (h.changeStatus === "increased") counts.increased++;
+      else if (h.changeStatus === "new") counts.new++;
+      else if (h.changeStatus === "reduced") counts.reduced++;
+      else counts.unmodified++;
+    }
+    return counts;
+  }, [investor]);
+
   const handleSort = (field: SortField) => {
     if (sortField === field) {
       setSortOrder((prev) => (prev === "asc" ? "desc" : "asc"));
@@ -687,10 +699,12 @@ export const InvestorDetailPage: React.FC = () => {
         >
           <Box>
             <Typography variant="h6" sx={{ fontWeight: 900, color: "text.primary" }}>
-              Reported Portfolio Holdings
+              {investor.holdingsCount > investor.topHoldings.length
+                ? `Top ${investor.topHoldings.length} Reported Portfolio Holdings`
+                : `Reported Portfolio Holdings (${investor.topHoldings.length})`}
             </Typography>
             <Typography variant="body2" sx={{ color: "text.secondary", fontSize: "0.84rem" }}>
-              Displaying {filteredHoldings.length} of {investor.topHoldings.length} reported positions • Combined Value: {formatDollar(subsetStats.totalVal)} ({subsetStats.totalWeight}% of portfolio)
+              Displaying {filteredHoldings.length} of {investor.topHoldings.length} top equity positions ({investor.holdingsCount.toLocaleString()} total in filing) • Combined Value: {formatDollar(subsetStats.totalVal)} ({subsetStats.totalWeight}% of portfolio)
             </Typography>
           </Box>
 
@@ -776,10 +790,10 @@ export const InvestorDetailPage: React.FC = () => {
           <Stack direction="row" spacing={0.75} sx={{ flexWrap: "wrap", gap: 0.75 }}>
             {[
               { id: "all", label: `All (${investor.topHoldings.length})` },
-              { id: "increased", label: "Increased" },
-              { id: "new", label: "New Stakes" },
-              { id: "reduced", label: "Trimmed" },
-              { id: "unmodified", label: "Unmodified" },
+              { id: "increased", label: `Increased (${statusCounts.increased})` },
+              { id: "new", label: `New Stakes (${statusCounts.new})` },
+              { id: "reduced", label: `Trimmed (${statusCounts.reduced})` },
+              { id: "unmodified", label: `Unmodified (${statusCounts.unmodified})` },
             ].map((f) => {
               const active = statusFilter === f.id;
               return (
