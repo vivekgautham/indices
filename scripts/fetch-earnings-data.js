@@ -36,8 +36,16 @@ function loadCorporateEarnings() {
   }
 
   const rawArray = match[1];
-  // Evaluate cleanly in isolated sandbox
-  const events = eval(rawArray);
+  // Convert pure TypeScript object-literal array into strict JSON without eval()
+  const jsonText = rawArray
+    // Strip single-line comments outside string literals
+    .replace(/^\s*\/\/.*$/gm, "")
+    // Quote unquoted object keys
+    .replace(/([{,]\s*)([A-Za-z_$][A-Za-z0-9_$]*)\s*:/g, '$1"$2":')
+    // Remove trailing commas before } or ]
+    .replace(/,\s*([}\]])/g, "$1");
+
+  const events = JSON.parse(jsonText);
   return events;
 }
 

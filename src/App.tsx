@@ -1,6 +1,6 @@
 import { Box, CircularProgress } from "@mui/material";
 import { Suspense } from "react";
-import { Navigate, Route, Routes } from "react-router-dom";
+import { Navigate, Route, Routes, useLocation } from "react-router-dom";
 import "./App.css";
 import ErrorBoundary from "./components/common/ErrorBoundary";
 import AppNavbar from "./components/layout/AppNavbar";
@@ -48,6 +48,7 @@ function PageLoading() {
 
 export default function App() {
   usePageTracking();
+  const location = useLocation();
 
   return (
     <Box sx={{ minHeight: "100vh", display: "flex", flexDirection: "column" }}>
@@ -56,7 +57,7 @@ export default function App() {
         component="main"
         sx={{ flex: 1, display: "flex", flexDirection: "column" }}
       >
-        <ErrorBoundary>
+        <ErrorBoundary key={location.pathname}>
           <Suspense fallback={<PageLoading />}>
             <Routes>
               <Route path="/" element={<HomePage />} />

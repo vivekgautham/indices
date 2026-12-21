@@ -262,7 +262,7 @@ export default function IndexListPage() {
 
   // Synchronize local search input when URL changes externally (e.g. clicking Home, Market Indices logo, Back/Forward)
   useEffect(() => {
-    setSearchTerm(urlQuery);
+    setSearchTerm((prev) => (prev.trim() === urlQuery ? prev : urlQuery));
   }, [urlQuery]);
 
   // Debounce syncing local search input to URL query parameters
@@ -516,6 +516,7 @@ export default function IndexListPage() {
     setSearchTerm("");
     updateFilterParams({
       q: null,
+      provider: "all",
       terms: null,
       style: null,
     });

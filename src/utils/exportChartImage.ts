@@ -482,11 +482,12 @@ export function exportChartAsPng(params: ExportChartParams): boolean {
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       const cleanDate = params.latestDate.replace(/[^a-zA-Z0-9]/g, "-");
+      a.href = url;
       a.download = `marketindices-${params.seriesId.toLowerCase()}-${params.selectedRange.toLowerCase()}-${cleanDate}.png`;
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
-      URL.revokeObjectURL(url);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
     }, "image/png");
 
     return true;
@@ -731,11 +732,12 @@ export function exportCompareChartAsPng(
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       const cleanDate = params.endDate.replace(/[^a-zA-Z0-9]/g, "-");
+      a.href = url;
       a.download = `marketindices-compare-${params.selectedRange.toLowerCase()}-${cleanDate}.png`;
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
-      URL.revokeObjectURL(url);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
     }, "image/png");
 
     return true;

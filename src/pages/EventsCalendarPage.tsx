@@ -1177,6 +1177,46 @@ export default function EventsCalendarPage() {
   );
 }
 
+const PROXY_TICKER_TO_TRACKER_SERIES: Record<string, string> = {
+  SPY: "SP500",
+  VOO: "SP500",
+  IVV: "SP500",
+  "ES FUTURES": "SP500",
+  XLY: "SP500",
+  XLP: "SP500",
+  IJH: "RUI",
+  IWB: "RUI",
+  IWF: "RUI",
+  IWD: "RUI",
+  IWM: "RUT",
+  IJR: "RUT",
+  VTWO: "RUT",
+  QQQ: "NASDAQ100",
+  QQQM: "NASDAQ100",
+  TQQQ: "NASDAQ100",
+  "NQ FUTURES": "NASDAQ100",
+  "^VIX": "VIXCLS",
+  VIX: "VIXCLS",
+  UVXY: "VIXCLS",
+  VXX: "VIXCLS",
+  SVXY: "VIXCLS",
+  ACWI: "MSCI_USA",
+  URTH: "MSCI_USA",
+  EEM: "MSCI_EM",
+  EFA: "MSCI_EAFE",
+  VXUS: "MSCI_EAFE",
+  TLT: "TLT_BOND",
+  IEF: "DGS10",
+  SHY: "DGS2",
+  TIP: "TIP_BOND",
+  DXY: "DTWEXBGS",
+};
+
+function getTrackerSeriesForProxy(ticker: string): string {
+  const key = ticker.trim().toUpperCase();
+  return PROXY_TICKER_TO_TRACKER_SERIES[key] || "SP500";
+}
+
 /**
  * Institutional Event Card Component
  */
@@ -1351,7 +1391,7 @@ function EventCard({ event }: { event: MarketEvent }) {
                 label={ticker}
                 size="small"
                 component={RouterLink}
-                to={`/tracker?series=${ticker}`}
+                to={`/tracker?series=${encodeURIComponent(getTrackerSeriesForProxy(ticker))}`}
                 clickable
                 sx={{
                   height: 22,

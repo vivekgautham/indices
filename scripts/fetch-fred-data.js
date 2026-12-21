@@ -463,7 +463,7 @@ async function fetchRecentYahooPoints(ticker) {
 async function fetchCsi300Data() {
   try {
     const url =
-      "http://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.000300&fields1=f1,f2,f3,f4,f5,f6&fields2=f51,f52,f53,f54,f55,f56,f57,f58,f59,f60,f61&klt=101&fqt=1&end=20500101&lmt=1500";
+      "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.000300&fields1=f1,f2,f3,f4,f5,f6&fields2=f51,f52,f53,f54,f55,f56,f57,f58,f59,f60,f61&klt=101&fqt=1&end=20500101&lmt=1500";
     const res = await fetch(url, { headers: { "User-Agent": "Mozilla/5.0" } });
     if (res.ok) {
       const j = await res.json();
@@ -729,8 +729,19 @@ async function main() {
       const change = prev ? latest[1] - prev[1] : 0;
       const changePct = prev && prev[1] !== 0 ? (change / prev[1]) * 100 : 0;
 
-      // 52-week (last 252 points) high/low
-      const lastYearPoints = observations.slice(-252).map((p) => p[1]);
+      // True 52-week (365 calendar days from latestDate) high/low so weekly/quarterly series stay accurate
+      let lastYearPoints = [];
+      const [yr, mo, dy] = latest[0].split("-").map(Number);
+      if (yr && mo && dy) {
+        const cutoff = new Date(Date.UTC(yr - 1, mo - 1, dy));
+        const cutoffStr = cutoff.toISOString().split("T")[0];
+        lastYearPoints = observations
+          .filter((p) => p[0] >= cutoffStr)
+          .map((p) => p[1]);
+      }
+      if (lastYearPoints.length === 0) {
+        lastYearPoints = observations.slice(-252).map((p) => p[1]);
+      }
       const high52 = Math.max(...lastYearPoints);
       const low52 = Math.min(...lastYearPoints);
 
@@ -758,6 +769,13 @@ async function main() {
   }
 
   const sectorData = await fetchSectorData(existingData.sectors || {});
+
+  if (Object.keys(seriesData).length === 0) {
+    console.error(
+      "⚠️ No benchmark series available (0 fetched and 0 preserved); refusing to overwrite existing data.",
+    );
+    process.exit(1);
+  }
 
   const payload = {
     updatedAt: new Date().toISOString(),

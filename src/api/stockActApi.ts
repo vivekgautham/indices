@@ -32,7 +32,8 @@ export function useStockActData() {
     },
     staleTime: 1000 * 60 * 10,
     refetchOnWindowFocus: false,
-    initialData: getInitialStockActDataset(),
+    initialData: getInitialStockActDataset,
+    initialDataUpdatedAt: 0,
   });
 }
 

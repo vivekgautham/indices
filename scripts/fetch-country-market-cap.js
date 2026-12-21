@@ -231,7 +231,7 @@ function formatMarketCap(val) {
 
 function fetchPage() {
   return new Promise((resolve, reject) => {
-    https
+    const req = https
       .get(
         "https://companiesmarketcap.com/all-countries/",
         {
@@ -241,12 +241,21 @@ function fetchPage() {
           },
         },
         (res) => {
+          if (!res.statusCode || res.statusCode < 200 || res.statusCode >= 300) {
+            res.resume();
+            reject(new Error(`HTTP ${res.statusCode}`));
+            return;
+          }
           let html = "";
           res.on("data", (chunk) => (html += chunk));
           res.on("end", () => resolve(html));
         }
       )
       .on("error", reject);
+
+    req.setTimeout(15000, () => {
+      req.destroy(new Error("Request timed out after 15s"));
+    });
   });
 }
 
@@ -256,28 +265,37 @@ async function main() {
   try {
     html = await fetchPage();
   } catch (err) {
-    console.error("Failed to fetch live page:", err.message);
-    process.exit(1);
+    console.warn("Warning: Failed to fetch live page (preserving existing data):", err.message);
+    process.exit(0);
   }
 
-  const rowRegex =
-    /<tr[^>]*><td[^>]*data-sort="(\d+)"[^>]*>.*?<td[^>]*data-sort="([^"]+)"[^>]*><a[^>]*>(.*?)<\/a><\/td><td[^>]*data-sort="(\d+)"[^>]*>.*?<\/td><td[^>]*data-sort="(\d+)"[^>]*>/g;
+  // Parse table rows individually to avoid cross-row regex drift
+  const trRegex = /<tr\b[^>]*>([\s\S]*?)<\/tr>/gi;
+  const cellSortRegex = /<td\b[^>]*data-sort="([^"]+)"[^>]*>([\s\S]*?)<\/td>/gi;
 
-  let match;
+  let trMatch;
   const rawList = [];
-  while ((match = rowRegex.exec(html)) !== null && rawList.length < 30) {
-    const [_, rank, country, _linkText, marketCapStr, countStr] = match;
-    rawList.push({
-      rank: parseInt(rank, 10),
-      country: country.trim(),
-      marketCapUsd: parseInt(marketCapStr, 10),
-      companiesCount: parseInt(countStr, 10),
-    });
+  while ((trMatch = trRegex.exec(html)) !== null && rawList.length < 30) {
+    const rowHtml = trMatch[1];
+    const cells = [];
+    let cellMatch;
+    cellSortRegex.lastIndex = 0;
+    while ((cellMatch = cellSortRegex.exec(rowHtml)) !== null) {
+      cells.push({ sort: cellMatch[1].trim(), html: cellMatch[2] });
+    }
+    if (cells.length >= 4 && /^\d+$/.test(cells[0].sort) && /^\d+$/.test(cells[2].sort) && /^\d+$/.test(cells[3].sort)) {
+      rawList.push({
+        rank: parseInt(cells[0].sort, 10),
+        country: cells[1].sort,
+        marketCapUsd: parseInt(cells[2].sort, 10),
+        companiesCount: parseInt(cells[3].sort, 10),
+      });
+    }
   }
 
   if (rawList.length === 0) {
-    console.error("Error: Parsed 0 rows. Website layout may have changed.");
-    process.exit(1);
+    console.warn("Warning: Parsed 0 rows (preserving existing data). Website layout may have changed.");
+    process.exit(0);
   }
 
   // Calculate total across top 30
@@ -287,7 +305,7 @@ async function main() {
     const meta = COUNTRY_METADATA[item.country] || {
       code: item.country.slice(0, 2).toUpperCase(),
       flag: "🌐",
-      region: "Global",
+      region: "Europe",
       primaryExchanges: [],
       topCompany: { name: "N/A", ticker: "N/A", marketCap: "N/A" },
     };

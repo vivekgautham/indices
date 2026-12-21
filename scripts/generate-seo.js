@@ -34,49 +34,69 @@ function escapeHtml(str) {
     .replace(/'/g, "&#39;");
 }
 
-function applySeoMeta(html, { title, description, canonicalUrl, keywords }) {
+function safeJsonLd(obj) {
+  return JSON.stringify(obj, null, 2).replace(/</g, "\\u003c");
+}
+
+function injectHeadSchemas(html, schemas) {
+  const block = schemas
+    .map((s) => `  <script type="application/ld+json">\n${safeJsonLd(s)}\n  </script>`)
+    .join("\n");
+  return html.replace(/<\/head>/i, () => `${block}\n</head>`);
+}
+
+function applySeoMeta(
+  html,
+  { title, description, canonicalUrl, keywords, ogTitle, ogDescription, url }
+) {
   const safeTitle = escapeHtml(title);
   const safeDesc = escapeHtml(description);
+  const safeOgTitle = escapeHtml(ogTitle || title);
+  const safeOgDesc = escapeHtml(ogDescription || description);
+  const safeCanonical = escapeHtml(canonicalUrl);
+  const safeUrl = escapeHtml(url || canonicalUrl);
   let out = html
-    .replace(/<title>[\s\S]*?<\/title>/i, `<title>${safeTitle}</title>`)
+    .replace(/<title>[\s\S]*?<\/title>/i, () => `<title>${safeTitle}</title>`)
     .replace(
       /<meta\s+name="description"\s+content="[^"]*"\s*\/?>/i,
-      `<meta name="description" content="${safeDesc}" />`
+      () => `<meta name="description" content="${safeDesc}" />`
     )
     .replace(
       /<link\s+rel="canonical"\s+href="[^"]*"\s*\/?>/i,
-      `<link rel="canonical" href="${canonicalUrl}" />`
+      () => `<link rel="canonical" href="${safeCanonical}" />`
     )
     .replace(
       /<meta\s+property="og:title"\s+content="[^"]*"\s*\/?>/i,
-      `<meta property="og:title" content="${safeTitle}" />`
+      () => `<meta property="og:title" content="${safeOgTitle}" />`
     )
     .replace(
       /<meta\s+property="og:description"\s+content="[^"]*"\s*\/?>/i,
-      `<meta property="og:description" content="${safeDesc}" />`
+      () => `<meta property="og:description" content="${safeOgDesc}" />`
     )
     .replace(
       /<meta\s+property="og:url"\s+content="[^"]*"\s*\/?>/i,
-      `<meta property="og:url" content="${canonicalUrl}" />`
+      () => `<meta property="og:url" content="${safeUrl}" />`
     )
     .replace(
       /<meta\s+name="twitter:title"\s+content="[^"]*"\s*\/?>/i,
-      `<meta name="twitter:title" content="${safeTitle}" />`
+      () => `<meta name="twitter:title" content="${safeOgTitle}" />`
     )
     .replace(
       /<meta\s+name="twitter:description"\s+content="[^"]*"\s*\/?>/i,
-      `<meta name="twitter:description" content="${safeDesc}" />`
+      () => `<meta name="twitter:description" content="${safeOgDesc}" />`
     )
     .replace(
       /<meta\s+name="twitter:url"\s+content="[^"]*"\s*\/?>/i,
-      `<meta name="twitter:url" content="${canonicalUrl}" />`
+      () => `<meta name="twitter:url" content="${safeUrl}" />`
     );
 
   if (keywords) {
     out = out.replace(
       /<meta\s+name="keywords"\s+content="[^"]*"\s*\/?>/i,
-      `<meta name="keywords" content="${escapeHtml(keywords)}" />`
+      () => `<meta name="keywords" content="${escapeHtml(keywords)}" />`
     );
+  } else {
+    out = out.replace(/\s*<meta\s+name="keywords"\s+content="[^"]*"\s*\/?>\s*/i, "\n    ");
   }
   return out;
 }
@@ -93,7 +113,8 @@ const PRERENDER_DARK_STYLE = `<style>[data-seo-prerender] h1,[data-seo-prerender
 function injectPrerenderedRoot(html, contentHtml) {
   return html.replace(
     /<div id="root"><\/div>/i,
-    `<div id="root">\n      <div data-seo-prerender="true" style="background:#050D0A;color:#e2e8f0;min-height:100vh;">\n        ${PRERENDER_DARK_STYLE}\n${contentHtml.trim()}\n      </div>\n    </div>`
+    () =>
+      `<div id="root">\n      <div data-seo-prerender="true" style="background:#050D0A;color:#e2e8f0;min-height:100vh;">\n        ${PRERENDER_DARK_STYLE}\n${contentHtml.trim()}\n      </div>\n    </div>`
   );
 }
 
@@ -522,7 +543,7 @@ if (fs.existsSync(distDir) && fs.existsSync(path.join(distDir, "index.html"))) {
                   ${escapeHtml(idx.name)} (${escapeHtml(idx.symbol)})
                 </a>
                 <div style="font-size: 13px; color: #64748b; margin-top: 4px;">
-                  ${escapeHtml(idx.category)}${(idx.trackingEtfs && idx.trackingEtfs.length > 0) ? ` • ${idx.trackingEtfs.map(e => e.ticker).slice(0, 3).join(", ")}` : ""}
+                  ${escapeHtml(idx.category)}${(idx.trackingEtfs && idx.trackingEtfs.length > 0) ? ` • ${idx.trackingEtfs.map(e => escapeHtml(e.ticker)).slice(0, 3).join(", ")}` : ""}
                 </div>
               </li>
             `).join("")}
@@ -534,13 +555,21 @@ if (fs.existsSync(distDir) && fs.existsSync(path.join(distDir, "index.html"))) {
   fs.writeFileSync(path.join(distDir, "index.html"), enhancedHomepageHtml, "utf8");
   console.log("✓ Injected crawlable semantic directory into #root of dist/index.html");
 
-  // Create dist/404.html with noindex, nofollow to prevent soft-404 indexing in Google Search Console
-  const notFoundHtml = enhancedHomepageHtml
-    .replace(/<title>.*?<\/title>/i, `<title>404 Page Not Found | MarketIndices.xyz</title>`)
-    .replace(
-      /<meta\s+name="robots"\s+content=".*?"\s*\/?>/i,
-      `<meta name="robots" content="noindex, nofollow" />`
-    );
+  // Create dist/404.html with clean noindex, nofollow and no conflicting homepage canonical
+  const notFoundHtml = injectPrerenderedRoot(
+    baseHtml
+      .replace(/<title>[\s\S]*?<\/title>/i, () => `<title>404 Page Not Found | MarketIndices.xyz</title>`)
+      .replace(
+        /<meta\s+name="robots"\s+content="[^"]*"\s*\/?>/i,
+        () => `<meta name="robots" content="noindex, nofollow" />`
+      )
+      .replace(/\s*<link\s+rel="canonical"\s+href="[^"]*"\s*\/?>\s*/i, "\n    "),
+    `<main style="max-width:720px;margin:64px auto;padding:24px;text-align:center;font-family:system-ui,sans-serif;">
+      <h1>404 – Page Not Found</h1>
+      <p>The requested page could not be found on MarketIndices.xyz.</p>
+      <p><a href="/">Return Home</a> • <a href="/indices/">Indices Directory</a> • <a href="/13f/">13F Institutional Filings</a></p>
+    </main>`
+  );
   fs.writeFileSync(path.join(distDir, "404.html"), notFoundHtml, "utf8");
   console.log("✓ Created dist/404.html with noindex, nofollow");
 
@@ -549,7 +578,7 @@ if (fs.existsSync(distDir) && fs.existsSync(path.join(distDir, "index.html"))) {
   fs.mkdirSync(trackerDir, { recursive: true });
 
   const trackerTitle = `Live Benchmark Tracker: U.S. & Global Indexes, Treasury Yields & Bonds 📈 | MarketIndices`;
-  const trackerDesc = `Live and historical tracking across 38 global market benchmarks: S&P 500, Nasdaq 100, FTSE 100, Nikkei 225, KOSPI, sovereign Treasury yield curves (3M to 30Y), recession spreads, and bond ETFs.`;
+  const trackerDesc = `Live and historical tracking across 50 global market benchmarks: S&P 500, Nasdaq 100, FTSE 100, Nikkei 225, KOSPI, sovereign Treasury yield curves (3M to 30Y), recession spreads, and bond ETFs.`;
 
   let trackerHtml = applySeoMeta(baseHtml, {
     title: trackerTitle,
@@ -562,7 +591,7 @@ if (fs.existsSync(distDir) && fs.existsSync(path.join(distDir, "index.html"))) {
     "@context": "https://schema.org",
     "@type": "Dataset",
     name: "Global Market Benchmark Indices & U.S. Treasury Yield Curve Daily Historical Dataset",
-    description: "Daily historical observations, 52-week ranges, percentage changes, sovereign yield spreads, and tracking ETF proxies for 38 major market benchmarks and economic indicators from the St. Louis Federal Reserve (FRED), Yahoo Finance, and international stock exchanges.",
+    description: "Daily historical observations, 52-week ranges, percentage changes, sovereign yield spreads, and tracking ETF proxies for 50 major market benchmarks and economic indicators from the St. Louis Federal Reserve (FRED), Yahoo Finance, and international stock exchanges.",
     url: `${BASE_URL}/tracker/`,
     keywords: [
       "market benchmarks",
@@ -1067,7 +1096,7 @@ ${JSON.stringify(datasetSchema, null, 2)}
                 Key Person: <strong style="color: #fff;">${escapeHtml(inv.manager)}</strong> • AUM: <strong style="color: #38bdf8;">${escapeHtml(inv.portfolioValue)}</strong>
               </div>
               <div style="color: #94a3b8; font-size: 0.8rem; margin-top: 2px;">
-                CIK: ${escapeHtml(inv.cik)} • Top: ${(inv.topHoldings || []).slice(0, 3).map(h => h.ticker).join(", ")}
+                CIK: ${escapeHtml(inv.cik)} • Top: ${(inv.topHoldings || []).slice(0, 3).map(h => escapeHtml(h.ticker)).join(", ")}
               </div>
             </li>
           `).join("")}
@@ -1086,17 +1115,22 @@ ${JSON.stringify(datasetSchema, null, 2)}
     </article>
   `;
 
-  let thirteenFHtml = injectPrerenderedRoot(
-    applySeoMeta(baseHtml, {
-      title: thirteenFTitle,
-      description: thirteenFDesc,
-      canonicalUrl: `${BASE_URL}/13f/`,
-      keywords: thirteenFKeywords,
-    }),
-    thirteenFSemanticHtml
-  ).replace(
-    /<\/head>/i,
-    `  <script type="application/ld+json">\n${JSON.stringify(thirteenFBreadcrumbSchema, null, 2)}\n  </script>\n  <script type="application/ld+json">\n${JSON.stringify(thirteenFFaqSchema, null, 2)}\n  </script>\n  <script type="application/ld+json">\n${JSON.stringify(thirteenFItemListSchema, null, 2)}\n  </script>\n  <script type="application/ld+json">\n${JSON.stringify(thirteenFDatasetSchema, null, 2)}\n  </script>\n</head>`
+  let thirteenFHtml = injectHeadSchemas(
+    injectPrerenderedRoot(
+      applySeoMeta(baseHtml, {
+        title: thirteenFTitle,
+        description: thirteenFDesc,
+        canonicalUrl: `${BASE_URL}/13f/`,
+        keywords: thirteenFKeywords,
+      }),
+      thirteenFSemanticHtml
+    ),
+    [
+      thirteenFBreadcrumbSchema,
+      thirteenFFaqSchema,
+      thirteenFItemListSchema,
+      thirteenFDatasetSchema,
+    ]
   );
 
   fs.writeFileSync(path.join(thirteenFDir, "index.html"), thirteenFHtml, "utf8");
@@ -1286,17 +1320,17 @@ ${JSON.stringify(datasetSchema, null, 2)}
       </article>
     `;
 
-    const invHtml = injectPrerenderedRoot(
-      applySeoMeta(baseHtml, {
-        title: invTitle,
-        description: invDesc,
-        canonicalUrl: `${BASE_URL}/13f/${inv.id}/`,
-        keywords: invKeywords,
-      }),
-      invSemanticHtml
-    ).replace(
-      /<\/head>/i,
-      `  <script type="application/ld+json">\n${JSON.stringify(invBreadcrumbSchema, null, 2)}\n  </script>\n  <script type="application/ld+json">\n${JSON.stringify(invFaqSchema, null, 2)}\n  </script>\n  <script type="application/ld+json">\n${JSON.stringify(invDatasetSchema, null, 2)}\n  </script>\n</head>`
+    const invHtml = injectHeadSchemas(
+      injectPrerenderedRoot(
+        applySeoMeta(baseHtml, {
+          title: invTitle,
+          description: invDesc,
+          canonicalUrl: `${BASE_URL}/13f/${inv.id}/`,
+          keywords: invKeywords,
+        }),
+        invSemanticHtml
+      ),
+      [invBreadcrumbSchema, invFaqSchema, invDatasetSchema]
     );
 
     fs.writeFileSync(path.join(invDir, "index.html"), invHtml, "utf8");
@@ -1495,17 +1529,19 @@ ${JSON.stringify(datasetSchema, null, 2)}
 
   // Helper for generating static redirect pages on GitHub Pages with noindex
   function generateRedirectPage(targetPath, title) {
+    const safeTitle = escapeHtml(title);
+    const safeTarget = escapeHtml(targetPath);
     return `<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta http-equiv="refresh" content="0; url=${targetPath}">
-  <link rel="canonical" href="${BASE_URL}${targetPath}">
+  <meta http-equiv="refresh" content="0; url=${safeTarget}">
+  <link rel="canonical" href="${BASE_URL}${safeTarget}">
   <meta name="robots" content="noindex, follow">
-  <title>Redirecting to ${title} | MarketIndices.xyz</title>
+  <title>Redirecting to ${safeTitle} | MarketIndices.xyz</title>
 </head>
 <body style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; padding: 24px; text-align: center;">
-  <p>Redirecting to <a href="${targetPath}">${title}</a>...</p>
+  <p>Redirecting to <a href="${safeTarget}">${safeTitle}</a>...</p>
 </body>
 </html>`;
   }
@@ -1558,6 +1594,11 @@ ${JSON.stringify(datasetSchema, null, 2)}
   fs.mkdirSync(congressDir, { recursive: true });
   fs.writeFileSync(path.join(congressDir, "index.html"), generateRedirectPage("/stock-act/", "Congressional Stock Trades (STOCK act)"), "utf8");
   console.log("✓ Generated dist/congress/index.html (redirect to /stock-act/ with noindex)");
+
+  const congressTradesDir = path.join(distDir, "congress-trades");
+  fs.mkdirSync(congressTradesDir, { recursive: true });
+  fs.writeFileSync(path.join(congressTradesDir, "index.html"), generateRedirectPage("/stock-act/", "Congressional Stock Trades (STOCK act)"), "utf8");
+  console.log("✓ Generated dist/congress-trades/index.html (redirect to /stock-act/ with noindex)");
 
   const institutionalDir = path.join(distDir, "institutional");
   fs.mkdirSync(institutionalDir, { recursive: true });
@@ -1693,26 +1734,18 @@ ${JSON.stringify(datasetSchema, null, 2)}
       })),
     };
 
-    const ldJsonScript = `
-    <script type="application/ld+json">
-${JSON.stringify(financialProductSchema, null, 2)}
-    </script>
-    <script type="application/ld+json">
-${JSON.stringify(breadcrumbSchema, null, 2)}
-    </script>
-    <script type="application/ld+json">
-${JSON.stringify(faqSchema, null, 2)}
-    </script>
-  </head>`;
-
-    pageHtml = pageHtml.replace("</head>", ldJsonScript);
+    pageHtml = injectHeadSchemas(pageHtml, [
+      financialProductSchema,
+      breadcrumbSchema,
+      faqSchema,
+    ]);
 
     // Prerender semantic, fully accessible content inside <noscript>
     const prerenderContent = `
       <main style="max-width: 960px; margin: 0 auto; padding: 24px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color: #1e293b; line-height: 1.6;">
         <nav aria-label="Breadcrumb" style="font-size: 14px; margin-bottom: 16px; color: #64748b;">
           <a href="/" style="color: #4f46e5; text-decoration: none;">Home</a> /
-          <a href="/?provider=${index.providerId}" style="color: #4f46e5; text-decoration: none;">${escapeHtml(providerName)}</a> /
+          <a href="/indices/?provider=${encodeURIComponent(index.providerId)}" style="color: #4f46e5; text-decoration: none;">${escapeHtml(providerName)}</a> /
           <span>${escapeHtml(index.symbol)}</span>
         </nav>
 

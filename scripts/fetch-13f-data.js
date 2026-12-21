@@ -157,12 +157,19 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 function decodeXmlEntities(str) {
   if (!str) return "";
   return str
-    .replace(/&amp;/gi, "&")
+    .replace(/&#x([0-9a-f]+);/gi, (_, hex) => {
+      const code = parseInt(hex, 16);
+      return Number.isFinite(code) ? String.fromCodePoint(code) : _;
+    })
+    .replace(/&#(\d+);/g, (_, dec) => {
+      const code = parseInt(dec, 10);
+      return Number.isFinite(code) ? String.fromCodePoint(code) : _;
+    })
     .replace(/&apos;/gi, "'")
-    .replace(/&#39;/gi, "'")
     .replace(/&quot;/gi, '"')
     .replace(/&lt;/gi, "<")
     .replace(/&gt;/gi, ">")
+    .replace(/&amp;/gi, "&")
     .replace(/\s+/g, " ")
     .trim();
 }
@@ -268,10 +275,14 @@ function normalizeCompanyKey(name) {
  * Supports namespace prefixes (e.g. <ns1:infoTable>, <infoTable>) and filters out options (pure equities only).
  */
 export function parseForm13FInfoTableXml(xmlContent, tableValueTotal = null) {
-  const itemRegex = /<(?:[a-zA-Z0-9]+:)?infoTable>([\s\S]*?)<\/(?:[a-zA-Z0-9]+:)?infoTable>/gi;
+  const itemRegex =
+    /<(?:[a-zA-Z0-9_-]+:)?infoTable\b[^>]*>([\s\S]*?)<\/(?:[a-zA-Z0-9_-]+:)?infoTable>/gi;
   const tagExtract = (xml, tag) => {
     const m = xml.match(
-      new RegExp(`<(?:[a-zA-Z0-9]+:)?${tag}>([^<]+)<\\/(?:[a-zA-Z0-9]+:)?${tag}>`, "i")
+      new RegExp(
+        `<(?:[a-zA-Z0-9_-]+:)?${tag}\\b[^>]*>([^<]+)<\\/(?:[a-zA-Z0-9_-]+:)?${tag}>`,
+        "i"
+      )
     );
     return m ? decodeXmlEntities(m[1]) : "";
   };
@@ -285,8 +296,8 @@ export function parseForm13FInfoTableXml(xmlContent, tableValueTotal = null) {
     const issuer = tagExtract(block, "nameOfIssuer");
     const title = tagExtract(block, "titleOfClass");
     const cusip = normalizeCusip(tagExtract(block, "cusip"));
-    const rawVal = parseFloat(tagExtract(block, "value")) || 0;
-    const sshPrnamt = parseFloat(tagExtract(block, "sshPrnamt")) || 0;
+    const rawVal = parseFloat(tagExtract(block, "value").replace(/,/g, "")) || 0;
+    const sshPrnamt = parseFloat(tagExtract(block, "sshPrnamt").replace(/,/g, "")) || 0;
     const sshPrnamtType = tagExtract(block, "sshPrnamtType").toUpperCase();
     const putCall = tagExtract(block, "putCall");
 
@@ -528,30 +539,20 @@ async function fetchAndParse13FFiling(cik, filing) {
  */
 async function fetchBestQuarterFiling(cik, candidates) {
   if (!candidates || candidates.length === 0) return null;
-  // Prefer base 13F-HR or RESTATEMENT 13F-HR/A
-  const baseHr = candidates.find((c) => c.form === "13F-HR");
-  const latestCandidate = candidates[0];
-
-  if (latestCandidate.form === "13F-HR") {
-    return await fetchAndParse13FFiling(cik, latestCandidate);
-  }
-
-  // Latest is 13F-HR/A: inspect it first
-  const amended = await fetchAndParse13FFiling(cik, latestCandidate);
-  if (amended && amended.amendmentType === "RESTATEMENT" && amended.holdingsCount > 0) {
-    return amended;
-  }
-
-  // If it's a NEW HOLDINGS amendment or failed, use the base 13F-HR if present
-  if (baseHr) {
-    const baseParsed = await fetchAndParse13FFiling(cik, baseHr);
-    if (baseParsed && baseParsed.holdingsCount > 0) {
-      // Preserve the newer filing date only if base has the full holdings
-      return baseParsed;
+  // Walk newest -> oldest candidates: prefer the latest RESTATEMENT 13F-HR/A or base 13F-HR,
+  // skipping NEW HOLDINGS amendments (which only list a subset of confidential-treatment rows).
+  let fallbackParsed = null;
+  for (const candidate of candidates) {
+    const parsed = await fetchAndParse13FFiling(cik, candidate);
+    if (!parsed || parsed.holdingsCount === 0) continue;
+    if (candidate.form === "13F-HR" || parsed.amendmentType === "RESTATEMENT") {
+      return parsed;
+    }
+    if (!fallbackParsed) {
+      fallbackParsed = parsed;
     }
   }
-
-  return amended;
+  return fallbackParsed;
 }
 
 /**
@@ -861,7 +862,8 @@ async function main() {
 
     checkedCount++;
     const latestMeta = recentInfo.latestCandidates[0];
-    const isNewer = latestMeta.filingDate > (inv.filingDate || "");
+    const lastSeenDate = inv.lastCheckedFilingDate || inv.filingDate || "";
+    const isNewer = latestMeta.filingDate > lastSeenDate;
     const needsTop50Backfill =
       (inv.topHoldings?.length || 0) < MAX_TOP_HOLDINGS &&
       (inv.holdingsCount || 0) > (inv.topHoldings?.length || 0);
@@ -942,6 +944,7 @@ async function main() {
 
     parsedUpdates.push({
       investor: inv,
+      latestMeta,
       latestParsed,
       top50Raw,
     });
@@ -969,7 +972,7 @@ async function main() {
     }
 
     // Apply parsed Top 50 holdings and updated metrics to each investor
-    for (const { investor, latestParsed, top50Raw } of parsedUpdates) {
+    for (const { investor, latestMeta, latestParsed, top50Raw } of parsedUpdates) {
       const resolvedHoldings = top50Raw.map((h) => {
         const cached = h.cusip ? cusipCache[h.cusip] : null;
         const ticker = cached?.ticker || deriveFallbackTicker(h.rawIssuer, h.cusip);
@@ -996,6 +999,11 @@ async function main() {
 
       investor.reportPeriod = qtr;
       investor.filingDate = latestParsed.filing.filingDate;
+      if (latestMeta?.filingDate && latestMeta.filingDate > latestParsed.filing.filingDate) {
+        investor.lastCheckedFilingDate = latestMeta.filingDate;
+      } else {
+        delete investor.lastCheckedFilingDate;
+      }
       investor.portfolioValueNum = totalVal;
       investor.portfolioValue = formatPortfolioValue(totalVal);
       investor.holdingsCount = latestParsed.holdingsCount;
@@ -1064,7 +1072,9 @@ export const SMART_MONEY_CONSENSUS_TOP_25: ConsensusHolding[] = ${JSON.stringify
   }
 }
 
-main().catch((err) => {
-  console.error("❌ Failed to sync 13F data:", err);
-  process.exit(1);
-});
+if (process.argv[1] && path.resolve(process.argv[1]) === __filename) {
+  main().catch((err) => {
+    console.error("❌ Failed to sync 13F data:", err);
+    process.exit(1);
+  });
+}

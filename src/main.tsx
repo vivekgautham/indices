@@ -7,20 +7,36 @@ import "./index.css";
 import { ColorThemeProvider } from "./theme/ThemeContext";
 
 // Seamlessly rewrite legacy hash-based URLs (e.g. /#/index/sp-500 -> /index/sp-500)
-if (window.location.hash.startsWith("#/")) {
-  const cleanPath = window.location.hash.slice(1);
-  window.history.replaceState(null, "", cleanPath);
+if (
+  window.location.hash.startsWith("#/") &&
+  !window.location.hash.startsWith("#//")
+) {
+  try {
+    const cleanPath = window.location.hash.slice(1);
+    window.history.replaceState(null, "", cleanPath);
+  } catch {
+    // Ignore invalid/cross-origin replaceState errors
+  }
 }
 
 // Automatically reload when new deployments update chunk hashes, preventing blank screens (guarded against infinite loops)
 window.addEventListener("vite:preloadError", (event) => {
   event.preventDefault();
   const reloadKey = "vite_preload_error_reload";
-  const lastReload = Number(sessionStorage.getItem(reloadKey) || "0");
+  let lastReload = 0;
+  try {
+    lastReload = Number(sessionStorage.getItem(reloadKey) || "0");
+  } catch {
+    // Ignore storage restrictions in private/sandboxed contexts
+  }
   const now = Date.now();
   // Allow at most 1 reload within 15 seconds to prevent rapid infinite reload loops
   if (now - lastReload > 15000) {
-    sessionStorage.setItem(reloadKey, String(now));
+    try {
+      sessionStorage.setItem(reloadKey, String(now));
+    } catch {
+      // Ignore storage restrictions
+    }
     window.location.reload();
   } else {
     console.error(

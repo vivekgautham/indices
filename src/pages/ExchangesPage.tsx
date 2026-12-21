@@ -79,11 +79,13 @@ export default function ExchangesPage() {
   const [currentTime, setCurrentTime] = useState<Date>(() => new Date());
 
   useEffect(() => {
+    if (activeTab !== "sessions") return;
+    setCurrentTime(new Date());
     const timer = setInterval(() => {
       setCurrentTime(new Date());
     }, 1000);
     return () => clearInterval(timer);
-  }, []);
+  }, [activeTab]);
 
   // UI state
   const [searchQuery, setSearchQuery] = useState("");

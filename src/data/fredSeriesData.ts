@@ -684,7 +684,7 @@ export const FRED_SERIES_CATALOG: Record<string, FredSeriesMeta> = {
       "The benchmark index of the Singapore Exchange (SGX), tracking the top 30 companies listed in Singapore.",
     marketSignificance:
       "The gateway to ASEAN economies, renowned for high dividend yields, dominant multinational commercial banking (DBS, OCBC, UOB), and global telecommunications.",
-    relatedIndexId: "ftse-straits-times",
+    relatedIndexId: "straits-times-index",
     trackingEtfs: ["EWS"],
     format: "number",
     decimals: 2,
@@ -915,7 +915,7 @@ export const FRED_SERIES_CATALOG: Record<string, FredSeriesMeta> = {
       "The yield on 10-year Treasury Inflation-Protected Securities (TIPS), representing the true inflation-adjusted 'real' interest rate.",
     marketSignificance:
       "The benchmark real discount rate. Surging real yields compress equity valuation multiples and gold prices; falling real yields stimulate risk assets.",
-    relatedIndexId: "bloomberg-us-tips",
+    relatedIndexId: "bloomberg-us-treasury-tips",
     trackingEtfs: ["TIP", "VTIP"],
     format: "percent",
     decimals: 2,
@@ -955,7 +955,7 @@ export const FRED_SERIES_CATALOG: Record<string, FredSeriesMeta> = {
       "The option-adjusted spread (OAS) of the ICE BofA US High Yield Index over spot Treasury curves, measuring the yield premium demanded for sub-investment grade corporate debt.",
     marketSignificance:
       "One of the purest gauges of corporate financial stress and default risk. Widening spreads indicate tightening credit conditions and risk aversion across equity and debt markets.",
-    relatedIndexId: "iboxx-usd-high-yield",
+    relatedIndexId: "sp-markit-iboxx-usd-liquid-high-yield",
     trackingEtfs: ["HYG", "JNK", "USHY"],
     format: "percent",
     decimals: 2,
@@ -1095,7 +1095,7 @@ export const FRED_SERIES_CATALOG: Record<string, FredSeriesMeta> = {
       "Measures the performance of all public obligations of the US Treasury that have remaining maturities of one or more years and are inflation-indexed.",
     marketSignificance:
       "The world's largest inflation-protected sovereign bond benchmark, directly tied to the Consumer Price Index (CPI-U).",
-    relatedIndexId: "bloomberg-us-tips",
+    relatedIndexId: "bloomberg-us-treasury-tips",
     trackingEtfs: ["TIP", "SCHP"],
     format: "currency",
     decimals: 2,

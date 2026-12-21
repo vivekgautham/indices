@@ -72,13 +72,26 @@ function buildFullSeriesData(
     rawItem?.changePct ??
     (prevValue && prevValue !== 0 ? (change / prevValue) * 100 : 0);
 
-  const lastYear = observations.slice(-252).map((p) => p[1]);
+  let lastYearValues: number[] = [];
+  if (observations.length > 0) {
+    const [yr, mo, dy] = latestDate.split("-").map(Number);
+    if (yr && mo && dy) {
+      const cutoff = new Date(Date.UTC(yr - 1, mo - 1, dy));
+      const cutoffStr = cutoff.toISOString().split("T")[0];
+      lastYearValues = observations
+        .filter((p) => p[0] >= cutoffStr)
+        .map((p) => p[1]);
+    }
+    if (lastYearValues.length === 0) {
+      lastYearValues = observations.slice(-252).map((p) => p[1]);
+    }
+  }
   const high52 =
     rawItem?.high52 ??
-    (lastYear.length > 0 ? Math.max(...lastYear) : latestValue);
+    (lastYearValues.length > 0 ? Math.max(...lastYearValues) : latestValue);
   const low52 =
     rawItem?.low52 ??
-    (lastYear.length > 0 ? Math.min(...lastYear) : latestValue);
+    (lastYearValues.length > 0 ? Math.min(...lastYearValues) : latestValue);
 
   return {
     ...meta,
@@ -227,7 +240,8 @@ export function useFredData() {
     staleTime: 1000 * 60 * 5, // 5 minutes
     refetchInterval: 1000 * 60 * 5, // Automatically re-fetch every 5 minutes in background
     refetchOnWindowFocus: true, // Automatically refresh when window or tab regains focus
-    initialData: getInitialFredDataset(),
+    initialData: getInitialFredDataset,
+    initialDataUpdatedAt: 0,
   });
 }
 

@@ -557,14 +557,32 @@ async function main() {
   }
 
   const currentYear = new Date().getUTCFullYear();
+  let currentYearFailed = false;
   const [{ byDistrict, byLastNameState }, currentYearFilings] =
     await Promise.all([
       fetchLegislatorPartyMaps(),
-      fetchHouseIndexForYear(currentYear).catch(() => []),
+      fetchHouseIndexForYear(currentYear).catch((err) => {
+        currentYearFailed = true;
+        console.warn(
+          `⚠️ Failed to fetch ${currentYear} House FD index: ${err?.message || err}`,
+        );
+        return [];
+      }),
     ]);
 
+  // Never roll back production data to exclusively prior-year trades on a transient current-year fetch failure
+  if (currentYearFailed && cachedByDocId.size > 0) {
+    console.warn(
+      `⚠️ Aborting STOCK Act overwrite to preserve existing ${currentYear} filings.`,
+    );
+    return;
+  }
+
   let allFilings = [...currentYearFilings];
-  if (allFilings.length < MAX_FILINGS_TO_PARSE) {
+  const currentElectronicCount = currentYearFilings.filter(
+    (f) => f.isElectronic,
+  ).length;
+  if (currentElectronicCount < MAX_FILINGS_TO_PARSE) {
     const prevYearFilings = await fetchHouseIndexForYear(currentYear - 1).catch(
       () => [],
     );

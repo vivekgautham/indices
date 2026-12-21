@@ -18,10 +18,13 @@ jobs:
           node-version: '25.2.1'
 
       - name: Install dependencies
-        run: npm install
+        run: npm ci
 
-      - name: Run format check
-        run: npm run format
+      - name: Run linter
+        run: npm run lint
+
+      - name: Run TypeScript check and build
+        run: npm run build
 
       - name: Check commit messages
         uses: wagoid/commitlint-github-action@v6

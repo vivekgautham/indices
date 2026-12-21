@@ -226,8 +226,18 @@ export const FredSeriesChart: React.FC<FredSeriesChartProps> = ({
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [isFullscreen]);
 
+  const resizeCleanupRef = useRef<(() => void) | null>(null);
+
+  useEffect(() => {
+    return () => {
+      resizeCleanupRef.current?.();
+      resizeCleanupRef.current = null;
+    };
+  }, []);
+
   const handleResizeMouseDown = (e: React.MouseEvent) => {
     e.preventDefault();
+    resizeCleanupRef.current?.();
     setIsDraggingHeight(true);
     dragStartYRef.current = e.clientY;
     dragStartHeightRef.current = chartHeight;
@@ -241,10 +251,15 @@ export const FredSeriesChart: React.FC<FredSeriesChartProps> = ({
       setChartHeight(newH);
     };
 
-    const onMouseUp = (upEvent: MouseEvent) => {
-      setIsDraggingHeight(false);
+    const cleanup = () => {
       window.removeEventListener("mousemove", onMouseMove);
       window.removeEventListener("mouseup", onMouseUp);
+      resizeCleanupRef.current = null;
+    };
+
+    const onMouseUp = (upEvent: MouseEvent) => {
+      setIsDraggingHeight(false);
+      cleanup();
       const delta = upEvent.clientY - dragStartYRef.current;
       const finalH = Math.min(
         MAX_HEIGHT,
@@ -257,12 +272,14 @@ export const FredSeriesChart: React.FC<FredSeriesChartProps> = ({
       }
     };
 
+    resizeCleanupRef.current = cleanup;
     window.addEventListener("mousemove", onMouseMove);
     window.addEventListener("mouseup", onMouseUp);
   };
 
   const handleResizeTouchStart = (e: React.TouchEvent) => {
     if (e.touches.length === 0) return;
+    resizeCleanupRef.current?.();
     setIsDraggingHeight(true);
     dragStartYRef.current = e.touches[0].clientY;
     dragStartHeightRef.current = chartHeight;
@@ -278,10 +295,16 @@ export const FredSeriesChart: React.FC<FredSeriesChartProps> = ({
       setChartHeight(currentH);
     };
 
-    const onTouchEnd = () => {
-      setIsDraggingHeight(false);
+    const cleanup = () => {
       window.removeEventListener("touchmove", onTouchMove);
       window.removeEventListener("touchend", onTouchEnd);
+      window.removeEventListener("touchcancel", onTouchEnd);
+      resizeCleanupRef.current = null;
+    };
+
+    const onTouchEnd = () => {
+      setIsDraggingHeight(false);
+      cleanup();
       try {
         localStorage.setItem("tracker_chart_height", String(currentH));
       } catch {
@@ -289,8 +312,10 @@ export const FredSeriesChart: React.FC<FredSeriesChartProps> = ({
       }
     };
 
+    resizeCleanupRef.current = cleanup;
     window.addEventListener("touchmove", onTouchMove);
     window.addEventListener("touchend", onTouchEnd);
+    window.addEventListener("touchcancel", onTouchEnd);
   };
 
   // Indicators toggle states (DMA active by default; big drops off by default)
@@ -1060,7 +1085,15 @@ export const FredSeriesChart: React.FC<FredSeriesChartProps> = ({
   }, [coords, candleCoords, isCandleMode]);
 
   const handleSelectDropDay = (index: number) => {
-    setSelectedPointIndex(index);
+    if (isCandleMode && candleCoords.length > 0 && coords[index]) {
+      const targetDate = coords[index][2];
+      const candleIdx = candleCoords.findIndex((c) => c.date >= targetDate);
+      setSelectedPointIndex(
+        candleIdx !== -1 ? candleIdx : candleCoords.length - 1,
+      );
+    } else {
+      setSelectedPointIndex(index);
+    }
     if (svgRef.current) {
       svgRef.current.scrollIntoView({ behavior: "smooth", block: "center" });
     }

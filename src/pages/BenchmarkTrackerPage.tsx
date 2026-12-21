@@ -1,12 +1,10 @@
 import AccountBalanceIcon from "@mui/icons-material/AccountBalance";
 import CompareArrowsIcon from "@mui/icons-material/CompareArrows";
-import KeyIcon from "@mui/icons-material/Key";
 import PublicIcon from "@mui/icons-material/Public";
 import RefreshIcon from "@mui/icons-material/Refresh";
 import ShowChartIcon from "@mui/icons-material/ShowChart";
 import {
   Box,
-  Button,
   Chip,
   CircularProgress,
   Container,
@@ -18,11 +16,10 @@ import {
   Tooltip,
   Typography,
 } from "@mui/material";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo } from "react";
 import { useSearchParams } from "react-router-dom";
 import {
   getInitialFredDataset,
-  getStoredFredApiKey,
   useFredData,
 } from "../api/fredApi";
 import SiteFooter from "../components/layout/SiteFooter";
@@ -31,7 +28,6 @@ import {
   COMPARE_ELIGIBLE_IDS,
   DEFAULT_COMPARE_IDS,
 } from "../components/tracker/BenchmarkCompareView";
-import { FredApiKeyDialog } from "../components/tracker/FredApiKeyDialog";
 import {
   formatSeriesValue,
   FredSeriesChart,
@@ -45,9 +41,6 @@ import { usePageSeo } from "../hooks/usePageSeo";
 export default function BenchmarkTrackerPage() {
   const [searchParams, setSearchParams] = useSearchParams();
   const { data: fredData, refetch, isFetching } = useFredData();
-
-  const [apiKeyDialogOpen, setApiKeyDialogOpen] = useState(false);
-  const [hasApiKey, setHasApiKey] = useState(false);
 
   const dataset = fredData || getInitialFredDataset();
 
@@ -70,19 +63,62 @@ export default function BenchmarkTrackerPage() {
     return parsed;
   }, [compareParam]);
 
-  // Normalize seriesParam if passed as relatedIndexId (e.g. russell-1000) or case-insensitive ID
+  // Normalize seriesParam if passed as relatedIndexId (e.g. russell-1000), ETF proxy (e.g. SPY/QQQ/TLT), or case-insensitive ID
   const normalizedSeriesId = useMemo(() => {
     if (!seriesParam) return null;
     if (dataset.series[seriesParam]) return seriesParam;
-    const directUpper = seriesParam.toUpperCase();
+    const directUpper = seriesParam.trim().toUpperCase();
     if (dataset.series[directUpper]) return directUpper;
+
+    const proxyAliases: Record<string, string> = {
+      SPY: "SP500",
+      VOO: "SP500",
+      IVV: "SP500",
+      "ES FUTURES": "SP500",
+      QQQ: "NASDAQ100",
+      QQQM: "NASDAQ100",
+      TQQQ: "NASDAQ100",
+      "NQ FUTURES": "NASDAQ100",
+      IWM: "RUT",
+      IJR: "RUT",
+      VTWO: "RUT",
+      IWB: "RUI",
+      IWF: "RUI",
+      IWD: "RUI",
+      IJH: "RUI",
+      "^VIX": "VIXCLS",
+      VIX: "VIXCLS",
+      UVXY: "VIXCLS",
+      VXX: "VIXCLS",
+      SVXY: "VIXCLS",
+      EEM: "MSCI_EM",
+      EFA: "MSCI_EAFE",
+      VXUS: "MSCI_EAFE",
+      ACWI: "MSCI_USA",
+      URTH: "MSCI_USA",
+      TLT: "TLT_BOND",
+      IEF: "DGS10",
+      SHY: "DGS2",
+      TIP: "TIP_BOND",
+      AGG: "AGG_BOND",
+      LQD: "LQD_BOND",
+      HYG: "HYG_BOND",
+      DXY: "DTWEXBGS",
+      GLD: "GOLD",
+      IAU: "GOLD",
+    };
+    const aliased = proxyAliases[directUpper];
+    if (aliased && dataset.series[aliased]) return aliased;
+
+    const lower = seriesParam.trim().toLowerCase();
     const match = Object.values(dataset.series).find(
       (s) =>
-        s.id.toLowerCase() === seriesParam.toLowerCase() ||
-        (s.relatedIndexId &&
-          s.relatedIndexId.toLowerCase() === seriesParam.toLowerCase()),
+        s.id.toLowerCase() === lower ||
+        (s.relatedIndexId && s.relatedIndexId.toLowerCase() === lower) ||
+        (s.trackingEtfs &&
+          s.trackingEtfs.some((etf) => etf.toLowerCase() === lower)),
     );
-    return match ? match.id : seriesParam;
+    return match ? match.id : null;
   }, [seriesParam, dataset.series]);
 
   // Automatically determine if the selected series is international, bond, or US equity
@@ -231,10 +267,6 @@ export default function BenchmarkTrackerPage() {
       { replace: true },
     );
   };
-
-  useEffect(() => {
-    setHasApiKey(Boolean(getStoredFredApiKey()));
-  }, [apiKeyDialogOpen]);
 
   // Set SEO title, description, and canonical URL
   usePageSeo({
@@ -501,31 +533,6 @@ export default function BenchmarkTrackerPage() {
               justifyContent: { xs: "flex-end", md: "flex-start" },
             }}
           >
-            <Tooltip title="Configure St. Louis Fed FRED API Key (Optional)">
-              <Button
-                variant="outlined"
-                size="small"
-                onClick={() => setApiKeyDialogOpen(true)}
-                startIcon={<KeyIcon sx={{ fontSize: 15 }} />}
-                sx={{
-                  borderRadius: 2,
-                  px: 1.25,
-                  py: 0.4,
-                  fontSize: "0.76rem",
-                  fontWeight: 700,
-                  borderColor: hasApiKey
-                    ? "#10b981"
-                    : "var(--indices-border, rgba(255, 255, 255, 0.15))",
-                  color: hasApiKey ? "#10b981" : "text.secondary",
-                  backgroundColor: hasApiKey
-                    ? "rgba(16, 185, 129, 0.08)"
-                    : undefined,
-                }}
-              >
-                {hasApiKey ? "FRED Key Active" : "API Key"}
-              </Button>
-            </Tooltip>
-
             <Tooltip title="Refresh Observations">
               <IconButton
                 size="small"
@@ -1463,13 +1470,6 @@ export default function BenchmarkTrackerPage() {
           </>
         )}
       </Container>
-
-      {/* API Key Modal Dialog */}
-      <FredApiKeyDialog
-        open={apiKeyDialogOpen}
-        onClose={() => setApiKeyDialogOpen(false)}
-        onSaved={() => refetch()}
-      />
 
       <SiteFooter />
     </Box>

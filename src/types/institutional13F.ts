@@ -39,6 +39,7 @@ export interface InstitutionalInvestor13F {
   portfolioValueNum: number; // numeric value in USD
   reportPeriod: string; // e.g. "Q3 2026"
   filingDate: string; // e.g. "2026-11-14"
+  lastCheckedFilingDate?: string; // latest seen filing/placeholder date on SEC EDGAR
   holdingsCount: number;
   top10ConcentrationPct: number;
   topHoldings: Holding13F[];

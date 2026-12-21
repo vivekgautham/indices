@@ -119,7 +119,7 @@ export const ProviderHeroBanner: React.FC<ProviderHeroBannerProps> = ({
               item={{
                 title: `${provider.name} (${provider.shortName}) | Market Indices`,
                 text: `Explore ${provider.name} market benchmark indices, ETF tracking vehicles, and methodologies. ${provider.tagline}`,
-                path: `/?provider=${provider.id}`,
+                path: `/indices?provider=${provider.id}`,
               }}
               variant="outlined"
               size="small"

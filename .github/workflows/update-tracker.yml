@@ -17,9 +17,14 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: "data-updates"
+  cancel-in-progress: false
+
 jobs:
   update-tracker:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
 
     steps:
       - name: Checkout repository
@@ -41,6 +46,7 @@ jobs:
           node scripts/fetch-earnings-data.js
 
       - name: Fetch Latest Country Market Capitalization Data
+        continue-on-error: true
         run: |
           node scripts/fetch-country-market-cap.js
 
@@ -52,7 +58,7 @@ jobs:
         run: |
           git config --global user.name "github-actions[bot]"
           git config --global user.email "github-actions[bot]@users.noreply.github.com"
-          git add public/data/ src/data/
+          git add public/data/ src/data/ scripts/cusip-ticker-cache.json
           if git diff --staged --quiet; then
             echo "No data changes to commit."
           else

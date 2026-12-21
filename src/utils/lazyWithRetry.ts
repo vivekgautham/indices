@@ -12,22 +12,40 @@ export function lazyWithRetry<
 ): LazyExoticComponent<T> {
   return lazy(async () => {
     const sessionKey = "chunk_force_refresh";
-    const hasRefreshed = sessionStorage.getItem(sessionKey) === "true";
+    let hasRefreshed = false;
+    try {
+      hasRefreshed = sessionStorage.getItem(sessionKey) === "true";
+    } catch {
+      // Ignore storage errors in sandboxed/private contexts
+    }
 
     try {
       const module = await factory();
-      sessionStorage.removeItem(sessionKey);
+      try {
+        sessionStorage.removeItem(sessionKey);
+      } catch {
+        // Ignore storage errors
+      }
       return module;
     } catch (error) {
       if (!hasRefreshed) {
         // Mark that we are refreshing once to fetch the latest bundle assets
-        sessionStorage.setItem(sessionKey, "true");
+        try {
+          sessionStorage.setItem(sessionKey, "true");
+        } catch {
+          // If sessionStorage is blocked, avoid an infinite reload loop and surface error
+          throw error;
+        }
         window.location.reload();
         return new Promise(() => {}); // Halt execution while page reloads
       }
 
       // If already refreshed and still failing, throw to ErrorBoundary
-      sessionStorage.removeItem(sessionKey);
+      try {
+        sessionStorage.removeItem(sessionKey);
+      } catch {
+        // Ignore storage errors
+      }
       throw error;
     }
   });
