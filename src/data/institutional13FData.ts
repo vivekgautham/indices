@@ -12,7 +12,7 @@ export const FILING_SEASON_INFO = {
   totalCapitalTracked: "$36.4+ Trillion",
   activeFilersCount: 100,
   dataSource: "SEC EDGAR Form 13F-HR Disclosures",
-  updatedAt: "2026-12-20T23:45:45.054Z",
+  updatedAt: "2026-12-21T05:47:52.085Z",
 };
 
 export const TOP_100_INSTITUTIONAL_INVESTORS: InstitutionalInvestor13F[] = [
@@ -4226,7 +4226,8 @@ export const TOP_100_INSTITUTIONAL_INVESTORS: InstitutionalInvestor13F[] = [
       }
     ],
     "secFilingUrl": "https://www.sec.gov/edgar/browse/?CIK=0001374170",
-    "websiteUrl": "https://www.nbim.no"
+    "websiteUrl": "https://www.nbim.no",
+    "lastCheckedFilingDate": "2026-11-13"
   },
   {
     "id": "t-rowe-price",
@@ -10590,7 +10591,8 @@ export const TOP_100_INSTITUTIONAL_INVESTORS: InstitutionalInvestor13F[] = [
     "description": "Independent asset manager directing over 40% of dividends to the Stowers Institute for Medical Research.",
     "cityState": "Kansas City, MO",
     "avatarInitials": "AC",
-    "websiteUrl": "https://www.americancentury.com"
+    "websiteUrl": "https://www.americancentury.com",
+    "lastCheckedFilingDate": "2026-11-20"
   },
   {
     "id": "calpers",
@@ -37715,7 +37717,8 @@ export const TOP_100_INSTITUTIONAL_INVESTORS: InstitutionalInvestor13F[] = [
     "description": "Tiger Cub technology fund holding massive concentrated stakes in semiconductor leaders like NVIDIA and Qualcomm.",
     "cityState": "Waltham, MA",
     "avatarInitials": "MC",
-    "websiteUrl": "https://adviserinfo.sec.gov/firm/summary/160066"
+    "websiteUrl": "https://adviserinfo.sec.gov/firm/summary/160066",
+    "lastCheckedFilingDate": "2026-11-16"
   }
 ];
 

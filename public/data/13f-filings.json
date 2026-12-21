@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-20T23:45:45.054Z",
+  "updatedAt": "2026-12-21T05:47:52.085Z",
   "reportingQuarter": "Q3 2026",
   "filingDeadline": "2026-11-14",
   "nextDeadline": "2027-02-14",
@@ -4216,7 +4216,8 @@
         }
       ],
       "secFilingUrl": "https://www.sec.gov/edgar/browse/?CIK=0001374170",
-      "websiteUrl": "https://www.nbim.no"
+      "websiteUrl": "https://www.nbim.no",
+      "lastCheckedFilingDate": "2026-11-13"
     },
     {
       "id": "t-rowe-price",
@@ -10580,7 +10581,8 @@
       "description": "Independent asset manager directing over 40% of dividends to the Stowers Institute for Medical Research.",
       "cityState": "Kansas City, MO",
       "avatarInitials": "AC",
-      "websiteUrl": "https://www.americancentury.com"
+      "websiteUrl": "https://www.americancentury.com",
+      "lastCheckedFilingDate": "2026-11-20"
     },
     {
       "id": "calpers",
@@ -37705,7 +37707,8 @@
       "description": "Tiger Cub technology fund holding massive concentrated stakes in semiconductor leaders like NVIDIA and Qualcomm.",
       "cityState": "Waltham, MA",
       "avatarInitials": "MC",
-      "websiteUrl": "https://adviserinfo.sec.gov/firm/summary/160066"
+      "websiteUrl": "https://adviserinfo.sec.gov/firm/summary/160066",
+      "lastCheckedFilingDate": "2026-11-16"
     }
   ],
   "consensus": [
