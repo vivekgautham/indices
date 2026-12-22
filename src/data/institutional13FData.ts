@@ -12,7 +12,7 @@ export const FILING_SEASON_INFO = {
   totalCapitalTracked: "$36.4+ Trillion",
   activeFilersCount: 100,
   dataSource: "SEC EDGAR Form 13F-HR Disclosures",
-  updatedAt: "2026-12-22T06:48:45.765Z",
+  updatedAt: "2026-12-22T15:56:08.697Z",
 };
 
 export const TOP_100_INSTITUTIONAL_INVESTORS: InstitutionalInvestor13F[] = [
