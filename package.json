@@ -1,7 +1,7 @@
 {
   "name": "indices",
   "private": true,
-  "version": "0.0.121",
+  "version": "0.0.122",
   "homepage": "https://marketindices.xyz",
   "type": "module",
   "scripts": {

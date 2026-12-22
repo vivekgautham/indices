@@ -429,6 +429,7 @@ export const PROVIDERS_DATA: Record<ProviderId, IndexProvider> = {
     badgeBg: "rgba(245, 158, 11, 0.15)",
     keyEtfPartners: [
       "Global X ETFs",
+      "Roundhill Investments",
       "Mirae Asset",
       "DWS Xtrackers",
       "Horizons ETFs",

@@ -4660,14 +4660,6 @@ export const INDICES_DATA: MarketIndex[] = [
         name: "Direxion Daily Semiconductor Bull 3X Shares",
         aum: "$19B+",
       },
-      {
-        ticker: "DRAM",
-        name: "Roundhill Memory ETF (Actively Managed AI Memory / Semiconductor Peer)",
-        aum: "$25.8B+",
-        trackingType: "active",
-        strategyNote:
-          "Actively managed thematic ETF targeting semiconductor memory and hardware companies benefiting from AI infrastructure.",
-      },
     ],
     summary:
       "The worldwide premier benchmark for the semiconductor industry, tracking 30 leaders in chip design, manufacturing, distribution, and equipment.",
@@ -4676,14 +4668,13 @@ export const INDICES_DATA: MarketIndex[] = [
     keyCharacteristics: [
       "The definitive barometer for artificial intelligence chips, GPUs, and hardware infrastructure",
       "Features NVIDIA, TSMC (ADR), Broadcom, Qualcomm, ASML, AMD, and Intel",
-      "Direct underlying benchmark for SOXQ and peer reference for AI hardware/memory ETFs",
+      "Direct underlying benchmark for the Invesco PHLX Semiconductor ETF (SOXQ)",
     ],
     tags: [
       "Semiconductors",
       "Chips",
       "SOXQ",
       "SOXX",
-      "DRAM",
       "AI Hardware",
       "Sector Leader",
     ],
@@ -11258,6 +11249,135 @@ export const INDICES_DATA: MarketIndex[] = [
       "Global X",
     ],
     officialUrl: "https://www.solactive.com/indices/?index=DE000SLA9GE0",
+  },
+  {
+    id: "solactive-global-memory",
+    symbol: "SOLGMMYT",
+    altSymbols: [
+      "DRAM Benchmark",
+      "SOLGMMYP",
+      "DE000SL0URD0",
+      "Solactive Global Memory",
+      "639A.T Benchmark",
+    ],
+    name: "Solactive Global Memory Index",
+    providerId: "solactive",
+    category: "Semiconductors & AI Memory",
+    assetClass: "Equity",
+    region: "Global",
+    constituentsCount: 20,
+    weightingMethodology:
+      "Free-Float Market Capitalization Weighted (25% Single-Stock Cap)",
+    rebalanceFrequency: "Semi-Annually",
+    launchYear: 2020,
+    trackingEtfs: [
+      {
+        ticker: "DRAM",
+        name: "Roundhill Memory ETF (Active Thematic Memory Peer)",
+        aum: "$12.6B+",
+        trackingType: "active",
+        strategyNote:
+          "Actively managed by Roundhill Investments (0.65% ER, launched April 2026 on Cboe BZX), targeting global semiconductor memory and storage leaders across DRAM, NAND flash, and High Bandwidth Memory (HBM) including Samsung Electronics, SK Hynix, and Micron Technology via equities and total return swaps.",
+      },
+      {
+        ticker: "639A.T",
+        name: "NEXT FUNDS Solactive Global Memory Index ETF",
+        trackingType: "passive",
+        hasStockAnalysis: false,
+        strategyNote:
+          "Passively tracks the Solactive Global Memory Index (Total Return) on the Tokyo Stock Exchange, managed by Nomura Asset Management (launched September 2026).",
+      },
+    ],
+    summary:
+      "Global thematic semiconductor benchmark tracking up to 20 pure-play DRAM, NAND flash, High Bandwidth Memory (HBM), and data-center storage leaders—directly tracked by NEXT FUNDS 639A.T and serving as the thematic memory peer for the actively managed Roundhill Memory ETF (DRAM).",
+    description:
+      "The Solactive Global Memory Index captures the performance of the 20 largest publicly traded companies across developed markets, South Korea, and Taiwan with core business operations in memory semiconductors (DRAM, NAND flash, High Bandwidth Memory / HBM) and enterprise storage hardware powering AI data centers. Constituents are identified using Solactive's ARTIS natural language processing framework and weighted by free-float market capitalization with a 25% individual constituent cap. It serves as the underlying benchmark for Nomura's NEXT FUNDS Solactive Global Memory Index ETF (639A.T) and the dedicated thematic global memory peer for the $12.6B+ actively managed Roundhill Memory ETF (DRAM).",
+    eligibilityCriteria: [
+      "Listed across developed markets as well as South Korea and Taiwan",
+      "Identified via Solactive ARTIS NLP screening for significant revenue and operations in DRAM, NAND, HBM, and storage systems",
+      "Top 20 qualifying companies ranked by free-float market capitalization subject to minimum size and liquidity thresholds",
+      "Free-float market-cap weighted with a 25% single-stock cap and semi-annual ordinary rebalancing",
+    ],
+    keyCharacteristics: [
+      "Pure-play AI memory infrastructure benchmark anchored by Micron Technology, Samsung Electronics, and SK Hynix alongside storage leaders",
+      "Direct underlying index for Nomura's NEXT FUNDS Solactive Global Memory Index ETF (639A.T) on TSE",
+      "Thematic memory semiconductor peer benchmark for Roundhill's flagship actively managed Roundhill Memory ETF (DRAM, $12.6B+ AUM)",
+      "25% single-issuer cap balances mega-cap Korean and U.S. memory oligopoly leaders",
+    ],
+    tags: [
+      "Memory",
+      "DRAM",
+      "HBM",
+      "NAND",
+      "Semiconductors",
+      "AI Hardware",
+      "Storage",
+      "Roundhill",
+      "Solactive",
+      "Active ETF",
+      "Thematic",
+      "Global",
+    ],
+    officialUrl: "https://www.solactive.com/indices/?index=DE000SL0URD0",
+  },
+  {
+    id: "solactive-gbs-global-markets-all-cap",
+    symbol: "SGMACUT",
+    altSymbols: [
+      "OZEM Benchmark",
+      "SGMACUN",
+      "DE000SLA78F9",
+      "Solactive GBS Global All Cap",
+    ],
+    name: "Solactive GBS Global Markets All Cap USD Index",
+    providerId: "solactive",
+    category: "Global Broad Market All-Cap",
+    assetClass: "Equity",
+    region: "Global",
+    constituentsCount: "14,500+",
+    weightingMethodology: "Free-Float Market Capitalization Weighted",
+    rebalanceFrequency: "Quarterly (February, May, August, November)",
+    launchYear: 2017,
+    trackingEtfs: [
+      {
+        ticker: "OZEM",
+        name: "Roundhill GLP-1 & Weight Loss ETF (Active Prospectus Benchmark)",
+        aum: "$53M+",
+        trackingType: "active",
+        strategyNote:
+          "Actively managed by Roundhill Investments (0.59% ER, launched May 2024 on Nasdaq; world's first GLP-1 ETF), holding ~18–25 global equities advancing GLP-1 receptor agonists and weight-loss therapeutics (Eli Lilly, Novo Nordisk, Viking Therapeutics, Chugai, Hanmi Pharm). Designates the Solactive GBS Global Markets All Cap USD Index TR as its official SEC prospectus broad-based benchmark.",
+      },
+    ],
+    summary:
+      "Comprehensive global all-cap equity benchmark covering ~100% of free-float market capitalization across developed and emerging markets (~14,500+ stocks), designated as the official SEC prospectus benchmark for the actively managed Roundhill GLP-1 & Weight Loss ETF (OZEM).",
+    description:
+      "Part of Solactive's Global Benchmark Series (GBS), the Solactive GBS Global Markets All Cap USD Index tracks the full large-, mid-, and small-cap equity universe across developed and emerging markets worldwide using a unified bottom-up country architecture. Weighted by free-float market capitalization and reconstituted quarterly to incorporate IPOs and market shifts, it serves as a cost-efficient institutional global equity benchmark and the official SEC prospectus broad-based performance benchmark for actively managed global thematic funds such as the Roundhill GLP-1 & Weight Loss ETF (OZEM).",
+    eligibilityCriteria: [
+      "Compiled bottom-up from Solactive Global Benchmark Series (GBS) developed and emerging market country universes",
+      "Covers approximately 100% of investable free-float global equity market capitalization across large-, mid-, and small-cap tiers",
+      "Subject to GBS baseline free-float ratio and minimum liquidity investability screens",
+      "Quarterly reconstitution and rebalancing in February, May, August, and November",
+    ],
+    keyCharacteristics: [
+      "Official SEC prospectus broad-based securities market benchmark for the Roundhill GLP-1 & Weight Loss ETF (OZEM)",
+      "Ultra-broad global coverage spanning 14,500+ equities across North America, Europe, Asia-Pacific, and Emerging Markets",
+      "Consistent GBS methodology enables seamless cross-regional and global all-cap performance attribution",
+    ],
+    tags: [
+      "Global",
+      "All Cap",
+      "Broad Market",
+      "Solactive",
+      "OZEM",
+      "GLP-1",
+      "Weight Loss",
+      "Obesity",
+      "Healthcare",
+      "Pharmaceuticals",
+      "Roundhill",
+      "Active ETF",
+    ],
+    officialUrl: "https://www.solactive.com/indices/?index=DE000SLA78F9",
   },
 
   // ==========================================
