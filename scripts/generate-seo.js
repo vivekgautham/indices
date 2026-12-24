@@ -526,7 +526,7 @@ Canonical Site: ${BASE_URL}/
 
 - [Global Market Indices Directory](${BASE_URL}/indices/): Browse ${INDICES_DATA.length}+ equity, fixed income, commodity, volatility, and factor indices across ${Object.keys(PROVIDERS_DATA).length} providers with tracking ETFs (US & UCITS), weighting methodologies, and rebalance rules.
 - [Live Benchmark & Treasury Yield Tracker](${BASE_URL}/tracker/): Daily and 5-year historical data for ${FRED_SERIES_COUNT} benchmarks (S&P 500, Nasdaq 100, Russell 2000, 19 international indices, U.S. Treasury yield curve 3M–30Y, spreads, bond ETF proxies, and 11 S&P 500 sector ETFs).
-- [Top 100 Institutional 13F Filings & Smart Money Portfolios](${BASE_URL}/13f/): Quarterly SEC Form 13F-HR Top 50 pure-equity holdings, quarter-over-quarter share changes, portfolio weights, CIK filings, and Smart Money Top 25 consensus across ${FILING_SEASON_INFO.totalCapitalTracked} managed by the world's top ${TOP_100_INSTITUTIONAL_INVESTORS.length} hedge funds, quant firms, sovereign wealth funds, and mega asset managers.
+- [Top 100 Institutional 13F Filings & Smart Money Portfolios](${BASE_URL}/13f/): Quarterly SEC Form 13F-HR Top 50 pure-equity holdings, quarter-over-quarter share changes, portfolio weights, CIK filings, Smart Money Top 25 consensus, and interactive Symbol Holdings Lookup (search any stock/ETF ticker to see all holding funds — buying, selling/trimming, or unchanged) across ${FILING_SEASON_INFO.totalCapitalTracked} managed by the world's top ${TOP_100_INSTITUTIONAL_INVESTORS.length} hedge funds, quant firms, sovereign wealth funds, and mega asset managers.
 - [Congressional Stock Trades (STOCK Act PTR Disclosures)](${BASE_URL}/stock-act/): Daily-refreshed official U.S. House of Representatives STOCK Act Periodic Transaction Reports (PTRs) sourced from disclosures-clerk.house.gov (${stockActData?.tradesCount || stockActSummary.tradesCount} transactions across ${stockActData?.uniqueMembersCount || stockActSummary.topMembers.length} members and ${stockActData?.uniqueTickersCount || 0} tickers, latest filing ${stockActData?.latestFilingDate || stockActUpdatedDate}).
 - [Market Events, Rebalance & Earnings Calendar](${BASE_URL}/events/): S&P DJI quarterly rebalances, FTSE Russell semi-annual reconstitutions (4th Friday of June & 2nd Friday of December starting 2026), MSCI reviews, Quadruple Witching, OPEX, VIX expiration, FOMC meetings, CPI/NFP macro dates, and Top 50 U.S. corporate earnings.
 - [World Stock Exchanges & Country Market Cap](${BASE_URL}/markets/): Real-time open/closed trading session status, MIC codes, lunch breaks, holidays, and country market capitalization across ${WORLD_EXCHANGES.length} global exchanges.
@@ -556,8 +556,10 @@ ${liveSnapshotLines.join("\n")}
 ${upcomingFomc.slice(0, 4).map((m) => `- **FOMC Rate Decision**: ${m.decisionDate} at ${m.statementTime}${m.hasSep ? " (Includes SEP / Dot Plot)" : ""} | Minutes: ${getFomcMinutesDate(m.decisionDate)}`).join("\n")}
 ${upcomingMacro.slice(0, 4).map((e) => `- **${e.title} (${e.referencePeriod})**: ${e.date} at ${e.time}`).join("\n")}
 
-## 13F Institutional Archetype Views
+## 13F Institutional Views & Symbol Lookup
 
+- [Symbol Holdings Lookup (Search Who Holds Any Ticker)](${BASE_URL}/13f/?tab=symbol)
+- [Smart Money Consensus (Top 25 Most Held)](${BASE_URL}/13f/?tab=consensus)
 - [Mega Asset Managers](${BASE_URL}/13f/?archetype=asset_manager)
 - [Hedge Funds / Quant](${BASE_URL}/13f/?archetype=hedge_fund)
 - [Family Offices / Value](${BASE_URL}/13f/?archetype=family_office)
@@ -1379,8 +1381,8 @@ if (fs.existsSync(distDir) && fs.existsSync(path.join(distDir, "index.html"))) {
   const thirteenFDir = path.join(distDir, "13f");
   fs.mkdirSync(thirteenFDir, { recursive: true });
   const thirteenFTitle = `Top 100 Institutional SEC Form 13F Filings (${FILING_SEASON_INFO.currentQuarter}) – Top 50 Holdings & Smart Money Portfolios 🏛️ | MarketIndices`;
-  const thirteenFDesc = `Live SEC EDGAR Form 13F-HR Top 50 pure-equity holdings, quarter-over-quarter share changes, and Smart Money Top 25 consensus across ${FILING_SEASON_INFO.totalCapitalTracked} managed by the world's top 100 hedge funds and asset managers (Berkshire Hathaway, BlackRock, Vanguard, Citadel, Bridgewater, Renaissance Technologies, Jane Street, Hudson River Trading, XTX Markets).`;
-  const thirteenFKeywords = `13F filings, SEC Form 13F, 13F-HR holdings, top 50 13F holdings, institutional investors, hedge fund portfolios, smart money consensus, Berkshire Hathaway 13F, Warren Buffett stock picks, BlackRock 13F, Vanguard 13F, Citadel Advisors 13F, Bridgewater Associates 13F, Renaissance Technologies 13F, Jane Street 13F, Hudson River Trading 13F, XTX Markets 13F, Pershing Square 13F, Duquesne Family Office 13F, Michael Burry Scion 13F, ${FILING_SEASON_INFO.currentQuarter} 13F filings`;
+  const thirteenFDesc = `Live SEC EDGAR Form 13F-HR Top 50 pure-equity holdings, quarter-over-quarter share changes, Smart Money Top 25 consensus, and interactive Symbol Holdings Lookup (search any ticker to see every fund holding, buying, or trimming it) across ${FILING_SEASON_INFO.totalCapitalTracked} managed by the world's top 100 hedge funds and asset managers (Berkshire Hathaway, BlackRock, Vanguard, Citadel, Bridgewater, Renaissance Technologies, Jane Street, Hudson River Trading, XTX Markets).`;
+  const thirteenFKeywords = `13F filings, SEC Form 13F, 13F-HR holdings, 13F symbol lookup, who holds stock 13F, institutional ownership lookup, top 50 13F holdings, institutional investors, hedge fund portfolios, smart money consensus, Berkshire Hathaway 13F, Warren Buffett stock picks, BlackRock 13F, Vanguard 13F, Citadel Advisors 13F, Bridgewater Associates 13F, Renaissance Technologies 13F, Jane Street 13F, Hudson River Trading 13F, XTX Markets 13F, Pershing Square 13F, Duquesne Family Office 13F, Michael Burry Scion 13F, ${FILING_SEASON_INFO.currentQuarter} 13F filings`;
 
   const thirteenFBreadcrumbSchema = {
     "@context": "https://schema.org",
@@ -1422,6 +1424,8 @@ if (fs.existsSync(distDir) && fs.existsSync(path.join(distDir, "index.html"))) {
       "institutional investors",
       "hedge fund holdings",
       "smart money consensus",
+      "13F symbol lookup",
+      "institutional ownership by ticker",
       "Berkshire Hathaway portfolio",
       "Citadel Advisors 13F",
       "Renaissance Technologies 13F",
@@ -1481,6 +1485,14 @@ if (fs.existsSync(distDir) && fs.existsSync(path.join(distDir, "index.html"))) {
       },
       {
         "@type": "Question",
+        name: "How can I search a stock symbol to see which institutional investors hold it?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "Use the Symbol Holdings Lookup tab on the 13F page (/13f/?tab=symbol) to search any tracked stock or ETF ticker across the Top 100 institutional 13F portfolios. It displays every fund currently holding the symbol — including managers buying or adding shares, selling or trimming while still holding, and holding unchanged — along with position value, share count, portfolio weight, and quarter-over-quarter percentage change.",
+        },
+      },
+      {
+        "@type": "Question",
         name: "How often is SEC Form 13F data refreshed?",
         acceptedAnswer: {
           "@type": "Answer",
@@ -1509,8 +1521,10 @@ if (fs.existsSync(distDir) && fs.existsSync(path.join(distDir, "index.html"))) {
     <article style="max-width: 1000px; margin: 0 auto; padding: 24px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
       <header>
         <h1 style="color: #00DD94;">Top 100 Institutional Form 13F Filings &amp; Smart Money Portfolios</h1>
-        <p style="color: #94a3b8; font-size: 1.1rem; line-height: 1.6;">Track quarterly equity holdings, portfolio concentrations, and Smart Money consensus trends across the world's premier 100 institutional managers under SEC Rule 13f-1.</p>
+        <p style="color: #94a3b8; font-size: 1.1rem; line-height: 1.6;">Track quarterly equity holdings, Smart Money consensus trends, and reverse Symbol Holdings Lookup (see every fund holding, buying, or trimming any ticker) across the world's premier 100 institutional managers under SEC Rule 13f-1.</p>
         <nav style="margin-top: 12px; display: flex; flex-wrap: wrap; gap: 10px; font-size: 0.9rem;">
+          <a href="/13f/?tab=symbol" style="color: #00DD94; font-weight: 700;">Symbol Holdings Lookup</a> •
+          <a href="/13f/?tab=consensus" style="color: #00DD94; font-weight: 700;">Smart Money Consensus</a> •
           <a href="/13f/?archetype=asset_manager" style="color: #00DD94;">Mega Asset Managers</a> •
           <a href="/13f/?archetype=hedge_fund" style="color: #00DD94;">Hedge Funds / Quant</a> •
           <a href="/13f/?archetype=family_office" style="color: #00DD94;">Family Offices / Value</a> •

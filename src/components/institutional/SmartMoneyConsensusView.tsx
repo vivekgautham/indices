@@ -23,6 +23,7 @@ import { getStockAnalysisHoldingUrl } from "../../utils/stockAnalysis";
 
 interface SmartMoneyConsensusViewProps {
   consensusHoldings: ConsensusHolding[];
+  onLookupSymbol?: (ticker: string) => void;
 }
 
 function renderSentimentBadge(sentiment: ConsensusHolding["sentiment"]) {
@@ -108,6 +109,7 @@ function formatDollar(val: number): string {
 
 export const SmartMoneyConsensusView: React.FC<SmartMoneyConsensusViewProps> = ({
   consensusHoldings,
+  onLookupSymbol,
 }) => {
   return (
     <Box sx={{ width: "100%" }}>
@@ -251,9 +253,36 @@ export const SmartMoneyConsensusView: React.FC<SmartMoneyConsensusViewProps> = (
 
                   {/* Funds Holding */}
                   <TableCell align="center">
-                    <Typography variant="body2" sx={{ fontWeight: 800, color: "text.primary", fontSize: "0.88rem" }}>
-                      {stock.holdersCount} <span style={{ color: "rgba(255, 255, 255, 0.5)", fontSize: "0.75rem" }}>/ 100</span>
-                    </Typography>
+                    {onLookupSymbol ? (
+                      <Tooltip
+                        title={`Inspect all ${stock.holdersCount} institutional holders of ${stock.ticker} (buying, selling & unchanged)`}
+                      >
+                        <Chip
+                          clickable
+                          onClick={() => onLookupSymbol(stock.ticker)}
+                          label={`${stock.holdersCount} / 100`}
+                          size="small"
+                          sx={{
+                            fontWeight: 800,
+                            fontSize: "0.78rem",
+                            height: 26,
+                            borderRadius: 1.5,
+                            backgroundColor: "rgba(0, 221, 148, 0.1)",
+                            color: "text.primary",
+                            border: "1px solid rgba(0, 221, 148, 0.28)",
+                            "&:hover": {
+                              backgroundColor: "rgba(0, 221, 148, 0.22)",
+                              borderColor: "#00DD94",
+                              color: "#00DD94",
+                            },
+                          }}
+                        />
+                      </Tooltip>
+                    ) : (
+                      <Typography variant="body2" sx={{ fontWeight: 800, color: "text.primary", fontSize: "0.88rem" }}>
+                        {stock.holdersCount} <span style={{ color: "rgba(255, 255, 255, 0.5)", fontSize: "0.75rem" }}>/ 100</span>
+                      </Typography>
+                    )}
                   </TableCell>
 
                   {/* Total Invested */}

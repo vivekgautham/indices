@@ -4,6 +4,7 @@ import AutoAwesomeIcon from "@mui/icons-material/AutoAwesome";
 import ClearIcon from "@mui/icons-material/Clear";
 import ExpandLessIcon from "@mui/icons-material/ExpandLess";
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
+import ManageSearchIcon from "@mui/icons-material/ManageSearch";
 import ReplayIcon from "@mui/icons-material/Replay";
 import SearchIcon from "@mui/icons-material/Search";
 import ShieldOutlinedIcon from "@mui/icons-material/ShieldOutlined";
@@ -41,6 +42,7 @@ import {
   SortOrder,
 } from "../components/institutional/InvestorDirectoryTable";
 import { SmartMoneyConsensusView } from "../components/institutional/SmartMoneyConsensusView";
+import { SymbolHoldingsLookupView } from "../components/institutional/SymbolHoldingsLookupView";
 import { SiteFooter } from "../components/layout/SiteFooter";
 import {
   FILING_SEASON_INFO,
@@ -49,7 +51,9 @@ import {
 } from "../data/institutional13FData";
 import { usePageSeo } from "../hooks/usePageSeo";
 
-type ActiveSubTab = "directory" | "consensus";
+type ActiveSubTab = "directory" | "consensus" | "symbol";
+
+const VALID_SUB_TABS = new Set<string>(["directory", "consensus", "symbol"]);
 
 const VALID_ARCHETYPES = new Set<string>([
   "asset_manager",
@@ -63,19 +67,83 @@ const VALID_ARCHETYPES = new Set<string>([
 export const InstitutionalHoldings13FPage: React.FC = () => {
   // Set SEO page title, description, social tags, and canonical link
   usePageSeo({
-    title: `Top 100 Institutional SEC Form 13F Filings (${FILING_SEASON_INFO.currentQuarter}) – Top 50 Holdings & Smart Money | MarketIndices`,
-    description: `Live SEC EDGAR Form 13F-HR Top 50 pure-equity holdings, quarter-over-quarter share changes, and Smart Money Top 25 consensus across ${FILING_SEASON_INFO.totalCapitalTracked} managed by the world's top 100 hedge funds and asset managers (Berkshire Hathaway, BlackRock, Vanguard, Citadel, Bridgewater, Renaissance Technologies, XTX Markets, Jane Street).`,
+    title: `Top 100 Institutional SEC Form 13F Filings (${FILING_SEASON_INFO.currentQuarter}) – Holdings, Smart Money & Symbol Lookup | MarketIndices`,
+    description: `Live SEC EDGAR Form 13F-HR Top 50 pure-equity holdings, quarter-over-quarter share changes, Smart Money Top 25 consensus, and Symbol Holdings Lookup (see every fund holding, buying, or selling a ticker) across ${FILING_SEASON_INFO.totalCapitalTracked} managed by the world's top 100 hedge funds and asset managers (Berkshire Hathaway, BlackRock, Vanguard, Citadel, Bridgewater, Renaissance Technologies, XTX Markets, Jane Street).`,
     canonicalPath: "/13f/",
   });
 
   const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
-  const [activeSubTab, setActiveSubTab] = useState<ActiveSubTab>("directory");
   const [searchTerm, setSearchTerm] = useState("");
   const [sortField, setSortField] = useState<InvestorSortField>("value");
   const [sortOrder, setSortOrder] = useState<SortOrder>("desc");
   const [viewMode, setViewMode] = useState<"table" | "card">("table");
   const [visibleCount, setVisibleCount] = useState<number>(30);
+
+  // Derive active subtab & lookup symbol from URL query parameters (?tab=...&symbol=...)
+  const lookupSymbol = useMemo<string>(() => {
+    const raw = searchParams.get("symbol");
+    return raw ? raw.trim().toUpperCase() : "";
+  }, [searchParams]);
+
+  const activeSubTab = useMemo<ActiveSubTab>(() => {
+    const rawTab = searchParams.get("tab")?.trim().toLowerCase();
+    if (rawTab && VALID_SUB_TABS.has(rawTab)) {
+      return rawTab as ActiveSubTab;
+    }
+    if (searchParams.get("symbol")) {
+      return "symbol";
+    }
+    return "directory";
+  }, [searchParams]);
+
+  const handleSelectSubTab = useCallback(
+    (tab: ActiveSubTab) => {
+      setSearchParams(
+        (prev) => {
+          const next = new URLSearchParams(prev);
+          if (tab === "directory") {
+            next.delete("tab");
+            next.delete("symbol");
+          } else {
+            next.set("tab", tab);
+            if (tab !== "symbol") {
+              next.delete("symbol");
+            }
+          }
+          if (next.toString() === prev.toString()) {
+            return prev;
+          }
+          return next;
+        },
+        { replace: true },
+      );
+    },
+    [setSearchParams],
+  );
+
+  const handleLookupSymbolChange = useCallback(
+    (symbol: string) => {
+      const clean = symbol.trim().toUpperCase();
+      setSearchParams(
+        (prev) => {
+          const next = new URLSearchParams(prev);
+          next.set("tab", "symbol");
+          if (clean) {
+            next.set("symbol", clean);
+          } else {
+            next.delete("symbol");
+          }
+          if (next.toString() === prev.toString()) {
+            return prev;
+          }
+          return next;
+        },
+        { replace: true },
+      );
+    },
+    [setSearchParams],
+  );
 
   // Derive archetype filter from URL query parameter (?archetype=...)
   const selectedCategory = useMemo<string>(() => {
@@ -403,7 +471,10 @@ export const InstitutionalHoldings13FPage: React.FC = () => {
       {/* Primary Subtab Switcher */}
       <Tabs
         value={activeSubTab}
-        onChange={(_, val) => setActiveSubTab(val)}
+        onChange={(_, val: ActiveSubTab) => handleSelectSubTab(val)}
+        variant="scrollable"
+        scrollButtons="auto"
+        allowScrollButtonsMobile
         sx={{
           mb: 3,
           borderBottom: "1px solid rgba(255, 255, 255, 0.08)",
@@ -440,6 +511,15 @@ export const InstitutionalHoldings13FPage: React.FC = () => {
             <Stack direction="row" alignItems="center" spacing={1}>
               <AutoAwesomeIcon sx={{ fontSize: 18 }} />
               <span>Smart Money Consensus (Top 25)</span>
+            </Stack>
+          }
+        />
+        <Tab
+          value="symbol"
+          label={
+            <Stack direction="row" alignItems="center" spacing={1}>
+              <ManageSearchIcon sx={{ fontSize: 19 }} />
+              <span>Symbol Holdings Lookup</span>
             </Stack>
           }
         />
@@ -821,7 +901,20 @@ export const InstitutionalHoldings13FPage: React.FC = () => {
 
       {/* ================= Subtab 2: Consensus ================= */}
       {activeSubTab === "consensus" && (
-        <SmartMoneyConsensusView consensusHoldings={SMART_MONEY_CONSENSUS_TOP_25} />
+        <SmartMoneyConsensusView
+          consensusHoldings={SMART_MONEY_CONSENSUS_TOP_25}
+          onLookupSymbol={(ticker) => handleLookupSymbolChange(ticker)}
+        />
+      )}
+
+      {/* ================= Subtab 3: Symbol Holdings Lookup ================= */}
+      {activeSubTab === "symbol" && (
+        <SymbolHoldingsLookupView
+          investors={TOP_100_INSTITUTIONAL_INVESTORS}
+          initialSymbol={lookupSymbol}
+          onSymbolChange={handleLookupSymbolChange}
+          onSelectInvestor={(inv) => navigate(`/13f/${inv.id}`)}
+        />
       )}
 
       {/* SEO & Investor Reference Guide: About SEC Form 13F-HR Filings */}
@@ -859,10 +952,10 @@ export const InstitutionalHoldings13FPage: React.FC = () => {
           </Box>
           <Box>
             <Typography variant="subtitle2" sx={{ fontWeight: 800, color: "#00DD94", mb: 0.5 }}>
-              Top 50 Pure-Equity Parsing
+              Top 50 Pure-Equity &amp; Symbol Lookup
             </Typography>
             <Typography variant="body2" sx={{ color: "text.secondary", lineHeight: 1.6, fontSize: "0.84rem" }}>
-              We parse official SEC EDGAR XML Information Tables directly for each manager, filter out Call/Put options and debt instruments, and display up to the Top 50 pure-equity stakes with quarter-over-quarter share changes.
+              We parse official SEC EDGAR XML Information Tables directly for each manager, filter out Call/Put options and debt instruments, and index up to the Top 50 pure-equity stakes so you can inspect full portfolios or search any symbol to see every fund holding, buying, or trimming it.
             </Typography>
           </Box>
           <Box>
