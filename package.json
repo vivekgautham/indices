@@ -1,7 +1,7 @@
 {
   "name": "indices",
   "private": true,
-  "version": "0.0.122",
+  "version": "0.0.123",
   "homepage": "https://marketindices.xyz",
   "type": "module",
   "scripts": {
@@ -16,6 +16,7 @@
     "sync:market-cap": "node scripts/fetch-country-market-cap.js",
     "sync:13f": "node scripts/fetch-13f-data.js",
     "sync:stock-act": "node scripts/fetch-stock-act-data.js",
+    "ping:indexnow": "node scripts/ping-indexnow.js",
     "deploy": "gh-pages -d dist"
   },
   "dependencies": {

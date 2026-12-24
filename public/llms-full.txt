@@ -1,8 +1,8 @@
 # MarketIndices.xyz — Complete Machine-Readable Compendium
 
 > Canonical URL: https://marketindices.xyz/
-> Generated: 2026-12-22
-> JSON Feeds: https://marketindices.xyz/data/indices.json | https://marketindices.xyz/data/fred-data.json | https://marketindices.xyz/data/13f-filings.json | https://marketindices.xyz/data/corporate-earnings.json | https://marketindices.xyz/data/exchanges.json
+> Generated: 2026-12-23
+> JSON Feeds: https://marketindices.xyz/data/indices.json | https://marketindices.xyz/data/fred-data.json | https://marketindices.xyz/data/13f-filings.json | https://marketindices.xyz/data/stock-act-data.json | https://marketindices.xyz/data/corporate-earnings.json | https://marketindices.xyz/data/exchanges.json
 
 ## 1. Index Providers (19)
 
@@ -438,9 +438,42 @@
 - **Tel Aviv Stock Exchange** (`XTAE`) — Tel Aviv, Israel (EMEA) | Timezone: Asia/Jerusalem | Regular Session: 09:30–16:30 | Currency: undefined
 - **Intercontinental Exchange (ICE Futures)** (`IFUS`) — Atlanta / New York, United States (Americas) | Timezone: America/New_York | Regular Session: 08:00–18:00 | Currency: undefined
 
-## 5. Major Institutional Rebalance Schedules
+## 5. Major Institutional Rebalance Schedules & Upcoming FOMC Dates
 
 - **S&P Dow Jones Indices (S&P 500, 400, 600)**: Quarterly on the 3rd Friday of March, June, September, and December (announced 1st Friday).
 - **FTSE Russell US Indexes (Russell 1000, 2000, 3000)**: Semi-Annual starting 2026 — June Reconstitution (Rank Day: last business day of April; Effective: 4th Friday of June) and December Reconstitution (Rank Day: last business day of October; Preliminary Lists: 2nd Friday of November; Effective: 2nd Friday of December, e.g., Dec 11, 2026).
 - **MSCI Global Indexes (World, ACWI, EM)**: Semi-Annual Index Reviews (May & November) and Quarterly Index Reviews (February & August), effective last business day of the month.
 - **Nasdaq-100**: Annual Reconstitution effective 3rd Friday of December, plus quarterly weight/share adjustments in March, June, September, and December.
+- **FOMC Decision (2027-01-27)**: Statement 2:00 PM ET | Minutes 2027-02-17
+- **FOMC Decision (2027-03-17)**: Statement 2:00 PM ET (SEP / Dot Plot) | Minutes 2027-04-07
+- **FOMC Decision (2027-04-28)**: Statement 2:00 PM ET | Minutes 2027-05-19
+- **FOMC Decision (2027-06-16)**: Statement 2:00 PM ET (SEP / Dot Plot) | Minutes 2027-07-07
+- **FOMC Decision (2027-07-28)**: Statement 2:00 PM ET | Minutes 2027-08-18
+- **FOMC Decision (2027-09-22)**: Statement 2:00 PM ET (SEP / Dot Plot) | Minutes 2027-10-13
+
+## 6. U.S. House STOCK Act Congressional Stock Trades Summary (Updated 2026-12-18)
+
+> Source: https://marketindices.xyz/stock-act/ | JSON: https://marketindices.xyz/data/stock-act-data.json | 900 transactions across 54 members and 322 tickers.
+
+### Top 20 Most Traded Congressional Tickers
+
+1. **MSFT** (Microsoft Corporation) — 23 trades (11 purchases, 12 sales) across 10 member(s) | Est. Volume: $3.27M
+2. **NVDA** (NVIDIA Corporation) — 22 trades (10 purchases, 12 sales) across 10 member(s) | Est. Volume: $250K
+3. **PG** (Procter & Gamble Company) — 13 trades (7 purchases, 6 sales) across 7 member(s) | Est. Volume: $129K
+4. **HD** (Home Depot, Inc.) — 12 trades (4 purchases, 8 sales) across 7 member(s) | Est. Volume: $121K
+5. **ACN** (Accenture plc Class A Ordinary Shares) — 11 trades (5 purchases, 6 sales) across 4 member(s) | Est. Volume: $88K
+6. **VZ** (Verizon Communications Inc.) — 9 trades (2 purchases, 7 sales) across 5 member(s) | Est. Volume: $188K
+7. **CSCO** (Cisco Systems, Inc.) — 9 trades (1 purchases, 8 sales) across 3 member(s) | Est. Volume: $97K
+8. **AMZN** (Amazon.com, Inc.) — 8 trades (3 purchases, 5 sales) across 5 member(s) | Est. Volume: $280K
+9. **AVGO** (Broadcom Inc.) — 8 trades (4 purchases, 4 sales) across 5 member(s) | Est. Volume: $64K
+10. **AAPL** (Apple Inc.) — 7 trades (4 purchases, 3 sales) across 6 member(s) | Est. Volume: $423K
+11. **WBD** (Warner Bros. Discovery, Inc. - Series A) — 7 trades (0 purchases, 7 sales) across 6 member(s) | Est. Volume: $123K
+12. **PLD** (Prologis, Inc.) — 7 trades (7 purchases, 0 sales) across 2 member(s) | Est. Volume: $105K
+13. **GOOGL** (Alphabet Inc. - Class A) — 7 trades (4 purchases, 3 sales) across 5 member(s) | Est. Volume: $81K
+14. **MCD** (McDonald's Corporation) — 7 trades (3 purchases, 4 sales) across 4 member(s) | Est. Volume: $81K
+15. **T** (AT&T Inc.) — 7 trades (5 purchases, 2 sales) across 2 member(s) | Est. Volume: $56K
+16. **COST** (Costco Wholesale Corporation) — 6 trades (2 purchases, 4 sales) across 5 member(s) | Est. Volume: $582K
+17. **WMT** (Walmart Inc.) — 6 trades (0 purchases, 6 sales) across 3 member(s) | Est. Volume: $182K
+18. **CVS** (CVS Health Corporation) — 6 trades (0 purchases, 6 sales) across 1 member(s) | Est. Volume: $97K
+19. **GIS** (General Mills, Inc.) — 6 trades (5 purchases, 1 sales) across 2 member(s) | Est. Volume: $73K
+20. **JPM** (JP Morgan Chase & Co.) — 6 trades (2 purchases, 4 sales) across 3 member(s) | Est. Volume: $73K

@@ -3,13 +3,13 @@
   <head>
     <meta charset="UTF-8" />
     <!-- Favicon & Search Engine Icon Definitions (Google Search compliant) -->
-    <link rel="icon" href="/favicon.ico?v=0.0.122" sizes="48x48" />
-    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png?v=0.0.122" />
-    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png?v=0.0.122" />
-    <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png?v=0.0.122" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=0.0.122" />
-    <link rel="shortcut icon" href="/favicon.ico?v=0.0.122" />
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=0.0.122" />
+    <link rel="icon" href="/favicon.ico?v=0.0.123" sizes="48x48" />
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png?v=0.0.123" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png?v=0.0.123" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png?v=0.0.123" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=0.0.123" />
+    <link rel="shortcut icon" href="/favicon.ico?v=0.0.123" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=0.0.123" />
     <link rel="manifest" href="/site.webmanifest" />
     <link rel="search" type="application/opensearchdescription+xml" title="MarketIndices" href="/opensearch.xml" />
     <link rel="alternate" type="text/markdown" href="https://marketindices.xyz/llms.txt" title="MarketIndices.xyz LLMs Guide" />
@@ -67,15 +67,46 @@
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "WebSite",
-        "name": "MarketIndices.xyz",
-        "url": "https://marketindices.xyz/",
-        "description": "Comprehensive directory of 245+ global market benchmark indices, live Treasury yield tracker, and SEC Form 13F-HR Top 50 institutional equity portfolios for the world's top 100 hedge funds and asset managers.",
-        "potentialAction": {
-          "@type": "SearchAction",
-          "target": "https://marketindices.xyz/indices/?q={search_term_string}",
-          "query-input": "required name=search_term_string"
-        }
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://marketindices.xyz/#organization",
+            "name": "MarketIndices.xyz",
+            "url": "https://marketindices.xyz/",
+            "logo": {
+              "@type": "ImageObject",
+              "url": "https://marketindices.xyz/favicon-512x512.png",
+              "width": 512,
+              "height": 512
+            },
+            "sameAs": [
+              "https://github.com/vivekgautham/indices"
+            ],
+            "knowsAbout": [
+              "Global Stock Market Indices",
+              "Tracking ETFs and UCITS Funds",
+              "SEC Form 13F Institutional Holdings",
+              "U.S. House STOCK Act Congressional Disclosures",
+              "U.S. Treasury Yield Curve and Macroeconomic Releases",
+              "World Stock Exchanges"
+            ]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://marketindices.xyz/#website",
+            "name": "MarketIndices.xyz",
+            "url": "https://marketindices.xyz/",
+            "publisher": {
+              "@id": "https://marketindices.xyz/#organization"
+            },
+            "description": "Comprehensive directory of 245+ global market benchmark indices, live Treasury yield tracker, U.S. House STOCK Act congressional trade disclosures, and SEC Form 13F-HR Top 50 institutional equity portfolios for the world's top 100 hedge funds and asset managers.",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": "https://marketindices.xyz/indices/?q={search_term_string}",
+              "query-input": "required name=search_term_string"
+            }
+          }
+        ]
       }
     </script>
 

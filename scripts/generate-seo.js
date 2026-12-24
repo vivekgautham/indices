@@ -4,6 +4,9 @@ import { fileURLToPath } from "node:url";
 import { INDICES_DATA } from "../src/data/indicesData.ts";
 import { PROVIDERS_DATA } from "../src/data/providersData.ts";
 import { WORLD_EXCHANGES } from "../src/data/exchangesData.ts";
+import { FRED_SERIES_CATALOG } from "../src/data/fredSeriesData.ts";
+import { FOMC_SCHEDULES, getFomcMinutesDate } from "../src/data/fomcSchedule.ts";
+import { MACRO_ECONOMIC_SCHEDULE } from "../src/data/macroSchedule.ts";
 import { isActivelyManagedEtf } from "../src/utils/etfClassification.ts";
 import {
   FILING_SEASON_INFO,
@@ -19,6 +22,202 @@ const distDir = path.join(rootDir, "dist");
 
 const BASE_URL = "https://marketindices.xyz";
 const TODAY = new Date().toISOString().split("T")[0];
+
+function readJsonSafe(filePath) {
+  try {
+    return JSON.parse(fs.readFileSync(filePath, "utf8"));
+  } catch {
+    return null;
+  }
+}
+
+function toIsoDate(val, fallback = TODAY) {
+  if (!val) return fallback;
+  const match = String(val).match(/\d{4}-\d{2}-\d{2}/);
+  return match ? match[0] : fallback;
+}
+
+function fileMtimeDate(relPath, fallback = TODAY) {
+  try {
+    const stat = fs.statSync(path.join(rootDir, relPath));
+    return stat.mtime.toISOString().split("T")[0];
+  } catch {
+    return fallback;
+  }
+}
+
+const fredData = readJsonSafe(path.join(publicDir, "data", "fred-data.json"));
+const stockActData = readJsonSafe(path.join(publicDir, "data", "stock-act-data.json"));
+const earningsData = readJsonSafe(path.join(publicDir, "data", "corporate-earnings.json"));
+const filings13FData = readJsonSafe(path.join(publicDir, "data", "13f-filings.json"));
+
+const fredUpdatedDate = toIsoDate(fredData?.updatedAt, TODAY);
+const stockActUpdatedDate = toIsoDate(
+  stockActData?.latestFilingDate || stockActData?.updatedAt,
+  TODAY
+);
+const earningsUpdatedDate = toIsoDate(earningsData?.updatedAt, TODAY);
+const filings13FUpdatedDate = toIsoDate(filings13FData?.updatedAt, TODAY);
+const indicesUpdatedDate = fileMtimeDate("src/data/indicesData.ts", TODAY);
+const exchangesUpdatedDate = fileMtimeDate("src/data/exchangesData.ts", TODAY);
+const termsUpdatedDate = fileMtimeDate("src/pages/TermsPage.tsx", TODAY);
+const homeUpdatedDate = [
+  fredUpdatedDate,
+  stockActUpdatedDate,
+  earningsUpdatedDate,
+  filings13FUpdatedDate,
+  indicesUpdatedDate,
+].sort().pop() || TODAY;
+
+function formatSeriesValue(val, meta) {
+  if (val === null || val === undefined || Number.isNaN(Number(val))) return "N/A";
+  const num = Number(val);
+  const decimals = meta?.decimals ?? 2;
+  if (meta?.format === "percent") return `${num.toFixed(decimals)}%`;
+  if (meta?.format === "currency") {
+    return `$${num.toLocaleString("en-US", {
+      minimumFractionDigits: decimals,
+      maximumFractionDigits: decimals,
+    })}`;
+  }
+  return num.toLocaleString("en-US", {
+    minimumFractionDigits: decimals,
+    maximumFractionDigits: decimals,
+  });
+}
+
+function formatChangePct(pct) {
+  if (pct === null || pct === undefined || Number.isNaN(Number(pct))) return "—";
+  const num = Number(pct);
+  return `${num > 0 ? "+" : ""}${num.toFixed(2)}%`;
+}
+
+function formatCompactUsd(amount) {
+  if (!amount || Number.isNaN(Number(amount))) return "$0";
+  const n = Number(amount);
+  if (n >= 1e6) return `$${(n / 1e6).toFixed(2)}M`;
+  if (n >= 1e3) return `$${Math.round(n / 1e3).toLocaleString("en-US")}K`;
+  return `$${Math.round(n).toLocaleString("en-US")}`;
+}
+
+function buildStockActSummary(data) {
+  const trades = Array.isArray(data?.trades) ? data.trades : [];
+  const tickerMap = new Map();
+  const memberMap = new Map();
+
+  for (const t of trades) {
+    const isBuy = String(t.transactionType || "").toLowerCase().includes("purchase");
+    const isSell = String(t.transactionType || "").toLowerCase().includes("sale");
+    const mid = Number(t.amountMid || 0);
+
+    if (t.ticker && t.ticker !== "--" && t.ticker !== "N/A") {
+      const key = String(t.ticker).toUpperCase();
+      const entry = tickerMap.get(key) || {
+        ticker: key,
+        assetName: t.assetName || key,
+        trades: 0,
+        buys: 0,
+        sells: 0,
+        estVolume: 0,
+        members: new Set(),
+      };
+      entry.trades += 1;
+      if (isBuy) entry.buys += 1;
+      if (isSell) entry.sells += 1;
+      entry.estVolume += mid;
+      if (t.memberName) entry.members.add(t.memberName);
+      tickerMap.set(key, entry);
+    }
+
+    if (t.memberName) {
+      const mEntry = memberMap.get(t.memberName) || {
+        memberName: t.memberName,
+        party: t.party || "",
+        state: t.state || "",
+        district: t.district || "",
+        trades: 0,
+        buys: 0,
+        sells: 0,
+        estVolume: 0,
+        latestFilingDate: t.filingDate || "",
+      };
+      mEntry.trades += 1;
+      if (isBuy) mEntry.buys += 1;
+      if (isSell) mEntry.sells += 1;
+      mEntry.estVolume += mid;
+      if (t.filingDate && t.filingDate > mEntry.latestFilingDate) {
+        mEntry.latestFilingDate = t.filingDate;
+      }
+      memberMap.set(t.memberName, mEntry);
+    }
+  }
+
+  const topTickers = Array.from(tickerMap.values())
+    .map((e) => ({ ...e, uniqueMembers: e.members.size }))
+    .sort((a, b) => b.trades - a.trades || b.estVolume - a.estVolume)
+    .slice(0, 20);
+
+  const topMembers = Array.from(memberMap.values())
+    .sort((a, b) => b.trades - a.trades || b.estVolume - a.estVolume)
+    .slice(0, 15);
+
+  const recentTrades = [...trades]
+    .sort(
+      (a, b) =>
+        String(b.filingDate || "").localeCompare(String(a.filingDate || "")) ||
+        String(b.transactionDate || "").localeCompare(String(a.transactionDate || ""))
+    )
+    .slice(0, 30);
+
+  return { tradesCount: trades.length, topTickers, topMembers, recentTrades };
+}
+
+const stockActSummary = buildStockActSummary(stockActData);
+
+const upcomingFomc = (() => {
+  const future = FOMC_SCHEDULES.filter((m) => m.decisionDate >= TODAY);
+  return (future.length > 0 ? future : FOMC_SCHEDULES.slice(-8)).slice(0, 8);
+})();
+
+const upcomingMacro = (() => {
+  const core = MACRO_ECONOMIC_SCHEDULE.filter(
+    (e) => (e.type === "cpi" || e.type === "jobs") && e.date >= TODAY
+  );
+  return (core.length > 0 ? core : MACRO_ECONOMIC_SCHEDULE.filter((e) => e.type === "cpi" || e.type === "jobs").slice(-12)).slice(0, 12);
+})();
+
+const upcomingEarnings = (() => {
+  const events = Array.isArray(earningsData?.events) ? earningsData.events : [];
+  const rows = [];
+  for (const ev of events) {
+    if (ev.date && ev.date >= TODAY) {
+      rows.push({
+        ticker: ev.ticker,
+        companyName: ev.companyName,
+        sector: ev.sector,
+        date: ev.date,
+        quarter: ev.fiscalQuarter,
+        timeOfDay: ev.timeOfDay || "TBD",
+        epsEstimate: ev.epsEstimate,
+        revenueEstimate: ev.revenueEstimate,
+      });
+    } else if (ev.nextQuarterDate && ev.nextQuarterDate >= TODAY) {
+      rows.push({
+        ticker: ev.ticker,
+        companyName: ev.companyName,
+        sector: ev.sector,
+        date: ev.nextQuarterDate,
+        quarter: ev.nextQuarterPeriod || ev.fiscalQuarter,
+        timeOfDay: ev.nextQuarterTimeOfDay || ev.timeOfDay || "TBD",
+        epsEstimate: ev.nextQuarterEpsEstimate ?? ev.epsEstimate,
+        revenueEstimate: ev.nextQuarterRevenueEstimate || ev.revenueEstimate,
+      });
+    }
+  }
+  return rows.sort((a, b) => a.date.localeCompare(b.date)).slice(0, 30);
+})();
+
+const FRED_SERIES_COUNT = fredData?.series ? Object.keys(fredData.series).length : Object.keys(FRED_SERIES_CATALOG).length;
 
 console.log("=========================================");
 console.log("🚀 Generating SEO Assets & Prerender Pages");
@@ -47,7 +246,7 @@ function injectHeadSchemas(html, schemas) {
 
 function applySeoMeta(
   html,
-  { title, description, canonicalUrl, keywords, ogTitle, ogDescription, url }
+  { title, description, canonicalUrl, keywords, ogTitle, ogDescription, url, modifiedTime }
 ) {
   const safeTitle = escapeHtml(title);
   const safeDesc = escapeHtml(description);
@@ -98,6 +297,21 @@ function applySeoMeta(
   } else {
     out = out.replace(/\s*<meta\s+name="keywords"\s+content="[^"]*"\s*\/?>\s*/i, "\n    ");
   }
+
+  if (modifiedTime) {
+    const safeMod = escapeHtml(modifiedTime);
+    if (/<meta\s+property="article:modified_time"/i.test(out)) {
+      out = out.replace(
+        /<meta\s+property="article:modified_time"\s+content="[^"]*"\s*\/?>/i,
+        () => `<meta property="article:modified_time" content="${safeMod}" />`
+      );
+    } else {
+      out = out.replace(
+        /<\/head>/i,
+        () => `  <meta property="article:modified_time" content="${safeMod}" />\n</head>`
+      );
+    }
+  }
   return out;
 }
 
@@ -147,7 +361,28 @@ Allow: /
 User-agent: Claude-SearchBot
 Allow: /
 
+User-agent: Claude-User
+Allow: /
+
 User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+User-agent: DuckAssistBot
+Allow: /
+
+User-agent: Meta-ExternalAgent
+Allow: /
+
+User-agent: Amazonbot
+Allow: /
+
+User-agent: MistralAI-User
+Allow: /
+
+User-agent: YouBot
 Allow: /
 
 User-agent: Google-Extended
@@ -256,31 +491,70 @@ const featured13F = featured13FIds
   .map((id) => TOP_100_INSTITUTIONAL_INVESTORS.find((inv) => inv.id === id))
   .filter(Boolean);
 
+const snapshotSeriesIds = [
+  "SP500",
+  "NASDAQ100",
+  "RUT",
+  "VIXCLS",
+  "DGS2",
+  "DGS10",
+  "DGS30",
+  "T10Y2Y",
+  "EFFR",
+  "FTSE_100",
+  "NIKKEI_225",
+  "DAX_40",
+  "NIFTY_50",
+];
+const liveSnapshotLines = snapshotSeriesIds
+  .map((id) => {
+    const s = fredData?.series?.[id];
+    const meta = FRED_SERIES_CATALOG[id];
+    if (!s || !meta) return null;
+    return `- **${meta.name} (${id})**: ${formatSeriesValue(s.latestValue, meta)} (${formatChangePct(s.changePct)} daily | 52W: ${formatSeriesValue(s.low52, meta)}–${formatSeriesValue(s.high52, meta)} | as of ${s.latestDate})`;
+  })
+  .filter(Boolean);
+
 const llmsTxt = `# MarketIndices.xyz
 
-> Open financial benchmark directory and institutional market data hub covering ${INDICES_DATA.length}+ global market indices across ${Object.keys(PROVIDERS_DATA).length} index providers, 50 live U.S./international benchmark & U.S. Treasury yield feeds, Top ${TOP_100_INSTITUTIONAL_INVESTORS.length} SEC Form 13F-HR institutional investor portfolios, institutional rebalance/FOMC/earnings calendars, and ${WORLD_EXCHANGES.length} world stock exchanges.
+> Open financial benchmark directory and institutional market data hub covering ${INDICES_DATA.length}+ global market indices across ${Object.keys(PROVIDERS_DATA).length} index providers, ${FRED_SERIES_COUNT} live U.S./international benchmark & U.S. Treasury yield feeds, Top ${TOP_100_INSTITUTIONAL_INVESTORS.length} SEC Form 13F-HR institutional investor portfolios, daily U.S. House STOCK Act congressional trade disclosures, institutional rebalance/FOMC/earnings calendars, and ${WORLD_EXCHANGES.length} world stock exchanges.
 
-Last Updated: ${TODAY}
+Last Updated: ${homeUpdatedDate}
 Canonical Site: ${BASE_URL}/
 
 ## Core Sections
 
 - [Global Market Indices Directory](${BASE_URL}/indices/): Browse ${INDICES_DATA.length}+ equity, fixed income, commodity, volatility, and factor indices across ${Object.keys(PROVIDERS_DATA).length} providers with tracking ETFs (US & UCITS), weighting methodologies, and rebalance rules.
-- [Live Benchmark & Treasury Yield Tracker](${BASE_URL}/tracker/): Daily and 5-year historical data for 50 benchmarks (S&P 500, Nasdaq 100, Russell 2000, 19 international indices, U.S. Treasury yield curve 3M–30Y, spreads, bond ETF proxies, and 11 S&P 500 sector ETFs).
+- [Live Benchmark & Treasury Yield Tracker](${BASE_URL}/tracker/): Daily and 5-year historical data for ${FRED_SERIES_COUNT} benchmarks (S&P 500, Nasdaq 100, Russell 2000, 19 international indices, U.S. Treasury yield curve 3M–30Y, spreads, bond ETF proxies, and 11 S&P 500 sector ETFs).
 - [Top 100 Institutional 13F Filings & Smart Money Portfolios](${BASE_URL}/13f/): Quarterly SEC Form 13F-HR Top 50 pure-equity holdings, quarter-over-quarter share changes, portfolio weights, CIK filings, and Smart Money Top 25 consensus across ${FILING_SEASON_INFO.totalCapitalTracked} managed by the world's top ${TOP_100_INSTITUTIONAL_INVESTORS.length} hedge funds, quant firms, sovereign wealth funds, and mega asset managers.
-- [Congressional Stock Trades (STOCK act PTR Disclosures)](${BASE_URL}/stock-act/): Daily-refreshed official U.S. House of Representatives STOCK act Periodic Transaction Reports (PTRs) sourced from disclosures-clerk.house.gov, with most active tickers, member disclosures, and direct source PDF links.
+- [Congressional Stock Trades (STOCK Act PTR Disclosures)](${BASE_URL}/stock-act/): Daily-refreshed official U.S. House of Representatives STOCK Act Periodic Transaction Reports (PTRs) sourced from disclosures-clerk.house.gov (${stockActData?.tradesCount || stockActSummary.tradesCount} transactions across ${stockActData?.uniqueMembersCount || stockActSummary.topMembers.length} members and ${stockActData?.uniqueTickersCount || 0} tickers, latest filing ${stockActData?.latestFilingDate || stockActUpdatedDate}).
 - [Market Events, Rebalance & Earnings Calendar](${BASE_URL}/events/): S&P DJI quarterly rebalances, FTSE Russell semi-annual reconstitutions (4th Friday of June & 2nd Friday of December starting 2026), MSCI reviews, Quadruple Witching, OPEX, VIX expiration, FOMC meetings, CPI/NFP macro dates, and Top 50 U.S. corporate earnings.
 - [World Stock Exchanges & Country Market Cap](${BASE_URL}/markets/): Real-time open/closed trading session status, MIC codes, lunch breaks, holidays, and country market capitalization across ${WORLD_EXCHANGES.length} global exchanges.
 - [Terms of Use & Disclaimers](${BASE_URL}/terms/): Educational non-advisory disclosures and trademark attributions.
 
 ## Machine-Readable JSON Datasets & Full LLM Compendium
 
-- [Complete Markdown Reference (llms-full.txt)](${BASE_URL}/llms-full.txt): Full structured catalog of all ${INDICES_DATA.length} indices, ${TOP_100_INSTITUTIONAL_INVESTORS.length} 13F institutional filers, and ${WORLD_EXCHANGES.length} exchanges in a single Markdown file.
+- [Complete Markdown Reference (llms-full.txt)](${BASE_URL}/llms-full.txt): Full structured catalog of all ${INDICES_DATA.length} indices, ${TOP_100_INSTITUTIONAL_INVESTORS.length} 13F institutional filers, STOCK Act disclosures, and ${WORLD_EXCHANGES.length} exchanges in a single Markdown file.
 - [Indices & Tracking ETFs Catalog JSON](${BASE_URL}/data/indices.json): Structured JSON of all ${INDICES_DATA.length} market indices, ${Object.keys(PROVIDERS_DATA).length} providers, methodologies, and US/UCITS tracking ETFs.
-- [Live Benchmark & Treasury Tracker JSON](${BASE_URL}/data/fred-data.json): Daily observations, 52-week ranges, and daily returns for 50 U.S., international, macro, and Treasury/bond series plus 11 S&P 500 sector ETFs.
+- [Live Benchmark & Treasury Tracker JSON](${BASE_URL}/data/fred-data.json): Daily observations, 52-week ranges, and daily returns for ${FRED_SERIES_COUNT} U.S., international, macro, and Treasury/bond series plus 11 S&P 500 sector ETFs.
 - [Top 100 SEC Form 13F Filings JSON](${BASE_URL}/data/13f-filings.json): Quarterly SEC Form 13F-HR equity portfolios, top holdings, CIKs, and Smart Money Top 25 consensus.
+- [Congressional Stock Trades (STOCK Act) JSON](${BASE_URL}/data/stock-act-data.json): Daily-refreshed U.S. House STOCK Act Periodic Transaction Reports (PTRs), member trades, dollar ranges, tickers, and source PDF links.
 - [Corporate Earnings Calendar JSON](${BASE_URL}/data/corporate-earnings.json): Upcoming earnings dates and EPS estimates for top U.S. public companies.
 - [World Stock Exchanges JSON](${BASE_URL}/data/exchanges.json): Trading hours, timezones, MIC codes, and metadata for ${WORLD_EXCHANGES.length} major exchanges.
+${liveSnapshotLines.length > 0 ? `
+## Latest Market & U.S. Treasury Snapshot (Updated ${fredUpdatedDate})
+
+${liveSnapshotLines.join("\n")}
+` : ""}${stockActSummary.topTickers.length > 0 ? `
+## Latest U.S. House STOCK Act Activity (Latest Filing ${stockActData?.latestFilingDate || stockActUpdatedDate})
+
+- Coverage: ${stockActData?.filingsCount || 0} PTR filings, ${stockActData?.tradesCount || stockActSummary.tradesCount} transactions, ${stockActData?.uniqueMembersCount || 0} House members, ${stockActData?.uniqueTickersCount || 0} tickers (${stockActData?.oldestFilingDate || ""} to ${stockActData?.latestFilingDate || ""})
+- Most Active Congressional Tickers: ${stockActSummary.topTickers.slice(0, 10).map((t) => `${t.ticker} (${t.trades} trades: ${t.buys}B/${t.sells}S)`).join(", ")}
+` : ""}
+## Upcoming Federal Reserve FOMC & Key Macro Dates
+
+${upcomingFomc.slice(0, 4).map((m) => `- **FOMC Rate Decision**: ${m.decisionDate} at ${m.statementTime}${m.hasSep ? " (Includes SEP / Dot Plot)" : ""} | Minutes: ${getFomcMinutesDate(m.decisionDate)}`).join("\n")}
+${upcomingMacro.slice(0, 4).map((e) => `- **${e.title} (${e.referencePeriod})**: ${e.date} at ${e.time}`).join("\n")}
 
 ## 13F Institutional Archetype Views
 
@@ -326,8 +600,8 @@ if (fs.existsSync(distDir)) {
 const llmsFullTxt = `# MarketIndices.xyz — Complete Machine-Readable Compendium
 
 > Canonical URL: ${BASE_URL}/
-> Generated: ${TODAY}
-> JSON Feeds: ${BASE_URL}/data/indices.json | ${BASE_URL}/data/fred-data.json | ${BASE_URL}/data/13f-filings.json | ${BASE_URL}/data/corporate-earnings.json | ${BASE_URL}/data/exchanges.json
+> Generated: ${homeUpdatedDate}
+> JSON Feeds: ${BASE_URL}/data/indices.json | ${BASE_URL}/data/fred-data.json | ${BASE_URL}/data/13f-filings.json | ${BASE_URL}/data/stock-act-data.json | ${BASE_URL}/data/corporate-earnings.json | ${BASE_URL}/data/exchanges.json
 
 ## 1. Index Providers (${Object.keys(PROVIDERS_DATA).length})
 
@@ -370,13 +644,22 @@ ${WORLD_EXCHANGES.map(
     `- **${ex.name}** (\`${ex.mic}\`) — ${ex.city}, ${ex.country} (${ex.region}) | Timezone: ${ex.timezone} | Regular Session: ${ex.regularHours?.open || "N/A"}–${ex.regularHours?.close || "N/A"} | Currency: ${ex.currency}`
 ).join("\n")}
 
-## 5. Major Institutional Rebalance Schedules
+## 5. Major Institutional Rebalance Schedules & Upcoming FOMC Dates
 
 - **S&P Dow Jones Indices (S&P 500, 400, 600)**: Quarterly on the 3rd Friday of March, June, September, and December (announced 1st Friday).
 - **FTSE Russell US Indexes (Russell 1000, 2000, 3000)**: Semi-Annual starting 2026 — June Reconstitution (Rank Day: last business day of April; Effective: 4th Friday of June) and December Reconstitution (Rank Day: last business day of October; Preliminary Lists: 2nd Friday of November; Effective: 2nd Friday of December, e.g., Dec 11, 2026).
 - **MSCI Global Indexes (World, ACWI, EM)**: Semi-Annual Index Reviews (May & November) and Quarterly Index Reviews (February & August), effective last business day of the month.
 - **Nasdaq-100**: Annual Reconstitution effective 3rd Friday of December, plus quarterly weight/share adjustments in March, June, September, and December.
-`;
+${upcomingFomc.slice(0, 6).map((m) => `- **FOMC Decision (${m.decisionDate})**: Statement ${m.statementTime}${m.hasSep ? " (SEP / Dot Plot)" : ""} | Minutes ${getFomcMinutesDate(m.decisionDate)}`).join("\n")}
+${stockActSummary.topTickers.length > 0 ? `
+## 6. U.S. House STOCK Act Congressional Stock Trades Summary (Updated ${stockActData?.latestFilingDate || stockActUpdatedDate})
+
+> Source: ${BASE_URL}/stock-act/ | JSON: ${BASE_URL}/data/stock-act-data.json | ${stockActData?.tradesCount || stockActSummary.tradesCount} transactions across ${stockActData?.uniqueMembersCount || 0} members and ${stockActData?.uniqueTickersCount || 0} tickers.
+
+### Top 20 Most Traded Congressional Tickers
+
+${stockActSummary.topTickers.map((t, i) => `${i + 1}. **${t.ticker}** (${t.assetName}) — ${t.trades} trades (${t.buys} purchases, ${t.sells} sales) across ${t.uniqueMembers} member(s) | Est. Volume: ${formatCompactUsd(t.estVolume)}`).join("\n")}
+` : ""}`;
 
 fs.writeFileSync(path.join(publicDir, "llms-full.txt"), llmsFullTxt, "utf8");
 console.log(`✓ Generated public/llms-full.txt (${(Buffer.byteLength(llmsFullTxt, "utf8") / 1024).toFixed(1)} KB)`);
@@ -385,54 +668,54 @@ if (fs.existsSync(distDir)) {
   console.log("✓ Generated dist/llms-full.txt");
 }
 
-// 2. Generate sitemap.xml (Only final canonical 200-OK URLs matching GitHub Pages trailing-slash directory routes)
+// 2. Generate sitemap.xml (Only final canonical 200-OK URLs with accurate per-URL lastmod dates)
 let sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>${BASE_URL}/</loc>
-    <lastmod>${TODAY}</lastmod>
+    <lastmod>${homeUpdatedDate}</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>${BASE_URL}/indices/</loc>
-    <lastmod>${TODAY}</lastmod>
-    <changefreq>daily</changefreq>
+    <lastmod>${indicesUpdatedDate}</lastmod>
+    <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>${BASE_URL}/tracker/</loc>
-    <lastmod>${TODAY}</lastmod>
+    <lastmod>${fredUpdatedDate}</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>${BASE_URL}/13f/</loc>
-    <lastmod>${TODAY}</lastmod>
+    <lastmod>${filings13FUpdatedDate}</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>${BASE_URL}/stock-act/</loc>
-    <lastmod>${TODAY}</lastmod>
+    <lastmod>${stockActUpdatedDate}</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>${BASE_URL}/events/</loc>
-    <lastmod>${TODAY}</lastmod>
+    <lastmod>${earningsUpdatedDate}</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>${BASE_URL}/markets/</loc>
-    <lastmod>${TODAY}</lastmod>
-    <changefreq>daily</changefreq>
+    <lastmod>${exchangesUpdatedDate}</lastmod>
+    <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>${BASE_URL}/terms/</loc>
-    <lastmod>${TODAY}</lastmod>
+    <lastmod>${termsUpdatedDate}</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -441,7 +724,7 @@ let sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>
 for (const index of INDICES_DATA) {
   sitemapXml += `  <url>
     <loc>${BASE_URL}/index/${index.id}/</loc>
-    <lastmod>${TODAY}</lastmod>
+    <lastmod>${indicesUpdatedDate}</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -449,9 +732,10 @@ for (const index of INDICES_DATA) {
 }
 
 for (const inv of TOP_100_INSTITUTIONAL_INVESTORS) {
+  const invLastMod = toIsoDate(inv.filingDate, filings13FUpdatedDate);
   sitemapXml += `  <url>
     <loc>${BASE_URL}/13f/${inv.id}/</loc>
-    <lastmod>${TODAY}</lastmod>
+    <lastmod>${invLastMod}</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
@@ -477,12 +761,13 @@ if (fs.existsSync(distDir) && fs.existsSync(path.join(distDir, "index.html"))) {
         <header style="margin-bottom: 32px; text-align: center;">
           <h1 style="font-size: 32px; font-weight: 800; color: #0f172a; margin-bottom: 12px;">MarketIndices.xyz – Benchmark Directory &amp; Tracking ETF Guide</h1>
           <p style="font-size: 18px; color: #475569; max-width: 800px; margin: 0 auto;">
-            Explore comprehensive data, methodology, and tracking ETFs for ${INDICES_DATA.length}+ global equity, fixed income, commodity, and currency benchmarks across 17 index providers, plus SEC Form 13F institutional portfolios.
+            Explore comprehensive data, methodology, and tracking ETFs for ${INDICES_DATA.length}+ global equity, fixed income, commodity, and currency benchmarks across ${Object.keys(PROVIDERS_DATA).length} index providers, plus Top 100 SEC Form 13F institutional portfolios and U.S. House STOCK Act trade disclosures.
           </p>
           <nav style="margin-top: 16px; display: flex; justify-content: center; gap: 16px; font-weight: 600; flex-wrap: wrap;">
             <a href="/indices/" style="color: #00DD94; text-decoration: none;">Indices Directory</a> •
             <a href="/tracker/" style="color: #00DD94; text-decoration: none;">Live Macro Tracker</a> •
             <a href="/13f/" style="color: #00DD94; text-decoration: none;">13F Institutional Filings</a> •
+            <a href="/stock-act/" style="color: #00DD94; text-decoration: none;">STOCK Act Congressional Trades</a> •
             <a href="/events/" style="color: #00DD94; text-decoration: none;">Market Events Calendar</a> •
             <a href="/markets/" style="color: #00DD94; text-decoration: none;">World Exchanges &amp; Markets</a>
           </nav>
@@ -577,22 +862,41 @@ if (fs.existsSync(distDir) && fs.existsSync(path.join(distDir, "index.html"))) {
   const trackerDir = path.join(distDir, "tracker");
   fs.mkdirSync(trackerDir, { recursive: true });
 
-  const trackerTitle = `Live Benchmark Tracker: U.S. & Global Indexes, Treasury Yields & Bonds 📈 | MarketIndices`;
-  const trackerDesc = `Live and historical tracking across 50 global market benchmarks: S&P 500, Nasdaq 100, FTSE 100, Nikkei 225, KOSPI, sovereign Treasury yield curves (3M to 30Y), recession spreads, and bond ETFs.`;
+  const trackerTitle = `Live Benchmark Tracker: ${FRED_SERIES_COUNT} U.S. & Global Indexes, Treasury Yields & Bonds 📈 | MarketIndices`;
+  const trackerDesc = `Live and historical tracking across ${FRED_SERIES_COUNT} global market benchmarks: S&P 500, Nasdaq 100, FTSE 100, Nikkei 225, KOSPI, sovereign Treasury yield curves (3M to 30Y), recession spreads, and bond ETFs.`;
 
   let trackerHtml = applySeoMeta(baseHtml, {
     title: trackerTitle,
     description: trackerDesc,
     canonicalUrl: `${BASE_URL}/tracker/`,
+    modifiedTime: fredData?.updatedAt || `${fredUpdatedDate}T00:00:00.000Z`,
   });
+
+  const trackerBreadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: `${BASE_URL}/` },
+      { "@type": "ListItem", position: 2, name: "Live Benchmark Tracker", item: `${BASE_URL}/tracker/` },
+    ],
+  };
 
   // Google Dataset Schema for Google Dataset Search
   const datasetSchema = {
     "@context": "https://schema.org",
     "@type": "Dataset",
     name: "Global Market Benchmark Indices & U.S. Treasury Yield Curve Daily Historical Dataset",
-    description: "Daily historical observations, 52-week ranges, percentage changes, sovereign yield spreads, and tracking ETF proxies for 50 major market benchmarks and economic indicators from the St. Louis Federal Reserve (FRED), Yahoo Finance, and international stock exchanges.",
+    description: `Daily historical observations, 52-week ranges, percentage changes, sovereign yield spreads, and tracking ETF proxies for ${FRED_SERIES_COUNT} major market benchmarks and economic indicators from the St. Louis Federal Reserve (FRED), Yahoo Finance, and international stock exchanges.`,
     url: `${BASE_URL}/tracker/`,
+    license: `${BASE_URL}/terms/`,
+    isAccessibleForFree: true,
+    dateModified: fredData?.updatedAt || `${fredUpdatedDate}T00:00:00.000Z`,
+    variableMeasured: [
+      "Equity Index Closing Price",
+      "U.S. Treasury Constant Maturity Yield",
+      "10Y-2Y Treasury Yield Spread",
+      "S&P 500 Sector ETF Price",
+    ],
     keywords: [
       "market benchmarks",
       "treasury yield curve",
@@ -603,14 +907,14 @@ if (fs.existsSync(distDir) && fs.existsSync(path.join(distDir, "index.html"))) {
       "KOSPI",
       "10-2 treasury spread",
       "bond benchmarks",
-      "FRED data"
+      "FRED data",
     ],
     creator: {
       "@type": "Organization",
       name: "MarketIndices.xyz",
-      url: BASE_URL,
+      url: `${BASE_URL}/`,
     },
-    temporalCoverage: "2021/2026",
+    temporalCoverage: `2021/${fredUpdatedDate.slice(0, 4)}`,
     spatialCoverage: "Global",
     distribution: [
       {
@@ -621,81 +925,111 @@ if (fs.existsSync(distDir) && fs.existsSync(path.join(distDir, "index.html"))) {
     ],
   };
 
-  const trackerLdJson = `
-    <script type="application/ld+json">
-${JSON.stringify(datasetSchema, null, 2)}
-    </script>
-  </head>`;
-  trackerHtml = trackerHtml.replace("</head>", trackerLdJson);
+  trackerHtml = injectHeadSchemas(trackerHtml, [trackerBreadcrumbSchema, datasetSchema]);
+
+  function renderTrackerSeriesTable(categories) {
+    const entries = Object.values(FRED_SERIES_CATALOG).filter((meta) =>
+      categories.includes(meta.category)
+    );
+    return `
+      <table style="width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 14px;">
+        <thead>
+          <tr style="border-bottom: 1px solid rgba(255,255,255,0.18); text-align: left;">
+            <th style="padding: 8px;">Benchmark</th>
+            <th style="padding: 8px;">Latest Value</th>
+            <th style="padding: 8px;">Daily Change</th>
+            <th style="padding: 8px;">52-Week Range</th>
+            <th style="padding: 8px;">As Of</th>
+            <th style="padding: 8px;">ETFs</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${entries
+            .map((meta) => {
+              const live = fredData?.series?.[meta.id];
+              const val = live ? formatSeriesValue(live.latestValue, meta) : "—";
+              const chg = live ? formatChangePct(live.changePct) : "—";
+              const range = live
+                ? `${formatSeriesValue(live.low52, meta)} – ${formatSeriesValue(live.high52, meta)}`
+                : "—";
+              const date = live?.latestDate || fredUpdatedDate;
+              const etfs = (meta.trackingEtfs || []).slice(0, 3).join(", ");
+              const nameHtml = meta.relatedIndexId
+                ? `<a href="/index/${meta.relatedIndexId}/">${escapeHtml(meta.name)}</a>`
+                : escapeHtml(meta.name);
+              return `
+          <tr style="border-bottom: 1px solid rgba(255,255,255,0.08);">
+            <td style="padding: 8px;"><strong>${nameHtml}</strong> (${escapeHtml(meta.id)})</td>
+            <td style="padding: 8px; font-family: monospace;">${escapeHtml(val)}</td>
+            <td style="padding: 8px; font-family: monospace;">${escapeHtml(chg)}</td>
+            <td style="padding: 8px; font-family: monospace;">${escapeHtml(range)}</td>
+            <td style="padding: 8px;">${escapeHtml(date)}</td>
+            <td style="padding: 8px;">${escapeHtml(etfs || "—")}</td>
+          </tr>`;
+            })
+            .join("")}
+        </tbody>
+      </table>`;
+  }
+
+  const sectorRowsHtml = fredData?.sectors
+    ? Object.entries(fredData.sectors)
+        .map(
+          ([key, s]) => `
+        <tr style="border-bottom: 1px solid rgba(255,255,255,0.08);">
+          <td style="padding: 8px;"><strong>${escapeHtml(s.ticker)}</strong></td>
+          <td style="padding: 8px; text-transform: capitalize;">${escapeHtml(key.replace(/_/g, " "))}</td>
+          <td style="padding: 8px; font-family: monospace;">$${Number(s.price).toFixed(2)}</td>
+          <td style="padding: 8px; font-family: monospace;">${escapeHtml(formatChangePct(s.changePct))}</td>
+          <td style="padding: 8px;">${escapeHtml(s.latestDate || fredUpdatedDate)}</td>
+        </tr>`
+        )
+        .join("")
+    : "";
 
   const trackerPrerender = `
-      <main style="max-width: 1050px; margin: 0 auto; padding: 24px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color: #1e293b; line-height: 1.6;">
+      <main style="max-width: 1080px; margin: 0 auto; padding: 24px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color: #1e293b; line-height: 1.6;">
         <header style="margin-bottom: 28px;">
           <h1 style="font-size: 32px; font-weight: 800; color: #0f172a; margin-bottom: 8px;">Global Benchmark Tracker &amp; U.S. Treasury Yield Curve</h1>
           <p style="font-size: 17px; color: #475569;">
-            Real-time and 5-year historical market data for 38 premier equity benchmarks, sovereign Treasury yield term structures, and macroeconomic barometers.
+            Daily and 5-year historical market data for ${FRED_SERIES_COUNT} equity benchmarks, U.S. Treasury yield curve maturities (3M–30Y), recession spreads, bond ETF proxies, and 11 S&amp;P 500 sector ETFs. Data refreshed as of <strong>${escapeHtml(fredUpdatedDate)}</strong>.
           </p>
         </header>
 
         <section style="margin-bottom: 28px;">
-          <h2 style="font-size: 22px; font-weight: 700; color: #0f172a; border-bottom: 2px solid #e2e8f0; padding-bottom: 6px;">1. Major U.S. Equity Benchmarks &amp; Market Breadth</h2>
-          <ul style="padding-left: 20px; color: #334155; line-height: 1.8;">
-            <li><strong>S&amp;P 500 Index (SP500)</strong> – The premier barometer of U.S. large-cap equities (Proxy: SPY, VOO, IVV).</li>
-            <li><strong>S&amp;P 500 Equal Weight Index (SP500EW)</strong> – Market breadth indicator assigning equal 0.2% weight to all 500 constituents (Proxy: RSP).</li>
-            <li><strong>Dow Jones Industrial Average (DJIA)</strong> – 30 blue-chip American industry leaders (Proxy: DIA).</li>
-            <li><strong>NASDAQ-100 Index (NASDAQ100)</strong> – Top 100 non-financial tech and innovation champions (Proxy: QQQ, QQQM).</li>
-            <li><strong>NASDAQ Composite Index (NASDAQCOM)</strong> – Comprehensive benchmark of 3,000+ Nasdaq equities.</li>
-            <li><strong>Russell 1000 Index (RUI)</strong> – Institutional broad large-to-mid cap benchmark.</li>
-            <li><strong>Russell 2000 Index (RUT)</strong> – World leading small-cap equity benchmark (Proxy: IWM, VTWO).</li>
-            <li><strong>CBOE Volatility Index (VIXCLS)</strong> – The market's 30-day forward implied volatility fear gauge.</li>
-          </ul>
+          <h2 style="font-size: 22px; font-weight: 700; color: #0f172a; border-bottom: 2px solid #e2e8f0; padding-bottom: 6px;">1. Major U.S. Equity Benchmarks &amp; Volatility</h2>
+          ${renderTrackerSeriesTable(["equity"])}
         </section>
 
         <section style="margin-bottom: 28px;">
           <h2 style="font-size: 22px; font-weight: 700; color: #0f172a; border-bottom: 2px solid #e2e8f0; padding-bottom: 6px;">2. International Equity Benchmarks (Europe, Asia-Pacific, Americas)</h2>
-          <ul style="padding-left: 20px; color: #334155; line-height: 1.8;">
-            <li><strong>FTSE 100 Index 🇬🇧 (FTSE_100)</strong> – United Kingdom blue-chip market benchmark.</li>
-            <li><strong>Nikkei 225 Stock Average 🇯🇵 (NIKKEI_225)</strong> – Japan's iconic price-weighted blue-chip barometer.</li>
-            <li><strong>DAX 40 Performance Index 🇩🇪 (DAX_40)</strong> – Germany's premier export and industrial powerhouse benchmark.</li>
-            <li><strong>EURO STOXX 50 Index 🇪🇺 (EURO_STOXX_50)</strong> – Eurozone supersector corporate champions.</li>
-            <li><strong>CAC 40 Index 🇫🇷 (CAC_40)</strong> – France's large-cap benchmark dominated by global luxury and industrial champions.</li>
-            <li><strong>Hang Seng Index 🇭🇰 (HANG_SENG)</strong> – Premier barometer of Hong Kong and Mainland Chinese technology &amp; finance.</li>
-            <li><strong>S&amp;P/TSX Composite Index 🇨🇦 (TSX_COMPOSITE)</strong> – Canada's broad market benchmark across banking, energy, and materials.</li>
-            <li><strong>S&amp;P/ASX 200 Index 🇦🇺 (ASX_200)</strong> – Australia's institutional equity benchmark across resources and financial leaders.</li>
-            <li><strong>Nifty 50 Index 🇮🇳 (NIFTY_50)</strong> – Flagship index of the National Stock Exchange of India.</li>
-            <li><strong>KOSPI Composite Index 🇰🇷 (KOSPI)</strong> – South Korea's flagship benchmark (KRX) dominated by semiconductor titans (Samsung, SK Hynix).</li>
-            <li><strong>Taiwan TAIEX Index 🇹🇼 (TAIEX)</strong> – Global AI silicon and semiconductor capital (Proxy: EWT).</li>
-            <li><strong>CSI 300 Index 🇨🇳 (CSI_300)</strong> – Mainland China Shanghai &amp; Shenzhen domestic A-shares benchmark.</li>
-            <li><strong>B3 Ibovespa Index 🇧🇷 (IBOVESPA)</strong> – Latin America's premier emerging market natural resource &amp; banking gauge (Proxy: EWZ).</li>
-            <li><strong>S&amp;P/BMV IPC Index 🇲🇽 (MEXICO_IPC)</strong> – Mexico's benchmark and North American industrial nearshoring hub (Proxy: EWW).</li>
-            <li><strong>Swiss Market Index (SMI) 🇨🇭 (SMI)</strong> – Switzerland's blue-chip healthcare, staples &amp; wealth hub (Proxy: EWL).</li>
-            <li><strong>FTSE MIB Index 🇮🇹 (FTSE_MIB)</strong> – Italy's corporate champions across luxury, automotive, and banking (Proxy: EWI).</li>
-            <li><strong>FTSE Straits Times Index (STI) 🇸🇬 (STI)</strong> – Southeast Asia's premier financial and dividend hub (Proxy: EWS).</li>
-            <li><strong>MSCI EAFE Index (MSCI_EAFE)</strong> – Developed markets benchmark across Europe, Australasia, and the Far East (Proxy: EFA).</li>
-            <li><strong>MSCI Emerging Markets Index (MSCI_EM)</strong> – Standard benchmark for global emerging markets investment (Proxy: EEM).</li>
-          </ul>
+          ${renderTrackerSeriesTable(["international"])}
         </section>
 
         <section style="margin-bottom: 28px;">
           <h2 style="font-size: 22px; font-weight: 700; color: #0f172a; border-bottom: 2px solid #e2e8f0; padding-bottom: 6px;">3. U.S. Sovereign Treasury Yield Curve, Spreads &amp; Bond Benchmarks</h2>
-          <ul style="padding-left: 20px; color: #334155; line-height: 1.8;">
-            <li><strong>3-Month Treasury Constant Maturity (DGS3MO)</strong> – Short-term cash equivalent risk-free yield.</li>
-            <li><strong>2-Year Treasury Constant Maturity (DGS2)</strong> – Near-term Federal Reserve monetary policy expectation gauge.</li>
-            <li><strong>5-Year Treasury Constant Maturity (DGS5)</strong> – Medium-term economic growth and inflation expectation anchor.</li>
-            <li><strong>10-Year Treasury Constant Maturity (DGS10)</strong> – The global financial system's benchmark risk-free reference rate.</li>
-            <li><strong>30-Year Treasury Constant Maturity (DGS30)</strong> – Long-term sovereign borrowing rate and mortgage anchor.</li>
-            <li><strong>10-Year minus 2-Year Yield Spread (T10Y2Y)</strong> – Premier yield curve slope and economic recession indicator.</li>
-            <li><strong>10-Year minus 3-Month Yield Spread (T10Y3M)</strong> – Academic benchmark recession probability indicator.</li>
-            <li><strong>10-Year TIPS Real Yield (DFII10)</strong> – Inflation-adjusted risk-free return on U.S. capital.</li>
-            <li><strong>Federal Funds Effective Rate (EFFR)</strong> – Central bank overnight policy rate (daily effective rate).</li>
-            <li><strong>High Yield Credit Spread (BAMLH0A0HYM2)</strong> – Corporate credit risk premium and default probability barometer.</li>
-            <li><strong>Bloomberg U.S. Aggregate Bond (AGG_BOND)</strong> – Institutional broad fixed income benchmark (Proxy: AGG).</li>
-            <li><strong>ICE U.S. Treasury 20+ Year Bond (TLT_BOND)</strong> – Long-duration sovereign benchmark (Proxy: TLT).</li>
-            <li><strong>iBoxx USD Liquid Investment Grade (LQD_BOND)</strong> – Blue-chip corporate bond benchmark (Proxy: LQD).</li>
-            <li><strong>iBoxx USD Liquid High Yield (HYG_BOND)</strong> – High-yield corporate junk bond proxy (Proxy: HYG).</li>
-            <li><strong>Bloomberg U.S. TIPS (TIP_BOND)</strong> – Sovereign inflation-protected securities proxy (Proxy: TIP).</li>
-          </ul>
+          ${renderTrackerSeriesTable(["macro", "bond"])}
         </section>
+        ${
+          sectorRowsHtml
+            ? `
+        <section style="margin-bottom: 28px;">
+          <h2 style="font-size: 22px; font-weight: 700; color: #0f172a; border-bottom: 2px solid #e2e8f0; padding-bottom: 6px;">4. S&amp;P 500 Sector ETFs (11 GICS Sectors)</h2>
+          <table style="width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 14px;">
+            <thead>
+              <tr style="border-bottom: 1px solid rgba(255,255,255,0.18); text-align: left;">
+                <th style="padding: 8px;">ETF</th>
+                <th style="padding: 8px;">Sector</th>
+                <th style="padding: 8px;">Last Price</th>
+                <th style="padding: 8px;">Daily Change</th>
+                <th style="padding: 8px;">As Of</th>
+              </tr>
+            </thead>
+            <tbody>${sectorRowsHtml}</tbody>
+          </table>
+        </section>`
+            : ""
+        }
 
         <p><a href="/" style="color: #00DD94; text-decoration: none; font-weight: 700;">&larr; Back to Market Indices Explorer</a></p>
       </main>`;
@@ -842,8 +1176,10 @@ ${JSON.stringify(datasetSchema, null, 2)}
           </p>
           <nav style="margin-top: 16px; display: flex; justify-content: center; gap: 16px; font-weight: 600;">
             <a href="/" style="color: #4f46e5; text-decoration: none;">Home</a> •
-            <a href="/indices" style="color: #4f46e5; text-decoration: none;">Indices Directory</a> •
-            <a href="/tracker" style="color: #4f46e5; text-decoration: none;">Live Macro Tracker</a>
+            <a href="/indices/" style="color: #4f46e5; text-decoration: none;">Indices Directory</a> •
+            <a href="/tracker/" style="color: #4f46e5; text-decoration: none;">Live Macro Tracker</a> •
+            <a href="/13f/" style="color: #4f46e5; text-decoration: none;">13F Filings</a> •
+            <a href="/stock-act/" style="color: #4f46e5; text-decoration: none;">STOCK Act Trades</a>
           </nav>
         </header>
 
@@ -853,22 +1189,22 @@ ${JSON.stringify(datasetSchema, null, 2)}
             <div style="padding: 16px; border: 1px solid #e2e8f0; border-radius: 8px; background: #ffffff;">
               <h3 style="font-size: 18px; font-weight: 700; color: #0f172a; margin-top: 0;">S&amp;P Dow Jones Indices (S&amp;P 500, 400, 600)</h3>
               <p style="font-size: 14px; color: #475569;">Quarterly Rebalance announced on the 1st Friday and effective after the market close on the <strong>3rd Friday of March, June, September, and December</strong>.</p>
-              <div style="font-size: 13px; color: #64748b;">Key Proxies: <a href="/index/sp-500">SPY</a>, VOO, IVV, IJH, IJR</div>
+              <div style="font-size: 13px; color: #64748b;">Key Proxies: <a href="/index/sp-500/">SPY</a>, VOO, IVV, IJH, IJR</div>
             </div>
             <div style="padding: 16px; border: 1px solid #e2e8f0; border-radius: 8px; background: #ffffff;">
               <h3 style="font-size: 18px; font-weight: 700; color: #0f172a; margin-top: 0;">FTSE Russell (Russell 1000, Russell 2000)</h3>
               <p style="font-size: 14px; color: #475569;">Semi-Annual Reconstitution (starting 2026): Rank Days on the last business days of April &amp; October; final changes take effect at the market close on the <strong>4th Friday of June</strong> and <strong>2nd Friday of December</strong> with record closing cross volume.</p>
-              <div style="font-size: 13px; color: #64748b;">Key Proxies: <a href="/index/russell-2000">IWM</a>, <a href="/index/russell-1000">IWB</a>, IWF, IWD</div>
+              <div style="font-size: 13px; color: #64748b;">Key Proxies: <a href="/index/russell-2000/">IWM</a>, <a href="/index/russell-1000/">IWB</a>, IWF, IWD</div>
             </div>
             <div style="padding: 16px; border: 1px solid #e2e8f0; border-radius: 8px; background: #ffffff;">
               <h3 style="font-size: 18px; font-weight: 700; color: #0f172a; margin-top: 0;">MSCI (MSCI World, MSCI ACWI, Emerging Markets)</h3>
               <p style="font-size: 14px; color: #475569;">Quarterly and Semi-Annual Index Reviews effective on the <strong>last business day of February, May, August, and November</strong> at European and US market closes.</p>
-              <div style="font-size: 13px; color: #64748b;">Key Proxies: <a href="/index/msci-acwi">ACWI</a>, <a href="/index/msci-emerging-markets">EEM</a>, <a href="/index/msci-eafe">EFA</a>, URTH</div>
+              <div style="font-size: 13px; color: #64748b;">Key Proxies: <a href="/index/msci-acwi/">ACWI</a>, <a href="/index/msci-emerging-markets/">EEM</a>, <a href="/index/msci-eafe/">EFA</a>, URTH</div>
             </div>
             <div style="padding: 16px; border: 1px solid #e2e8f0; border-radius: 8px; background: #ffffff;">
               <h3 style="font-size: 18px; font-weight: 700; color: #0f172a; margin-top: 0;">Nasdaq (Nasdaq-100)</h3>
               <p style="font-size: 14px; color: #475569;">Annual Reconstitution takes effect at the market close on the <strong>3rd Friday of December</strong> (trading open on Monday), plus quarterly share adjustments.</p>
-              <div style="font-size: 13px; color: #64748b;">Key Proxies: <a href="/index/nasdaq-100">QQQ</a>, QQQM, TQQQ</div>
+              <div style="font-size: 13px; color: #64748b;">Key Proxies: <a href="/index/nasdaq-100/">QQQ</a>, QQQM, TQQQ</div>
             </div>
           </div>
         </section>
@@ -883,11 +1219,100 @@ ${JSON.stringify(datasetSchema, null, 2)}
         </section>
 
         <section style="margin-bottom: 32px;">
-          <h2 style="font-size: 24px; font-weight: 700; color: #0f172a; border-bottom: 2px solid #e2e8f0; padding-bottom: 8px;">3. Federal Reserve FOMC Monetary Policy Decisions &amp; Minutes</h2>
+          <h2 style="font-size: 24px; font-weight: 700; color: #0f172a; border-bottom: 2px solid #e2e8f0; padding-bottom: 8px;">3. Upcoming Federal Reserve FOMC Meetings &amp; Minutes Schedule</h2>
           <p style="color: #475569;">
             The Federal Open Market Committee (FOMC) meets eight times annually to set the federal funds target rate range. Policy statements are issued at 2:00 PM Eastern Time followed by the Chair's press conference at 2:30 PM ET. Detailed FOMC Meeting Minutes are released exactly 21 days later.
           </p>
+          <table style="width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 14px;">
+            <thead>
+              <tr style="border-bottom: 1px solid rgba(255,255,255,0.18); text-align: left;">
+                <th style="padding: 8px;">Meeting Dates</th>
+                <th style="padding: 8px;">Decision Date</th>
+                <th style="padding: 8px;">Statement / Press Conf.</th>
+                <th style="padding: 8px;">SEP / Dot Plot</th>
+                <th style="padding: 8px;">Minutes Release</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${upcomingFomc
+                .map(
+                  (m) => `
+              <tr style="border-bottom: 1px solid rgba(255,255,255,0.08);">
+                <td style="padding: 8px;">${escapeHtml(m.startDate)} – ${escapeHtml(m.decisionDate)}</td>
+                <td style="padding: 8px;"><strong>${escapeHtml(m.decisionDate)}</strong></td>
+                <td style="padding: 8px;">${escapeHtml(m.statementTime)} / ${escapeHtml(m.pressConferenceTime)}</td>
+                <td style="padding: 8px;">${m.hasSep ? "Yes (Dot Plot)" : "No"}</td>
+                <td style="padding: 8px;">${escapeHtml(getFomcMinutesDate(m.decisionDate))}</td>
+              </tr>`
+                )
+                .join("")}
+            </tbody>
+          </table>
         </section>
+
+        <section style="margin-bottom: 32px;">
+          <h2 style="font-size: 24px; font-weight: 700; color: #0f172a; border-bottom: 2px solid #e2e8f0; padding-bottom: 8px;">4. Upcoming U.S. CPI Inflation &amp; Jobs (Nonfarm Payrolls) Releases</h2>
+          <table style="width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 14px;">
+            <thead>
+              <tr style="border-bottom: 1px solid rgba(255,255,255,0.18); text-align: left;">
+                <th style="padding: 8px;">Release Date</th>
+                <th style="padding: 8px;">Time</th>
+                <th style="padding: 8px;">Economic Report</th>
+                <th style="padding: 8px;">Reference Period</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${upcomingMacro
+                .map(
+                  (e) => `
+              <tr style="border-bottom: 1px solid rgba(255,255,255,0.08);">
+                <td style="padding: 8px;"><strong>${escapeHtml(e.date)}</strong></td>
+                <td style="padding: 8px;">${escapeHtml(e.time)}</td>
+                <td style="padding: 8px;">${escapeHtml(e.title)}</td>
+                <td style="padding: 8px;">${escapeHtml(e.referencePeriod)}</td>
+              </tr>`
+                )
+                .join("")}
+            </tbody>
+          </table>
+        </section>
+        ${
+          upcomingEarnings.length > 0
+            ? `
+        <section style="margin-bottom: 32px;">
+          <h2 style="font-size: 24px; font-weight: 700; color: #0f172a; border-bottom: 2px solid #e2e8f0; padding-bottom: 8px;">5. Upcoming Top U.S. Corporate Earnings Calendar</h2>
+          <table style="width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 14px;">
+            <thead>
+              <tr style="border-bottom: 1px solid rgba(255,255,255,0.18); text-align: left;">
+                <th style="padding: 8px;">Date</th>
+                <th style="padding: 8px;">Ticker</th>
+                <th style="padding: 8px;">Company</th>
+                <th style="padding: 8px;">Quarter</th>
+                <th style="padding: 8px;">Timing</th>
+                <th style="padding: 8px;">EPS Est.</th>
+                <th style="padding: 8px;">Rev. Est.</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${upcomingEarnings
+                .map(
+                  (ev) => `
+              <tr style="border-bottom: 1px solid rgba(255,255,255,0.08);">
+                <td style="padding: 8px;"><strong>${escapeHtml(ev.date)}</strong></td>
+                <td style="padding: 8px;"><strong>${escapeHtml(ev.ticker)}</strong></td>
+                <td style="padding: 8px;">${escapeHtml(ev.companyName)}</td>
+                <td style="padding: 8px;">${escapeHtml(ev.quarter || "—")}</td>
+                <td style="padding: 8px;">${escapeHtml(ev.timeOfDay)}</td>
+                <td style="padding: 8px; font-family: monospace;">${ev.epsEstimate !== undefined && ev.epsEstimate !== null ? `$${Number(ev.epsEstimate).toFixed(2)}` : "—"}</td>
+                <td style="padding: 8px; font-family: monospace;">${escapeHtml(ev.revenueEstimate || "—")}</td>
+              </tr>`
+                )
+                .join("")}
+            </tbody>
+          </table>
+        </section>`
+            : ""
+        }
 
         <section style="margin-bottom: 32px;">
           <h2 style="font-size: 24px; font-weight: 700; color: #0f172a; border-bottom: 2px solid #e2e8f0; padding-bottom: 8px;">Frequently Asked Questions (FAQ)</h2>
@@ -901,16 +1326,50 @@ ${JSON.stringify(datasetSchema, null, 2)}
       </main>
   `;
 
-  let eventsHtml = injectPrerenderedRoot(
-    applySeoMeta(baseHtml, {
-      title: eventsTitle,
-      description: eventsDesc,
-      canonicalUrl: `${BASE_URL}/events/`,
-    }),
-    eventsSemanticHtml
-  ).replace(
-    /<\/head>/i,
-    `  <script type="application/ld+json">\n${JSON.stringify(eventsBreadcrumbSchema, null, 2)}\n  </script>\n  <script type="application/ld+json">\n${JSON.stringify(eventsFaqSchema, null, 2)}\n  </script>\n</head>`
+  const eventsDatasetSchema = {
+    "@context": "https://schema.org",
+    "@type": "Dataset",
+    name: "Institutional Market Events, FOMC, Index Rebalance & Top 50 U.S. Corporate Earnings Calendar",
+    description: eventsDesc,
+    url: `${BASE_URL}/events/`,
+    license: `${BASE_URL}/terms/`,
+    isAccessibleForFree: true,
+    dateModified: earningsData?.updatedAt || `${earningsUpdatedDate}T00:00:00.000Z`,
+    keywords: [
+      "FOMC schedule",
+      "S&P 500 rebalance dates",
+      "FTSE Russell reconstitution",
+      "MSCI index review",
+      "CPI release calendar",
+      "U.S. corporate earnings calendar",
+    ],
+    creator: {
+      "@type": "Organization",
+      name: "MarketIndices.xyz",
+      url: `${BASE_URL}/`,
+    },
+    temporalCoverage: "2025/2027",
+    spatialCoverage: "Global",
+    distribution: [
+      {
+        "@type": "DataDownload",
+        encodingFormat: "application/json",
+        contentUrl: `${BASE_URL}/data/corporate-earnings.json`,
+      },
+    ],
+  };
+
+  let eventsHtml = injectHeadSchemas(
+    injectPrerenderedRoot(
+      applySeoMeta(baseHtml, {
+        title: eventsTitle,
+        description: eventsDesc,
+        canonicalUrl: `${BASE_URL}/events/`,
+        modifiedTime: earningsData?.updatedAt || `${earningsUpdatedDate}T00:00:00.000Z`,
+      }),
+      eventsSemanticHtml
+    ),
+    [eventsBreadcrumbSchema, eventsFaqSchema, eventsDatasetSchema]
   );
 
   fs.writeFileSync(path.join(eventsDir, "index.html"), eventsHtml, "utf8");
@@ -948,6 +1407,15 @@ ${JSON.stringify(datasetSchema, null, 2)}
     name: "Top 100 Institutional Investors SEC Form 13F-HR Equity Holdings Dataset",
     description: thirteenFDesc,
     url: `${BASE_URL}/13f/`,
+    license: `${BASE_URL}/terms/`,
+    isAccessibleForFree: true,
+    dateModified: filings13FData?.updatedAt || `${filings13FUpdatedDate}T00:00:00.000Z`,
+    variableMeasured: [
+      "13F Pure-Equity Position Market Value",
+      "Portfolio Weight Percentage",
+      "Quarter-over-Quarter Share Change",
+      "Smart Money Institutional Holder Count",
+    ],
     keywords: [
       "SEC Form 13F",
       "13F filings",
@@ -1122,6 +1590,7 @@ ${JSON.stringify(datasetSchema, null, 2)}
         description: thirteenFDesc,
         canonicalUrl: `${BASE_URL}/13f/`,
         keywords: thirteenFKeywords,
+        modifiedTime: filings13FData?.updatedAt || `${filings13FUpdatedDate}T00:00:00.000Z`,
       }),
       thirteenFSemanticHtml
     ),
@@ -1216,6 +1685,9 @@ ${JSON.stringify(datasetSchema, null, 2)}
       name: `${inv.name} (${inv.manager}) SEC Form 13F-HR Equity Holdings (${inv.reportPeriod})`,
       description: invDesc,
       url: `${BASE_URL}/13f/${inv.id}/`,
+      license: `${BASE_URL}/terms/`,
+      isAccessibleForFree: true,
+      dateModified: `${toIsoDate(inv.filingDate, filings13FUpdatedDate)}T00:00:00.000Z`,
       identifier: inv.cik,
       keywords: [
         `${inv.name} 13F`,
@@ -1327,6 +1799,7 @@ ${JSON.stringify(datasetSchema, null, 2)}
           description: invDesc,
           canonicalUrl: `${BASE_URL}/13f/${inv.id}/`,
           keywords: invKeywords,
+          modifiedTime: `${toIsoDate(inv.filingDate, filings13FUpdatedDate)}T00:00:00.000Z`,
         }),
         invSemanticHtml
       ),
@@ -1567,28 +2040,267 @@ ${JSON.stringify(datasetSchema, null, 2)}
   fs.writeFileSync(path.join(filingsDir, "index.html"), generateRedirectPage("/13f/", "13F Institutional Filings"), "utf8");
   console.log("✓ Generated dist/filings/index.html (redirect to /13f/ with noindex)");
 
-  // Generate dist/stock-act/index.html for STOCK act Congressional Trades
+  // Generate dist/stock-act/index.html for STOCK Act Congressional Trades
   const stockActDir = path.join(distDir, "stock-act");
   fs.mkdirSync(stockActDir, { recursive: true });
-  let stockActHtml = applySeoMeta(baseHtml, {
-    title: "Congressional Stock Trades (STOCK act PTR Disclosures) | MarketIndices",
-    description:
-      "Track official U.S. House of Representatives STOCK act Periodic Transaction Reports (PTRs), most active congressional stock trades, member disclosures, and direct source PDFs.",
-    canonicalUrl: `${BASE_URL}/stock-act/`,
-    ogTitle: "Congressional Stock Trades (STOCK act PTRs) | MarketIndices",
-    ogDescription:
-      "Official U.S. House STOCK act Periodic Transaction Reports (PTRs) sourced from disclosures-clerk.house.gov, refreshed daily.",
+  const stockActTitle = `Congressional Stock Trades (U.S. House STOCK Act PTR Disclosures) 🏛️ | MarketIndices`;
+  const stockActTopTickersText = stockActSummary.topTickers
+    .slice(0, 6)
+    .map((t) => t.ticker)
+    .join(", ");
+  const stockActDesc = `Track ${stockActData?.tradesCount || stockActSummary.tradesCount} official U.S. House STOCK Act Periodic Transaction Reports (PTRs) across ${stockActData?.uniqueMembersCount || 0} members and ${stockActData?.uniqueTickersCount || 0} tickers${stockActTopTickersText ? ` (most active: ${stockActTopTickersText})` : ""}. Direct official disclosures-clerk.house.gov PDF links, refreshed daily.`;
+  const stockActKeywords = `STOCK Act, congressional stock trades, congress stock tracker, House PTR disclosures, politician stock trades, disclosures-clerk.house.gov${stockActTopTickersText ? `, ${stockActTopTickersText}` : ""}`;
+
+  const stockActBreadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: `${BASE_URL}/` },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: "Congressional Stock Trades (STOCK Act)",
+        item: `${BASE_URL}/stock-act/`,
+      },
+    ],
+  };
+
+  const stockActDatasetSchema = {
+    "@context": "https://schema.org",
+    "@type": "Dataset",
+    name: "U.S. House of Representatives STOCK Act Periodic Transaction Reports (PTR) Dataset",
+    description: stockActDesc,
     url: `${BASE_URL}/stock-act/`,
-  });
-  stockActHtml = injectPrerenderedRoot(
-    stockActHtml,
-    `<div style="max-width:960px;margin:40px auto;padding:20px;font-family:system-ui,sans-serif;color:#f8fafc;">
-      <h1>Congressional Stock Trades (STOCK act PTR Disclosures)</h1>
-      <p>Official U.S. House of Representatives Periodic Transaction Reports (PTRs) disclosed under the STOCK act of 2012, sourced directly from disclosures-clerk.house.gov and refreshed daily.</p>
-    </div>`,
+    license: `${BASE_URL}/terms/`,
+    isAccessibleForFree: true,
+    dateModified: stockActData?.updatedAt || `${stockActUpdatedDate}T00:00:00.000Z`,
+    variableMeasured: [
+      "Congressional Stock Purchase or Sale Disclosure",
+      "Reported Transaction Amount Range",
+      "Transaction Date and Filing Date",
+      "Reporting Delay in Days",
+    ],
+    keywords: [
+      "STOCK Act",
+      "congressional stock trades",
+      "U.S. House PTR filings",
+      "politician stock disclosures",
+      ...stockActSummary.topTickers.slice(0, 8).map((t) => t.ticker),
+    ],
+    creator: {
+      "@type": "Organization",
+      name: "MarketIndices.xyz",
+      url: `${BASE_URL}/`,
+    },
+    temporalCoverage: `${stockActData?.oldestFilingDate || "2026"}/${stockActData?.latestFilingDate || stockActUpdatedDate}`,
+    spatialCoverage: "United States",
+    distribution: [
+      {
+        "@type": "DataDownload",
+        encodingFormat: "application/json",
+        contentUrl: `${BASE_URL}/data/stock-act-data.json`,
+      },
+    ],
+  };
+
+  const stockActFaqSchema = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: [
+      {
+        "@type": "Question",
+        name: "What is the STOCK Act and what is a Periodic Transaction Report (PTR)?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "The Stop Trading on Congressional Knowledge (STOCK) Act of 2012 requires Members of Congress to publicly disclose securities transactions exceeding $1,000 by themselves, their spouse, or dependent children within 30 days of notification (and no later than 45 days after the transaction) via a Periodic Transaction Report (PTR).",
+        },
+      },
+      {
+        "@type": "Question",
+        name: "Where do MarketIndices congressional stock trade disclosures come from?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "All transactions are parsed daily directly from official U.S. House of Representatives Financial Disclosure PTR PDFs published by the Office of the Clerk at disclosures-clerk.house.gov, with every trade linking directly to its original source PDF.",
+        },
+      },
+      {
+        "@type": "Question",
+        name: "Which stocks are most actively traded by U.S. House members recently?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: stockActSummary.topTickers.length > 0
+            ? `Across ${stockActData?.tradesCount || stockActSummary.tradesCount} recent U.S. House STOCK Act PTR disclosures (latest filing ${stockActData?.latestFilingDate || stockActUpdatedDate}), the most frequently traded tickers are ${stockActSummary.topTickers.slice(0, 8).map((t) => `${t.ticker} (${t.trades} trades)`).join(", ")}.`
+            : "MarketIndices tracks the most frequently purchased and sold stocks across official U.S. House STOCK Act PTR filings, refreshed daily.",
+        },
+      },
+    ],
+  };
+
+  const stockActSemanticHtml = `
+    <main style="max-width: 1080px; margin: 0 auto; padding: 24px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color: #e2e8f0; line-height: 1.6;">
+      <nav style="margin-bottom: 16px; font-size: 14px;">
+        <a href="/" style="color: #00DD94; text-decoration: none;">Home</a> /
+        <a href="/13f/" style="color: #00DD94; text-decoration: none;">13F Institutional Filings</a> /
+        <span>STOCK Act Congressional Trades</span>
+      </nav>
+      <header style="margin-bottom: 28px;">
+        <h1 style="font-size: 30px; font-weight: 800; color: #00DD94; margin-bottom: 10px;">Congressional Stock Trades (U.S. House STOCK Act PTR Disclosures)</h1>
+        <p style="font-size: 16px; color: #cbd5e1;">
+          Official U.S. House of Representatives Periodic Transaction Reports (PTRs) disclosed under the STOCK Act of 2012, sourced directly from <code>disclosures-clerk.house.gov</code> and refreshed daily.
+        </p>
+        <p style="font-size: 14px; color: #94a3b8;">
+          <strong>${stockActData?.tradesCount || stockActSummary.tradesCount}</strong> Disclosed Transactions •
+          <strong>${stockActData?.filingsCount || 0}</strong> Official PTR Filings •
+          <strong>${stockActData?.uniqueMembersCount || stockActSummary.topMembers.length}</strong> U.S. House Members •
+          <strong>${stockActData?.uniqueTickersCount || 0}</strong> Unique Tickers •
+          Latest Filing: <strong>${escapeHtml(stockActData?.latestFilingDate || stockActUpdatedDate)}</strong> (${escapeHtml(stockActData?.oldestFilingDate || "")} – ${escapeHtml(stockActData?.latestFilingDate || stockActUpdatedDate)})
+        </p>
+      </header>
+
+      ${
+        stockActSummary.topTickers.length > 0
+          ? `
+      <section style="margin-bottom: 32px;">
+        <h2 style="font-size: 22px; font-weight: 700; border-bottom: 1px solid rgba(255,255,255,0.15); padding-bottom: 6px;">Top 20 Most Active Congressional Tickers</h2>
+        <table style="width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 14px;">
+          <thead>
+            <tr style="border-bottom: 1px solid rgba(255,255,255,0.18); text-align: left;">
+              <th style="padding: 8px;">#</th>
+              <th style="padding: 8px;">Ticker</th>
+              <th style="padding: 8px;">Company / Asset</th>
+              <th style="padding: 8px;">Trades</th>
+              <th style="padding: 8px;">Buys / Sells</th>
+              <th style="padding: 8px;">Members</th>
+              <th style="padding: 8px;">Est. Volume</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${stockActSummary.topTickers
+              .map(
+                (t, idx) => `
+            <tr style="border-bottom: 1px solid rgba(255,255,255,0.08);">
+              <td style="padding: 8px;">#${idx + 1}</td>
+              <td style="padding: 8px;"><strong>${escapeHtml(t.ticker)}</strong></td>
+              <td style="padding: 8px;">${escapeHtml(t.assetName)}</td>
+              <td style="padding: 8px;">${t.trades}</td>
+              <td style="padding: 8px;">${t.buys} Buy / ${t.sells} Sell</td>
+              <td style="padding: 8px;">${t.uniqueMembers}</td>
+              <td style="padding: 8px; font-family: monospace;">${escapeHtml(formatCompactUsd(t.estVolume))}</td>
+            </tr>`
+              )
+              .join("")}
+          </tbody>
+        </table>
+      </section>`
+          : ""
+      }
+
+      ${
+        stockActSummary.topMembers.length > 0
+          ? `
+      <section style="margin-bottom: 32px;">
+        <h2 style="font-size: 22px; font-weight: 700; border-bottom: 1px solid rgba(255,255,255,0.15); padding-bottom: 6px;">Most Active U.S. House Members by Disclosed Trades</h2>
+        <table style="width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 14px;">
+          <thead>
+            <tr style="border-bottom: 1px solid rgba(255,255,255,0.18); text-align: left;">
+              <th style="padding: 8px;">Member</th>
+              <th style="padding: 8px;">Party / District</th>
+              <th style="padding: 8px;">Trades</th>
+              <th style="padding: 8px;">Buys / Sells</th>
+              <th style="padding: 8px;">Est. Volume</th>
+              <th style="padding: 8px;">Latest Filing</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${stockActSummary.topMembers
+              .map(
+                (m) => `
+            <tr style="border-bottom: 1px solid rgba(255,255,255,0.08);">
+              <td style="padding: 8px;"><strong>${escapeHtml(m.memberName)}</strong></td>
+              <td style="padding: 8px;">${escapeHtml(m.party)}${m.district ? ` (${escapeHtml(m.district)})` : m.state ? ` (${escapeHtml(m.state)})` : ""}</td>
+              <td style="padding: 8px;">${m.trades}</td>
+              <td style="padding: 8px;">${m.buys} Buy / ${m.sells} Sell</td>
+              <td style="padding: 8px; font-family: monospace;">${escapeHtml(formatCompactUsd(m.estVolume))}</td>
+              <td style="padding: 8px;">${escapeHtml(m.latestFilingDate)}</td>
+            </tr>`
+              )
+              .join("")}
+          </tbody>
+        </table>
+      </section>`
+          : ""
+      }
+
+      ${
+        stockActSummary.recentTrades.length > 0
+          ? `
+      <section style="margin-bottom: 32px;">
+        <h2 style="font-size: 22px; font-weight: 700; border-bottom: 1px solid rgba(255,255,255,0.15); padding-bottom: 6px;">Latest 30 Disclosed House STOCK Act PTR Transactions</h2>
+        <table style="width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 13px;">
+          <thead>
+            <tr style="border-bottom: 1px solid rgba(255,255,255,0.18); text-align: left;">
+              <th style="padding: 7px;">Filed</th>
+              <th style="padding: 7px;">Tx Date</th>
+              <th style="padding: 7px;">Member</th>
+              <th style="padding: 7px;">Ticker / Asset</th>
+              <th style="padding: 7px;">Action</th>
+              <th style="padding: 7px;">Amount Range</th>
+              <th style="padding: 7px;">Source</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${stockActSummary.recentTrades
+              .map(
+                (t) => `
+            <tr style="border-bottom: 1px solid rgba(255,255,255,0.08);">
+              <td style="padding: 7px;">${escapeHtml(t.filingDate)}</td>
+              <td style="padding: 7px;">${escapeHtml(t.transactionDate)}</td>
+              <td style="padding: 7px;"><strong>${escapeHtml(t.memberName)}</strong> (${escapeHtml(t.party)}-${escapeHtml(t.state)})</td>
+              <td style="padding: 7px;"><strong>${escapeHtml(t.ticker || "—")}</strong> ${escapeHtml(t.assetName || "")}</td>
+              <td style="padding: 7px;">${escapeHtml(t.transactionType)}</td>
+              <td style="padding: 7px; font-family: monospace;">${escapeHtml(t.amountRange)}</td>
+              <td style="padding: 7px;">${t.pdfUrl ? `<a href="${escapeHtml(t.pdfUrl)}" rel="noopener noreferrer">House PTR PDF</a>` : "—"}</td>
+            </tr>`
+              )
+              .join("")}
+          </tbody>
+        </table>
+      </section>`
+          : ""
+      }
+
+      <section style="margin-top: 28px;">
+        <h2 style="font-size: 20px; font-weight: 700;">Frequently Asked Questions</h2>
+        ${stockActFaqSchema.mainEntity
+          .map(
+            (faq) => `
+        <div style="margin-bottom: 14px;">
+          <h3 style="font-size: 16px; font-weight: 700;">${escapeHtml(faq.name)}</h3>
+          <p style="font-size: 14px; color: #cbd5e1;">${escapeHtml(faq.acceptedAnswer.text)}</p>
+        </div>`
+          )
+          .join("")}
+      </section>
+    </main>`;
+
+  let stockActHtml = injectHeadSchemas(
+    injectPrerenderedRoot(
+      applySeoMeta(baseHtml, {
+        title: stockActTitle,
+        description: stockActDesc,
+        canonicalUrl: `${BASE_URL}/stock-act/`,
+        keywords: stockActKeywords,
+        ogTitle: "Congressional Stock Trades (U.S. House STOCK Act PTRs) | MarketIndices",
+        ogDescription: stockActDesc,
+        url: `${BASE_URL}/stock-act/`,
+        modifiedTime: stockActData?.updatedAt || `${stockActUpdatedDate}T00:00:00.000Z`,
+      }),
+      stockActSemanticHtml
+    ),
+    [stockActBreadcrumbSchema, stockActDatasetSchema, stockActFaqSchema]
   );
   fs.writeFileSync(path.join(stockActDir, "index.html"), stockActHtml, "utf8");
-  console.log("✓ Generated dist/stock-act/index.html");
+  console.log(`✓ Generated dist/stock-act/index.html with ${stockActSummary.topTickers.length} top tickers, ${stockActSummary.recentTrades.length} recent trades & Dataset/FAQ schemas`);
 
   const congressDir = path.join(distDir, "congress");
   fs.mkdirSync(congressDir, { recursive: true });
@@ -1833,7 +2545,7 @@ ${JSON.stringify(datasetSchema, null, 2)}
         </section>
 
         <footer style="margin-top: 36px; padding-top: 20px; border-top: 1px solid #e2e8f0; font-size: 14px; color: #64748b;">
-          <p>Explore all 150+ market indices, methodology guides, and tracking ETFs on <a href="/" style="color: #4f46e5; text-decoration: none;">MarketIndices.xyz</a>.</p>
+          <p>Explore all ${INDICES_DATA.length}+ market indices, methodology guides, and tracking ETFs on <a href="/" style="color: #4f46e5; text-decoration: none;">MarketIndices.xyz</a>.</p>
         </footer>
       </main>`;
 

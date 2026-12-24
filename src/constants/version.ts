@@ -1,5 +1,5 @@
 export const APP_VERSION =
-  typeof __APP_VERSION__ !== "undefined" ? __APP_VERSION__ : "0.0.122";
+  typeof __APP_VERSION__ !== "undefined" ? __APP_VERSION__ : "0.0.123";
 
 export const BUILD_DATE =
   typeof __BUILD_DATE__ !== "undefined"
