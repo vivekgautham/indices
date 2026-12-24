@@ -332,13 +332,16 @@ export const PROVIDERS_DATA: Record<ProviderId, IndexProvider> = {
     accentColor: "#f59e0b",
     badgeBg: "rgba(245, 158, 11, 0.15)",
     keyEtfPartners: [
-      "Nippon India (Nifty BeES)",
+      "Nippon India (BeES ETFs)",
       "SBI Mutual Fund",
-      "HDFC AMC",
+      "HDFC Mutual Fund",
+      "ICICI Prudential",
+      "Motilal Oswal",
+      "Mirae Asset",
       "BlackRock (iShares)",
     ],
     coverage:
-      "Indian Equities (NIFTY 50, NIFTY Next 50, NIFTY 500), Sectoral (NIFTY Bank, NIFTY IT), Fixed Income",
+      "Indian Broad Market (NIFTY 50, Next 50, Midcap 150, Smallcap 250, NIFTY 500), Smart Beta & Factor (Momentum 30, Value 20, Low Vol 30, Quality 30, Alpha 50), Sectoral & Thematic (Bank, IT, Defence, Pharma, Auto)",
     marketShareSummary:
       "NSE is the world's largest derivatives exchange by volume, with NIFTY contracts and ETFs representing the premier vehicle for international capital entering India.",
   },

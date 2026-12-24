@@ -1,13 +1,13 @@
 # MarketIndices.xyz
 
-> Open financial benchmark directory and institutional market data hub covering 245+ global market indices across 19 index providers, 50 live U.S./international benchmark & U.S. Treasury yield feeds, Top 110 SEC Form 13F-HR institutional investor portfolios, daily U.S. House STOCK Act congressional trade disclosures, institutional rebalance/FOMC/earnings calendars, and 30 world stock exchanges.
+> Open financial benchmark directory and institutional market data hub covering 272+ global market indices across 19 index providers, 50 live U.S./international benchmark & U.S. Treasury yield feeds, Top 110 SEC Form 13F-HR institutional investor portfolios, daily U.S. House STOCK Act congressional trade disclosures, institutional rebalance/FOMC/earnings calendars, and 30 world stock exchanges.
 
 Last Updated: 2026-12-24
 Canonical Site: https://marketindices.xyz/
 
 ## Core Sections
 
-- [Global Market Indices Directory](https://marketindices.xyz/indices/): Browse 245+ equity, fixed income, commodity, volatility, and factor indices across 19 providers with tracking ETFs (US & UCITS), weighting methodologies, and rebalance rules.
+- [Global Market Indices Directory](https://marketindices.xyz/indices/): Browse 272+ equity, fixed income, commodity, volatility, and factor indices across 19 providers with tracking ETFs (US & UCITS), weighting methodologies, and rebalance rules.
 - [Live Benchmark & Treasury Yield Tracker](https://marketindices.xyz/tracker/): Daily and 5-year historical data for 50 benchmarks (S&P 500, Nasdaq 100, Russell 2000, 19 international indices, U.S. Treasury yield curve 3M–30Y, spreads, bond ETF proxies, and 11 S&P 500 sector ETFs).
 - [Top 110 Institutional & Corporate 13F Filings](https://marketindices.xyz/13f/): Quarterly SEC Form 13F-HR Top 50 pure-equity holdings, quarter-over-quarter share changes, portfolio weights, CIK filings, Smart Money Top 25 consensus, and interactive Symbol Holdings Lookup (search any stock/ETF ticker to see all holding funds — buying, selling/trimming, or unchanged) across $36.6+ Trillion held by 110 premier hedge funds, quant firms, sovereign wealth funds, mega asset managers, and corporate strategic filers (Alphabet, NVIDIA, Amazon, SoftBank, Intel, AMD, Uber).
 - [Congressional Stock Trades (STOCK Act PTR Disclosures)](https://marketindices.xyz/stock-act/): Daily-refreshed official U.S. House of Representatives STOCK Act Periodic Transaction Reports (PTRs) sourced from disclosures-clerk.house.gov (900 transactions across 3 members and 372 tickers, latest filing 2026-12-22).
@@ -17,8 +17,8 @@ Canonical Site: https://marketindices.xyz/
 
 ## Machine-Readable JSON Datasets & Full LLM Compendium
 
-- [Complete Markdown Reference (llms-full.txt)](https://marketindices.xyz/llms-full.txt): Full structured catalog of all 245 indices, 110 13F institutional filers, STOCK Act disclosures, and 30 exchanges in a single Markdown file.
-- [Indices & Tracking ETFs Catalog JSON](https://marketindices.xyz/data/indices.json): Structured JSON of all 245 market indices, 19 providers, methodologies, and US/UCITS tracking ETFs.
+- [Complete Markdown Reference (llms-full.txt)](https://marketindices.xyz/llms-full.txt): Full structured catalog of all 272 indices, 110 13F institutional filers, STOCK Act disclosures, and 30 exchanges in a single Markdown file.
+- [Indices & Tracking ETFs Catalog JSON](https://marketindices.xyz/data/indices.json): Structured JSON of all 272 market indices, 19 providers, methodologies, and US/UCITS tracking ETFs.
 - [Live Benchmark & Treasury Tracker JSON](https://marketindices.xyz/data/fred-data.json): Daily observations, 52-week ranges, and daily returns for 50 U.S., international, macro, and Treasury/bond series plus 11 S&P 500 sector ETFs.
 - [Top 100 SEC Form 13F Filings JSON](https://marketindices.xyz/data/13f-filings.json): Quarterly SEC Form 13F-HR equity portfolios, top holdings, CIKs, and Smart Money Top 25 consensus.
 - [Congressional Stock Trades (STOCK Act) JSON](https://marketindices.xyz/data/stock-act-data.json): Daily-refreshed U.S. House STOCK Act Periodic Transaction Reports (PTRs), member trades, dollar ranges, tickers, and source PDF links.
@@ -27,16 +27,16 @@ Canonical Site: https://marketindices.xyz/
 
 ## Latest Market & U.S. Treasury Snapshot (Updated 2026-12-24)
 
-- **S&P 500 Index (SP500)**: 7,378.44 (+0.82% daily | 52W: 6,343.72–7,818.93 | as of 2026-12-23)
-- **NASDAQ-100 Index (NASDAQ100)**: 27,865.04 (+1.22% daily | 52W: 22,953.38–31,224.47 | as of 2026-12-23)
-- **Russell 2000 Index (RUT)**: 2,688.78 (+0.44% daily | 52W: 2,414.01–3,068.42 | as of 2026-12-23)
-- **Cboe Volatility Index (VIX) (VIXCLS)**: 15.44 (-1.53% daily | 52W: 14.20–35.89 | as of 2026-12-24)
+- **S&P 500 Index (SP500)**: 7,430.93 (+0.71% daily | 52W: 6,343.72–7,818.93 | as of 2026-12-24)
+- **NASDAQ-100 Index (NASDAQ100)**: 28,003.51 (+0.50% daily | 52W: 22,953.38–31,224.47 | as of 2026-12-24)
+- **Russell 2000 Index (RUT)**: 2,701.40 (+0.47% daily | 52W: 2,414.01–3,068.42 | as of 2026-12-24)
+- **Cboe Volatility Index (VIX) (VIXCLS)**: 14.82 (-5.48% daily | 52W: 14.20–35.89 | as of 2026-12-24)
 - **2-Year Treasury Constant Maturity Yield (DGS2)**: 4.85% (-0.21% daily | 52W: 3.38%–4.92% | as of 2026-12-22)
 - **10-Year Treasury Constant Maturity Yield (DGS10)**: 5.02% (0.00% daily | 52W: 3.97%–5.31% | as of 2026-12-22)
 - **30-Year Treasury Constant Maturity Rate (DGS30)**: 5.41% (0.00% daily | 52W: 4.64%–5.67% | as of 2026-12-22)
 - **10-Year minus 2-Year Treasury Yield Spread (T10Y2Y)**: 0.17% (0.00% daily | 52W: 0.14%–0.74% | as of 2026-12-23)
 - **Federal Funds Effective Rate (EFFR)**: 4.14% (0.00% daily | 52W: 3.62%–4.14% | as of 2026-12-23)
-- **FTSE 100 Index (FTSE_100)**: 10,946.32 (+0.36% daily | 52W: 9,894.20–10,978.20 | as of 2026-12-24)
+- **FTSE 100 Index (FTSE_100)**: 10,938.00 (+0.28% daily | 52W: 9,894.20–10,978.20 | as of 2026-12-24)
 - **Nikkei 225 Stock Average (NIKKEI_225)**: 60,615.39 (+0.70% daily | 52W: 50,339.48–72,366.34 | as of 2026-12-24)
 - **DAX 40 Performance Index (DAX_40)**: 26,305.62 (+1.41% daily | 52W: 22,300.75–26,771.88 | as of 2026-12-23)
 - **Nifty 50 Index (NIFTY_50)**: 25,280.40 (-0.96% daily | 52W: 22,231.80–26,328.55 | as of 2026-12-24)
@@ -85,7 +85,11 @@ Canonical Site: https://marketindices.xyz/
 - [Nikkei 225 Index (N225)](https://marketindices.xyz/index/nikkei-225/): Large-Cap Equity | Weighting: Price-Weighted (Modified by presumptive par value) | Rebalance: Semi-Annual (April & October) | ETFs: EWJ, 1321.T
 - [DAX 40 Index (DAX)](https://marketindices.xyz/index/dax-40/): Large-Cap Equity | Weighting: Free-Float Market Cap (10% single-stock cap) | Rebalance: Quarterly (March, June, September, December) | ETFs: EWG, DAXEX
 - [EURO STOXX 50 Index (SX5E)](https://marketindices.xyz/index/euro-stoxx-50/): Large-Cap Equity | Weighting: Free-Float Market Cap (10% single-stock cap) | Rebalance: Annual (September) with quarterly reviews | ETFs: FEZ, SX5E
-- [NIFTY 50 Index (NIFTY50)](https://marketindices.xyz/index/nifty-50/): Large-Cap Equity | Weighting: Free-Float Market Cap | Rebalance: Semi-Annual (March & September) | ETFs: INDY, NIFTYBEES
+- [NIFTY 50 Index (NIFTY50)](https://marketindices.xyz/index/nifty-50/): Large-Cap Equity | Weighting: Free-Float Market Cap | Rebalance: Semi-Annual (March & September) | ETFs: INDY, NIFTYBEES, SBINIFTY50, HDFCNIFTY
+- [NIFTY Midcap 150 Index (NIFTYMID150)](https://marketindices.xyz/index/nifty-midcap-150/): Mid-Cap Equity | Weighting: Free-Float Market Cap | Rebalance: Semi-Annual (March & September) | ETFs: MID150BEES, HDFCMID150, MIDCAPIETF, MID150
+- [NIFTY 200 Momentum 30 Index (NIFTY200MOM30)](https://marketindices.xyz/index/nifty-200-momentum-30/): Factor / Momentum | Weighting: Normalized Momentum Score × Free-Float Market Cap (5% single-stock cap) | Rebalance: Semi-Annual (June & December) | ETFs: MOM30IETF, HDFCMOMENT, MOMENTUM
+- [NIFTY Bank Index (BANKNIFTY)](https://marketindices.xyz/index/nifty-bank/): Sector Equity | Weighting: Free-Float Market Cap (33% single stock cap, 72% top 3 cap) | Rebalance: Semi-Annual (March & September) | ETFs: BANKBEES, SBIBANKNIF, BANKIETF
+- [S&P BSE SENSEX (SENSEX)](https://marketindices.xyz/index/bse-sensex/): Large-Cap Equity | Weighting: Free-float market capitalization | Rebalance: Semi-annually (June and December) | ETFs: HDFCSENSEX, SENSEXIETF, INDA
 - [KOSPI 200 Index (KOSPI200)](https://marketindices.xyz/index/kospi-200/): Large-Cap Equity | Weighting: Free-Float Market Cap | Rebalance: Annual (June) | ETFs: EWY, 069500.KS
 - [CSI 300 Index (000300)](https://marketindices.xyz/index/csi-300/): Large-Cap Equity | Weighting: Free-Float Market Cap | Rebalance: Semi-Annual (June & December) | ETFs: ASHR, 510300.SH
 - [Cboe Volatility Index (VIX) (VIX)](https://marketindices.xyz/index/cboe-vix/): Volatility & Derivatives | Weighting: Variance Swap Formula on SPX Options | Rebalance: Continuous Real-Time | ETFs: VXX, UVXY
@@ -114,6 +118,8 @@ Canonical Site: https://marketindices.xyz/
 - [XTX Markets (XTX Topco Ltd)](https://marketindices.xyz/13f/xtx-markets/): Manager: Alex Gerko | 13F AUM: $6.87 B | Period: Q3 2026 | CIK: 0001828301 | Top Holdings: XE (0.72%), JPM (0.53%), AAPL (0.5%), SOXX (0.41%), AMZN (0.4%), NVDA (0.39%), COF (0.37%), BRK.B (0.37%)
 - [Scion Asset Management, LLC](https://marketindices.xyz/13f/scion-asset-management/): Manager: Michael Burry | 13F AUM: $68 M | Period: Q3 2025 | CIK: 0001649339 | Top Holdings: MOH (35.11%), LULU (26.11%), SLM (19.5%), BRKR (19.28%)
 - [Situational Awareness LP](https://marketindices.xyz/13f/situational-awareness/): Manager: Leopold Aschenbrenner | 13F AUM: $533 M | Period: Q3 2026 | CIK: 0002045724 | Top Holdings: SHAZ (82.73%), CLSK (7.3%), IREN (4.05%), BTDR (3.81%), FRMI (2.11%)
+- [Alphabet Inc. (Google)](https://marketindices.xyz/13f/alphabet-inc/): Manager: Sundar Pichai | 13F AUM: $88.3 B | Period: Q3 2026 | CIK: 0001652044 | Top Holdings: SPCX (94.78%), CME (1.03%), PL (0.65%), ARM (0.64%), RVMD (0.62%), QCOM (0.62%), ASTS (0.6%), FRSH (0.21%)
+- [NVIDIA Corporation](https://marketindices.xyz/13f/nvidia-corp/): Manager: Jensen Huang | 13F AUM: $48.3 B | Period: Q3 2026 | CIK: 0001045810 | Top Holdings: SPCX (40.73%), INTC (40.07%), CRWV (8.51%), COHR (4.64%), SNPS (3.92%), NOK (1.53%), NBIS (0.58%), GENB (0.03%)
 
 ## Smart Money Consensus Top 10 (Most Held Across Top 100 13F Filers)
 

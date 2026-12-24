@@ -454,6 +454,10 @@ const featuredIndexIds = [
   "dax-40",
   "euro-stoxx-50",
   "nifty-50",
+  "nifty-midcap-150",
+  "nifty-200-momentum-30",
+  "nifty-bank",
+  "bse-sensex",
   "kospi-200",
   "csi-300",
   "bloomberg-us-aggregate-bond",
@@ -486,6 +490,8 @@ const featured13FIds = [
   "xtx-markets",
   "scion-asset-management",
   "situational-awareness",
+  "alphabet-inc",
+  "nvidia-corp",
 ];
 const featured13F = featured13FIds
   .map((id) => TOP_100_INSTITUTIONAL_INVESTORS.find((inv) => inv.id === id))

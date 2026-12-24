@@ -42,6 +42,18 @@ export function getEtfIssuer(name: string, ticker: string): string {
   if (/first trust/i.test(name)) return "First Trust";
   if (/dws|xtrackers/i.test(name)) return "DWS Xtrackers";
   if (/amundi/i.test(name)) return "Amundi";
+  if (/nippon/i.test(name)) return "Nippon India";
+  if (/\bsbi\b/i.test(name)) return "SBI Mutual Fund";
+  if (/hdfc/i.test(name)) return "HDFC Mutual Fund";
+  if (/icici prudential/i.test(name)) return "ICICI Prudential";
+  if (/motilal oswal/i.test(name)) return "Motilal Oswal";
+  if (/mirae asset/i.test(name)) return "Mirae Asset";
+  if (/kotak/i.test(name)) return "Kotak Mahindra";
+  if (/aditya birla/i.test(name)) return "Aditya Birla Sun Life";
+  if (/\bdsp\b/i.test(name)) return "DSP Mutual Fund";
+  if (/franklin/i.test(name)) return "Franklin Templeton";
+  if (/columbia/i.test(name)) return "Columbia Threadneedle";
+  if (/microsectors/i.test(name)) return "MicroSectors (BMO)";
   return "Other";
 }
 

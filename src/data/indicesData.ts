@@ -70,6 +70,57 @@ export const INDICES_DATA: MarketIndex[] = [
     officialUrl: "https://www.spglobal.com/spdji/en/indices/equity/sp-500/",
   },
   {
+    id: "sp-500-top-50",
+    symbol: "SP500T50",
+    altSymbols: ["XLG Benchmark", "S&P 500 Top 50", "MASPTOP50"],
+    name: "S&P 500 Top 50 Index",
+    providerId: "sp",
+    category: "Mega-Cap Equity",
+    assetClass: "Equity",
+    region: "United States",
+    constituentsCount: 50,
+    weightingMethodology: "Float-Adjusted Market Cap",
+    rebalanceFrequency: "Annual reconstitution (June), Quarterly reweighting",
+    launchYear: 2015,
+    trackingEtfs: [
+      {
+        ticker: "XLG",
+        name: "Invesco S&P 500 Top 50 ETF",
+        aum: "$10B+",
+      },
+      {
+        ticker: "MASPTOP50",
+        name: "Mirae Asset S&P 500 Top 50 ETF (NSE India)",
+        aum: "$110M+",
+      },
+    ],
+    summary:
+      "Tracks the 50 largest U.S. mega-cap companies in the S&P 500 by float-adjusted market capitalization. Basis for Invesco XLG and India's Mirae Asset MASPTOP50 ETF.",
+    description:
+      "The S&P 500 Top 50 Index measures the performance of 50 of the largest companies in the S&P 500 Index, reflecting U.S. mega-cap equity leadership across Apple, Microsoft, NVIDIA, Amazon, Alphabet, Meta, Broadcom, and Berkshire Hathaway. It is widely tracked in the U.S. via the Invesco S&P 500 Top 50 ETF (XLG) and is one of the most popular U.S. equity benchmarks listed directly on India's NSE via the Mirae Asset S&P 500 Top 50 ETF (MASPTOP50).",
+    eligibilityCriteria: [
+      "Must be an active constituent of the parent S&P 500 Index",
+      "Top 50 companies ranked by float-adjusted market capitalization at annual reconstitution",
+      "Buffer rules applied to ranks 46–55 to curb unnecessary turnover",
+    ],
+    keyCharacteristics: [
+      "Concentrated U.S. mega-cap exposure representing ~55%+ of the S&P 500 by market cap",
+      "Accessible to U.S. investors via XLG and directly to Indian domestic investors in INR via NSE:MASPTOP50",
+      "Annual reconstitution keeps turnover low while capturing mega-cap compounders",
+    ],
+    tags: [
+      "Mega Cap",
+      "US Core",
+      "S&P 500",
+      "XLG",
+      "MASPTOP50",
+      "India NSE Access",
+      "Blue Chip",
+    ],
+    officialUrl:
+      "https://www.spglobal.com/spdji/en/indices/equity/sp-500-top-50/",
+  },
+  {
     id: "djia",
     symbol: "DJIA",
     altSymbols: ["^DJI", "Dow 30", "CIND", "DIA Benchmark"],
@@ -4481,6 +4532,11 @@ export const INDICES_DATA: MarketIndex[] = [
         aum: "$8B+",
       },
       {
+        ticker: "MON100",
+        name: "Motilal Oswal NASDAQ 100 ETF (NSE India)",
+        aum: "$1.1B+",
+      },
+      {
         ticker: "TQQQ",
         name: "ProShares UltraPro QQQ (3x Leveraged)",
         aum: "$25B+",
@@ -8168,6 +8224,11 @@ export const INDICES_DATA: MarketIndex[] = [
         name: "iShares MSCI India ETF",
         aum: "$11.2B+",
       },
+      {
+        ticker: "NDIA",
+        name: "iShares MSCI India UCITS ETF (Acc, Ireland Domiciled)",
+        aum: "$5.2B+",
+      },
     ],
     summary:
       "Measures the performance of the large and mid-cap segments of the Indian equity market. Benchmark for the $11B+ iShares MSCI India ETF (INDA).",
@@ -8188,12 +8249,162 @@ export const INDICES_DATA: MarketIndex[] = [
       "Emerging Markets",
       "Asia",
       "INDA",
+      "NDIA",
       "iShares",
       "MSCI",
+      "UCITS",
       "Single Country",
       "High Growth",
     ],
     officialUrl: "https://www.msci.com/our-solutions/indexes/country-indexes",
+  },
+  {
+    id: "msci-india-small-cap",
+    symbol: "MXINSC",
+    altSymbols: ["SMIN Benchmark", "MSCI India Small Cap"],
+    name: "MSCI India Small Cap Index",
+    providerId: "msci",
+    category: "Small-Cap Equity",
+    assetClass: "Equity",
+    region: "Asia-Pacific",
+    constituentsCount: 510,
+    weightingMethodology: "Free-Float Market Capitalization Weighted",
+    rebalanceFrequency: "Quarterly Index Reviews",
+    launchYear: 2007,
+    trackingEtfs: [
+      {
+        ticker: "SMIN",
+        name: "iShares MSCI India Small-Cap ETF",
+        aum: "$950M+",
+      },
+    ],
+    summary:
+      "Tracks the bottom ~14% of India's free-float-adjusted equity market cap, offering broad exposure to fast-growing domestic Indian small-cap businesses via SMIN.",
+    description:
+      "The MSCI India Small Cap Index measures the performance of the small-cap segment of the Indian equity market across more than 500 domestic industrial, financial, healthcare, manufacturing, and consumer companies. Covering approximately 14% of India's free-float-adjusted market capitalization, it provides global and NRI investors diversified access to India's domestic growth engine through the U.S.-listed iShares MSCI India Small-Cap ETF (SMIN).",
+    eligibilityCriteria: [
+      "Indian equities listed on NSE or BSE falling outside the MSCI India Large/Mid Cap universe",
+      "Targets roughly 14% of India's free-float-adjusted market capitalization",
+      "Screened for minimum investability, liquidity, and Foreign Inclusion Factor (FIF)",
+    ],
+    keyCharacteristics: [
+      "Broadly diversified across 500+ domestic Indian growth companies with lower single-stock concentration than large-cap India indices",
+      "Higher allocation to industrials, capital goods, consumer discretionary, and healthcare",
+      "Underlying benchmark for the U.S.-listed iShares MSCI India Small-Cap ETF (SMIN)",
+    ],
+    tags: [
+      "India",
+      "Small-Cap",
+      "Emerging Markets",
+      "Asia",
+      "SMIN",
+      "MSCI",
+      "iShares",
+      "Domestic Growth",
+    ],
+    officialUrl: "https://www.msci.com/our-solutions/indexes/country-indexes",
+  },
+  {
+    id: "ftse-india-ric-capped",
+    symbol: "FTSEIN",
+    altSymbols: ["FLIN Benchmark", "FTSE India Index", "FTSE India Capped"],
+    name: "FTSE India RIC Capped Index",
+    providerId: "ftse",
+    category: "Emerging Markets Equity",
+    assetClass: "Equity",
+    region: "Asia-Pacific",
+    constituentsCount: 250,
+    weightingMethodology: "Float-Adjusted Market Cap (RIC 20%/48% Capped)",
+    rebalanceFrequency: "Semi-Annual reconstitution, Quarterly capping",
+    launchYear: 2017,
+    trackingEtfs: [
+      {
+        ticker: "FLIN",
+        name: "Franklin FTSE India ETF",
+        aum: "$2.1B+",
+      },
+      {
+        ticker: "EPI",
+        name: "WisdomTree India Earnings Fund (Earnings-Weighted Peer)",
+        aum: "$3.4B+",
+      },
+    ],
+    summary:
+      "Broad large- and mid-cap Indian equity benchmark with IRS diversification caps, powering the low-cost Franklin FTSE India ETF (FLIN).",
+    description:
+      "The FTSE India RIC Capped Index represents the performance of large- and mid-capitalization Indian stocks derived from the FTSE Global Equity Index Series (GEIS). Applying Regulated Investment Company (RIC) weight ceilings prevents over-concentration in any single conglomerate while capturing over 240 Indian leaders across financials, energy, IT services, consumer goods, and industrials. It serves as the benchmark for the ultra-low-cost Franklin FTSE India ETF (FLIN).",
+    eligibilityCriteria: [
+      "Large- and mid-cap constituents of the FTSE India Index within FTSE GEIS",
+      "Quarterly capping limits any single constituent to 20% and aggregate >4.5% weights to 48%",
+      "Minimum free-float and liquidity turnover screens applied semi-annually",
+    ],
+    keyCharacteristics: [
+      "Broader constituent count (~250 stocks) than NIFTY 50 or SENSEX",
+      "Benchmark for one of the lowest-fee U.S.-listed India ETFs (FLIN at 0.19% ER)",
+      "Well suited for long-term global and NRI core India equity allocations",
+    ],
+    tags: [
+      "India",
+      "FTSE",
+      "FLIN",
+      "EPI",
+      "Emerging Markets",
+      "Low Cost",
+      "Large-Cap",
+      "Mid-Cap",
+    ],
+    officialUrl: "https://www.lseg.com/en/ftse-russell/indices/global-equity-index-series",
+  },
+  {
+    id: "nyse-fang-plus",
+    symbol: "NYFANG",
+    altSymbols: ["FANG+", "FNGS Benchmark", "MAFANG"],
+    name: "NYSE FANG+ Index",
+    providerId: "ice",
+    category: "Thematic Technology",
+    assetClass: "Equity",
+    region: "United States",
+    constituentsCount: 10,
+    weightingMethodology: "Equal-Weighted (10% each at quarterly rebalance)",
+    rebalanceFrequency: "Quarterly (March, June, September, December)",
+    launchYear: 2017,
+    trackingEtfs: [
+      {
+        ticker: "FNGS",
+        name: "MicroSectors FANG+ ETN",
+        aum: "$400M+",
+      },
+      {
+        ticker: "MAFANG",
+        name: "Mirae Asset NYSE FANG+ ETF (NSE India)",
+        aum: "$350M+",
+      },
+    ],
+    summary:
+      "Equal-weighted benchmark of 10 highly traded U.S. mega-cap technology and AI innovators. Tracked in the U.S. via FNGS and in India via NSE:MAFANG.",
+    description:
+      "Administered by ICE Data Indices, the NYSE FANG+ Index provides equal-weighted exposure to 10 of the most liquid and influential U.S.-listed technology, AI, cloud, and digital consumer companies—including Apple, Microsoft, NVIDIA, Amazon, Alphabet, Meta Platforms, Broadcom, Netflix, CrowdStrike, and ServiceNow. Rebalanced to 10% each every quarter, it is one of India's most heavily traded international equity ETFs through the Mirae Asset NYSE FANG+ ETF (NSE:MAFANG).",
+    eligibilityCriteria: [
+      "10 U.S.-listed mega-cap technology, media, communications, and consumer discretionary leaders",
+      "Minimum $5B market cap and $50M average daily traded value",
+      "Reset to equal 10% weights every quarter in March, June, September, and December",
+    ],
+    keyCharacteristics: [
+      "Pure high-conviction Big Tech and AI mega-cap basket with equal-weight rebalancing discipline",
+      "Huge retail following in India via NSE:MAFANG alongside U.S.-listed FNGS",
+      "Quarterly equal weighting automatically trims outperformers and adds to lagging leaders",
+    ],
+    tags: [
+      "Big Tech",
+      "AI",
+      "FANG+",
+      "MAFANG",
+      "FNGS",
+      "Equal Weight",
+      "India NSE Access",
+      "ICE",
+    ],
+    officialUrl: "https://www.ice.com/equity-index/fangplus",
   },
   {
     id: "msci-china",
@@ -9694,6 +9905,11 @@ export const INDICES_DATA: MarketIndex[] = [
         hasStockAnalysis: false,
       },
       { ticker: "EWH", name: "iShares MSCI Hong Kong ETF", aum: "$720M+" },
+      {
+        ticker: "HNGSNGBEES",
+        name: "Nippon India ETF Hang Seng BeES (NSE India)",
+        aum: "$120M+",
+      },
     ],
     summary:
       "The definitive barometer of the Hong Kong stock market, tracking 80+ blue chips and Chinese tech leaders. Basis for the $18B+ Tracker Fund 2800.HK.",
@@ -9797,9 +10013,23 @@ export const INDICES_DATA: MarketIndex[] = [
       { ticker: "INDY", name: "iShares India 50 ETF", aum: "$920M+" },
       {
         ticker: "NIFTYBEES",
-        name: "Nippon India ETF Nifty BeES",
-        aum: "$3.4B+",
-        hasStockAnalysis: false,
+        name: "Nippon India ETF Nifty 50 BeES (NSE India)",
+        aum: "$4.5B+",
+      },
+      {
+        ticker: "SBINIFTY50",
+        name: "SBI Nifty 50 ETF (NSE India)",
+        aum: "$22B+",
+      },
+      {
+        ticker: "HDFCNIFTY",
+        name: "HDFC Nifty 50 ETF (NSE India)",
+        aum: "$450M+",
+      },
+      {
+        ticker: "NIFTYIETF",
+        name: "ICICI Prudential Nifty 50 ETF (NSE India)",
+        aum: "$1.8B+",
       },
     ],
     summary:
@@ -9847,15 +10077,18 @@ export const INDICES_DATA: MarketIndex[] = [
     trackingEtfs: [
       {
         ticker: "JUNIORBEES",
-        name: "Nippon India ETF Nifty Next 50 Junior BeES",
-        aum: "$580M+",
-        hasStockAnalysis: false,
+        name: "Nippon India ETF Nifty Next 50 Junior BeES (NSE India)",
+        aum: "$750M+",
       },
       {
-        ticker: "SBINIFTYJ",
-        name: "SBI Nifty Next 50 ETF",
-        aum: "$340M+",
-        hasStockAnalysis: false,
+        ticker: "SBINEXT50",
+        name: "SBI Nifty Next 50 ETF (NSE India)",
+        aum: "$450M+",
+      },
+      {
+        ticker: "NEXT50IETF",
+        name: "ICICI Prudential Nifty Next 50 ETF (NSE India)",
+        aum: "$180M+",
       },
     ],
     summary:
@@ -9903,15 +10136,18 @@ export const INDICES_DATA: MarketIndex[] = [
     trackingEtfs: [
       {
         ticker: "BANKBEES",
-        name: "Nippon India ETF Nifty Bank BeES",
+        name: "Nippon India ETF Nifty Bank BeES (NSE India)",
         aum: "$1.8B+",
-        hasStockAnalysis: false,
       },
       {
-        ticker: "KOTAKBKETF",
-        name: "Kotak Nifty Bank ETF",
+        ticker: "SBIBANKNIF",
+        name: "SBI Nifty Bank ETF (NSE India)",
+        aum: "$650M+",
+      },
+      {
+        ticker: "BANKIETF",
+        name: "ICICI Prudential Nifty Bank ETF (NSE India)",
         aum: "$420M+",
-        hasStockAnalysis: false,
       },
     ],
     summary:
@@ -9941,6 +10177,1180 @@ export const INDICES_DATA: MarketIndex[] = [
     ],
     officialUrl:
       "https://www.niftyindices.com/indices/equity/sectoral-indices/NIFTY-Bank",
+  },
+  {
+    id: "nifty-100",
+    symbol: "NIFTY100",
+    altSymbols: ["CNX100", "NIFTY 100", "NIF100BEES"],
+    name: "NIFTY 100 Index",
+    providerId: "nse",
+    category: "Large-Cap Equity",
+    assetClass: "Equity",
+    region: "Asia-Pacific",
+    constituentsCount: 100,
+    weightingMethodology: "Free-Float Market Cap",
+    rebalanceFrequency: "Semi-Annual (March & September)",
+    launchYear: 2005,
+    trackingEtfs: [
+      {
+        ticker: "NIF100BEES",
+        name: "Nippon India ETF Nifty 100 (NSE India)",
+        aum: "$45M+",
+      },
+      {
+        ticker: "HDFCNIF100",
+        name: "HDFC Nifty 100 ETF (NSE India)",
+        aum: "$25M+",
+      },
+    ],
+    summary:
+      "Captures India's complete large-cap equity universe by combining NIFTY 50 and NIFTY Next 50 across 100 premier NSE-listed companies.",
+    description:
+      "The NIFTY 100 Index represents the top 100 companies on the National Stock Exchange of India based on full market capitalization, combining the flagship NIFTY 50 (~80% weight) with the high-growth NIFTY Next 50 (~20% weight). Accounting for roughly 70% of NSE's total free-float market capitalization, it aligns directly with SEBI's regulatory definition of Indian large-cap equities.",
+    eligibilityCriteria: [
+      "Combines all 50 constituents of NIFTY 50 and all 50 constituents of NIFTY Next 50",
+      "Represents SEBI's official top-100 large-cap market classification in India",
+      "Reconstituted semi-annually in March and September",
+    ],
+    keyCharacteristics: [
+      "One-stop core large-cap benchmark blending mature blue chips with emerging next-50 leaders",
+      "Broad sector balance across financial services, IT, oil & gas, consumer staples, and autos",
+      "Tracked on NSE via Nippon India NIF100BEES and HDFC NIF100 ETFs",
+    ],
+    tags: [
+      "India",
+      "Large-Cap",
+      "NSE",
+      "Nifty",
+      "Core Equity",
+      "Asia",
+      "NIF100BEES",
+    ],
+    officialUrl:
+      "https://www.niftyindices.com/indices/equity/broad-based-indices/NIFTY-100",
+  },
+  {
+    id: "nifty-midcap-150",
+    symbol: "NIFTYMID150",
+    altSymbols: ["MIDCAP150", "NIFTY MIDCAP 150", "MID150BEES"],
+    name: "NIFTY Midcap 150 Index",
+    providerId: "nse",
+    category: "Mid-Cap Equity",
+    assetClass: "Equity",
+    region: "Asia-Pacific",
+    constituentsCount: 150,
+    weightingMethodology: "Free-Float Market Cap",
+    rebalanceFrequency: "Semi-Annual (March & September)",
+    launchYear: 2016,
+    trackingEtfs: [
+      {
+        ticker: "MID150BEES",
+        name: "Nippon India ETF Nifty Midcap 150 (NSE India)",
+        aum: "$260M+",
+      },
+      {
+        ticker: "HDFCMID150",
+        name: "HDFC Nifty Midcap 150 ETF (NSE India)",
+        aum: "$40M+",
+      },
+      {
+        ticker: "MIDCAPIETF",
+        name: "ICICI Prudential Nifty Midcap 150 ETF (NSE India)",
+        aum: "$80M+",
+      },
+      {
+        ticker: "MID150",
+        name: "Kotak Nifty Midcap 150 ETF (NSE India)",
+        aum: "$30M+",
+      },
+    ],
+    summary:
+      "India's definitive mid-cap benchmark tracking companies ranked 101 to 250 by market capitalization on the NSE, heavily favored by Indian SIP and index-fund investors.",
+    description:
+      "The NIFTY Midcap 150 Index represents the next 150 companies (ranked 101 to 250 by full market capitalization) from the NIFTY 500 universe. Matching SEBI's official mid-cap classification, it has become one of the most popular wealth-creation benchmarks in India, delivering broad, diversified exposure to rapidly scaling Indian manufacturing, industrial, healthcare, capital markets, and domestic consumer leaders.",
+    eligibilityCriteria: [
+      "Constituents drawn from companies ranked 101–250 in the NIFTY 500 universe",
+      "Aligned with SEBI's statutory definition of mid-cap equities in India",
+      "Semi-annual reconstitution in March and September with rank buffer zones",
+    ],
+    keyCharacteristics: [
+      "Flagship benchmark for Indian mid-cap mutual funds and passive SIP portfolios",
+      "Low single-stock concentration with strong domestic capital-goods, industrial, and healthcare exposure",
+      "Deep NSE ETF liquidity via MID150BEES, MIDCAPIETF, HDFCMID150, and MID150",
+    ],
+    tags: [
+      "India",
+      "Mid-Cap",
+      "NSE",
+      "Nifty",
+      "MID150BEES",
+      "Growth",
+      "SIP",
+      "Asia",
+    ],
+    officialUrl:
+      "https://www.niftyindices.com/indices/equity/broad-based-indices/NIFTY-Midcap-150",
+  },
+  {
+    id: "nifty-midcap-100",
+    symbol: "NIFTYMID100",
+    altSymbols: ["CNXMIDCAP", "NIFTY MIDCAP 100", "MOMID100"],
+    name: "NIFTY Midcap 100 Index",
+    providerId: "nse",
+    category: "Mid-Cap Equity",
+    assetClass: "Equity",
+    region: "Asia-Pacific",
+    constituentsCount: 100,
+    weightingMethodology: "Free-Float Market Cap",
+    rebalanceFrequency: "Semi-Annual (March & September)",
+    launchYear: 2005,
+    trackingEtfs: [
+      {
+        ticker: "MOMID100",
+        name: "Motilal Oswal Nifty Midcap 100 ETF (NSE India)",
+        aum: "$720M+",
+      },
+    ],
+    summary:
+      "Tracks the 100 most liquid mid-cap stocks on the NSE, serving as India's longest-running headline mid-cap market barometer and basis for Motilal Oswal's MOMID100 ETF.",
+    description:
+      "The NIFTY Midcap 100 Index captures the movement and liquidity of India's top 100 mid-cap companies selected from the NIFTY Midcap 150 universe, prioritizing stocks available in the NSE Futures & Options (F&O) segment and highest average daily turnover. Widely quoted in Indian financial media as the headline mid-cap gauge, it underlies India's largest mid-cap ETF, Motilal Oswal Nifty Midcap 100 ETF (MOMID100).",
+    eligibilityCriteria: [
+      "Selected from the parent NIFTY Midcap 150 index",
+      "Prioritizes securities traded in the NSE Futures & Options (F&O) segment",
+      "Remaining slots filled by highest average daily turnover within NIFTY Midcap 150",
+    ],
+    keyCharacteristics: [
+      "Headline Indian mid-cap index quoted daily across Dalal Street media",
+      "Higher liquidity tilt than NIFTY Midcap 150 due to F&O eligibility preference",
+      "Underlying benchmark for the high-AUM Motilal Oswal MOMID100 ETF",
+    ],
+    tags: [
+      "India",
+      "Mid-Cap",
+      "NSE",
+      "Nifty",
+      "MOMID100",
+      "Liquidity",
+      "Asia",
+    ],
+    officialUrl:
+      "https://www.niftyindices.com/indices/equity/broad-based-indices/NIFTY-Midcap-100",
+  },
+  {
+    id: "nifty-smallcap-250",
+    symbol: "NIFTYSML250",
+    altSymbols: ["SMALLCAP250", "NIFTY SMALLCAP 250", "HDFCSML250"],
+    name: "NIFTY Smallcap 250 Index",
+    providerId: "nse",
+    category: "Small-Cap Equity",
+    assetClass: "Equity",
+    region: "Asia-Pacific",
+    constituentsCount: 250,
+    weightingMethodology: "Free-Float Market Cap",
+    rebalanceFrequency: "Semi-Annual (March & September)",
+    launchYear: 2016,
+    trackingEtfs: [
+      {
+        ticker: "HDFCSML250",
+        name: "HDFC Nifty Smallcap 250 ETF (NSE India)",
+        aum: "$95M+",
+      },
+      {
+        ticker: "MOSMALL250",
+        name: "Motilal Oswal Nifty Smallcap 250 ETF (NSE India)",
+        aum: "$35M+",
+      },
+    ],
+    summary:
+      "Captures companies ranked 251 to 500 on the NSE, representing India's broad small-cap equity universe under SEBI's market-cap framework.",
+    description:
+      "The NIFTY Smallcap 250 Index comprises 250 companies ranked 251 to 500 by full market capitalization within the NIFTY 500 universe. Representing the official SEBI small-cap benchmark in India, it provides broad diversification across high-growth domestic emerging businesses in specialty chemicals, capital goods, niche financials, manufacturing, and digital services.",
+    eligibilityCriteria: [
+      "Constituents ranked 251 to 500 by full market capitalization in NIFTY 500",
+      "Aligned with SEBI's statutory small-cap classification for Indian funds",
+      "Semi-annual reconstitution in March and September",
+    ],
+    keyCharacteristics: [
+      "Highly diversified 250-stock small-cap basket avoiding single-stock dominance",
+      "Pure play on India's domestic capex, formalization, and emerging mid-market champions",
+      "Tracked passively via NSE ETFs HDFCSML250 and MOSMALL250",
+    ],
+    tags: [
+      "India",
+      "Small-Cap",
+      "NSE",
+      "Nifty",
+      "HDFCSML250",
+      "Growth",
+      "Asia",
+    ],
+    officialUrl:
+      "https://www.niftyindices.com/indices/equity/broad-based-indices/NIFTY-Smallcap-250",
+  },
+  {
+    id: "nifty-500",
+    symbol: "NIFTY500",
+    altSymbols: ["CNX500", "NIFTY 500", "MONIFTY500"],
+    name: "NIFTY 500 Index",
+    providerId: "nse",
+    category: "Total Market Equity",
+    assetClass: "Equity",
+    region: "Asia-Pacific",
+    constituentsCount: 500,
+    weightingMethodology: "Free-Float Market Cap",
+    rebalanceFrequency: "Semi-Annual (March & September)",
+    launchYear: 1998,
+    trackingEtfs: [
+      {
+        ticker: "MONIFTY500",
+        name: "Motilal Oswal Nifty 500 ETF (NSE India)",
+        aum: "$40M+",
+      },
+    ],
+    summary:
+      "India's total-market equity benchmark—the 'S&P 500 / Russell 3000 of India'—covering over 90% of NSE's total free-float market capitalization across large, mid, and small caps.",
+    description:
+      "The NIFTY 500 Index is India's premier broad-market equity benchmark, capturing the top 500 companies listed on the NSE based on full market capitalization and average daily turnover. Representing over 90% of the free-float market cap of all stocks listed on the NSE across Large-Cap (NIFTY 100), Mid-Cap (Midcap 150), and Small-Cap (Smallcap 250) tiers, it serves as the standard regulatory benchmark for Indian flexi-cap and multi-cap funds.",
+    eligibilityCriteria: [
+      "Top 500 NSE-listed companies ranked by full market capitalization and average daily turnover",
+      "Combines NIFTY 100 (large-cap), NIFTY Midcap 150 (mid-cap), and NIFTY Smallcap 250 (small-cap)",
+      "Reconstituted semi-annually in March and September",
+    ],
+    keyCharacteristics: [
+      "Most comprehensive single-ticket proxy for India's entire listed corporate economy",
+      "Standard benchmark for India's massive flexi-cap mutual fund category",
+      "Tracked on NSE via Motilal Oswal Nifty 500 ETF (MONIFTY500)",
+    ],
+    tags: [
+      "India",
+      "Total Market",
+      "All-Cap",
+      "NSE",
+      "Nifty",
+      "MONIFTY500",
+      "Core Equity",
+    ],
+    officialUrl:
+      "https://www.niftyindices.com/indices/equity/broad-based-indices/NIFTY-500",
+  },
+  {
+    id: "nifty-200-momentum-30",
+    symbol: "NIFTY200MOM30",
+    altSymbols: ["MOM30IETF", "HDFCMOMENT", "Nifty Momentum 30"],
+    name: "NIFTY 200 Momentum 30 Index",
+    providerId: "nse",
+    category: "Factor / Momentum",
+    assetClass: "Equity",
+    region: "Asia-Pacific",
+    constituentsCount: 30,
+    weightingMethodology:
+      "Normalized Momentum Score × Free-Float Market Cap (5% single-stock cap)",
+    rebalanceFrequency: "Semi-Annual (June & December)",
+    launchYear: 2020,
+    trackingEtfs: [
+      {
+        ticker: "MOM30IETF",
+        name: "ICICI Prudential Nifty 200 Momentum 30 ETF (NSE India)",
+        aum: "$80M+",
+      },
+      {
+        ticker: "HDFCMOMENT",
+        name: "HDFC Nifty 200 Momentum 30 ETF (NSE India)",
+        aum: "$25M+",
+      },
+      {
+        ticker: "MOMENTUM",
+        name: "Aditya Birla Sun Life Nifty 200 Momentum 30 ETF (NSE India)",
+        aum: "$25M+",
+      },
+    ],
+    summary:
+      "India's most popular smart-beta factor index, selecting the top 30 high-momentum large- and mid-cap stocks from the NIFTY 200 based on 6-month and 12-month risk-adjusted price returns.",
+    description:
+      "The NIFTY 200 Momentum 30 Index tracks the performance of 30 stocks selected from the parent NIFTY 200 universe based on their Normalized Momentum Score, calculated using 6-month and 12-month price returns adjusted for daily price volatility. Widely embraced by Indian factor-investing and SIP communities, it systematically rotates into India's strongest market-leading sectors and stocks every June and December while capping single stocks at 5%.",
+    eligibilityCriteria: [
+      "Selected from the parent NIFTY 200 universe with minimum 1-year listing history",
+      "Ranked by Normalized Momentum Score (volatility-adjusted 6-month and 12-month price returns)",
+      "Weighted by Normalized Momentum Score × Free-Float Market Cap with a 5% stock cap",
+    ],
+    keyCharacteristics: [
+      "India's flagship smart-beta factor benchmark with explosive domestic retail adoption",
+      "Volatility-adjusted momentum score avoids erratic, overly volatile price spikes",
+      "Semi-annual rebalancing in June and December dynamically rotates across leading Indian sectors",
+    ],
+    tags: [
+      "India",
+      "Momentum",
+      "Smart Beta",
+      "Factor",
+      "NSE",
+      "Nifty",
+      "MOM30IETF",
+    ],
+    officialUrl:
+      "https://www.niftyindices.com/indices/equity/strategy-indices/NIFTY200-Momentum-30",
+  },
+  {
+    id: "nifty-500-momentum-50",
+    symbol: "NIFTY500MOM50",
+    altSymbols: ["MOMENTUM50", "Nifty 500 Momentum 50"],
+    name: "NIFTY 500 Momentum 50 Index",
+    providerId: "nse",
+    category: "Factor / Momentum",
+    assetClass: "Equity",
+    region: "Asia-Pacific",
+    constituentsCount: 50,
+    weightingMethodology:
+      "Normalized Momentum Score × Free-Float Market Cap (5% cap)",
+    rebalanceFrequency: "Semi-Annual (June & December)",
+    launchYear: 2024,
+    trackingEtfs: [
+      {
+        ticker: "MOMENTUM50",
+        name: "Motilal Oswal Nifty 500 Momentum 50 ETF (NSE India)",
+        aum: "$55M+",
+      },
+    ],
+    summary:
+      "All-cap Indian momentum strategy selecting the 50 highest volatility-adjusted momentum stocks across the entire NIFTY 500 large-, mid-, and small-cap universe.",
+    description:
+      "The NIFTY 500 Momentum 50 Index expands India's systematic momentum factor beyond large-caps into the full NIFTY 500 universe, selecting the top 50 companies by risk-adjusted 6-month and 12-month price momentum. By spanning large-, mid-, and small-cap stocks, it captures emerging multi-cap breakouts across defence, capital goods, power, financials, and tech while applying a 5% individual weight cap.",
+    eligibilityCriteria: [
+      "Eligible universe comprises all NIFTY 500 constituents meeting liquidity and listing screens",
+      "Top 50 ranked by volatility-adjusted 6-month and 12-month Normalized Momentum Score",
+      "Rebalanced semi-annually in June and December with a 5% single-stock cap",
+    ],
+    keyCharacteristics: [
+      "True flexi-cap factor strategy capturing momentum across large-, mid-, and small-cap India",
+      "50-stock breadth provides better diversification than narrower 30-stock factor indices",
+      "Tracked on NSE via Motilal Oswal Nifty 500 Momentum 50 ETF (MOMENTUM50)",
+    ],
+    tags: [
+      "India",
+      "Momentum",
+      "All-Cap",
+      "Smart Beta",
+      "Factor",
+      "NSE",
+      "MOMENTUM50",
+    ],
+    officialUrl:
+      "https://www.niftyindices.com/indices/equity/strategy-indices/NIFTY500-Momentum-50",
+  },
+  {
+    id: "nifty-50-equal-weight",
+    symbol: "NIFTY50EW",
+    altSymbols: ["NIFTY50 EQL WGT", "EQUAL50", "NFTY Benchmark"],
+    name: "NIFTY 50 Equal Weight Index",
+    providerId: "nse",
+    category: "Factor / Equal Weight",
+    assetClass: "Equity",
+    region: "Asia-Pacific",
+    constituentsCount: 50,
+    weightingMethodology: "Equal-Weighted (2% per constituent at rebalance)",
+    rebalanceFrequency: "Quarterly reweighting, Semi-Annual reconstitution",
+    launchYear: 2017,
+    trackingEtfs: [
+      {
+        ticker: "NFTY",
+        name: "First Trust India NIFTY 50 Equal Weight ETF (US Listed)",
+        aum: "$230M+",
+      },
+      {
+        ticker: "EQUAL50",
+        name: "Mirae Asset Nifty 50 Equal Weight ETF (NSE India)",
+        aum: "$20M+",
+      },
+      {
+        ticker: "EQUAL50ADD",
+        name: "DSP Nifty 50 Equal Weight ETF (NSE India)",
+        aum: "$35M+",
+      },
+    ],
+    summary:
+      "Equal-weight version of India's flagship NIFTY 50 assigning 2% to each blue chip, curbing mega-cap bank/energy concentration. Tracked by US-listed NFTY and NSE EQUAL50.",
+    description:
+      "The NIFTY 50 Equal Weight Index includes the exact same 50 blue-chip Indian companies as the NIFTY 50, but allocates an equal 2% weight to every constituent at each quarterly rebalance rather than weighting by market cap. This reduces heavy concentration in top banks and energy giants while boosting exposure to autos, pharma, metals, and consumer leaders. It is accessible globally via the U.S.-listed First Trust India NIFTY 50 Equal Weight ETF (NFTY) and in India via EQUAL50 and EQUAL50ADD.",
+    eligibilityCriteria: [
+      "Identical 50 blue-chip constituents as the parent NIFTY 50 Index",
+      "Every stock is reset to an equal 2.0% weight on a quarterly schedule",
+      "Constituent changes mirror NIFTY 50 semi-annual reconstitutions in March and September",
+    ],
+    keyCharacteristics: [
+      "Reduces top-5 mega-cap concentration from ~40% in NIFTY 50 down to 10%",
+      "Systematically trims expensive outperformers and adds to undervalued blue chips every quarter",
+      "Available to both U.S./global investors (NASDAQ:NFTY) and Indian investors (NSE:EQUAL50)",
+    ],
+    tags: [
+      "India",
+      "Equal Weight",
+      "Smart Beta",
+      "Large-Cap",
+      "NFTY",
+      "EQUAL50",
+      "NSE",
+    ],
+    officialUrl:
+      "https://www.niftyindices.com/indices/equity/strategy-indices/NIFTY50-Equal-Weight",
+  },
+  {
+    id: "nifty-50-value-20",
+    symbol: "NV20",
+    altSymbols: ["NIFTY50 VALUE 20", "NV20BEES"],
+    name: "NIFTY 50 Value 20 Index (NV20)",
+    providerId: "nse",
+    category: "Factor / Value",
+    assetClass: "Equity",
+    region: "Asia-Pacific",
+    constituentsCount: 20,
+    weightingMethodology: "Free-Float Market Cap (15% single-stock cap)",
+    rebalanceFrequency: "Annual (December)",
+    launchYear: 2015,
+    trackingEtfs: [
+      {
+        ticker: "NV20BEES",
+        name: "Nippon India ETF Nifty 50 Value 20 (NSE India)",
+        aum: "$25M+",
+      },
+      {
+        ticker: "NV20",
+        name: "Kotak Nifty 50 Value 20 ETF (NSE India)",
+        aum: "$20M+",
+      },
+    ],
+    summary:
+      "Selects the 20 most liquid, fundamentally attractive value blue chips from the NIFTY 50 ranked by ROCE, P/E, P/B, and dividend yield.",
+    description:
+      "The NIFTY 50 Value 20 (NV20) Index isolates 20 value-oriented blue-chip companies from the parent NIFTY 50 Index using a composite score combining Return on Capital Employed (ROCE), Price-to-Earnings (P/E), Price-to-Book (P/B), and Dividend Yield. Unlike deep-value trap indices, incorporating ROCE gives NV20 a strong profitability and cash-flow tilt toward cash-generative Indian IT, FMCG, and energy giants.",
+    eligibilityCriteria: [
+      "Constituents selected strictly from the parent NIFTY 50 Index",
+      "Composite value score weighted across ROCE (40%), P/E (30%), P/B (20%), and Dividend Yield (10%)",
+      "15% single-stock weight cap with annual reconstitution",
+    ],
+    keyCharacteristics: [
+      "Combines value multiples with a 40% Return on Capital Employed (ROCE) quality screen",
+      "Historically lower valuation multiples and higher dividend yield than headline NIFTY 50",
+      "Tracked on NSE via Nippon India NV20BEES and Kotak NV20 ETFs",
+    ],
+    tags: [
+      "India",
+      "Value",
+      "Smart Beta",
+      "Factor",
+      "Dividend",
+      "NV20",
+      "NSE",
+    ],
+    officialUrl:
+      "https://www.niftyindices.com/indices/equity/strategy-indices/NIFTY50-Value-20",
+  },
+  {
+    id: "nifty-100-low-volatility-30",
+    symbol: "NIFTY100LV30",
+    altSymbols: ["LOWVOLIETF", "HDFCLOWVOL", "Nifty Low Vol 30"],
+    name: "NIFTY 100 Low Volatility 30 Index",
+    providerId: "nse",
+    category: "Factor / Low Volatility",
+    assetClass: "Equity",
+    region: "Asia-Pacific",
+    constituentsCount: 30,
+    weightingMethodology: "Inverse Volatility Weighted (1 / 1-Year Std Dev)",
+    rebalanceFrequency: "Quarterly (March, June, September, December)",
+    launchYear: 2016,
+    trackingEtfs: [
+      {
+        ticker: "LOWVOLIETF",
+        name: "ICICI Prudential Nifty 100 Low Volatility 30 ETF (NSE India)",
+        aum: "$360M+",
+      },
+      {
+        ticker: "HDFCLOWVOL",
+        name: "HDFC Nifty 100 Low Volatility 30 ETF (NSE India)",
+        aum: "$15M+",
+      },
+      {
+        ticker: "LOWVOL1",
+        name: "Kotak Nifty 100 Low Volatility 30 ETF (NSE India)",
+        aum: "$15M+",
+      },
+    ],
+    summary:
+      "Defensive Indian large-cap benchmark tracking the 30 least volatile stocks in the NIFTY 100, weighted inversely by 1-year daily return volatility.",
+    description:
+      "The NIFTY 100 Low Volatility 30 Index measures the performance of 30 low-volatility blue chips chosen from the NIFTY 100 universe based on trailing 1-year daily log-return standard deviation. Stocks with the lowest volatility receive the highest weights, naturally favoring steady Indian compounders in consumer staples, healthcare, private banks, and IT—making it a cornerstone defensive equity allocation in India.",
+    eligibilityCriteria: [
+      "Selected from the parent NIFTY 100 universe with minimum 1-year listing history",
+      "Top 30 stocks with lowest trailing 1-year daily return standard deviation",
+      "Weighted in inverse proportion to volatility and rebalanced quarterly",
+    ],
+    keyCharacteristics: [
+      "Historically cushions drawdowns during Indian equity corrections while compounding steadily",
+      "Pure inverse-volatility weighting avoids over-reliance on market-cap size",
+      "Underpins India's high-AUM ICICI Prudential LOWVOLIETF",
+    ],
+    tags: [
+      "India",
+      "Low Volatility",
+      "Defensive",
+      "Smart Beta",
+      "Factor",
+      "LOWVOLIETF",
+      "NSE",
+    ],
+    officialUrl:
+      "https://www.niftyindices.com/indices/equity/strategy-indices/NIFTY100-Low-Volatility-30",
+  },
+  {
+    id: "nifty-200-quality-30",
+    symbol: "NIFTY200Q30",
+    altSymbols: ["QUAL30IETF", "NIFTYQLITY", "Nifty Quality 30"],
+    name: "NIFTY 200 Quality 30 Index",
+    providerId: "nse",
+    category: "Factor / Quality",
+    assetClass: "Equity",
+    region: "Asia-Pacific",
+    constituentsCount: 30,
+    weightingMethodology:
+      "Quality Score × Square Root of Free-Float Market Cap (5% cap)",
+    rebalanceFrequency: "Semi-Annual (June & December)",
+    launchYear: 2018,
+    trackingEtfs: [
+      {
+        ticker: "QUAL30IETF",
+        name: "ICICI Prudential Nifty 200 Quality 30 ETF (NSE India)",
+        aum: "$35M+",
+      },
+      {
+        ticker: "NIFTYQLITY",
+        name: "Aditya Birla Sun Life Nifty 200 Quality 30 ETF (NSE India)",
+        aum: "$15M+",
+      },
+    ],
+    summary:
+      "Selects 30 high-quality Indian businesses from the NIFTY 200 based on Return on Equity (ROE), low financial leverage (D/E), and 5-year EPS growth stability.",
+    description:
+      "The NIFTY 200 Quality 30 Index identifies 30 durable, high-profitability Indian corporations from the NIFTY 200 universe using an equal-weighted composite Quality Score built from Return on Equity (ROE), Debt-to-Equity ratio, and 5-year Earnings Per Share (EPS) growth variability. Popular with conservative long-term Indian investors, it naturally tilts toward capital-light FMCG, IT services, consumer durables, and specialty industrial leaders.",
+    eligibilityCriteria: [
+      "Selected from the parent NIFTY 200 universe",
+      "Composite quality score based on ROE, Debt/Equity ratio (excluding financials), and 5-year EPS variability",
+      "Capped at 5% per stock and rebalanced semi-annually in June and December",
+    ],
+    keyCharacteristics: [
+      "Targets clean balance sheets, high capital efficiency, and predictable earnings compounders",
+      "Lower debt profile and smaller drawdowns than broad cyclical benchmarks",
+      "Tracked on NSE via QUAL30IETF and NIFTYQLITY",
+    ],
+    tags: [
+      "India",
+      "Quality",
+      "Smart Beta",
+      "Factor",
+      "ROE",
+      "QUAL30IETF",
+      "NSE",
+    ],
+    officialUrl:
+      "https://www.niftyindices.com/indices/equity/strategy-indices/NIFTY200-Quality-30",
+  },
+  {
+    id: "nifty-alpha-50",
+    symbol: "NIFTYALPHA50",
+    altSymbols: ["ALPHA", "Nifty Alpha 50"],
+    name: "NIFTY Alpha 50 Index",
+    providerId: "nse",
+    category: "Factor / Alpha & Momentum",
+    assetClass: "Equity",
+    region: "Asia-Pacific",
+    constituentsCount: 50,
+    weightingMethodology: "Jensen's Alpha Weighted (5% single-stock cap)",
+    rebalanceFrequency: "Quarterly (March, June, September, December)",
+    launchYear: 2012,
+    trackingEtfs: [
+      {
+        ticker: "ALPHA",
+        name: "Kotak Nifty Alpha 50 ETF (NSE India)",
+        aum: "$45M+",
+      },
+    ],
+    summary:
+      "High-octane Indian factor strategy tracking the top 50 NSE stocks ranked by trailing 1-year Jensen's Alpha, rebalanced quarterly.",
+    description:
+      "The NIFTY Alpha 50 Index tracks a portfolio of 50 stocks listed on the NSE with the highest trailing 1-year Jensen's Alpha (excess risk-adjusted return over the NIFTY 50 market beta). Drawn from the top 300 NSE companies by market cap and turnover, constituents are weighted directly by their Alpha scores and rebalanced every quarter—making it one of India's most aggressive systematic trend-following factor indices.",
+    eligibilityCriteria: [
+      "Top 300 NSE-listed companies by average free-float market cap and daily turnover",
+      "Top 50 ranked by trailing 1-year Jensen's Alpha relative to NIFTY 50",
+      "Weighted in proportion to Alpha scores with quarterly rebalancing",
+    ],
+    keyCharacteristics: [
+      "Pure excess-return (Jensen's Alpha) factor tilt with faster quarterly rebalancing",
+      "Higher upside capture in Indian bull markets paired with higher drawdown sensitivity",
+      "Tracked on NSE via Kotak Nifty Alpha 50 ETF (ALPHA)",
+    ],
+    tags: [
+      "India",
+      "Alpha",
+      "Momentum",
+      "Smart Beta",
+      "Factor",
+      "ALPHA",
+      "NSE",
+    ],
+    officialUrl:
+      "https://www.niftyindices.com/indices/equity/strategy-indices/NIFTY-Alpha-50",
+  },
+  {
+    id: "nifty-it",
+    symbol: "NIFTYIT",
+    altSymbols: ["CNXIT", "NIFTY IT", "ITBEES"],
+    name: "NIFTY IT Index",
+    providerId: "nse",
+    category: "Sector Equity",
+    assetClass: "Equity",
+    region: "Asia-Pacific",
+    constituentsCount: 10,
+    weightingMethodology:
+      "Free-Float Market Cap (33% single stock cap, 62% top 3 cap)",
+    rebalanceFrequency: "Semi-Annual (March & September)",
+    launchYear: 1996,
+    trackingEtfs: [
+      {
+        ticker: "ITBEES",
+        name: "Nippon India ETF Nifty IT (NSE India)",
+        aum: "$320M+",
+      },
+      {
+        ticker: "ITIETF",
+        name: "ICICI Prudential Nifty IT ETF (NSE India)",
+        aum: "$160M+",
+      },
+    ],
+    summary:
+      "Tracks India's 10 premier global IT services and software exporters—including TCS, Infosys, HCLTech, Wipro, and Tech Mahindra.",
+    description:
+      "The NIFTY IT Index captures the performance of India's world-leading information technology services, enterprise cloud, and digital engineering exporters. Featuring global titans such as Tata Consultancy Services (TCS), Infosys, HCL Technologies, Wipro, Tech Mahindra, LTIMindtree, and Persistent Systems, the index serves as both a technology proxy and a natural USD-revenue hedge for Indian domestic investors.",
+    eligibilityCriteria: [
+      "NSE-listed companies generating >50% revenue from IT services, software, or IT infrastructure",
+      "10 largest and most liquid IT stocks ranked by free-float market capitalization",
+      "33% individual stock cap and 62% combined top-3 stock cap",
+    ],
+    keyCharacteristics: [
+      "Global enterprise IT & AI-services proxy earning the majority of revenues in USD and EUR",
+      "Natural currency hedge benefiting from INR depreciation against the U.S. dollar",
+      "Highly liquid Indian sector ETFs via Nippon India ITBEES and ICICI ITIETF",
+    ],
+    tags: [
+      "India",
+      "Technology",
+      "IT Services",
+      "Sector",
+      "ITBEES",
+      "NSE",
+      "Exporters",
+    ],
+    officialUrl:
+      "https://www.niftyindices.com/indices/equity/sectoral-indices/NIFTY-IT",
+  },
+  {
+    id: "nifty-financial-services",
+    symbol: "FINNIFTY",
+    altSymbols: ["NIFTY FIN SERVICE", "FINIETF", "BFSI"],
+    name: "NIFTY Financial Services Index (FINNIFTY)",
+    providerId: "nse",
+    category: "Sector Equity",
+    assetClass: "Equity",
+    region: "Asia-Pacific",
+    constituentsCount: 20,
+    weightingMethodology:
+      "Free-Float Market Cap (33% single stock cap, 62% top 3 cap)",
+    rebalanceFrequency: "Semi-Annual (March & September)",
+    launchYear: 2011,
+    trackingEtfs: [
+      {
+        ticker: "FINIETF",
+        name: "ICICI Prudential Nifty Financial Services ETF (NSE India)",
+        aum: "$30M+",
+      },
+      {
+        ticker: "BFSI",
+        name: "Mirae Asset Nifty Financial Services ETF (NSE India)",
+        aum: "$40M+",
+      },
+    ],
+    summary:
+      "Broader than NIFTY Bank, tracking 20 leading Indian banks, NBFCs, insurers, and capital-market institutions (HDFC Bank, ICICI Bank, Bajaj Finance, SBI Life).",
+    description:
+      "Known across Indian markets by its derivatives symbol FINNIFTY, the NIFTY Financial Services Index captures the full breadth of India's financial sector—combining private and public banks with powerhouse non-banking financial companies (NBFCs like Bajaj Finance and Shriram Finance), life/general insurers (SBI Life, HDFC Life), and asset managers. It is one of the highest-volume equity derivatives benchmarks on the NSE.",
+    eligibilityCriteria: [
+      "20 largest and most liquid Indian financial services firms from the NIFTY 500",
+      "Spans Banks, NBFCs, Housing Finance, Insurance, and Capital Markets",
+      "33% single-stock cap and 62% top-3 cap applied quarterly",
+    ],
+    keyCharacteristics: [
+      "Captures India's non-bank lending, insurance penetration, and wealth-management boom beyond pure banks",
+      "Major NSE F&O derivatives contract (FINNIFTY) alongside NIFTY 50 and BANKNIFTY",
+      "Tracked on NSE via BFSI and FINIETF",
+    ],
+    tags: [
+      "India",
+      "Financials",
+      "FINNIFTY",
+      "NBFC",
+      "Insurance",
+      "Sector",
+      "NSE",
+    ],
+    officialUrl:
+      "https://www.niftyindices.com/indices/equity/sectoral-indices/NIFTY-Financial-Services",
+  },
+  {
+    id: "nifty-psu-bank",
+    symbol: "NIFTYPSUBANK",
+    altSymbols: ["CNXPSUBANK", "PSUBNKBEES", "Nifty PSU Bank"],
+    name: "NIFTY PSU Bank Index",
+    providerId: "nse",
+    category: "Sector Equity",
+    assetClass: "Equity",
+    region: "Asia-Pacific",
+    constituentsCount: 12,
+    weightingMethodology:
+      "Free-Float Market Cap (33% single stock cap, 62% top 3 cap)",
+    rebalanceFrequency: "Semi-Annual (March & September)",
+    launchYear: 2007,
+    trackingEtfs: [
+      {
+        ticker: "PSUBNKBEES",
+        name: "Nippon India ETF Nifty PSU Bank BeES (NSE India)",
+        aum: "$280M+",
+      },
+      {
+        ticker: "PSUBNKIETF",
+        name: "ICICI Prudential Nifty PSU Bank ETF (NSE India)",
+        aum: "$25M+",
+      },
+    ],
+    summary:
+      "Tracks India's 12 public sector (state-owned) banks led by State Bank of India (SBI), Bank of Baroda, Punjab National Bank, and Canara Bank.",
+    description:
+      "The NIFTY PSU Bank Index reflects the performance of India's government-owned public sector banking institutions listed on the NSE, anchored by State Bank of India (SBI), Bank of Baroda, Punjab National Bank, Canara Bank, and Union Bank of India. Heavily traded as a cyclical value and credit-cycle proxy, it underpins one of India's most active thematic ETFs, PSUBNKBEES.",
+    eligibilityCriteria: [
+      "Public sector banks (majority owned by the Government of India) listed on the NSE",
+      "Up to 12 constituents weighted by free-float market capitalization",
+      "33% single-stock cap and 62% cumulative top-3 cap",
+    ],
+    keyCharacteristics: [
+      "Pure cyclical play on Indian infrastructure lending, credit quality improvement, and deep value",
+      "Dominated by State Bank of India (SBI) alongside major nationalized lenders",
+      "High retail ETF volume through Nippon India PSUBNKBEES",
+    ],
+    tags: [
+      "India",
+      "PSU",
+      "Banking",
+      "Value",
+      "Sector",
+      "PSUBNKBEES",
+      "NSE",
+    ],
+    officialUrl:
+      "https://www.niftyindices.com/indices/equity/sectoral-indices/NIFTY-PSU-Bank",
+  },
+  {
+    id: "nifty-pharma",
+    symbol: "NIFTYPHARMA",
+    altSymbols: ["CNXPHARMA", "PHARMABEES", "Nifty Pharma"],
+    name: "NIFTY Pharma Index",
+    providerId: "nse",
+    category: "Sector Equity",
+    assetClass: "Equity",
+    region: "Asia-Pacific",
+    constituentsCount: 20,
+    weightingMethodology:
+      "Free-Float Market Cap (33% single stock cap, 62% top 3 cap)",
+    rebalanceFrequency: "Semi-Annual (March & September)",
+    launchYear: 2005,
+    trackingEtfs: [
+      {
+        ticker: "PHARMABEES",
+        name: "Nippon India Nifty Pharma ETF (NSE India)",
+        aum: "$110M+",
+      },
+      {
+        ticker: "HEALTHIETF",
+        name: "ICICI Prudential Nifty Healthcare ETF (NSE India)",
+        aum: "$35M+",
+      },
+    ],
+    summary:
+      "Tracks 20 leading Indian pharmaceutical and specialty generic drugmakers—including Sun Pharma, Cipla, Dr. Reddy's, Divi's Labs, and Lupin.",
+    description:
+      "The NIFTY Pharma Index measures the performance of India's globally competitive pharmaceutical industry—the 'pharmacy of the world' supplying generic medicines, active pharmaceutical ingredients (APIs), and specialty therapies to the U.S., Europe, and domestic markets. Key constituents include Sun Pharmaceutical, Cipla, Dr. Reddy's Laboratories, Divi's Laboratories, Aurobindo Pharma, and Torrent Pharmaceuticals.",
+    eligibilityCriteria: [
+      "20 largest NSE-listed pharmaceutical companies by free-float market cap",
+      "Minimum 6-month listing history and liquidity turnover thresholds",
+      "33% single-stock cap and 62% top-3 cap",
+    ],
+    keyCharacteristics: [
+      "Defensive healthcare tilt combined with substantial U.S. generic & specialty export earnings",
+      "Lower correlation to domestic banking cycles, enhancing Indian portfolio diversification",
+      "Tracked on NSE via Nippon India PHARMABEES",
+    ],
+    tags: [
+      "India",
+      "Pharma",
+      "Healthcare",
+      "Defensive",
+      "Sector",
+      "PHARMABEES",
+      "NSE",
+    ],
+    officialUrl:
+      "https://www.niftyindices.com/indices/equity/sectoral-indices/NIFTY-Pharma",
+  },
+  {
+    id: "nifty-auto",
+    symbol: "NIFTYAUTO",
+    altSymbols: ["CNXAUTO", "AUTOBEES", "Nifty Auto"],
+    name: "NIFTY Auto Index",
+    providerId: "nse",
+    category: "Sector Equity",
+    assetClass: "Equity",
+    region: "Asia-Pacific",
+    constituentsCount: 15,
+    weightingMethodology:
+      "Free-Float Market Cap (33% single stock cap, 62% top 3 cap)",
+    rebalanceFrequency: "Semi-Annual (March & September)",
+    launchYear: 2011,
+    trackingEtfs: [
+      {
+        ticker: "AUTOBEES",
+        name: "Nippon India Nifty Auto ETF (NSE India)",
+        aum: "$30M+",
+      },
+      {
+        ticker: "AUTOIETF",
+        name: "ICICI Prudential Nifty Auto ETF (NSE India)",
+        aum: "$25M+",
+      },
+    ],
+    summary:
+      "Tracks 15 flagship Indian automakers, two-wheeler leaders, and auto-ancillary manufacturers including Mahindra & Mahindra, Maruti Suzuki, Tata Motors, and Bajaj Auto.",
+    description:
+      "The NIFTY Auto Index captures the growth of India's booming passenger vehicle, SUV, commercial vehicle, two-wheeler, electric mobility, and auto-components ecosystem. Featuring iconic domestic champions such as Mahindra & Mahindra, Maruti Suzuki, Tata Motors, Bajaj Auto, Eicher Motors (Royal Enfield), TVS Motor, and Bharat Forge, it serves as a high-beta proxy for rising Indian middle-class consumption and EV adoption.",
+    eligibilityCriteria: [
+      "15 largest NSE-listed automobile OEMs, tire makers, and auto-component manufacturers",
+      "Prioritizes stocks eligible in the NSE Futures & Options (F&O) segment",
+      "33% single-stock ceiling and 62% top-3 ceiling",
+    ],
+    keyCharacteristics: [
+      "Direct play on Indian discretionary spending, rural tractor demand, and EV transition",
+      "Combines passenger SUV leaders, global two-wheeler exporters, and precision component makers",
+      "Tracked on NSE via AUTOBEES and AUTOIETF",
+    ],
+    tags: [
+      "India",
+      "Automotive",
+      "Consumer Discretionary",
+      "EV",
+      "Sector",
+      "AUTOBEES",
+      "NSE",
+    ],
+    officialUrl:
+      "https://www.niftyindices.com/indices/equity/sectoral-indices/NIFTY-Auto",
+  },
+  {
+    id: "nifty-fmcg",
+    symbol: "NIFTYFMCG",
+    altSymbols: ["CNXFMCG", "FMCGIETF", "Nifty FMCG"],
+    name: "NIFTY FMCG Index",
+    providerId: "nse",
+    category: "Sector Equity",
+    assetClass: "Equity",
+    region: "Asia-Pacific",
+    constituentsCount: 15,
+    weightingMethodology:
+      "Free-Float Market Cap (33% single stock cap, 62% top 3 cap)",
+    rebalanceFrequency: "Semi-Annual (March & September)",
+    launchYear: 1999,
+    trackingEtfs: [
+      {
+        ticker: "FMCGIETF",
+        name: "ICICI Prudential Nifty FMCG ETF (NSE India)",
+        aum: "$30M+",
+      },
+    ],
+    summary:
+      "Defensive consumer staples benchmark tracking 15 household-name Indian FMCG giants including ITC, Hindustan Unilever, Nestle India, Britannia, and Tata Consumer.",
+    description:
+      "The NIFTY FMCG Index tracks 15 Fast-Moving Consumer Goods (FMCG) companies supplying everyday packaged food, beverages, personal care, and household products across urban and rural India. Anchored by ITC, Hindustan Unilever (HUL), Nestle India, Varun Beverages, Britannia Industries, Godrej Consumer, and Dabur, it is India's classic defensive, high-ROCE consumer staples benchmark.",
+    eligibilityCriteria: [
+      "15 largest NSE-listed Fast-Moving Consumer Goods companies",
+      "Ranked by free-float market capitalization with F&O preference",
+      "33% single-stock cap and 62% top-3 cap",
+    ],
+    keyCharacteristics: [
+      "High-margin, cash-generative brands with deep rural and urban Indian distribution moats",
+      "Historically defensive earnings resilience and steady dividend payouts",
+      "Tracked on NSE via ICICI Prudential FMCGIETF",
+    ],
+    tags: [
+      "India",
+      "FMCG",
+      "Consumer Staples",
+      "Defensive",
+      "Sector",
+      "FMCGIETF",
+      "NSE",
+    ],
+    officialUrl:
+      "https://www.niftyindices.com/indices/equity/sectoral-indices/NIFTY-FMCG",
+  },
+  {
+    id: "nifty-india-consumption",
+    symbol: "NIFTYCONSUMPTION",
+    altSymbols: ["CNXCONSUMPTION", "CONSUMBEES", "INCO"],
+    name: "NIFTY India Consumption Index",
+    providerId: "nse",
+    category: "Thematic Equity",
+    assetClass: "Equity",
+    region: "Asia-Pacific",
+    constituentsCount: 30,
+    weightingMethodology: "Free-Float Market Cap (10% single-stock cap)",
+    rebalanceFrequency: "Semi-Annual (March & September)",
+    launchYear: 2011,
+    trackingEtfs: [
+      {
+        ticker: "CONSUMBEES",
+        name: "Nippon India ETF Nifty India Consumption (NSE India)",
+        aum: "$25M+",
+      },
+      {
+        ticker: "INCO",
+        name: "Columbia India Consumer ETF (US Listed Peer)",
+        aum: "$420M+",
+      },
+    ],
+    summary:
+      "Tracks 30 domestic consumption leaders deriving >50% of revenue from India's 1.4 billion consumers across telecom, retail, autos, FMCG, and hospitality.",
+    description:
+      "The NIFTY India Consumption Index captures a diversified 30-stock basket of companies deriving over half of their revenue from domestic Indian consumer spending—spanning telecom (Bharti Airtel), consumer staples (ITC, HUL), jewelry & retail (Titan, Trent), passenger vehicles (M&M, Maruti), and aviation/hospitality (InterGlobe Aviation, Indian Hotels). Capped at 10% per constituent, it offers a pure domestic-demand alternative to export-heavy benchmarks.",
+    eligibilityCriteria: [
+      "Companies deriving >50% of revenue from Indian domestic consumption",
+      "Top 30 ranked by free-float market cap across consumer staples, discretionary, telecom, and retail",
+      "10% single-stock weight cap",
+    ],
+    keyCharacteristics: [
+      "Direct structural bet on India's rising per-capita income and urbanizing middle class",
+      "10% stock cap ensures balanced exposure across staples, autos, telecom, and retail",
+      "Tracked in India via CONSUMBEES and complemented in the U.S. by Columbia India Consumer ETF (INCO)",
+    ],
+    tags: [
+      "India",
+      "Consumption",
+      "Consumer",
+      "Thematic",
+      "CONSUMBEES",
+      "INCO",
+      "NSE",
+    ],
+    officialUrl:
+      "https://www.niftyindices.com/indices/equity/thematic-indices/NIFTY-India-Consumption",
+  },
+  {
+    id: "nifty-india-defence",
+    symbol: "NIFTYDEFENCE",
+    altSymbols: ["NIFTY INDIA DEFENCE", "MODEFENCE", "DEFENCE"],
+    name: "NIFTY India Defence Index",
+    providerId: "nse",
+    category: "Thematic Equity",
+    assetClass: "Equity",
+    region: "Asia-Pacific",
+    constituentsCount: 15,
+    weightingMethodology: "Free-Float Market Cap (20% single-stock cap)",
+    rebalanceFrequency: "Semi-Annual (March & September)",
+    launchYear: 2022,
+    trackingEtfs: [
+      {
+        ticker: "MODEFENCE",
+        name: "Motilal Oswal Nifty India Defence ETF (NSE India)",
+        aum: "$220M+",
+      },
+      {
+        ticker: "DEFENCE",
+        name: "Mirae Asset BSE India Defence ETF (NSE India Peer)",
+        aum: "$40M+",
+      },
+    ],
+    summary:
+      "High-demand thematic benchmark tracking Indian aerospace, naval shipbuilding, electronics, and defence manufacturers (HAL, BEL, Mazagon Dock, Solar Industries).",
+    description:
+      "The NIFTY India Defence Index tracks NSE-listed companies at the heart of India's 'Atmanirbhar Bharat' (self-reliant) defence modernization and export push. Covering military aerospace, radar/defence electronics, naval shipyards, missiles, and propellants—led by Hindustan Aeronautics (HAL), Bharat Electronics (BEL), Solar Industries, Mazagon Dock Shipbuilders, and Bharat Dynamics—it has become one of India's fastest-growing thematic ETF categories.",
+    eligibilityCriteria: [
+      "Constituents drawn from NIFTY Total Market earning significant revenue from defence & aerospace",
+      "Weighted by free-float market cap with a 20% single-stock ceiling",
+      "Reconstituted semi-annually in March and September",
+    ],
+    keyCharacteristics: [
+      "Flagship beneficiary of India's multi-year defence capex and indigenization pipeline",
+      "High-conviction exposure to aerospace, radar systems, naval shipbuilders, and ordnance",
+      "Tracked on NSE via Motilal Oswal MODEFENCE and Mirae Asset DEFENCE ETFs",
+    ],
+    tags: [
+      "India",
+      "Defence",
+      "Aerospace",
+      "Thematic",
+      "MODEFENCE",
+      "PSU",
+      "NSE",
+    ],
+    officialUrl:
+      "https://www.niftyindices.com/indices/equity/thematic-indices/NIFTY-India-Defence",
+  },
+  {
+    id: "nifty-metal",
+    symbol: "NIFTYMETAL",
+    altSymbols: ["CNXMETAL", "METAL", "Nifty Metal"],
+    name: "NIFTY Metal Index",
+    providerId: "nse",
+    category: "Sector Equity",
+    assetClass: "Equity",
+    region: "Asia-Pacific",
+    constituentsCount: 15,
+    weightingMethodology:
+      "Free-Float Market Cap (33% single stock cap, 62% top 3 cap)",
+    rebalanceFrequency: "Semi-Annual (March & September)",
+    launchYear: 2011,
+    trackingEtfs: [
+      {
+        ticker: "METAL",
+        name: "Mirae Asset Nifty Metal ETF (NSE India)",
+        aum: "$25M+",
+      },
+    ],
+    summary:
+      "Tracks 15 major Indian steel, aluminum, copper, zinc, and mining producers including Tata Steel, Hindalco, JSW Steel, Vedanta, and Coal India.",
+    description:
+      "The NIFTY Metal Index reflects the performance of India's ferrous and non-ferrous metals, mining, and industrial minerals sector. Key constituents include Tata Steel, Hindalco Industries, JSW Steel, Vedanta, Jindal Steel & Power, NMDC, and Hindustan Zinc, offering cyclical commodity leverage tied to India's infrastructure build-out and global base-metal cycles.",
+    eligibilityCriteria: [
+      "15 largest NSE-listed metals and mining companies by free-float market capitalization",
+      "Prioritizes NSE Futures & Options (F&O) eligible securities",
+      "33% single-stock cap and 62% top-3 cap",
+    ],
+    keyCharacteristics: [
+      "Direct cyclical proxy for steel, aluminum, copper, and domestic Indian construction demand",
+      "High sensitivity to global commodity prices and Chinese/Indian industrial stimulus",
+      "Tracked on NSE via Mirae Asset Nifty Metal ETF (METAL)",
+    ],
+    tags: [
+      "India",
+      "Metals",
+      "Materials",
+      "Mining",
+      "Commodities",
+      "Sector",
+      "NSE",
+    ],
+    officialUrl:
+      "https://www.niftyindices.com/indices/equity/sectoral-indices/NIFTY-Metal",
+  },
+  {
+    id: "nifty-realty",
+    symbol: "NIFTYREALTY",
+    altSymbols: ["CNXREALTY", "MOREALTY", "Nifty Realty"],
+    name: "NIFTY Realty Index",
+    providerId: "nse",
+    category: "Sector Equity",
+    assetClass: "Equity",
+    region: "Asia-Pacific",
+    constituentsCount: 10,
+    weightingMethodology:
+      "Free-Float Market Cap (33% single stock cap, 62% top 3 cap)",
+    rebalanceFrequency: "Semi-Annual (March & September)",
+    launchYear: 2007,
+    trackingEtfs: [
+      {
+        ticker: "MOREALTY",
+        name: "Motilal Oswal Nifty Realty ETF (NSE India)",
+        aum: "$20M+",
+      },
+    ],
+    summary:
+      "Tracks India's 10 largest residential and commercial real estate developers including DLF, Macrotech (Lodha), Godrej Properties, Oberoi Realty, and Prestige Estates.",
+    description:
+      "The NIFTY Realty Index captures the performance of India's listed real estate development sector across luxury residential housing, Grade-A commercial offices, and retail malls. Anchored by DLF, Macrotech Developers (Lodha), Godrej Properties, Oberoi Realty, Phoenix Mills, and Prestige Estates, it reflects India's rapid urbanization and RBI interest-rate cycles.",
+    eligibilityCriteria: [
+      "10 largest NSE-listed real estate developers deriving >50% revenue from property development",
+      "Weighted by free-float market capitalization",
+      "33% single-stock cap and 62% top-3 cap",
+    ],
+    keyCharacteristics: [
+      "High-beta proxy for Indian urban housing demand, commercial office leasing, and RBI rate cuts",
+      "Concentrated 10-developer basket led by NCR, Mumbai, and Bengaluru real estate giants",
+      "Tracked on NSE via Motilal Oswal Nifty Realty ETF (MOREALTY)",
+    ],
+    tags: [
+      "India",
+      "Real Estate",
+      "Realty",
+      "Sector",
+      "MOREALTY",
+      "NSE",
+    ],
+    officialUrl:
+      "https://www.niftyindices.com/indices/equity/sectoral-indices/NIFTY-Realty",
+  },
+  {
+    id: "nifty-infrastructure",
+    symbol: "NIFTYINFRA",
+    altSymbols: ["CNXINFRA", "INFRABEES", "Nifty Infra"],
+    name: "NIFTY Infrastructure Index",
+    providerId: "nse",
+    category: "Thematic Equity",
+    assetClass: "Equity",
+    region: "Asia-Pacific",
+    constituentsCount: 30,
+    weightingMethodology: "Free-Float Market Cap (20% single-stock cap)",
+    rebalanceFrequency: "Semi-Annual (March & September)",
+    launchYear: 2004,
+    trackingEtfs: [
+      {
+        ticker: "INFRABEES",
+        name: "Nippon India ETF Nifty Infrastructure BeES (NSE India)",
+        aum: "$20M+",
+      },
+      {
+        ticker: "INFRAIETF",
+        name: "ICICI Prudential Nifty Infrastructure ETF (NSE India)",
+        aum: "$20M+",
+      },
+    ],
+    summary:
+      "Tracks 30 leading Indian engineering, power, telecom, ports, cement, and energy infrastructure titans including Larsen & Toubro, Bharti Airtel, NTPC, and UltraTech Cement.",
+    description:
+      "The NIFTY Infrastructure Index captures 30 NSE-listed companies powering India's multi-trillion-dollar physical and digital infrastructure expansion across EPC construction, power generation/transmission, telecom towers, ports, logistics, cement, and oil & gas. Heavyweight constituents include Larsen & Toubro (L&T), Reliance Industries, Bharti Airtel, NTPC, Power Grid, UltraTech Cement, and Adani Ports.",
+    eligibilityCriteria: [
+      "30 largest NSE-listed companies in telecom, power, ports, roads, energy, and capital goods",
+      "Prioritizes F&O-eligible companies from the NIFTY 500",
+      "20% single-stock weight ceiling",
+    ],
+    keyCharacteristics: [
+      "Core thematic proxy for Indian government capex, highways, power grids, and 5G telecom",
+      "Spans private EPC leaders (L&T), cement majors, and regulated power utilities",
+      "Tracked on NSE via INFRABEES and INFRAIETF",
+    ],
+    tags: [
+      "India",
+      "Infrastructure",
+      "Capex",
+      "Utilities",
+      "Thematic",
+      "INFRABEES",
+      "NSE",
+    ],
+    officialUrl:
+      "https://www.niftyindices.com/indices/equity/thematic-indices/NIFTY-Infrastructure",
   },
   // ==========================================
   // CHINA SECURITIES INDEX (CSI)
@@ -10403,22 +11813,20 @@ export const INDICES_DATA: MarketIndex[] = [
     launchYear: 1986,
     trackingEtfs: [
       {
+        ticker: "HDFCSENSEX",
+        name: "HDFC BSE Sensex ETF (NSE India)",
+        aum: "$1.2B+",
+      },
+      {
+        ticker: "SENSEXIETF",
+        name: "ICICI Prudential BSE Sensex ETF (NSE India)",
+        aum: "$600M+",
+      },
+      {
         ticker: "INDA",
         name: "iShares MSCI India ETF (US Listed / Proxy)",
         aum: "$10.5B+",
         hasStockAnalysis: true,
-      },
-      {
-        ticker: "532708",
-        name: "Nippon India ETF SENSEX (BSE: 532708)",
-        aum: "$4.2B+",
-        hasStockAnalysis: false,
-      },
-      {
-        ticker: "535276",
-        name: "SBI ETF SENSEX (BSE: 535276)",
-        aum: "$14.1B+",
-        hasStockAnalysis: false,
       },
     ],
     summary:

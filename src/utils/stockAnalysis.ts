@@ -42,6 +42,77 @@ export const LON_STOCK_ANALYSIS_TICKERS: Record<string, string> = {
   CTYM: "CBU0", // iShares 7-10yr Acc trades as CBU0 on LON
   SSAC: "SSAC",
   IAEX: "IAEX",
+  NDIA: "NDIA", // iShares MSCI India UCITS ETF on LON
+};
+
+/**
+ * Known ETF tickers listed on the National Stock Exchange of India (NSE)
+ * where Stock Analysis provides pages under the /quote/nse/<TICKER>/ URL structure.
+ * Maps input ticker symbols to their verified StockAnalysis NSE quote symbol.
+ */
+export const NSE_STOCK_ANALYSIS_TICKERS: Record<string, string> = {
+  // Broad Market & Cap-Size Nifty / BSE ETFs
+  NIFTYBEES: "NIFTYBEES",
+  SBINIFTY50: "SBINIFTY50",
+  HDFCNIFTY: "HDFCNIFTY",
+  NIFTYIETF: "NIFTYIETF",
+  JUNIORBEES: "JUNIORBEES",
+  SBINEXT50: "SBINEXT50",
+  NEXT50IETF: "NEXT50IETF",
+  HDFCSENSEX: "HDFCSENSEX",
+  SENSEXIETF: "SENSEXIETF",
+  NIF100BEES: "NIF100BEES",
+  HDFCNIF100: "HDFCNIF100",
+  MID150BEES: "MID150BEES",
+  HDFCMID150: "HDFCMID150",
+  MIDCAPIETF: "MIDCAPIETF",
+  MID150: "MID150",
+  MOMID100: "MOMID100",
+  HDFCSML250: "HDFCSML250",
+  MOSMALL250: "MOSMALL250",
+  MONIFTY500: "MONIFTY500",
+  // Smart Beta & Factor Nifty ETFs
+  MOM30IETF: "MOM30IETF",
+  HDFCMOMENT: "HDFCMOMENT",
+  MOMENTUM: "MOMENTUM",
+  MOMENTUM50: "MOMENTUM50",
+  EQUAL50: "EQUAL50",
+  EQUAL50ADD: "EQUAL50ADD",
+  NV20BEES: "NV20BEES",
+  NV20: "NV20",
+  LOWVOLIETF: "LOWVOLIETF",
+  HDFCLOWVOL: "HDFCLOWVOL",
+  LOWVOL1: "LOWVOL1",
+  QUAL30IETF: "QUAL30IETF",
+  NIFTYQLITY: "NIFTYQLITY",
+  ALPHA: "ALPHA",
+  // Sectoral & Thematic Nifty / BSE ETFs
+  BANKBEES: "BANKBEES",
+  SBIBANKNIF: "SBIBANKNIF",
+  BANKIETF: "BANKIETF",
+  ITBEES: "ITBEES",
+  ITIETF: "ITIETF",
+  FINIETF: "FINIETF",
+  BFSI: "BFSI",
+  PSUBNKBEES: "PSUBNKBEES",
+  PSUBNKIETF: "PSUBNKIETF",
+  PHARMABEES: "PHARMABEES",
+  HEALTHIETF: "HEALTHIETF",
+  AUTOBEES: "AUTOBEES",
+  AUTOIETF: "AUTOIETF",
+  FMCGIETF: "FMCGIETF",
+  CONSUMBEES: "CONSUMBEES",
+  MODEFENCE: "MODEFENCE",
+  DEFENCE: "DEFENCE",
+  METAL: "METAL",
+  MOREALTY: "MOREALTY",
+  INFRABEES: "INFRABEES",
+  INFRAIETF: "INFRAIETF",
+  // International Benchmark ETFs Listed on NSE India
+  MON100: "MON100",
+  MAFANG: "MAFANG",
+  MASPTOP50: "MASPTOP50",
+  HNGSNGBEES: "HNGSNGBEES",
 };
 
 /**
@@ -68,11 +139,8 @@ const NON_STOCK_ANALYSIS_TICKERS = new Set([
   "2800.HK",
   "3033.HK",
   "3067.HK",
-  // National Stock Exchange of India
-  "NIFTYBEES",
-  "JUNIORBEES",
+  // National Stock Exchange of India (legacy tickers without Stock Analysis pages)
   "SBINIFTYJ",
-  "BANKBEES",
   "KOTAKBKETF",
   // Shanghai Stock Exchange
   "510300.SH",
@@ -97,6 +165,9 @@ export function hasStockAnalysisPage(
   if (LON_STOCK_ANALYSIS_TICKERS[normalized]) {
     return true;
   }
+  if (NSE_STOCK_ANALYSIS_TICKERS[normalized]) {
+    return true;
+  }
   if (NON_STOCK_ANALYSIS_TICKERS.has(normalized)) {
     return false;
   }
@@ -111,6 +182,7 @@ export function hasStockAnalysisPage(
 /**
  * Returns the Stock Analysis URL for a given ETF ticker, or null if no valid page exists.
  * - For London Stock Exchange listings: https://stockanalysis.com/quote/lon/<TICKER>/
+ * - For NSE India listings: https://stockanalysis.com/quote/nse/<TICKER>/
  * - For US ETF tickers: https://stockanalysis.com/etf/<ticker>/
  */
 export function getStockAnalysisEtfUrl(
@@ -127,6 +199,11 @@ export function getStockAnalysisEtfUrl(
   const lonTicker = LON_STOCK_ANALYSIS_TICKERS[normalized];
   if (lonTicker) {
     return `https://stockanalysis.com/quote/lon/${encodeURIComponent(lonTicker)}/`;
+  }
+
+  const nseTicker = NSE_STOCK_ANALYSIS_TICKERS[normalized];
+  if (nseTicker) {
+    return `https://stockanalysis.com/quote/nse/${encodeURIComponent(nseTicker)}/`;
   }
 
   return `https://stockanalysis.com/etf/${encodeURIComponent(ticker.trim().toLowerCase())}/`;
