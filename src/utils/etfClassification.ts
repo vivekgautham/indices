@@ -54,6 +54,29 @@ export function getEtfIssuer(name: string, ticker: string): string {
   if (/franklin/i.test(name)) return "Franklin Templeton";
   if (/columbia/i.test(name)) return "Columbia Threadneedle";
   if (/microsectors/i.test(name)) return "MicroSectors (BMO)";
+  if (/kraneshares/i.test(name)) return "KraneShares";
+  if (/hsbc/i.test(name)) return "HSBC Asset Management";
+  if (/csop/i.test(name)) return "CSOP Asset Management";
+  if (/chinaamc|china amc/i.test(name)) return "ChinaAMC";
+  if (/huatai-pinebridge/i.test(name)) return "Huatai-PineBridge";
+  if (/china southern/i.test(name)) return "China Southern";
+  if (/e fund/i.test(name)) return "E Fund Management";
+  if (/guotai/i.test(name)) return "Guotai AMC";
+  if (/hang seng/i.test(name)) return "Hang Seng Investment";
+  if (/penghua/i.test(name)) return "Penghua Fund";
+  if (/hwabao/i.test(name)) return "Hwabao WP";
+  if (/huaan/i.test(name)) return "HuaAn Funds";
+  if (/fullgoal/i.test(name)) return "Fullgoal Fund";
+  if (/bosera/i.test(name)) return "Bosera Funds";
+  if (/yinhua/i.test(name)) return "Yinhua Fund";
+  if (/dacheng/i.test(name)) return "Dacheng Fund";
+  if (/\bgf\b/i.test(name)) return "GF Fund";
+  if (/harvest/i.test(name)) return "Harvest Fund";
+  if (/china universal/i.test(name)) return "China Universal";
+  if (/tianhong/i.test(name)) return "Tianhong AMC";
+  if (/ping an/i.test(name)) return "Ping An Fund";
+  if (/china merchants/i.test(name)) return "China Merchants Fund";
+  if (/maxwealth/i.test(name)) return "Maxwealth Fund";
   return "Other";
 }
 

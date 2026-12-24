@@ -43,6 +43,99 @@ export const LON_STOCK_ANALYSIS_TICKERS: Record<string, string> = {
   SSAC: "SSAC",
   IAEX: "IAEX",
   NDIA: "NDIA", // iShares MSCI India UCITS ETF on LON
+  FXC: "FXC", // iShares China Large Cap UCITS ETF on LON
+  HMCH: "HMCH", // HSBC MSCI China UCITS ETF on LON
+  XCHA: "XCHA", // Xtrackers Harvest CSI300 Swap UCITS ETF on LON
+  EXCN: "EXCN", // Franklin FTSE Emerging ex China UCITS ETF on LON
+};
+
+/**
+ * Known ETF tickers listed on the Hong Kong Stock Exchange (HKG),
+ * Shanghai Stock Exchange (SHA), and Shenzhen Stock Exchange (SHE)
+ * where Stock Analysis provides pages under /quote/hkg/, /quote/sha/, and /quote/she/.
+ */
+export const HKG_STOCK_ANALYSIS_TICKERS: Record<string, string> = {
+  "2800.HK": "2800",
+  "3115.HK": "3115",
+  "3033.HK": "3033",
+  "3067.HK": "3067",
+  "3032.HK": "3032",
+  "3088.HK": "3088",
+  "2828.HK": "2828",
+  "2823.HK": "2823",
+  "2822.HK": "2822",
+  "3188.HK": "3188",
+  "2801.HK": "2801",
+  "3110.HK": "3110",
+  "2806.HK": "2806",
+  "2807.HK": "2807",
+  "2820.HK": "2820",
+  "2845.HK": "2845",
+};
+
+export const SHA_STOCK_ANALYSIS_TICKERS: Record<string, string> = {
+  "510300.SH": "510300",
+  "510330.SH": "510330",
+  "510500.SH": "510500",
+  "510050.SH": "510050",
+  "588000.SH": "588000",
+  "512100.SH": "512100",
+  "563300.SH": "563300",
+  "510880.SH": "510880",
+  "512480.SH": "512480",
+  "515030.SH": "515030",
+  "515700.SH": "515700",
+  "512800.SH": "512800",
+  "512880.SH": "512880",
+  "512690.SH": "512690",
+  "512010.SH": "512010",
+  "512050.SH": "512050",
+  "563360.SH": "563360",
+  "560350.SH": "560350",
+  "510210.SH": "510210",
+  "510760.SH": "510760",
+  "510180.SH": "510180",
+  "588030.SH": "588030",
+  "588190.SH": "588190",
+  "588120.SH": "588120",
+  "512890.SH": "512890",
+  "515180.SH": "515180",
+  "515080.SH": "515080",
+  "515070.SH": "515070",
+  "562500.SH": "562500",
+  "512660.SH": "512660",
+  "512670.SH": "512670",
+  "512680.SH": "512680",
+  "515790.SH": "515790",
+  "515120.SH": "515120",
+  "512600.SH": "512600",
+  "512400.SH": "512400",
+  "517520.SH": "517520",
+  "515220.SH": "515220",
+  "515880.SH": "515880",
+  "515050.SH": "515050",
+  "515230.SH": "515230",
+  "516510.SH": "516510",
+  "512200.SH": "512200",
+  "512980.SH": "512980",
+  "513050.SH": "513050",
+  "513060.SH": "513060",
+};
+
+export const SHE_STOCK_ANALYSIS_TICKERS: Record<string, string> = {
+  "159915.SZ": "159915",
+  "159949.SZ": "159949",
+  "159845.SZ": "159845",
+  "159995.SZ": "159995",
+  "159338.SZ": "159338",
+  "159591.SZ": "159591",
+  "159943.SZ": "159943",
+  "159901.SZ": "159901",
+  "159819.SZ": "159819",
+  "159770.SZ": "159770",
+  "159857.SZ": "159857",
+  "159992.SZ": "159992",
+  "159928.SZ": "159928",
 };
 
 /**
@@ -135,16 +228,9 @@ const NON_STOCK_ANALYSIS_TICKERS = new Set([
   "1321.T",
   "1306.T",
   "1348.T",
-  // Hong Kong Exchanges
-  "2800.HK",
-  "3033.HK",
-  "3067.HK",
   // National Stock Exchange of India (legacy tickers without Stock Analysis pages)
   "SBINIFTYJ",
   "KOTAKBKETF",
-  // Shanghai Stock Exchange
-  "510300.SH",
-  "510500.SH",
   // Korea Exchange
   "069500.KS",
 ]);
@@ -166,6 +252,13 @@ export function hasStockAnalysisPage(
     return true;
   }
   if (NSE_STOCK_ANALYSIS_TICKERS[normalized]) {
+    return true;
+  }
+  if (
+    HKG_STOCK_ANALYSIS_TICKERS[normalized] ||
+    SHA_STOCK_ANALYSIS_TICKERS[normalized] ||
+    SHE_STOCK_ANALYSIS_TICKERS[normalized]
+  ) {
     return true;
   }
   if (NON_STOCK_ANALYSIS_TICKERS.has(normalized)) {
@@ -204,6 +297,21 @@ export function getStockAnalysisEtfUrl(
   const nseTicker = NSE_STOCK_ANALYSIS_TICKERS[normalized];
   if (nseTicker) {
     return `https://stockanalysis.com/quote/nse/${encodeURIComponent(nseTicker)}/`;
+  }
+
+  const hkgTicker = HKG_STOCK_ANALYSIS_TICKERS[normalized];
+  if (hkgTicker) {
+    return `https://stockanalysis.com/quote/hkg/${encodeURIComponent(hkgTicker)}/`;
+  }
+
+  const shaTicker = SHA_STOCK_ANALYSIS_TICKERS[normalized];
+  if (shaTicker) {
+    return `https://stockanalysis.com/quote/sha/${encodeURIComponent(shaTicker)}/`;
+  }
+
+  const sheTicker = SHE_STOCK_ANALYSIS_TICKERS[normalized];
+  if (sheTicker) {
+    return `https://stockanalysis.com/quote/she/${encodeURIComponent(sheTicker)}/`;
   }
 
   return `https://stockanalysis.com/etf/${encodeURIComponent(ticker.trim().toLowerCase())}/`;

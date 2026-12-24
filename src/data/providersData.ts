@@ -314,7 +314,7 @@ export const PROVIDERS_DATA: Record<ProviderId, IndexProvider> = {
       "Hang Seng Investment Management",
     ],
     coverage:
-      "Hong Kong Blue Chips (HSI), China Tech (HSTECH), Mainland Enterprises (HSCEI), ESG",
+      "Hong Kong Blue Chips (HSI), China Tech (HSTECH), Mainland Enterprises (HSCEI), High Dividend Yield, ESG",
     marketShareSummary:
       "The Tracker Fund of Hong Kong (2800.HK) and other HSI/HSTECH funds constitute the deepest institutional liquidity pools in East Asia.",
   },
@@ -362,10 +362,12 @@ export const PROVIDERS_DATA: Record<ProviderId, IndexProvider> = {
       "Huatai-PineBridge",
       "E Fund Management",
       "ChinaAMC",
-      "DWS Xtrackers",
+      "China Southern",
+      "KraneShares (KWEB / KSTR)",
+      "DWS Xtrackers (ASHR)",
     ],
     coverage:
-      "China A-Shares (CSI 300, CSI 500, CSI 1000), Cross-Market Equities, Green Finance",
+      "China A-Shares (CSI A500, CSI A50, CSI 300, CSI 500, CSI 1000, CSI 2000, Shanghai Composite, Shenzhen Component, SSE 50, STAR 50, STAR 100, ChiNext), Smart Beta (Dividend Low Vol), Overseas China Internet (KWEB), Thematic & Sectoral (AI, Robotics, Semiconductors, EVs, Solar, Defense, Biotech, Liquor, Banks, Securities)",
     marketShareSummary:
       "Underpins mainland China's $200B+ onshore ETF ecosystem, including China's largest equity ETFs.",
   },

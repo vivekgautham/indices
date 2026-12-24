@@ -57,44 +57,108 @@ export const ProviderPresetBar: React.FC<ProviderPresetBarProps> = ({
   const isOthersActive =
     selectedProvider === "others" || isOtherProvider(selectedProvider);
   const othersTotalCount = indexCounts["others"] || 0;
+  const othersTooltipTitle = `Smaller benchmark providers (<10 indices: ${OTHER_PROVIDERS.map((p) => p.shortName).join(", ")})`;
+
+  const renderProviderChip = (provider: (typeof MAJOR_PROVIDERS)[number]) => {
+    const isSelected = selectedProvider === provider.id;
+    const count = indexCounts[provider.id] || 0;
+
+    return (
+      <Chip
+        key={provider.id}
+        label={
+          <Box sx={{ display: "flex", alignItems: "center", gap: 0.8 }}>
+            <ProviderLogo providerId={provider.id} size={18} />
+            <Typography
+              component="span"
+              sx={{
+                fontWeight: 700,
+                fontSize: "0.85rem",
+                fontFamily: "inherit",
+                color: isSelected
+                  ? theme.palette.primary.contrastText
+                  : "text.primary",
+                whiteSpace: "nowrap",
+              }}
+            >
+              {provider.shortName}
+            </Typography>
+            <Box
+              component="span"
+              sx={{
+                fontSize: "0.72rem",
+                px: 0.7,
+                py: 0.1,
+                borderRadius: 1,
+                backgroundColor: isSelected
+                  ? "rgba(255, 255, 255, 0.25)"
+                  : "rgba(255, 255, 255, 0.08)",
+                color: isSelected
+                  ? theme.palette.primary.contrastText
+                  : "text.secondary",
+                fontWeight: 800,
+              }}
+            >
+              {count}
+            </Box>
+          </Box>
+        }
+        clickable
+        onClick={() => {
+          setIsOthersExpanded(false);
+          onSelectProvider(provider.id);
+        }}
+        sx={{
+          flexShrink: 0,
+          py: { xs: 1.2, sm: 1.75 },
+          px: 1,
+          borderRadius: 3,
+          border: "1.5px solid",
+          borderColor: isSelected
+            ? theme.palette.primary.main
+            : "var(--indices-border, rgba(255, 255, 255, 0.12))",
+          backgroundColor: isSelected
+            ? theme.palette.primary.main
+            : "var(--indices-card-bg, rgba(30, 41, 59, 0.6))",
+          boxShadow: isSelected
+            ? `0 0 20px ${theme.palette.primary.main}55`
+            : "none",
+          backdropFilter: "blur(8px)",
+          transition: "all 0.2s ease",
+          "&:hover": {
+            backgroundColor: isSelected
+              ? theme.palette.primary.dark
+              : "var(--indices-card-hover-bg, rgba(30, 41, 59, 0.9))",
+            borderColor: theme.palette.primary.main,
+            transform: "translateY(-2px)",
+          },
+        }}
+      />
+    );
+  };
+
+  // Split total top-level chips ("All" + MAJOR_PROVIDERS + "Others") evenly into 2 balanced rows
+  const totalTopChips = MAJOR_PROVIDERS.length + 2;
+  const firstRowMajorCount = Math.max(0, Math.ceil(totalTopChips / 2) - 1);
+  const firstRowProviders = MAJOR_PROVIDERS.slice(0, firstRowMajorCount);
+  const secondRowProviders = MAJOR_PROVIDERS.slice(firstRowMajorCount);
 
   return (
     <Box sx={{ width: "100%", my: 1.5 }}>
-      {/* Top Row: All, Major Providers (>=10 indices), and Others chip */}
-      <Box
-        sx={{
-          width: "100%",
-          display: "flex",
-          overflowX: "auto",
-          WebkitOverflowScrolling: "touch",
-          py: 0.5,
-          scrollbarWidth: "thin",
-          scrollbarColor: "rgba(255, 255, 255, 0.12) transparent",
-          "&::-webkit-scrollbar": {
-            height: 3,
-          },
-          "&::-webkit-scrollbar-track": {
-            background: "transparent",
-          },
-          "&::-webkit-scrollbar-thumb": {
-            backgroundColor: "rgba(255, 255, 255, 0.12)",
-            borderRadius: 3,
-          },
-          "&:hover::-webkit-scrollbar-thumb": {
-            backgroundColor: "rgba(255, 255, 255, 0.25)",
-          },
-        }}
+      {/* Two Balanced Rows: All, Major Providers (>=10 indices), and Others chip */}
+      <Stack
+        spacing={{ xs: 0.9, sm: 1.1 }}
+        alignItems="center"
+        sx={{ width: "100%", py: 0.5, px: { xs: 0.5, sm: 1 } }}
       >
+        {/* Row 1 */}
         <Stack
           direction="row"
-          flexWrap="nowrap"
+          flexWrap="wrap"
           alignItems="center"
-          gap={{ xs: 0.8, sm: 1.2 }}
-          sx={{
-            m: { xs: 0, md: "auto" },
-            minWidth: "max-content",
-            px: { xs: 0.75, sm: 1 },
-          }}
+          justifyContent="center"
+          gap={{ xs: 0.8, sm: 1.15 }}
+          sx={{ width: "100%" }}
         >
           {/* All Chip */}
           <Chip
@@ -139,7 +203,7 @@ export const ProviderPresetBar: React.FC<ProviderPresetBarProps> = ({
             variant={selectedProvider === "all" ? "filled" : "outlined"}
             sx={{
               flexShrink: 0,
-              py: { xs: 1.2, sm: 1.8 },
+              py: { xs: 1.2, sm: 1.75 },
               px: 1,
               borderRadius: 3,
               borderColor:
@@ -162,90 +226,22 @@ export const ProviderPresetBar: React.FC<ProviderPresetBarProps> = ({
             }}
           />
 
-          {/* Major Providers (>= 10 indices: S&P, FTSE Russell, MSCI, CRSP, ICE) */}
-          {MAJOR_PROVIDERS.map((provider) => {
-            const isSelected = selectedProvider === provider.id;
-            const count = indexCounts[provider.id] || 0;
+          {firstRowProviders.map(renderProviderChip)}
+        </Stack>
 
-            return (
-              <Chip
-                key={provider.id}
-                label={
-                  <Box sx={{ display: "flex", alignItems: "center", gap: 0.8 }}>
-                    <ProviderLogo providerId={provider.id} size={18} />
-                    <Typography
-                      component="span"
-                      sx={{
-                        fontWeight: 700,
-                        fontSize: "0.85rem",
-                        fontFamily: "inherit",
-                        color: isSelected
-                          ? theme.palette.primary.contrastText
-                          : "text.primary",
-                        whiteSpace: "nowrap",
-                      }}
-                    >
-                      {provider.shortName}
-                    </Typography>
-                    <Box
-                      component="span"
-                      sx={{
-                        fontSize: "0.72rem",
-                        px: 0.7,
-                        py: 0.1,
-                        borderRadius: 1,
-                        backgroundColor: isSelected
-                          ? "rgba(255, 255, 255, 0.25)"
-                          : "rgba(255, 255, 255, 0.08)",
-                        color: isSelected
-                          ? theme.palette.primary.contrastText
-                          : "text.secondary",
-                        fontWeight: 800,
-                      }}
-                    >
-                      {count}
-                    </Box>
-                  </Box>
-                }
-                clickable
-                onClick={() => {
-                  setIsOthersExpanded(false);
-                  onSelectProvider(provider.id);
-                }}
-                sx={{
-                  flexShrink: 0,
-                  py: { xs: 1.2, sm: 1.8 },
-                  px: 1,
-                  borderRadius: 3,
-                  border: "1.5px solid",
-                  borderColor: isSelected
-                    ? theme.palette.primary.main
-                    : "var(--indices-border, rgba(255, 255, 255, 0.12))",
-                  backgroundColor: isSelected
-                    ? theme.palette.primary.main
-                    : "var(--indices-card-bg, rgba(30, 41, 59, 0.6))",
-                  boxShadow: isSelected
-                    ? `0 0 20px ${theme.palette.primary.main}55`
-                    : "none",
-                  backdropFilter: "blur(8px)",
-                  transition: "all 0.2s ease",
-                  "&:hover": {
-                    backgroundColor: isSelected
-                      ? theme.palette.primary.dark
-                      : "var(--indices-card-hover-bg, rgba(30, 41, 59, 0.9))",
-                    borderColor: theme.palette.primary.main,
-                    transform: "translateY(-2px)",
-                  },
-                }}
-              />
-            );
-          })}
+        {/* Row 2 */}
+        <Stack
+          direction="row"
+          flexWrap="wrap"
+          alignItems="center"
+          justifyContent="center"
+          gap={{ xs: 0.8, sm: 1.15 }}
+          sx={{ width: "100%" }}
+        >
+          {secondRowProviders.map(renderProviderChip)}
 
-          {/* "Others" Chip: rolls up providers with <10 indices (Bloomberg, Nasdaq, MarketVector) */}
-          <Tooltip
-            title="Smaller benchmark providers (<10 indices: Bloomberg, Nasdaq, MarketVector)"
-            arrow
-          >
+          {/* "Others" Chip: rolls up providers with <10 indices */}
+          <Tooltip title={othersTooltipTitle} arrow>
             <Chip
               label={
                 <Box sx={{ display: "flex", alignItems: "center", gap: 0.75 }}>
@@ -320,7 +316,7 @@ export const ProviderPresetBar: React.FC<ProviderPresetBarProps> = ({
               onClick={handleOthersClick}
               sx={{
                 flexShrink: 0,
-                py: { xs: 1.2, sm: 1.8 },
+                py: { xs: 1.2, sm: 1.75 },
                 px: 1,
                 borderRadius: 3,
                 border: "1.5px solid",
@@ -346,7 +342,7 @@ export const ProviderPresetBar: React.FC<ProviderPresetBarProps> = ({
             />
           </Tooltip>
         </Stack>
-      </Box>
+      </Stack>
 
       {/* Bottom Sub-Row: When clicking on 'Others', show the smaller providers (<10 indices) */}
       <Collapse in={isOthersExpanded} timeout={250} unmountOnExit={false}>

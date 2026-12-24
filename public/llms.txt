@@ -1,13 +1,13 @@
 # MarketIndices.xyz
 
-> Open financial benchmark directory and institutional market data hub covering 272+ global market indices across 19 index providers, 50 live U.S./international benchmark & U.S. Treasury yield feeds, Top 110 SEC Form 13F-HR institutional investor portfolios, daily U.S. House STOCK Act congressional trade disclosures, institutional rebalance/FOMC/earnings calendars, and 30 world stock exchanges.
+> Open financial benchmark directory and institutional market data hub covering 317+ global market indices across 19 index providers, 50 live U.S./international benchmark & U.S. Treasury yield feeds, Top 110 SEC Form 13F-HR institutional investor portfolios, daily U.S. House STOCK Act congressional trade disclosures, institutional rebalance/FOMC/earnings calendars, and 30 world stock exchanges.
 
 Last Updated: 2026-12-24
 Canonical Site: https://marketindices.xyz/
 
 ## Core Sections
 
-- [Global Market Indices Directory](https://marketindices.xyz/indices/): Browse 272+ equity, fixed income, commodity, volatility, and factor indices across 19 providers with tracking ETFs (US & UCITS), weighting methodologies, and rebalance rules.
+- [Global Market Indices Directory](https://marketindices.xyz/indices/): Browse 317+ equity, fixed income, commodity, volatility, and factor indices across 19 providers with tracking ETFs (US & UCITS), weighting methodologies, and rebalance rules.
 - [Live Benchmark & Treasury Yield Tracker](https://marketindices.xyz/tracker/): Daily and 5-year historical data for 50 benchmarks (S&P 500, Nasdaq 100, Russell 2000, 19 international indices, U.S. Treasury yield curve 3M–30Y, spreads, bond ETF proxies, and 11 S&P 500 sector ETFs).
 - [Top 110 Institutional & Corporate 13F Filings](https://marketindices.xyz/13f/): Quarterly SEC Form 13F-HR Top 50 pure-equity holdings, quarter-over-quarter share changes, portfolio weights, CIK filings, Smart Money Top 25 consensus, and interactive Symbol Holdings Lookup (search any stock/ETF ticker to see all holding funds — buying, selling/trimming, or unchanged) across $36.6+ Trillion held by 110 premier hedge funds, quant firms, sovereign wealth funds, mega asset managers, and corporate strategic filers (Alphabet, NVIDIA, Amazon, SoftBank, Intel, AMD, Uber).
 - [Congressional Stock Trades (STOCK Act PTR Disclosures)](https://marketindices.xyz/stock-act/): Daily-refreshed official U.S. House of Representatives STOCK Act Periodic Transaction Reports (PTRs) sourced from disclosures-clerk.house.gov (900 transactions across 3 members and 372 tickers, latest filing 2026-12-22).
@@ -17,8 +17,8 @@ Canonical Site: https://marketindices.xyz/
 
 ## Machine-Readable JSON Datasets & Full LLM Compendium
 
-- [Complete Markdown Reference (llms-full.txt)](https://marketindices.xyz/llms-full.txt): Full structured catalog of all 272 indices, 110 13F institutional filers, STOCK Act disclosures, and 30 exchanges in a single Markdown file.
-- [Indices & Tracking ETFs Catalog JSON](https://marketindices.xyz/data/indices.json): Structured JSON of all 272 market indices, 19 providers, methodologies, and US/UCITS tracking ETFs.
+- [Complete Markdown Reference (llms-full.txt)](https://marketindices.xyz/llms-full.txt): Full structured catalog of all 317 indices, 110 13F institutional filers, STOCK Act disclosures, and 30 exchanges in a single Markdown file.
+- [Indices & Tracking ETFs Catalog JSON](https://marketindices.xyz/data/indices.json): Structured JSON of all 317 market indices, 19 providers, methodologies, and US/UCITS tracking ETFs.
 - [Live Benchmark & Treasury Tracker JSON](https://marketindices.xyz/data/fred-data.json): Daily observations, 52-week ranges, and daily returns for 50 U.S., international, macro, and Treasury/bond series plus 11 S&P 500 sector ETFs.
 - [Top 100 SEC Form 13F Filings JSON](https://marketindices.xyz/data/13f-filings.json): Quarterly SEC Form 13F-HR equity portfolios, top holdings, CIKs, and Smart Money Top 25 consensus.
 - [Congressional Stock Trades (STOCK Act) JSON](https://marketindices.xyz/data/stock-act-data.json): Daily-refreshed U.S. House STOCK Act Periodic Transaction Reports (PTRs), member trades, dollar ranges, tickers, and source PDF links.
@@ -91,7 +91,16 @@ Canonical Site: https://marketindices.xyz/
 - [NIFTY Bank Index (BANKNIFTY)](https://marketindices.xyz/index/nifty-bank/): Sector Equity | Weighting: Free-Float Market Cap (33% single stock cap, 72% top 3 cap) | Rebalance: Semi-Annual (March & September) | ETFs: BANKBEES, SBIBANKNIF, BANKIETF
 - [S&P BSE SENSEX (SENSEX)](https://marketindices.xyz/index/bse-sensex/): Large-Cap Equity | Weighting: Free-float market capitalization | Rebalance: Semi-annually (June and December) | ETFs: HDFCSENSEX, SENSEXIETF, INDA
 - [KOSPI 200 Index (KOSPI200)](https://marketindices.xyz/index/kospi-200/): Large-Cap Equity | Weighting: Free-Float Market Cap | Rebalance: Annual (June) | ETFs: EWY, 069500.KS
-- [CSI 300 Index (000300)](https://marketindices.xyz/index/csi-300/): Large-Cap Equity | Weighting: Free-Float Market Cap | Rebalance: Semi-Annual (June & December) | ETFs: ASHR, 510300.SH
+- [CSI 300 Index (000300)](https://marketindices.xyz/index/csi-300/): Large-Cap Equity | Weighting: Free-Float Market Cap | Rebalance: Semi-Annual (June & December) | ETFs: ASHR, 510300.SH, 510330.SH, 3188.HK
+- [CSI A500 Index (000510)](https://marketindices.xyz/index/csi-a500/): Total Market Equity | Weighting: Free-Float Market Cap (Sector-Balanced & ESG Screened) | Rebalance: Semi-Annual (June & December) | ETFs: 512050.SH, 159338.SZ, 563360.SH
+- [Shanghai Composite Index (SSE Composite) (000001)](https://marketindices.xyz/index/shanghai-composite/): Total Market Equity | Weighting: Total Market Capitalization Weighted | Rebalance: Continuous (New listings added after 1 year / top-10 fast entry) | ETFs: 510210.SH, 510760.SH
+- [CSI Overseas China Internet Index (H11137)](https://marketindices.xyz/index/csi-overseas-china-internet/): Thematic Internet & Tech | Weighting: Free-Float Market Cap (10% single-stock cap) | Rebalance: Semi-Annual (June & December) | ETFs: KWEB, 513050.SH
+- [Hang Seng Index (HSI) (HSI)](https://marketindices.xyz/index/hang-seng-index/): Large-Cap Equity | Weighting: Free-Float Market Cap (8% single-stock cap) | Rebalance: Quarterly | ETFs: 2800.HK, 3115.HK, EWH, HNGSNGBEES
+- [Hang Seng TECH Index (HSTECH)](https://marketindices.xyz/index/hang-seng-tech/): Thematic Technology | Weighting: Free-Float Market Cap (8% cap) | Rebalance: Quarterly | ETFs: 3033.HK, 3067.HK, 3032.HK, 3088.HK
+- [SSE STAR 50 Index (Sci-Tech Innovation Board) (000688)](https://marketindices.xyz/index/sse-star-50/): Thematic Technology | Weighting: Free-Float Market Cap (10% single-stock cap) | Rebalance: Quarterly (March, June, September, December) | ETFs: 588000.SH, KSTR
+- [CSI Artificial Intelligence Index (930713)](https://marketindices.xyz/index/csi-artificial-intelligence/): Thematic AI & Tech | Weighting: Free-Float Market Cap (10% single-stock cap) | Rebalance: Semi-Annual (June & December) | ETFs: 159819.SZ, 515070.SH
+- [CSI Dividend Low Volatility Index (H30269)](https://marketindices.xyz/index/csi-dividend-low-volatility/): Factor / Dividend & Low Volatility | Weighting: Dividend Yield Weighted | Rebalance: Annual (December) | ETFs: 512890.SH
+- [FTSE China A50 Index (XIN9)](https://marketindices.xyz/index/ftse-china-a50/): Large-Cap Equity | Weighting: Free-Float Market Cap | Rebalance: Quarterly (March, June, September, December) | ETFs: 2823.HK, 2822.HK
 - [Cboe Volatility Index (VIX) (VIX)](https://marketindices.xyz/index/cboe-vix/): Volatility & Derivatives | Weighting: Variance Swap Formula on SPX Options | Rebalance: Continuous Real-Time | ETFs: VXX, UVXY
 - [LBMA Gold Price PM (London Gold Fix) (GOLD)](https://marketindices.xyz/index/lbma-gold-price/): Physical Precious Metals | Weighting: Electronic Auction Equilibrium Price (USD per Troy Ounce) | Rebalance: Twice Daily (10:30 AM & 3:00 PM London Time) | ETFs: GLD, IAU, PHYS
 
