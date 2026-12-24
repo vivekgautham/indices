@@ -9,10 +9,10 @@ export const FILING_SEASON_INFO = {
   currentQuarter: "Q3 2026",
   filingDeadline: "2026-11-14",
   nextFilingDeadline: "2027-02-14",
-  totalCapitalTracked: "$36.4+ Trillion",
-  activeFilersCount: 100,
+  totalCapitalTracked: "$36.6+ Trillion",
+  activeFilersCount: 110,
   dataSource: "SEC EDGAR Form 13F-HR Disclosures",
-  updatedAt: "2026-12-24T18:41:25.629Z",
+  updatedAt: "2026-12-24T19:23:30.635Z",
 };
 
 export const TOP_100_INSTITUTIONAL_INVESTORS: InstitutionalInvestor13F[] = [
@@ -16652,6 +16652,262 @@ export const TOP_100_INSTITUTIONAL_INVESTORS: InstitutionalInvestor13F[] = [
     "websiteUrl": "https://www.sanderscapital.com"
   },
   {
+    "id": "alphabet-inc",
+    "name": "Alphabet Inc. (Google)",
+    "manager": "Sundar Pichai",
+    "cik": "0001652044",
+    "category": "corporate_strategic",
+    "portfolioValue": "$88.3 B",
+    "portfolioValueNum": 88346124056,
+    "reportPeriod": "Q3 2026",
+    "filingDate": "2026-11-06",
+    "holdingsCount": 29,
+    "top10ConcentrationPct": 99.5,
+    "cityState": "Mountain View, CA",
+    "avatarInitials": "GOOG",
+    "description": "Parent company of Google, reporting public U.S. equity stakes held across Alphabet corporate treasury, GV (Google Ventures), and CapitalG strategic investments.",
+    "topHoldings": [
+      {
+        "ticker": "SPCX",
+        "name": "Space Exploration Techn Corp.",
+        "shares": 555043560,
+        "value": 83733871462,
+        "portfolioWeight": 94.78,
+        "changeStatus": "increased",
+        "changePct": 0.7
+      },
+      {
+        "ticker": "CME",
+        "name": "Cme Group Inc.",
+        "shares": 3484020,
+        "value": 912743560,
+        "portfolioWeight": 1.03,
+        "changeStatus": "unmodified"
+      },
+      {
+        "ticker": "PL",
+        "name": "Planet Labs Pbc",
+        "shares": 35248893,
+        "value": 577729380,
+        "portfolioWeight": 0.65,
+        "changeStatus": "unmodified"
+      },
+      {
+        "ticker": "ARM",
+        "name": "Arm Holdings plc",
+        "shares": 1960784,
+        "value": 567960693,
+        "portfolioWeight": 0.64,
+        "changeStatus": "unmodified"
+      },
+      {
+        "ticker": "RVMD",
+        "name": "Revolution Medicines Inc.",
+        "shares": 2673909,
+        "value": 548846561,
+        "portfolioWeight": 0.62,
+        "changeStatus": "reduced",
+        "changePct": -9.3
+      },
+      {
+        "ticker": "QCOM",
+        "name": "Qualcomm Inc.",
+        "shares": 2976982,
+        "value": 547883767,
+        "portfolioWeight": 0.62,
+        "changeStatus": "new"
+      },
+      {
+        "ticker": "ASTS",
+        "name": "Ast Spacemobile Inc.",
+        "shares": 8943486,
+        "value": 526413586,
+        "portfolioWeight": 0.6,
+        "changeStatus": "unmodified"
+      },
+      {
+        "ticker": "FRSH",
+        "name": "Freshworks Inc.",
+        "shares": 14336643,
+        "value": 183365664,
+        "portfolioWeight": 0.21,
+        "changeStatus": "reduced",
+        "changePct": -11.5
+      },
+      {
+        "ticker": "PBLS",
+        "name": "Parabilis Medicines Inc.",
+        "shares": 4919498,
+        "value": 158850590,
+        "portfolioWeight": 0.18,
+        "changeStatus": "unmodified"
+      },
+      {
+        "ticker": "TEM",
+        "name": "Tempus AI Inc.",
+        "shares": 1551102,
+        "value": 127035254,
+        "portfolioWeight": 0.14,
+        "changeStatus": "unmodified"
+      },
+      {
+        "ticker": "PATH",
+        "name": "Uipath Inc.",
+        "shares": 7034337,
+        "value": 90320887,
+        "portfolioWeight": 0.1,
+        "changeStatus": "unmodified"
+      },
+      {
+        "ticker": "LIME",
+        "name": "Neutron Holdings Inc.",
+        "shares": 1898948,
+        "value": 53493365,
+        "portfolioWeight": 0.06,
+        "changeStatus": "new"
+      },
+      {
+        "ticker": "PRME",
+        "name": "Prime Medicine Inc.",
+        "shares": 16562498,
+        "value": 50681244,
+        "portfolioWeight": 0.06,
+        "changeStatus": "unmodified"
+      },
+      {
+        "ticker": "PAYP",
+        "name": "Paypay Corp.",
+        "shares": 3125000,
+        "value": 49062500,
+        "portfolioWeight": 0.06,
+        "changeStatus": "unmodified"
+      },
+      {
+        "ticker": "MAZE",
+        "name": "Maze Therapeutics Inc.",
+        "shares": 1388583,
+        "value": 37741686,
+        "portfolioWeight": 0.04,
+        "changeStatus": "unmodified"
+      },
+      {
+        "ticker": "FRNM",
+        "name": "Freenome Inc.",
+        "shares": 2022131,
+        "value": 31848563,
+        "portfolioWeight": 0.04,
+        "changeStatus": "new"
+      },
+      {
+        "ticker": "RLAY",
+        "name": "Relay Therapeutics Inc.",
+        "shares": 1410029,
+        "value": 25451023,
+        "portfolioWeight": 0.03,
+        "changeStatus": "unmodified"
+      },
+      {
+        "ticker": "FRVO",
+        "name": "Fervo Energy Co.",
+        "shares": 1760732,
+        "value": 23928354,
+        "portfolioWeight": 0.03,
+        "changeStatus": "unmodified"
+      },
+      {
+        "ticker": "LIFE",
+        "name": "Ethos Technologies Inc.",
+        "shares": 571907,
+        "value": 19198918,
+        "portfolioWeight": 0.02,
+        "changeStatus": "reduced",
+        "changePct": -84.2
+      },
+      {
+        "ticker": "OBX",
+        "name": "Obsidian Therapeutics Inc.",
+        "shares": 1224869,
+        "value": 16817451,
+        "portfolioWeight": 0.02,
+        "changeStatus": "new"
+      },
+      {
+        "ticker": "OSCR",
+        "name": "Oscar Health Inc.",
+        "shares": 481988,
+        "value": 14864510,
+        "portfolioWeight": 0.02,
+        "changeStatus": "unmodified"
+      },
+      {
+        "ticker": "BBOT",
+        "name": "Bridgebio Oncology Therapeut",
+        "shares": 2823126,
+        "value": 11574817,
+        "portfolioWeight": 0.01,
+        "changeStatus": "unmodified"
+      },
+      {
+        "ticker": "SANA",
+        "name": "Sana Biotechnology Inc.",
+        "shares": 2812500,
+        "value": 8212500,
+        "portfolioWeight": 0.01,
+        "changeStatus": "unmodified"
+      },
+      {
+        "ticker": "BEAM",
+        "name": "Beam Therapeutics Inc.",
+        "shares": 321604,
+        "value": 7863218,
+        "portfolioWeight": 0.01,
+        "changeStatus": "unmodified"
+      },
+      {
+        "ticker": "VERA",
+        "name": "Vera Therapeutics Inc.",
+        "shares": 241264,
+        "value": 7790415,
+        "portfolioWeight": 0.01,
+        "changeStatus": "unmodified"
+      },
+      {
+        "ticker": "FIG",
+        "name": "Figma Inc.",
+        "shares": 215582,
+        "value": 4531534,
+        "portfolioWeight": 0.01,
+        "changeStatus": "unmodified"
+      },
+      {
+        "ticker": "GLUE",
+        "name": "Monte Rosa Therapeutics Inc.",
+        "shares": 372474,
+        "value": 4443615,
+        "portfolioWeight": 0.01,
+        "changeStatus": "unmodified"
+      },
+      {
+        "ticker": "LYEL",
+        "name": "Lyell Immunopharma Inc.",
+        "shares": 293256,
+        "value": 2870976,
+        "portfolioWeight": 0,
+        "changeStatus": "unmodified"
+      },
+      {
+        "ticker": "HYPR",
+        "name": "Hyperfine Inc.",
+        "shares": 898720,
+        "value": 727963,
+        "portfolioWeight": 0,
+        "changeStatus": "unmodified"
+      }
+    ],
+    "secFilingUrl": "https://www.sec.gov/edgar/browse/?CIK=0001652044",
+    "websiteUrl": "https://abc.xyz"
+  },
+  {
     "id": "loomis-sayles",
     "name": "Loomis, Sayles & Co., L.P.",
     "manager": "Kevin Charleston",
@@ -23290,6 +23546,94 @@ export const TOP_100_INSTITUTIONAL_INVESTORS: InstitutionalInvestor13F[] = [
     "websiteUrl": "https://www.bamfunds.com"
   },
   {
+    "id": "nvidia-corp",
+    "name": "NVIDIA Corporation",
+    "manager": "Jensen Huang",
+    "cik": "0001045810",
+    "category": "corporate_strategic",
+    "portfolioValue": "$48.3 B",
+    "portfolioValueNum": 48330717074,
+    "reportPeriod": "Q3 2026",
+    "filingDate": "2026-11-16",
+    "holdingsCount": 8,
+    "top10ConcentrationPct": 100,
+    "cityState": "Santa Clara, CA",
+    "avatarInitials": "NVDA",
+    "description": "Global leader in accelerated computing and AI infrastructure, disclosing strategic public equity stakes in AI cloud, semiconductor, biotech, and autonomous ecosystem partners.",
+    "topHoldings": [
+      {
+        "ticker": "SPCX",
+        "name": "Space Exploration Techn Corp.",
+        "shares": 130472925,
+        "value": 19683145466,
+        "portfolioWeight": 40.73,
+        "changeStatus": "increased",
+        "changePct": 6.3
+      },
+      {
+        "ticker": "INTC",
+        "name": "Intel Corp.",
+        "shares": 161082488,
+        "value": 19366947532,
+        "portfolioWeight": 40.07,
+        "changeStatus": "reduced",
+        "changePct": -25
+      },
+      {
+        "ticker": "CRWV",
+        "name": "Coreweave Inc.",
+        "shares": 47213353,
+        "value": 4113227313,
+        "portfolioWeight": 8.51,
+        "changeStatus": "unmodified"
+      },
+      {
+        "ticker": "COHR",
+        "name": "Coherent Corp.",
+        "shares": 7788161,
+        "value": 2241510617,
+        "portfolioWeight": 4.64,
+        "changeStatus": "unmodified"
+      },
+      {
+        "ticker": "SNPS",
+        "name": "Synopsys Inc.",
+        "shares": 4354077,
+        "value": 1893762250,
+        "portfolioWeight": 3.92,
+        "changeStatus": "reduced",
+        "changePct": -9.7
+      },
+      {
+        "ticker": "NOK",
+        "name": "Nokia Corp.",
+        "shares": 72859751,
+        "value": 738797875,
+        "portfolioWeight": 1.53,
+        "changeStatus": "reduced",
+        "changePct": -56.2
+      },
+      {
+        "ticker": "NBIS",
+        "name": "Nebius Group N.V.",
+        "shares": 1190476,
+        "value": 280809479,
+        "portfolioWeight": 0.58,
+        "changeStatus": "unmodified"
+      },
+      {
+        "ticker": "GENB",
+        "name": "Generate Biomedicines Inc.",
+        "shares": 833325,
+        "value": 12516542,
+        "portfolioWeight": 0.03,
+        "changeStatus": "unmodified"
+      }
+    ],
+    "secFilingUrl": "https://www.sec.gov/edgar/browse/?CIK=0001045810",
+    "websiteUrl": "https://www.nvidia.com"
+  },
+  {
     "id": "texas-teachers",
     "name": "Teacher Retirement System of Texas",
     "manager": "Jase Auby",
@@ -28258,6 +28602,262 @@ export const TOP_100_INSTITUTIONAL_INVESTORS: InstitutionalInvestor13F[] = [
     ],
     "secFilingUrl": "https://www.sec.gov/edgar/browse/?CIK=0001697748",
     "websiteUrl": "https://www.ark-invest.com"
+  },
+  {
+    "id": "softbank-group",
+    "name": "SoftBank Group Corp.",
+    "manager": "Masayoshi Son",
+    "cik": "0001065521",
+    "category": "corporate_strategic",
+    "portfolioValue": "$16.3 B",
+    "portfolioValueNum": 16263819131,
+    "reportPeriod": "Q3 2026",
+    "filingDate": "2026-11-16",
+    "holdingsCount": 29,
+    "top10ConcentrationPct": 96.3,
+    "cityState": "Tokyo, Japan",
+    "avatarInitials": "SBG",
+    "description": "Japanese multinational strategic technology holding company led by Masayoshi Son, disclosing U.S.-listed equity stakes held across SoftBank Group and Vision Fund vehicles.",
+    "topHoldings": [
+      {
+        "ticker": "INTC",
+        "name": "Intel Corp.",
+        "shares": 86956522,
+        "value": 10454782640,
+        "portfolioWeight": 64.28,
+        "changeStatus": "unmodified"
+      },
+      {
+        "ticker": "SYM",
+        "name": "Symbotic Inc.",
+        "shares": 39825312,
+        "value": 1675450876,
+        "portfolioWeight": 10.3,
+        "changeStatus": "unmodified"
+      },
+      {
+        "ticker": "TMUS",
+        "name": "T-Mobile US",
+        "shares": 10000000,
+        "value": 1630800000,
+        "portfolioWeight": 10.03,
+        "changeStatus": "unmodified"
+      },
+      {
+        "ticker": "TEM",
+        "name": "Tempus AI Inc.",
+        "shares": 5405406,
+        "value": 442702751,
+        "portfolioWeight": 2.72,
+        "changeStatus": "unmodified"
+      },
+      {
+        "ticker": "WBTN",
+        "name": "Webtoon Entmt Inc.",
+        "shares": 31432480,
+        "value": 339156459,
+        "portfolioWeight": 2.09,
+        "changeStatus": "unmodified"
+      },
+      {
+        "ticker": "INTER",
+        "name": "Inter & Co. I",
+        "shares": 60506636,
+        "value": 323105436,
+        "portfolioWeight": 1.99,
+        "changeStatus": "unmodified"
+      },
+      {
+        "ticker": "TSM",
+        "name": "Taiwan Semiconductor Mfg Ltd.",
+        "shares": 565000,
+        "value": 257747350,
+        "portfolioWeight": 1.58,
+        "changeStatus": "unmodified"
+      },
+      {
+        "ticker": "NU",
+        "name": "Nu Holdings L",
+        "shares": 16834235,
+        "value": 213121415,
+        "portfolioWeight": 1.31,
+        "changeStatus": "reduced",
+        "changePct": -5.6
+      },
+      {
+        "ticker": "KLAR",
+        "name": "Klarna Group plc",
+        "shares": 15400224,
+        "value": 190808775,
+        "portfolioWeight": 1.17,
+        "changeStatus": "unmodified"
+      },
+      {
+        "ticker": "VTEX",
+        "name": "Vtex",
+        "shares": 37818626,
+        "value": 138037985,
+        "portfolioWeight": 0.85,
+        "changeStatus": "reduced",
+        "changePct": -1.6
+      },
+      {
+        "ticker": "CHYM",
+        "name": "Chime Financial Inc.",
+        "shares": 5067336,
+        "value": 134993831,
+        "portfolioWeight": 0.83,
+        "changeStatus": "unmodified"
+      },
+      {
+        "ticker": "LIFE",
+        "name": "Ethos Technologies Inc.",
+        "shares": 2820071,
+        "value": 94669783,
+        "portfolioWeight": 0.58,
+        "changeStatus": "reduced",
+        "changePct": -9.9
+      },
+      {
+        "ticker": "QXO",
+        "name": "Qxo Inc.",
+        "shares": 5470459,
+        "value": 63949666,
+        "portfolioWeight": 0.39,
+        "changeStatus": "unmodified"
+      },
+      {
+        "ticker": "RXRX",
+        "name": "Recursion Pharmaceuticals In",
+        "shares": 13636515,
+        "value": 56318807,
+        "portfolioWeight": 0.35,
+        "changeStatus": "unmodified"
+      },
+      {
+        "ticker": "COF",
+        "name": "Capital One Financial Corp.",
+        "shares": 276811,
+        "value": 53443900,
+        "portfolioWeight": 0.33,
+        "changeStatus": "unmodified"
+      },
+      {
+        "ticker": "PACB",
+        "name": "Pacific Biosciences Calif In",
+        "shares": 20451570,
+        "value": 48470221,
+        "portfolioWeight": 0.3,
+        "changeStatus": "unmodified"
+      },
+      {
+        "ticker": "YMM",
+        "name": "Full Truck Alliance Co. Ltd.",
+        "shares": 3884483,
+        "value": 32124674,
+        "portfolioWeight": 0.2,
+        "changeStatus": "unmodified"
+      },
+      {
+        "ticker": "AFYA",
+        "name": "Afya Ltd.",
+        "shares": 2433323,
+        "value": 29297209,
+        "portfolioWeight": 0.18,
+        "changeStatus": "unmodified"
+      },
+      {
+        "ticker": "GSAT",
+        "name": "Globalstar Inc.",
+        "shares": 321003,
+        "value": 26607939,
+        "portfolioWeight": 0.16,
+        "changeStatus": "unmodified"
+      },
+      {
+        "ticker": "ETOR",
+        "name": "Etoro Group Ltd.",
+        "shares": 795996,
+        "value": 20457097,
+        "portfolioWeight": 0.13,
+        "changeStatus": "unmodified"
+      },
+      {
+        "ticker": "SEER",
+        "name": "Seer Inc.",
+        "shares": 5135383,
+        "value": 11451904,
+        "portfolioWeight": 0.07,
+        "changeStatus": "unmodified"
+      },
+      {
+        "ticker": "AMBQ",
+        "name": "Ambiq Micro Inc.",
+        "shares": 148939,
+        "value": 10153172,
+        "portfolioWeight": 0.06,
+        "changeStatus": "unmodified"
+      },
+      {
+        "ticker": "BETR",
+        "name": "Better Home & Finance Holdin",
+        "shares": 628553,
+        "value": 6914083,
+        "portfolioWeight": 0.04,
+        "changeStatus": "unmodified"
+      },
+      {
+        "ticker": "NMRA",
+        "name": "Neumora Therapeutics Inc.",
+        "shares": 6090301,
+        "value": 3631037,
+        "portfolioWeight": 0.02,
+        "changeStatus": "unmodified"
+      },
+      {
+        "ticker": "ABCL",
+        "name": "Abcellera Biologics Inc.",
+        "shares": 172581,
+        "value": 2517957,
+        "portfolioWeight": 0.02,
+        "changeStatus": "reduced",
+        "changePct": -50
+      },
+      {
+        "ticker": "DDL",
+        "name": "Dingdong Cayman Ltd.",
+        "shares": 1050000,
+        "value": 2236500,
+        "portfolioWeight": 0.01,
+        "changeStatus": "unmodified"
+      },
+      {
+        "ticker": "GWHTQ",
+        "name": "Ess Technologies In",
+        "shares": 2396980,
+        "value": 407487,
+        "portfolioWeight": 0,
+        "changeStatus": "unmodified"
+      },
+      {
+        "ticker": "LIF",
+        "name": "Life360 Inc.",
+        "shares": 10178,
+        "value": 361726,
+        "portfolioWeight": 0,
+        "changeStatus": "unmodified"
+      },
+      {
+        "ticker": "G2452S",
+        "name": "Concorde International Group Ltd.",
+        "shares": 259082,
+        "value": 98451,
+        "portfolioWeight": 0,
+        "changeStatus": "unmodified"
+      }
+    ],
+    "secFilingUrl": "https://www.sec.gov/edgar/browse/?CIK=0001065521",
+    "websiteUrl": "https://group.softbank"
   },
   {
     "id": "elliott-investment",
@@ -35938,6 +36538,160 @@ export const TOP_100_INSTITUTIONAL_INVESTORS: InstitutionalInvestor13F[] = [
     "websiteUrl": "https://www.himcap.com"
   },
   {
+    "id": "amazon-com",
+    "name": "Amazon.com, Inc.",
+    "manager": "Andy Jassy",
+    "cik": "0001018724",
+    "category": "corporate_strategic",
+    "portfolioValue": "$3.77 B",
+    "portfolioValueNum": 3774201881,
+    "reportPeriod": "Q3 2026",
+    "filingDate": "2026-11-03",
+    "holdingsCount": 6,
+    "top10ConcentrationPct": 100,
+    "cityState": "Seattle, WA",
+    "avatarInitials": "AMZN",
+    "description": "Global cloud (AWS), e-commerce, and logistics leader reporting strategic public equity holdings and warrant-backed commercial partner stakes via Form 13F-HR.",
+    "topHoldings": [
+      {
+        "ticker": "RIVN",
+        "name": "Rivian Automotive Inc.",
+        "shares": 158363834,
+        "value": 2365955680,
+        "portfolioWeight": 62.69,
+        "changeStatus": "unmodified"
+      },
+      {
+        "ticker": "XE",
+        "name": "X-Energy Inc.",
+        "shares": 65836948,
+        "value": 933567923,
+        "portfolioWeight": 24.74,
+        "changeStatus": "unmodified"
+      },
+      {
+        "ticker": "BETA",
+        "name": "Beta Technologies Inc.",
+        "shares": 11753896,
+        "value": 259761102,
+        "portfolioWeight": 6.88,
+        "changeStatus": "unmodified"
+      },
+      {
+        "ticker": "MRVL",
+        "name": "Marvell Technology Inc.",
+        "shares": 396352,
+        "value": 104720162,
+        "portfolioWeight": 2.77,
+        "changeStatus": "unmodified"
+      },
+      {
+        "ticker": "ALAB",
+        "name": "Astera Labs Inc.",
+        "shares": 277777,
+        "value": 98880279,
+        "portfolioWeight": 2.62,
+        "changeStatus": "unmodified"
+      },
+      {
+        "ticker": "ALGT",
+        "name": "Allegiant Travel Co.",
+        "shares": 149317,
+        "value": 11316735,
+        "portfolioWeight": 0.3,
+        "changeStatus": "unmodified"
+      }
+    ],
+    "secFilingUrl": "https://www.sec.gov/edgar/browse/?CIK=0001018724",
+    "websiteUrl": "https://www.aboutamazon.com"
+  },
+  {
+    "id": "uber-technologies",
+    "name": "Uber Technologies, Inc.",
+    "manager": "Dara Khosrowshahi",
+    "cik": "0001543151",
+    "category": "corporate_strategic",
+    "portfolioValue": "$3.50 B",
+    "portfolioValueNum": 3504605157,
+    "reportPeriod": "Q3 2026",
+    "filingDate": "2026-11-16",
+    "holdingsCount": 8,
+    "top10ConcentrationPct": 100,
+    "cityState": "San Francisco, CA",
+    "avatarInitials": "UBER",
+    "description": "Global mobility, delivery, and autonomous-vehicle platform disclosing strategic public equity stakes in autonomous driving, delivery, and mobility partners.",
+    "topHoldings": [
+      {
+        "ticker": "GRAB",
+        "name": "Grab Holdings Limited",
+        "shares": 535902982,
+        "value": 1666658274,
+        "portfolioWeight": 47.56,
+        "changeStatus": "unmodified"
+      },
+      {
+        "ticker": "AUR",
+        "name": "Aurora Innovation,inc.",
+        "shares": 157103800,
+        "value": 870355052,
+        "portfolioWeight": 24.83,
+        "changeStatus": "reduced",
+        "changePct": -39.2
+      },
+      {
+        "ticker": "LIME",
+        "name": "Neutron Holdings, Inc.",
+        "shares": 14859661,
+        "value": 418596650,
+        "portfolioWeight": 11.94,
+        "changeStatus": "new"
+      },
+      {
+        "ticker": "RIVN",
+        "name": "Rivian Automotive Inc.",
+        "shares": 19553911,
+        "value": 292135430,
+        "portfolioWeight": 8.34,
+        "changeStatus": "unmodified"
+      },
+      {
+        "ticker": "LCID",
+        "name": "Lucid Group, Inc.",
+        "shares": 37753583,
+        "value": 153657083,
+        "portfolioWeight": 4.38,
+        "changeStatus": "unmodified"
+      },
+      {
+        "ticker": "WRD",
+        "name": "Weride Inc.",
+        "shares": 11193322,
+        "value": 59436540,
+        "portfolioWeight": 1.7,
+        "changeStatus": "unmodified"
+      },
+      {
+        "ticker": "JOBY",
+        "name": "Joby Aviation, Inc.",
+        "shares": 7139208,
+        "value": 43192208,
+        "portfolioWeight": 1.23,
+        "changeStatus": "unmodified"
+      },
+      {
+        "ticker": "MQ",
+        "name": "Marqeta, Inc.",
+        "shares": 33760,
+        "value": 573920,
+        "portfolioWeight": 0.02,
+        "changeStatus": "reduced",
+        "changePct": -75
+      }
+    ],
+    "secFilingUrl": "https://www.sec.gov/edgar/browse/?CIK=0001543151",
+    "websiteUrl": "https://www.uber.com"
+  },
+  {
     "id": "corvex-management",
     "name": "Corvex Management LP",
     "manager": "Keith Meister",
@@ -37126,6 +37880,102 @@ export const TOP_100_INSTITUTIONAL_INVESTORS: InstitutionalInvestor13F[] = [
     "websiteUrl": "https://apfc.org"
   },
   {
+    "id": "amd-inc",
+    "name": "Advanced Micro Devices, Inc. (AMD)",
+    "manager": "Lisa Su",
+    "cik": "0000002488",
+    "category": "corporate_strategic",
+    "portfolioValue": "$1.24 B",
+    "portfolioValueNum": 1241506455,
+    "reportPeriod": "Q3 2026",
+    "filingDate": "2026-11-16",
+    "holdingsCount": 6,
+    "top10ConcentrationPct": 100,
+    "cityState": "Santa Clara, CA",
+    "avatarInitials": "AMD",
+    "description": "High-performance semiconductor designer reporting strategic public equity stakes in data-center, AI infrastructure, and ecosystem partners via AMD Ventures.",
+    "topHoldings": [
+      {
+        "ticker": "SPCX",
+        "name": "Space Exploration Techn Corp.",
+        "shares": 3309470,
+        "value": 499266644,
+        "portfolioWeight": 40.21,
+        "changeStatus": "unmodified"
+      },
+      {
+        "ticker": "NTNX",
+        "name": "Nutanix Inc.",
+        "shares": 4136789,
+        "value": 291271314,
+        "portfolioWeight": 23.46,
+        "changeStatus": "unmodified"
+      },
+      {
+        "ticker": "SANM",
+        "name": "Sanmina Corp.",
+        "shares": 1151052,
+        "value": 247372585,
+        "portfolioWeight": 19.93,
+        "changeStatus": "unmodified"
+      },
+      {
+        "ticker": "CBRS",
+        "name": "Cerebras Systems Inc.",
+        "shares": 794467,
+        "value": 141137063,
+        "portfolioWeight": 11.37,
+        "changeStatus": "unmodified"
+      },
+      {
+        "ticker": "ABSI",
+        "name": "Absci Corporation",
+        "shares": 5714285,
+        "value": 61542849,
+        "portfolioWeight": 4.96,
+        "changeStatus": "unmodified"
+      },
+      {
+        "ticker": "XNDU",
+        "name": "Xanadu Quantum Technolo Ltd.",
+        "shares": 200000,
+        "value": 916000,
+        "portfolioWeight": 0.07,
+        "changeStatus": "unmodified"
+      }
+    ],
+    "secFilingUrl": "https://www.sec.gov/edgar/browse/?CIK=0000002488",
+    "websiteUrl": "https://www.amd.com"
+  },
+  {
+    "id": "toyota-motor",
+    "name": "Toyota Motor Corporation",
+    "manager": "Koji Sato",
+    "cik": "0001094517",
+    "category": "corporate_strategic",
+    "portfolioValue": "$777 M",
+    "portfolioValueNum": 777149126,
+    "reportPeriod": "Q3 2026",
+    "filingDate": "2026-11-10",
+    "holdingsCount": 1,
+    "top10ConcentrationPct": 100,
+    "cityState": "Toyota City, Japan",
+    "avatarInitials": "TM",
+    "description": "World-leading automaker reporting strategic U.S.-listed public equity stakes in mobility, electrification, and aerospace/eVTOL technology partners.",
+    "topHoldings": [
+      {
+        "ticker": "JOBY",
+        "name": "Joby Aviation, Inc.",
+        "shares": 128454401,
+        "value": 777149126,
+        "portfolioWeight": 100,
+        "changeStatus": "unmodified"
+      }
+    ],
+    "secFilingUrl": "https://www.sec.gov/edgar/browse/?CIK=0001094517",
+    "websiteUrl": "https://global.toyota"
+  },
+  {
     "id": "light-street-capital",
     "name": "Light Street Capital Management",
     "manager": "Glen Kacher",
@@ -37404,6 +38254,50 @@ export const TOP_100_INSTITUTIONAL_INVESTORS: InstitutionalInvestor13F[] = [
     "websiteUrl": "https://situationalawarenesslp.com"
   },
   {
+    "id": "intel-corp",
+    "name": "Intel Corporation",
+    "manager": "Lip-Bu Tan",
+    "cik": "0000050863",
+    "category": "corporate_strategic",
+    "portfolioValue": "$515 M",
+    "portfolioValueNum": 514913827,
+    "reportPeriod": "Q3 2026",
+    "filingDate": "2026-11-16",
+    "holdingsCount": 3,
+    "top10ConcentrationPct": 100,
+    "cityState": "Santa Clara, CA",
+    "avatarInitials": "INTC",
+    "description": "Semiconductor manufacturer and foundry operator disclosing public equity stakes held through Intel Capital and corporate strategic investments.",
+    "topHoldings": [
+      {
+        "ticker": "MBLY",
+        "name": "Mobileye Global Inc.",
+        "shares": 50000000,
+        "value": 369500000,
+        "portfolioWeight": 71.76,
+        "changeStatus": "unmodified"
+      },
+      {
+        "ticker": "JOBY",
+        "name": "Joby Aviation Inc.",
+        "shares": 15316315,
+        "value": 92663706,
+        "portfolioWeight": 18,
+        "changeStatus": "unmodified"
+      },
+      {
+        "ticker": "IREN",
+        "name": "Iren Limited",
+        "shares": 1290365,
+        "value": 52750121,
+        "portfolioWeight": 10.24,
+        "changeStatus": "new"
+      }
+    ],
+    "secFilingUrl": "https://www.sec.gov/edgar/browse/?CIK=0000050863",
+    "websiteUrl": "https://www.intel.com"
+  },
+  {
     "id": "pabrai-investments",
     "name": "Pabrai Investment Funds",
     "manager": "Mohnish Pabrai",
@@ -37458,6 +38352,105 @@ export const TOP_100_INSTITUTIONAL_INVESTORS: InstitutionalInvestor13F[] = [
     "cityState": "Austin, TX",
     "avatarInitials": "PI",
     "websiteUrl": "https://pabraifunds.com"
+  },
+  {
+    "id": "alibaba-group",
+    "name": "Alibaba Group Holding Ltd",
+    "manager": "Eddie Wu",
+    "cik": "0001577552",
+    "category": "corporate_strategic",
+    "portfolioValue": "$346 M",
+    "portfolioValueNum": 346159665,
+    "reportPeriod": "Q3 2026",
+    "filingDate": "2026-11-16",
+    "holdingsCount": 2,
+    "top10ConcentrationPct": 100,
+    "cityState": "Hangzhou, China",
+    "avatarInitials": "BABA",
+    "description": "Global e-commerce, cloud computing, and AI technology conglomerate reporting its U.S.-listed strategic public equity portfolio via SEC Form 13F-HR.",
+    "topHoldings": [
+      {
+        "ticker": "XPEV",
+        "name": "Xpeng Inc.",
+        "shares": 30127580,
+        "value": 288019665,
+        "portfolioWeight": 83.2,
+        "changeStatus": "reduced",
+        "changePct": -10.2
+      },
+      {
+        "ticker": "WB",
+        "name": "Weibo Corp.",
+        "shares": 9000000,
+        "value": 58140000,
+        "portfolioWeight": 16.8,
+        "changeStatus": "unmodified"
+      }
+    ],
+    "secFilingUrl": "https://www.sec.gov/edgar/browse/?CIK=0001577552",
+    "websiteUrl": "https://www.alibabagroup.com"
+  },
+  {
+    "id": "cisco-systems",
+    "name": "Cisco Systems, Inc.",
+    "manager": "Chuck Robbins",
+    "cik": "0000858877",
+    "category": "corporate_strategic",
+    "portfolioValue": "$294 M",
+    "portfolioValueNum": 294257902,
+    "reportPeriod": "Q3 2026",
+    "filingDate": "2026-10-15",
+    "holdingsCount": 5,
+    "top10ConcentrationPct": 100,
+    "cityState": "San Jose, CA",
+    "avatarInitials": "CSCO",
+    "description": "Enterprise networking, cybersecurity, and AI infrastructure leader disclosing public equity holdings from Cisco Investments strategic ventures.",
+    "topHoldings": [
+      {
+        "ticker": "ITOT",
+        "name": "Ishares Trust",
+        "shares": 720000,
+        "value": 119721600,
+        "portfolioWeight": 40.69,
+        "changeStatus": "reduced",
+        "changePct": -44.5
+      },
+      {
+        "ticker": "CRWV",
+        "name": "Coreweave Inc.",
+        "shares": 1063980,
+        "value": 92693938,
+        "portfolioWeight": 31.5,
+        "changeStatus": "unmodified"
+      },
+      {
+        "ticker": "IVV",
+        "name": "Ishares Trust",
+        "shares": 60000,
+        "value": 45951000,
+        "portfolioWeight": 15.62,
+        "changeStatus": "unmodified"
+      },
+      {
+        "ticker": "SPCX",
+        "name": "Space Exploration Techn Corp.",
+        "shares": 237375,
+        "value": 35810393,
+        "portfolioWeight": 12.17,
+        "changeStatus": "unmodified"
+      },
+      {
+        "ticker": "LIFE",
+        "name": "Ethos Technologies Inc.",
+        "shares": 2412,
+        "value": 80971,
+        "portfolioWeight": 0.03,
+        "changeStatus": "new"
+      }
+    ],
+    "secFilingUrl": "https://www.sec.gov/edgar/browse/?CIK=0000858877",
+    "websiteUrl": "https://www.cisco.com",
+    "lastCheckedFilingDate": "2026-11-16"
   },
   {
     "id": "daily-journal-corp",
@@ -37946,6 +38939,23 @@ export const SMART_MONEY_CONSENSUS_TOP_25: ConsensusHolding[] = [
   },
   {
     "rank": 14,
+    "ticker": "INTC",
+    "name": "Intel Corp.",
+    "sector": "Information Technology",
+    "holdersCount": 48,
+    "totalValue": 277717274436,
+    "avgWeightPct": 3.77,
+    "topFunds": [
+      "BlackRock,",
+      "Vanguard",
+      "State",
+      "FMR",
+      "Morgan"
+    ],
+    "sentiment": "strong_buy"
+  },
+  {
+    "rank": 15,
     "ticker": "V",
     "name": "Visa Inc.",
     "sector": "Financials",
@@ -37962,7 +38972,7 @@ export const SMART_MONEY_CONSENSUS_TOP_25: ConsensusHolding[] = [
     "sentiment": "trim"
   },
   {
-    "rank": 15,
+    "rank": 16,
     "ticker": "XOM",
     "name": "Exxonmobil Holdings Corp.",
     "sector": "Energy",
@@ -37979,7 +38989,7 @@ export const SMART_MONEY_CONSENSUS_TOP_25: ConsensusHolding[] = [
     "sentiment": "strong_buy"
   },
   {
-    "rank": 16,
+    "rank": 17,
     "ticker": "BRK.B",
     "name": "Berkshire Hathaway Inc. Del",
     "sector": "Financials",
@@ -37992,23 +39002,6 @@ export const SMART_MONEY_CONSENSUS_TOP_25: ConsensusHolding[] = [
       "State",
       "Morgan",
       "Geode"
-    ],
-    "sentiment": "strong_buy"
-  },
-  {
-    "rank": 17,
-    "ticker": "INTC",
-    "name": "Intel Corp.",
-    "sector": "Information Technology",
-    "holdersCount": 46,
-    "totalValue": 247895544264,
-    "avgWeightPct": 1.67,
-    "topFunds": [
-      "BlackRock,",
-      "Vanguard",
-      "State",
-      "FMR",
-      "Morgan"
     ],
     "sentiment": "strong_buy"
   },
@@ -38031,6 +39024,23 @@ export const SMART_MONEY_CONSENSUS_TOP_25: ConsensusHolding[] = [
   },
   {
     "rank": 19,
+    "ticker": "SPCX",
+    "name": "Space Exploration Techn Corp.",
+    "sector": "Broad Market",
+    "holdersCount": 27,
+    "totalValue": 225469697834,
+    "avgWeightPct": 14.18,
+    "topFunds": [
+      "FMR",
+      "Invesco",
+      "Goldman",
+      "Neuberger",
+      "Two"
+    ],
+    "sentiment": "buy"
+  },
+  {
+    "rank": 20,
     "ticker": "MA",
     "name": "Mastercard Incorporated",
     "sector": "Financials",
@@ -38047,7 +39057,7 @@ export const SMART_MONEY_CONSENSUS_TOP_25: ConsensusHolding[] = [
     "sentiment": "buy"
   },
   {
-    "rank": 20,
+    "rank": 21,
     "ticker": "LRCX",
     "name": "Lam Research Corp.",
     "sector": "Broad Market",
@@ -38064,13 +39074,13 @@ export const SMART_MONEY_CONSENSUS_TOP_25: ConsensusHolding[] = [
     "sentiment": "buy"
   },
   {
-    "rank": 21,
+    "rank": 22,
     "ticker": "IVV",
     "name": "Ishares Trust",
     "sector": "Index ETF",
-    "holdersCount": 19,
-    "totalValue": 180113643585,
-    "avgWeightPct": 6.33,
+    "holdersCount": 20,
+    "totalValue": 180159594585,
+    "avgWeightPct": 6.8,
     "topFunds": [
       "BlackRock,",
       "Morgan",
@@ -38081,7 +39091,7 @@ export const SMART_MONEY_CONSENSUS_TOP_25: ConsensusHolding[] = [
     "sentiment": "trim"
   },
   {
-    "rank": 22,
+    "rank": 23,
     "ticker": "ABBV",
     "name": "Abbvie Inc.",
     "sector": "Health Care",
@@ -38098,7 +39108,7 @@ export const SMART_MONEY_CONSENSUS_TOP_25: ConsensusHolding[] = [
     "sentiment": "trim"
   },
   {
-    "rank": 23,
+    "rank": 24,
     "ticker": "CSCO",
     "name": "Cisco Systems Inc.",
     "sector": "Information Technology",
@@ -38115,7 +39125,7 @@ export const SMART_MONEY_CONSENSUS_TOP_25: ConsensusHolding[] = [
     "sentiment": "buy"
   },
   {
-    "rank": 24,
+    "rank": 25,
     "ticker": "AMAT",
     "name": "Applied Matls Inc.",
     "sector": "Broad Market",
@@ -38130,22 +39140,5 @@ export const SMART_MONEY_CONSENSUS_TOP_25: ConsensusHolding[] = [
       "Geode"
     ],
     "sentiment": "trim"
-  },
-  {
-    "rank": 25,
-    "ticker": "WMT",
-    "name": "Walmart Inc.",
-    "sector": "Consumer Staples",
-    "holdersCount": 24,
-    "totalValue": 165974679110,
-    "avgWeightPct": 0.69,
-    "topFunds": [
-      "BlackRock,",
-      "Vanguard",
-      "State",
-      "Morgan",
-      "Geode"
-    ],
-    "sentiment": "buy"
   }
 ];

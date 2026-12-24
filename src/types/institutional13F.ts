@@ -10,7 +10,8 @@ export type InvestorCategory =
   | "family_office"
   | "activist"
   | "pension_sovereign"
-  | "tech_growth";
+  | "tech_growth"
+  | "corporate_strategic";
 
 export type PositionChangeStatus =
   | "new"

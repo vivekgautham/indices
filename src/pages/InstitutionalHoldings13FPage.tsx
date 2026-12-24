@@ -62,13 +62,14 @@ const VALID_ARCHETYPES = new Set<string>([
   "activist",
   "tech_growth",
   "pension_sovereign",
+  "corporate_strategic",
 ]);
 
 export const InstitutionalHoldings13FPage: React.FC = () => {
   // Set SEO page title, description, social tags, and canonical link
   usePageSeo({
-    title: `Top 100 Institutional SEC Form 13F Filings (${FILING_SEASON_INFO.currentQuarter}) – Holdings, Smart Money & Symbol Lookup | MarketIndices`,
-    description: `Live SEC EDGAR Form 13F-HR Top 50 pure-equity holdings, quarter-over-quarter share changes, Smart Money Top 25 consensus, and Symbol Holdings Lookup (see every fund holding, buying, or selling a ticker) across ${FILING_SEASON_INFO.totalCapitalTracked} managed by the world's top 100 hedge funds and asset managers (Berkshire Hathaway, BlackRock, Vanguard, Citadel, Bridgewater, Renaissance Technologies, XTX Markets, Jane Street).`,
+    title: `Institutional & Corporate SEC Form 13F Filings (${FILING_SEASON_INFO.currentQuarter}) – Holdings, Smart Money & Symbol Lookup | MarketIndices`,
+    description: `Live SEC EDGAR Form 13F-HR Top 50 pure-equity holdings, quarter-over-quarter share changes, Smart Money Top 25 consensus, and Symbol Holdings Lookup across ${FILING_SEASON_INFO.totalCapitalTracked} held by ${FILING_SEASON_INFO.activeFilersCount} leading hedge funds, asset managers, and corporate strategic filers (Berkshire Hathaway, BlackRock, Vanguard, Citadel, Renaissance Technologies, Alphabet, NVIDIA, Amazon).`,
     canonicalPath: "/13f/",
   });
 
@@ -389,7 +390,7 @@ export const InstitutionalHoldings13FPage: React.FC = () => {
                 lineHeight: 1.55,
               }}
             >
-              Quarterly equity holdings and portfolio weightings of the world&apos;s 100 premier institutional managers, hedge funds, sovereign entities, and activist investors under SEC Rule 13f-1.
+              Quarterly equity holdings and portfolio weightings across {FILING_SEASON_INFO.activeFilersCount} premier institutional managers, hedge funds, sovereign funds, activist investors, and corporate strategic filers (Alphabet, NVIDIA, Amazon, SoftBank) under SEC Rule 13f-1.
             </Typography>
           </Box>
 
@@ -501,7 +502,7 @@ export const InstitutionalHoldings13FPage: React.FC = () => {
           label={
             <Stack direction="row" alignItems="center" spacing={1}>
               <AccountBalanceIcon sx={{ fontSize: 18 }} />
-              <span>Top 100 Investors Directory</span>
+              <span>13F Filers Directory ({TOP_100_INSTITUTIONAL_INVESTORS.length})</span>
             </Stack>
           }
         />
@@ -563,7 +564,7 @@ export const InstitutionalHoldings13FPage: React.FC = () => {
                 <SearchIcon sx={{ color: "text.secondary", fontSize: 20, mr: 1, flexShrink: 0 }} />
                 <InputBase
                   fullWidth
-                  placeholder="Search Top 100 investors by firm (Berkshire, Citadel), manager (Buffett, Dalio), ticker held (AAPL, NVDA), or CIK..."
+                  placeholder={`Search ${TOP_100_INSTITUTIONAL_INVESTORS.length} 13F filers by firm (Berkshire, Alphabet, NVIDIA, Citadel), manager (Buffett, Jensen Huang), ticker held (AAPL, NVDA), or CIK...`}
                   value={searchTerm}
                   onChange={(e) => {
                     setSearchTerm(e.target.value);
@@ -760,6 +761,7 @@ export const InstitutionalHoldings13FPage: React.FC = () => {
                 { id: "activist", label: `Activist / Catalyst (${categoryCounts.activist || 0})` },
                 { id: "tech_growth", label: `Tech & Growth (${categoryCounts.tech_growth || 0})` },
                 { id: "pension_sovereign", label: `Sovereign & Pensions (${categoryCounts.pension_sovereign || 0})` },
+                { id: "corporate_strategic", label: `Corporate / Strategic (${categoryCounts.corporate_strategic || 0})` },
               ].map((c) => {
                 const isSelected = selectedCategory === c.id;
                 return (
@@ -903,6 +905,7 @@ export const InstitutionalHoldings13FPage: React.FC = () => {
       {activeSubTab === "consensus" && (
         <SmartMoneyConsensusView
           consensusHoldings={SMART_MONEY_CONSENSUS_TOP_25}
+          totalFilersCount={TOP_100_INSTITUTIONAL_INVESTORS.length}
           onLookupSymbol={(ticker) => handleLookupSymbolChange(ticker)}
         />
       )}

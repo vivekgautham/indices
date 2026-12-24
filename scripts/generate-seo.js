@@ -526,7 +526,7 @@ Canonical Site: ${BASE_URL}/
 
 - [Global Market Indices Directory](${BASE_URL}/indices/): Browse ${INDICES_DATA.length}+ equity, fixed income, commodity, volatility, and factor indices across ${Object.keys(PROVIDERS_DATA).length} providers with tracking ETFs (US & UCITS), weighting methodologies, and rebalance rules.
 - [Live Benchmark & Treasury Yield Tracker](${BASE_URL}/tracker/): Daily and 5-year historical data for ${FRED_SERIES_COUNT} benchmarks (S&P 500, Nasdaq 100, Russell 2000, 19 international indices, U.S. Treasury yield curve 3M–30Y, spreads, bond ETF proxies, and 11 S&P 500 sector ETFs).
-- [Top 100 Institutional 13F Filings & Smart Money Portfolios](${BASE_URL}/13f/): Quarterly SEC Form 13F-HR Top 50 pure-equity holdings, quarter-over-quarter share changes, portfolio weights, CIK filings, Smart Money Top 25 consensus, and interactive Symbol Holdings Lookup (search any stock/ETF ticker to see all holding funds — buying, selling/trimming, or unchanged) across ${FILING_SEASON_INFO.totalCapitalTracked} managed by the world's top ${TOP_100_INSTITUTIONAL_INVESTORS.length} hedge funds, quant firms, sovereign wealth funds, and mega asset managers.
+- [Top ${TOP_100_INSTITUTIONAL_INVESTORS.length} Institutional & Corporate 13F Filings](${BASE_URL}/13f/): Quarterly SEC Form 13F-HR Top 50 pure-equity holdings, quarter-over-quarter share changes, portfolio weights, CIK filings, Smart Money Top 25 consensus, and interactive Symbol Holdings Lookup (search any stock/ETF ticker to see all holding funds — buying, selling/trimming, or unchanged) across ${FILING_SEASON_INFO.totalCapitalTracked} held by ${TOP_100_INSTITUTIONAL_INVESTORS.length} premier hedge funds, quant firms, sovereign wealth funds, mega asset managers, and corporate strategic filers (Alphabet, NVIDIA, Amazon, SoftBank, Intel, AMD, Uber).
 - [Congressional Stock Trades (STOCK Act PTR Disclosures)](${BASE_URL}/stock-act/): Daily-refreshed official U.S. House of Representatives STOCK Act Periodic Transaction Reports (PTRs) sourced from disclosures-clerk.house.gov (${stockActData?.tradesCount || stockActSummary.tradesCount} transactions across ${stockActData?.uniqueMembersCount || stockActSummary.topMembers.length} members and ${stockActData?.uniqueTickersCount || 0} tickers, latest filing ${stockActData?.latestFilingDate || stockActUpdatedDate}).
 - [Market Events, Rebalance & Earnings Calendar](${BASE_URL}/events/): S&P DJI quarterly rebalances, FTSE Russell semi-annual reconstitutions (4th Friday of June & 2nd Friday of December starting 2026), MSCI reviews, Quadruple Witching, OPEX, VIX expiration, FOMC meetings, CPI/NFP macro dates, and Top 50 U.S. corporate earnings.
 - [World Stock Exchanges & Country Market Cap](${BASE_URL}/markets/): Real-time open/closed trading session status, MIC codes, lunch breaks, holidays, and country market capitalization across ${WORLD_EXCHANGES.length} global exchanges.
@@ -566,6 +566,7 @@ ${upcomingMacro.slice(0, 4).map((e) => `- **${e.title} (${e.referencePeriod})**:
 - [Activist / Catalyst](${BASE_URL}/13f/?archetype=activist)
 - [Tech & Growth](${BASE_URL}/13f/?archetype=tech_growth)
 - [Sovereign & Pensions](${BASE_URL}/13f/?archetype=pension_sovereign)
+- [Corporate / Strategic (Alphabet, NVIDIA, Amazon, SoftBank)](${BASE_URL}/13f/?archetype=corporate_strategic)
 
 ## Featured Benchmark Indices
 
@@ -776,13 +777,13 @@ if (fs.existsSync(distDir) && fs.existsSync(path.join(distDir, "index.html"))) {
         </header>
 
         <section style="margin-bottom: 32px; padding: 20px; border: 1px solid #e2e8f0; border-radius: 12px; background: #f8fafc;">
-          <h2 style="font-size: 22px; font-weight: 700; color: #0f172a; margin-bottom: 8px;">Top 100 Institutional 13F Filings &amp; Smart Money Portfolios (${escapeHtml(FILING_SEASON_INFO.currentQuarter)} • ${escapeHtml(FILING_SEASON_INFO.totalCapitalTracked)})</h2>
+          <h2 style="font-size: 22px; font-weight: 700; color: #0f172a; margin-bottom: 8px;">${TOP_100_INSTITUTIONAL_INVESTORS.length} Institutional &amp; Corporate 13F Filings (${escapeHtml(FILING_SEASON_INFO.currentQuarter)} • ${escapeHtml(FILING_SEASON_INFO.totalCapitalTracked)})</h2>
           <p style="font-size: 15px; color: #475569; line-height: 1.6; margin: 0 0 12px 0;">
-            Track quarterly SEC Form 13F-HR Top 50 pure-equity holdings, quarter-over-quarter position changes, and Smart Money consensus rankings across the world&apos;s premier 100 institutional managers including Berkshire Hathaway, BlackRock, Vanguard, Citadel Advisors, Bridgewater, Renaissance Technologies, Jane Street, Hudson River Trading, Millennium, D.E. Shaw, and XTX Markets.
+            Track quarterly SEC Form 13F-HR Top 50 pure-equity holdings, quarter-over-quarter position changes, Symbol Holdings Lookup, and Smart Money consensus rankings across ${TOP_100_INSTITUTIONAL_INVESTORS.length} leading institutional managers and corporate strategic filers including Berkshire Hathaway, BlackRock, Vanguard, Citadel Advisors, Bridgewater, Renaissance Technologies, Jane Street, Alphabet, NVIDIA, Amazon, and SoftBank.
           </p>
           <div style="margin-bottom: 14px; display: flex; flex-wrap: wrap; gap: 10px; font-size: 13px;">
             <a href="/13f/" style="display: inline-block; padding: 8px 16px; background: #00DD94; color: #050D0A; font-weight: 700; border-radius: 6px; text-decoration: none; font-size: 14px;">
-              Explore All 100 SEC Form 13F Portfolios →
+              Explore All ${TOP_100_INSTITUTIONAL_INVESTORS.length} SEC Form 13F Portfolios →
             </a>
             <a href="/13f/?archetype=hedge_fund" style="color: #00DD94; align-self: center; font-weight: 600;">Hedge Funds &amp; Quant</a>
             <a href="/13f/?archetype=asset_manager" style="color: #00DD94; align-self: center; font-weight: 600;">Mega Asset Managers</a>
@@ -790,6 +791,7 @@ if (fs.existsSync(distDir) && fs.existsSync(path.join(distDir, "index.html"))) {
             <a href="/13f/?archetype=activist" style="color: #00DD94; align-self: center; font-weight: 600;">Activist Investors</a>
             <a href="/13f/?archetype=tech_growth" style="color: #00DD94; align-self: center; font-weight: 600;">Tech &amp; Growth</a>
             <a href="/13f/?archetype=pension_sovereign" style="color: #00DD94; align-self: center; font-weight: 600;">Sovereign &amp; Pensions</a>
+            <a href="/13f/?archetype=corporate_strategic" style="color: #00DD94; align-self: center; font-weight: 600;">Corporate / Strategic</a>
           </div>
           <ul style="display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px; list-style-type: none; padding-left: 0; margin: 12px 0 0 0;">
             ${featured13F
@@ -1380,9 +1382,9 @@ if (fs.existsSync(distDir) && fs.existsSync(path.join(distDir, "index.html"))) {
   // Generate dist/13f/index.html with 13F institutional directory prerender & structured data
   const thirteenFDir = path.join(distDir, "13f");
   fs.mkdirSync(thirteenFDir, { recursive: true });
-  const thirteenFTitle = `Top 100 Institutional SEC Form 13F Filings (${FILING_SEASON_INFO.currentQuarter}) – Top 50 Holdings & Smart Money Portfolios 🏛️ | MarketIndices`;
-  const thirteenFDesc = `Live SEC EDGAR Form 13F-HR Top 50 pure-equity holdings, quarter-over-quarter share changes, Smart Money Top 25 consensus, and interactive Symbol Holdings Lookup (search any ticker to see every fund holding, buying, or trimming it) across ${FILING_SEASON_INFO.totalCapitalTracked} managed by the world's top 100 hedge funds and asset managers (Berkshire Hathaway, BlackRock, Vanguard, Citadel, Bridgewater, Renaissance Technologies, Jane Street, Hudson River Trading, XTX Markets).`;
-  const thirteenFKeywords = `13F filings, SEC Form 13F, 13F-HR holdings, 13F symbol lookup, who holds stock 13F, institutional ownership lookup, top 50 13F holdings, institutional investors, hedge fund portfolios, smart money consensus, Berkshire Hathaway 13F, Warren Buffett stock picks, BlackRock 13F, Vanguard 13F, Citadel Advisors 13F, Bridgewater Associates 13F, Renaissance Technologies 13F, Jane Street 13F, Hudson River Trading 13F, XTX Markets 13F, Pershing Square 13F, Duquesne Family Office 13F, Michael Burry Scion 13F, ${FILING_SEASON_INFO.currentQuarter} 13F filings`;
+  const thirteenFTitle = `${TOP_100_INSTITUTIONAL_INVESTORS.length} Institutional & Corporate SEC Form 13F Filings (${FILING_SEASON_INFO.currentQuarter}) – Holdings & Smart Money 🏛️ | MarketIndices`;
+  const thirteenFDesc = `Live SEC EDGAR Form 13F-HR Top 50 pure-equity holdings, quarter-over-quarter share changes, Smart Money Top 25 consensus, and interactive Symbol Holdings Lookup across ${FILING_SEASON_INFO.totalCapitalTracked} held by ${TOP_100_INSTITUTIONAL_INVESTORS.length} hedge funds, asset managers, and corporate strategic filers (Berkshire Hathaway, BlackRock, Vanguard, Citadel, Renaissance Technologies, Alphabet, NVIDIA, Amazon, SoftBank).`;
+  const thirteenFKeywords = `13F filings, SEC Form 13F, 13F-HR holdings, 13F symbol lookup, who holds stock 13F, institutional ownership lookup, Alphabet 13F, Google 13F, NVIDIA 13F, Amazon 13F, SoftBank 13F, corporate 13F filings, top 50 13F holdings, institutional investors, hedge fund portfolios, smart money consensus, Berkshire Hathaway 13F, Warren Buffett stock picks, BlackRock 13F, Vanguard 13F, Citadel Advisors 13F, Bridgewater Associates 13F, Renaissance Technologies 13F, Jane Street 13F, Hudson River Trading 13F, XTX Markets 13F, ${FILING_SEASON_INFO.currentQuarter} 13F filings`;
 
   const thirteenFBreadcrumbSchema = {
     "@context": "https://schema.org",
@@ -1461,10 +1463,10 @@ if (fs.existsSync(distDir) && fs.existsSync(path.join(distDir, "index.html"))) {
       },
       {
         "@type": "Question",
-        name: "Which institutional managers are tracked on Market Indices?",
+        name: "Which institutional managers and corporate filers are tracked on Market Indices?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "Market Indices tracks the premier Top 100 institutional managers, including Berkshire Hathaway (Warren Buffett), Citadel Advisors (Ken Griffin), Bridgewater Associates, Renaissance Technologies, XTX Markets (Alex Gerko), Jane Street, Hudson River Trading, Pershing Square (Bill Ackman), Vanguard, and BlackRock.",
+          text: `Market Indices tracks ${TOP_100_INSTITUTIONAL_INVESTORS.length} SEC Form 13F-HR filers, including mega asset managers (BlackRock, Vanguard, State Street), hedge funds and quant firms (Citadel, Bridgewater, Renaissance Technologies, Jane Street, Hudson River Trading, XTX Markets), family offices (Berkshire Hathaway, Duquesne), activists (Pershing Square), and Corporate / Strategic tech filers (Alphabet / Google, NVIDIA, Amazon, Intel, AMD, Cisco, Uber, SoftBank, Alibaba, and Toyota).`,
         },
       },
       {
@@ -1520,8 +1522,8 @@ if (fs.existsSync(distDir) && fs.existsSync(path.join(distDir, "index.html"))) {
   const thirteenFSemanticHtml = `
     <article style="max-width: 1000px; margin: 0 auto; padding: 24px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
       <header>
-        <h1 style="color: #00DD94;">Top 100 Institutional Form 13F Filings &amp; Smart Money Portfolios</h1>
-        <p style="color: #94a3b8; font-size: 1.1rem; line-height: 1.6;">Track quarterly equity holdings, Smart Money consensus trends, and reverse Symbol Holdings Lookup (see every fund holding, buying, or trimming any ticker) across the world's premier 100 institutional managers under SEC Rule 13f-1.</p>
+        <h1 style="color: #00DD94;">${TOP_100_INSTITUTIONAL_INVESTORS.length} Institutional &amp; Corporate Form 13F Filings &amp; Smart Money Portfolios</h1>
+        <p style="color: #94a3b8; font-size: 1.1rem; line-height: 1.6;">Track quarterly equity holdings, Smart Money consensus trends, and reverse Symbol Holdings Lookup (see every fund holding, buying, or trimming any ticker) across ${TOP_100_INSTITUTIONAL_INVESTORS.length} leading institutional managers and corporate strategic filers (Alphabet, NVIDIA, Amazon, SoftBank) under SEC Rule 13f-1.</p>
         <nav style="margin-top: 12px; display: flex; flex-wrap: wrap; gap: 10px; font-size: 0.9rem;">
           <a href="/13f/?tab=symbol" style="color: #00DD94; font-weight: 700;">Symbol Holdings Lookup</a> •
           <a href="/13f/?tab=consensus" style="color: #00DD94; font-weight: 700;">Smart Money Consensus</a> •
@@ -1530,7 +1532,8 @@ if (fs.existsSync(distDir) && fs.existsSync(path.join(distDir, "index.html"))) {
           <a href="/13f/?archetype=family_office" style="color: #00DD94;">Family Offices / Value</a> •
           <a href="/13f/?archetype=activist" style="color: #00DD94;">Activist / Catalyst</a> •
           <a href="/13f/?archetype=tech_growth" style="color: #00DD94;">Tech &amp; Growth</a> •
-          <a href="/13f/?archetype=pension_sovereign" style="color: #00DD94;">Sovereign &amp; Pensions</a>
+          <a href="/13f/?archetype=pension_sovereign" style="color: #00DD94;">Sovereign &amp; Pensions</a> •
+          <a href="/13f/?archetype=corporate_strategic" style="color: #00DD94;">Corporate / Strategic</a>
         </nav>
       </header>
 
@@ -1555,7 +1558,7 @@ if (fs.existsSync(distDir) && fs.existsSync(path.join(distDir, "index.html"))) {
                 <td style="padding: 8px;">#${c.rank}</td>
                 <td style="padding: 8px;"><strong>${escapeHtml(c.ticker)}</strong> — ${escapeHtml(c.name)}</td>
                 <td style="padding: 8px;">${escapeHtml(c.sector)}</td>
-                <td style="padding: 8px;">${c.holdersCount} / 100</td>
+                <td style="padding: 8px;">${c.holdersCount} / ${TOP_100_INSTITUTIONAL_INVESTORS.length}</td>
                 <td style="padding: 8px;">$${(c.totalValue / 1e9).toFixed(1)}B</td>
                 <td style="padding: 8px;">${c.avgWeightPct}%</td>
               </tr>

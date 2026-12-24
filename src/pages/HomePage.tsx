@@ -40,6 +40,8 @@ const FEATURED_13F_MANAGERS = [
   { id: "scion-asset-management", label: "Scion (Michael Burry)" },
   { id: "xtx-markets", label: "XTX Markets (Alex Gerko)" },
   { id: "situational-awareness", label: "Situational Awareness LP" },
+  { id: "alphabet-inc", label: "Alphabet / Google (13F)" },
+  { id: "nvidia-corp", label: "NVIDIA Corp (13F)" },
 ];
 
 const FEATURED_13F_ARCHETYPES = [
@@ -49,6 +51,7 @@ const FEATURED_13F_ARCHETYPES = [
   { id: "activist", label: "Activist / Catalyst" },
   { id: "tech_growth", label: "Tech & Growth" },
   { id: "pension_sovereign", label: "Sovereign & Pensions" },
+  { id: "corporate_strategic", label: "Corporate / Strategic" },
 ];
 
 const PLATFORM_STATS = [

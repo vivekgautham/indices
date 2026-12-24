@@ -23,6 +23,7 @@ import { getStockAnalysisHoldingUrl } from "../../utils/stockAnalysis";
 
 interface SmartMoneyConsensusViewProps {
   consensusHoldings: ConsensusHolding[];
+  totalFilersCount?: number;
   onLookupSymbol?: (ticker: string) => void;
 }
 
@@ -109,6 +110,7 @@ function formatDollar(val: number): string {
 
 export const SmartMoneyConsensusView: React.FC<SmartMoneyConsensusViewProps> = ({
   consensusHoldings,
+  totalFilersCount = 100,
   onLookupSymbol,
 }) => {
   return (
@@ -131,8 +133,8 @@ export const SmartMoneyConsensusView: React.FC<SmartMoneyConsensusViewProps> = (
           </Typography>
         </Stack>
         <Typography variant="body2" sx={{ color: "text.secondary", maxWidth: 900, lineHeight: 1.5 }}>
-          Aggregated across the Top 100 institutional managers (Vanguard, BlackRock, Berkshire Hathaway, Citadel, Bridgewater, etc.).
-          Ranked by total institutional capital invested and breadth of institutional ownership.
+          Aggregated across {totalFilersCount} institutional &amp; corporate 13F filers (Vanguard, BlackRock, Berkshire Hathaway, Citadel, Bridgewater, Alphabet, NVIDIA, etc.).
+          Ranked by total capital invested and breadth of 13F ownership.
         </Typography>
       </Paper>
 
@@ -260,7 +262,7 @@ export const SmartMoneyConsensusView: React.FC<SmartMoneyConsensusViewProps> = (
                         <Chip
                           clickable
                           onClick={() => onLookupSymbol(stock.ticker)}
-                          label={`${stock.holdersCount} / 100`}
+                          label={`${stock.holdersCount} / ${totalFilersCount}`}
                           size="small"
                           sx={{
                             fontWeight: 800,
@@ -280,7 +282,7 @@ export const SmartMoneyConsensusView: React.FC<SmartMoneyConsensusViewProps> = (
                       </Tooltip>
                     ) : (
                       <Typography variant="body2" sx={{ fontWeight: 800, color: "text.primary", fontSize: "0.88rem" }}>
-                        {stock.holdersCount} <span style={{ color: "rgba(255, 255, 255, 0.5)", fontSize: "0.75rem" }}>/ 100</span>
+                        {stock.holdersCount} <span style={{ color: "rgba(255, 255, 255, 0.5)", fontSize: "0.75rem" }}>/ {totalFilersCount}</span>
                       </Typography>
                     )}
                   </TableCell>

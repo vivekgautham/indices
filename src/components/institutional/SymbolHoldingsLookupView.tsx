@@ -108,6 +108,11 @@ const CATEGORY_CHIP_COLORS: Record<
     text: "#f472b6",
     border: "rgba(236, 72, 153, 0.35)",
   },
+  corporate_strategic: {
+    bg: "rgba(6, 182, 212, 0.15)",
+    text: "#22d3ee",
+    border: "rgba(6, 182, 212, 0.35)",
+  },
 };
 
 function formatCategoryLabel(cat: string): string {
@@ -124,6 +129,8 @@ function formatCategoryLabel(cat: string): string {
       return "Sovereign / Pension";
     case "tech_growth":
       return "Growth Tech";
+    case "corporate_strategic":
+      return "Corporate / Strategic";
     default:
       return cat;
   }
@@ -616,7 +623,7 @@ export const SymbolHoldingsLookupView: React.FC<
           }}
         >
           Search any stock or ETF ticker to see every institutional manager
-          holding it across our Top 100 SEC Form 13F portfolios — including
+          holding it across our {investors.length} SEC Form 13F portfolios — including
           funds actively buying/adding, selling/trimming, or holding unchanged.
         </Typography>
 
@@ -991,7 +998,7 @@ export const SymbolHoldingsLookupView: React.FC<
               </Stack>
 
               <Chip
-                label={`${selectedData.uniqueFundsCount} / ${investors.length} Top 100 Funds Holding`}
+                label={`${selectedData.uniqueFundsCount} / ${investors.length} Tracked 13F Filers Holding`}
                 size="small"
                 sx={{
                   fontWeight: 800,
@@ -1959,7 +1966,7 @@ export const SymbolHoldingsLookupView: React.FC<
               variant="subtitle1"
               sx={{ fontWeight: 800, color: "text.primary" }}
             >
-              Most Widely Held Symbols Across Top 100 Funds
+              Most Widely Held Symbols Across {investors.length} 13F Filers
             </Typography>
             <Typography
               variant="caption"

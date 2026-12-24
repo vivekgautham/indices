@@ -55,6 +55,7 @@ const CATEGORY_COLORS: Record<string, { bg: string; text: string; border: string
   activist: { bg: "rgba(239, 68, 68, 0.15)", text: "#f87171", border: "rgba(239, 68, 68, 0.35)" },
   pension_sovereign: { bg: "rgba(59, 130, 246, 0.15)", text: "#60a5fa", border: "rgba(59, 130, 246, 0.35)" },
   tech_growth: { bg: "rgba(236, 72, 153, 0.15)", text: "#f472b6", border: "rgba(236, 72, 153, 0.35)" },
+  corporate_strategic: { bg: "rgba(6, 182, 212, 0.15)", text: "#22d3ee", border: "rgba(6, 182, 212, 0.35)" },
 };
 
 function formatCategoryLabel(cat: string): string {
@@ -65,6 +66,7 @@ function formatCategoryLabel(cat: string): string {
     case "activist": return "Activist / Catalyst";
     case "pension_sovereign": return "Sovereign / Pension";
     case "tech_growth": return "Tech & Growth";
+    case "corporate_strategic": return "Corporate / Strategic";
     default: return cat;
   }
 }
@@ -427,7 +429,7 @@ export const InvestorDetailPage: React.FC = () => {
               "&:hover": { borderColor: "#00DD94", backgroundColor: "rgba(0, 221, 148, 0.05)" },
             }}
           >
-            All 100 Funds
+            All {TOP_100_INSTITUTIONAL_INVESTORS.length} Filers
           </Button>
 
           <ShareButton

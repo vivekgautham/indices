@@ -137,7 +137,7 @@ export function getStockAnalysisEtfUrl(
  * All other tickers are treated as public equities/stocks routed to /stocks/.
  */
 export const KNOWN_ETF_TICKERS = new Set([
-  "SPY", "IVV", "VOO", "QQQ", "QQQM", "IWM", "VTI", "VXUS", "VWO", "EEM",
+  "SPY", "IVV", "VOO", "ITOT", "QQQ", "QQQM", "IWM", "VTI", "VXUS", "VWO", "EEM",
   "FXI", "PHYS", "GLD", "IAU", "SLV", "XLK", "XLF", "XLE", "XLV", "XLI",
   "XLP", "XLU", "XLB", "XLC", "XLRE", "SMH", "SOXX", "SOXL", "SOXQ",
   "BSV", "BND", "AGG", "TLT", "IEF", "SHY", "BIL", "HYG", "LQD", "DFAW",
