@@ -154,6 +154,41 @@ const US_BROAD_MARKET_ROWS: BroadMarketMatrixRow[] = [
     },
   },
   {
+    id: "nasdaq-composite",
+    label: "Nasdaq Composite Index",
+    indexId: "nasdaq-composite",
+    constituents: "~3,400 stocks",
+    marketCapCoverage: "Nasdaq Exchange",
+    methodologyNote:
+      "All common equities & ADRs listed on the Nasdaq Stock Market (tech & growth tilted)",
+    cells: {
+      blackrock: {
+        naTooltip:
+          "BlackRock tracks Nasdaq-100 (IQQ) rather than the full Nasdaq Composite Index.",
+      },
+      schwab: {
+        naTooltip: "Schwab does not offer a Nasdaq Composite ETF.",
+      },
+      vanguard: {
+        naTooltip: "Vanguard does not offer a Nasdaq Composite ETF.",
+      },
+      statestreet: {
+        naTooltip:
+          "State Street tracks Nasdaq-100 (QNDX) rather than the full Nasdaq Composite Index.",
+      },
+      fidelity: {
+        etfs: [
+          {
+            ticker: "ONEQ",
+            name: "Fidelity Nasdaq Composite Index ETF",
+            expenseRatio: "0.21%",
+            aum: "$10B+",
+          },
+        ],
+      },
+    },
+  },
+  {
     id: "russell-3000",
     label: "Russell 3000 Index",
     indexId: "russell-3000",
@@ -985,12 +1020,11 @@ export const BroadMarketFundMatrixView: React.FC = () => {
                 lineHeight: 1.55,
               }}
             >
-              Fidelity does not issue passive S&amp;P 500, Russell, or Total
-              U.S. Market ETFs—instead offering ultra-low-cost index mutual
-              funds like <strong>FXAIX</strong> (0.015%),{" "}
-              <strong>FSKAX</strong> (0.015%), and <strong>FZROX</strong>{" "}
-              (0.00%) while supporting commission-free trading of iShares,
-              Vanguard, and SPDR ETFs.
+              Fidelity&apos;s sole flagship passive U.S. broad-market ETF is{" "}
+              <strong>ONEQ</strong> (Nasdaq Composite, 0.21% ER). For S&amp;P
+              500 and Total U.S. Market exposure, Fidelity issues ultra-low-cost
+              index mutual funds (<strong>FXAIX</strong> 0.015%,{" "}
+              <strong>FSKAX</strong> 0.015%, <strong>FZROX</strong> 0.00%).
             </Typography>
           </Box>
 

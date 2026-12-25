@@ -1,7 +1,7 @@
 # MarketIndices.xyz — Complete Machine-Readable Compendium
 
 > Canonical URL: https://marketindices.xyz/
-> Generated: 2026-12-24
+> Generated: 2026-12-25
 > JSON Feeds: https://marketindices.xyz/data/indices.json | https://marketindices.xyz/data/fred-data.json | https://marketindices.xyz/data/13f-filings.json | https://marketindices.xyz/data/stock-act-data.json | https://marketindices.xyz/data/corporate-earnings.json | https://marketindices.xyz/data/exchanges.json
 
 ## 1. Index Providers (19)
@@ -114,7 +114,7 @@
 - **MSCI USA Quality GARP Select Index** (`M1USQGP`) — MSCI | Category: Factor / GARP Large & Mid-Cap Equity | Constituents: 130 | Weighting: Market Cap Weight × Multi-Factor Tilt Score (Quality & Value, 5% Cap) | Rebalance: Quarterly (February, May, August, November) | ETFs: GARP ($3.3B+) | URL: https://marketindices.xyz/index/msci-usa-quality-garp-select/
 - **Nasdaq-100 Index** (`NDX`) — NASDAQ | Category: Large-Cap Tech & Innovation | Constituents: 101 | Weighting: Modified Market Capitalization | Rebalance: Quarterly reweighting, Annual reconstitution (December) | ETFs: QQQ ($486B+), QQQM ($105B+), IQQ ($1B+), QNDX ($1B+), CNDX ($16B+), EQQQ ($13B+), EQAC ($8B+), MON100 ($1.1B+), TQQQ ($25B+), SQQQ ($4B+) | URL: https://marketindices.xyz/index/nasdaq-100/
 - **Cboe NASDAQ-100 BuyWrite Index** (`BXNT`) — NASDAQ | Category: Volatility & Derivatives | Constituents: 100 + 1 Written Call Option | Weighting: BuyWrite Strategy (Long Nasdaq-100 Portfolio + Short Monthly ATM NDX Call Option) | Rebalance: Monthly (Standard Third Friday Expiration) | ETFs: QYLD ($8.1B+), JEPQ ($19B+), QQQI ($1.8B+) | URL: https://marketindices.xyz/index/cboe-nasdaq-100-buywrite/
-- **Nasdaq Composite Index** (`IXIC`) — NASDAQ | Category: Broad Market Equity | Constituents: 3400 | Weighting: Market Capitalization Weighted | Rebalance: Continuous Additions / Deletions | ETFs: ONEQ ($6B+) | URL: https://marketindices.xyz/index/nasdaq-composite/
+- **Nasdaq Composite Index** (`IXIC`) — NASDAQ | Category: Broad Market Equity | Constituents: 3400 | Weighting: Market Capitalization Weighted | Rebalance: Continuous Additions / Deletions | ETFs: ONEQ ($10B+) | URL: https://marketindices.xyz/index/nasdaq-composite/
 - **PHLX Semiconductor Sector Index** (`SOX`) — NASDAQ | Category: Semiconductors & Hardware | Constituents: 30 | Weighting: Modified Market Capitalization (8% Top Cap) | Rebalance: Quarterly (March, June, September, December) | ETFs: SOXQ ($2.9B+), SOXX ($42B+), SOXL ($19B+) | URL: https://marketindices.xyz/index/phlx-semiconductor/
 - **Nasdaq Next Generation 100 Index** (`NGX`) — NASDAQ | Category: Mid-Cap Growth | Constituents: 100 | Weighting: Modified Market Capitalization | Rebalance: Annual Reconstitution (December) | ETFs: QQQJ ($800M+) | URL: https://marketindices.xyz/index/nasdaq-next-gen-100/
 - **Nasdaq CTA Cybersecurity Index** (`NQCYBR`) — NASDAQ | Category: Cybersecurity & Software | Constituents: 38 | Weighting: Modified Liquidity Weighting | Rebalance: Semi-Annual (March, September) | ETFs: BUG ($1.7B+), CIBR ($6B+) | URL: https://marketindices.xyz/index/nasdaq-cybersecurity/

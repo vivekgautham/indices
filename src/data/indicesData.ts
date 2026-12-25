@@ -4668,7 +4668,7 @@ export const INDICES_DATA: MarketIndex[] = [
       {
         ticker: "ONEQ",
         name: "Fidelity Nasdaq Composite Index ETF",
-        aum: "$6B+",
+        aum: "$10B+",
       },
     ],
     summary:

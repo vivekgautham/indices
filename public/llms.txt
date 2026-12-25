@@ -2,7 +2,7 @@
 
 > Open financial benchmark directory and institutional market data hub covering 317+ global market indices across 19 index providers, 50 live U.S./international benchmark & U.S. Treasury yield feeds, Top 110 SEC Form 13F-HR institutional investor portfolios, daily U.S. House STOCK Act congressional trade disclosures, institutional rebalance/FOMC/earnings calendars, and 30 world stock exchanges.
 
-Last Updated: 2026-12-24
+Last Updated: 2026-12-25
 Canonical Site: https://marketindices.xyz/
 
 ## Core Sections
