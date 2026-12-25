@@ -39,9 +39,9 @@ export interface CountryMarketCapDataset {
 }
 
 export const COUNTRY_MARKET_CAP_DATA: CountryMarketCapDataset = {
-  "updatedAt": "2026-12-25T18:41:20.852Z",
+  "updatedAt": "2026-12-25T23:25:31.242Z",
   "source": "CompaniesMarketCap (companiesmarketcap.com/all-countries/)",
-  "top30TotalUsd": 143997032853247,
+  "top30TotalUsd": 144002583498757,
   "top30TotalFormatted": "$144.00 T",
   "countriesCount": 30,
   "countries": [
@@ -70,7 +70,7 @@ export const COUNTRY_MARKET_CAP_DATA: CountryMarketCapDataset = {
       "country": "China",
       "countryCode": "CN",
       "flag": "🇨🇳",
-      "marketCapUsd": 10448411512938,
+      "marketCapUsd": 10447516457304,
       "formattedMarketCap": "$10.45 T",
       "shareOfGlobalPct": 7.26,
       "companiesCount": 493,
@@ -167,7 +167,7 @@ export const COUNTRY_MARKET_CAP_DATA: CountryMarketCapDataset = {
       "country": "Taiwan",
       "countryCode": "TW",
       "flag": "🇹🇼",
-      "marketCapUsd": 3289482601716,
+      "marketCapUsd": 3289678519399,
       "formattedMarketCap": "$3.29 T",
       "shareOfGlobalPct": 2.28,
       "companiesCount": 113,
@@ -205,9 +205,9 @@ export const COUNTRY_MARKET_CAP_DATA: CountryMarketCapDataset = {
       "country": "South Korea",
       "countryCode": "KR",
       "flag": "🇰🇷",
-      "marketCapUsd": 2973522984838,
-      "formattedMarketCap": "$2.97 T",
-      "shareOfGlobalPct": 2.06,
+      "marketCapUsd": 2979812423128,
+      "formattedMarketCap": "$2.98 T",
+      "shareOfGlobalPct": 2.07,
       "companiesCount": 178,
       "region": "Asia-Pacific",
       "primaryExchanges": [
@@ -453,8 +453,8 @@ export const COUNTRY_MARKET_CAP_DATA: CountryMarketCapDataset = {
       "country": "Singapore",
       "countryCode": "SG",
       "flag": "🇸🇬",
-      "marketCapUsd": 637002350551,
-      "formattedMarketCap": "$637.00 B",
+      "marketCapUsd": 636962695722,
+      "formattedMarketCap": "$636.96 B",
       "shareOfGlobalPct": 0.44,
       "companiesCount": 78,
       "region": "Asia-Pacific",
