@@ -7,10 +7,10 @@ Canonical Site: https://marketindices.xyz/
 
 ## Core Sections
 
-- [Global Market Indices Directory](https://marketindices.xyz/indices/): Browse 317+ equity, fixed income, commodity, volatility, and factor indices across 19 providers with tracking ETFs (US, UCITS, NSE India, HKEX, Shanghai/Shenzhen), weighting methodologies, rebalance rules, and the [Broad Market Fund Matrix](https://marketindices.xyz/indices/?tab=broad-matrix) comparing U.S. and International broad-market ETFs across BlackRock (iShares), Charles Schwab, Vanguard, State Street (SPDR), and Fidelity.
+- [Global Market Indices Directory](https://marketindices.xyz/indices/): Browse 317+ equity, fixed income, commodity, volatility, and factor indices across 19 providers with tracking ETFs (US, UCITS, NSE India, HKEX, Shanghai/Shenzhen), weighting methodologies, rebalance rules, and the [Broad Market Fund Matrix](https://marketindices.xyz/indices/?tab=broad-matrix) comparing U.S. and International broad-market ETFs across BlackRock (iShares), Charles Schwab, Vanguard, State Street (SPDR), and Invesco.
 - [Live Benchmark & Treasury Yield Tracker](https://marketindices.xyz/tracker/): Daily and 5-year historical data for 50 benchmarks (S&P 500, Nasdaq 100, Russell 2000, 19 international indices, U.S. Treasury yield curve 3M–30Y, spreads, bond ETF proxies, and 11 S&P 500 sector ETFs).
 - [Top 110 Institutional & Corporate 13F Filings](https://marketindices.xyz/13f/): Quarterly SEC Form 13F-HR Top 50 pure-equity holdings, quarter-over-quarter share changes, portfolio weights, CIK filings, Smart Money Top 25 consensus, and interactive Symbol Holdings Lookup (search any stock/ETF ticker to see all holding funds — buying, selling/trimming, or unchanged) across $36.6+ Trillion held by 110 premier hedge funds, quant firms, sovereign wealth funds, mega asset managers, and corporate strategic filers (Alphabet, NVIDIA, Amazon, SoftBank, Intel, AMD, Uber).
-- [Congressional Stock Trades (STOCK Act PTR Disclosures)](https://marketindices.xyz/stock-act/): Daily-refreshed official U.S. House of Representatives STOCK Act Periodic Transaction Reports (PTRs) sourced from disclosures-clerk.house.gov (900 transactions across 3 members and 372 tickers, latest filing 2026-12-22).
+- [Congressional Stock Trades (STOCK Act PTR Disclosures)](https://marketindices.xyz/stock-act/): Daily-refreshed official U.S. House of Representatives STOCK Act Periodic Transaction Reports (PTRs) sourced from disclosures-clerk.house.gov (900 transactions across 4 members and 372 tickers, latest filing 2026-12-23).
 - [Market Events, Rebalance & Earnings Calendar](https://marketindices.xyz/events/): S&P DJI quarterly rebalances, FTSE Russell semi-annual reconstitutions (4th Friday of June & 2nd Friday of December starting 2026), MSCI reviews, Quadruple Witching, OPEX, VIX expiration, FOMC meetings, CPI/NFP macro dates, and Top 50 U.S. corporate earnings.
 - [World Stock Exchanges & Country Market Cap](https://marketindices.xyz/markets/): Real-time open/closed trading session status, MIC codes, lunch breaks, holidays, and country market capitalization across 30 global exchanges.
 - [Terms of Use & Disclaimers](https://marketindices.xyz/terms/): Educational non-advisory disclosures and trademark attributions.
@@ -25,7 +25,7 @@ Canonical Site: https://marketindices.xyz/
 - [Corporate Earnings Calendar JSON](https://marketindices.xyz/data/corporate-earnings.json): Upcoming earnings dates and EPS estimates for top U.S. public companies.
 - [World Stock Exchanges JSON](https://marketindices.xyz/data/exchanges.json): Trading hours, timezones, MIC codes, and metadata for 30 major exchanges.
 
-## Latest Market & U.S. Treasury Snapshot (Updated 2026-12-24)
+## Latest Market & U.S. Treasury Snapshot (Updated 2026-12-25)
 
 - **S&P 500 Index (SP500)**: 7,430.93 (+0.71% daily | 52W: 6,343.72–7,818.93 | as of 2026-12-24)
 - **NASDAQ-100 Index (NASDAQ100)**: 28,003.51 (+0.50% daily | 52W: 22,953.38–31,224.47 | as of 2026-12-24)
@@ -37,14 +37,14 @@ Canonical Site: https://marketindices.xyz/
 - **10-Year minus 2-Year Treasury Yield Spread (T10Y2Y)**: 0.19% (+11.76% daily | 52W: 0.14%–0.74% | as of 2026-12-24)
 - **Federal Funds Effective Rate (EFFR)**: 4.14% (0.00% daily | 52W: 3.62%–4.14% | as of 2026-12-23)
 - **FTSE 100 Index (FTSE_100)**: 10,938.00 (+0.28% daily | 52W: 9,894.20–10,978.20 | as of 2026-12-24)
-- **Nikkei 225 Stock Average (NIKKEI_225)**: 60,615.39 (+0.70% daily | 52W: 50,339.48–72,366.34 | as of 2026-12-24)
+- **Nikkei 225 Stock Average (NIKKEI_225)**: 60,245.04 (-0.61% daily | 52W: 50,339.48–72,366.34 | as of 2026-12-25)
 - **DAX 40 Performance Index (DAX_40)**: 26,305.62 (+1.41% daily | 52W: 22,300.75–26,771.88 | as of 2026-12-23)
 - **Nifty 50 Index (NIFTY_50)**: 25,280.40 (-0.96% daily | 52W: 22,231.80–26,328.55 | as of 2026-12-24)
 
-## Latest U.S. House STOCK Act Activity (Latest Filing 2026-12-22)
+## Latest U.S. House STOCK Act Activity (Latest Filing 2026-12-23)
 
-- Coverage: 3 PTR filings, 900 transactions, 3 House members, 372 tickers (2026-12-22 to 2026-12-22)
-- Most Active Congressional Tickers: AMZN (17 trades: 11B/6S), NVDA (16 trades: 7B/9S), META (16 trades: 7B/9S), JPM (13 trades: 5B/8S), AMD (13 trades: 11B/2S), GOOG (13 trades: 6B/7S), MSFT (13 trades: 9B/4S), MU (12 trades: 4B/8S), AAPL (11 trades: 9B/2S), WDC (10 trades: 8B/2S)
+- Coverage: 4 PTR filings, 900 transactions, 4 House members, 372 tickers (2026-12-22 to 2026-12-23)
+- Most Active Congressional Tickers: NVDA (17 trades: 7B/10S), AMZN (17 trades: 11B/6S), META (16 trades: 7B/9S), JPM (13 trades: 5B/8S), AMD (13 trades: 11B/2S), GOOG (13 trades: 6B/7S), MSFT (13 trades: 9B/4S), MU (12 trades: 4B/8S), AAPL (11 trades: 9B/2S), WDC (10 trades: 8B/2S)
 
 ## Upcoming Federal Reserve FOMC & Key Macro Dates
 

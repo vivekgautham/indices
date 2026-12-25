@@ -26,7 +26,7 @@ type MatrixProviderId =
   | "schwab"
   | "vanguard"
   | "statestreet"
-  | "fidelity";
+  | "invesco";
 
 interface MatrixProvider {
   id: MatrixProviderId;
@@ -96,12 +96,12 @@ const MATRIX_PROVIDERS: MatrixProvider[] = [
     badgeBorder: "rgba(0, 221, 148, 0.35)",
   },
   {
-    id: "fidelity",
-    name: "Fidelity",
-    brandSubtitle: "Fidelity ETFs",
-    accentColor: "#a78bfa",
-    badgeBg: "rgba(167, 139, 250, 0.14)",
-    badgeBorder: "rgba(167, 139, 250, 0.35)",
+    id: "invesco",
+    name: "Invesco",
+    brandSubtitle: "Invesco ETFs",
+    accentColor: "#fbbf24",
+    badgeBg: "rgba(245, 158, 11, 0.14)",
+    badgeBorder: "rgba(245, 158, 11, 0.35)",
   },
 ];
 
@@ -147,45 +147,9 @@ const US_BROAD_MARKET_ROWS: BroadMarketMatrixRow[] = [
         naTooltip:
           "State Street covers broad U.S. equity via the S&P Composite 1500 (SPTM) row below rather than a 3,500+ stock total-market ETF.",
       },
-      fidelity: {
+      invesco: {
         naTooltip:
-          "Fidelity does not issue a passive Total U.S. Market ETF; it offers index mutual funds (FSKAX at 0.015%, FZROX at 0.00%).",
-        mutualFundNote: "MF only: FSKAX / FZROX",
-      },
-    },
-  },
-  {
-    id: "nasdaq-composite",
-    label: "Nasdaq Composite Index",
-    indexId: "nasdaq-composite",
-    constituents: "~3,400 stocks",
-    marketCapCoverage: "Nasdaq Exchange",
-    methodologyNote:
-      "All common equities & ADRs listed on the Nasdaq Stock Market (tech & growth tilted)",
-    cells: {
-      blackrock: {
-        naTooltip:
-          "BlackRock tracks Nasdaq-100 (IQQ) rather than the full Nasdaq Composite Index.",
-      },
-      schwab: {
-        naTooltip: "Schwab does not offer a Nasdaq Composite ETF.",
-      },
-      vanguard: {
-        naTooltip: "Vanguard does not offer a Nasdaq Composite ETF.",
-      },
-      statestreet: {
-        naTooltip:
-          "State Street tracks Nasdaq-100 (QNDX) rather than the full Nasdaq Composite Index.",
-      },
-      fidelity: {
-        etfs: [
-          {
-            ticker: "ONEQ",
-            name: "Fidelity Nasdaq Composite Index ETF",
-            expenseRatio: "0.21%",
-            aum: "$10.9B",
-          },
-        ],
+          "Invesco covers broad U.S. large/mid equities via MSCI USA (PBUS) and factor/equal-weight ETFs rather than a 3,500+ stock total-market ETF.",
       },
     },
   },
@@ -226,8 +190,8 @@ const US_BROAD_MARKET_ROWS: BroadMarketMatrixRow[] = [
         naTooltip:
           "State Street does not currently offer a passive Russell 3000 ETF.",
       },
-      fidelity: {
-        naTooltip: "Fidelity does not offer a Russell 3000 ETF.",
+      invesco: {
+        naTooltip: "Invesco does not offer a cap-weighted Russell 3000 ETF.",
       },
     },
   },
@@ -262,9 +226,9 @@ const US_BROAD_MARKET_ROWS: BroadMarketMatrixRow[] = [
         naTooltip:
           "State Street uses S&P Composite 1500 (SPTM) for broad U.S. market exposure.",
       },
-      fidelity: {
+      invesco: {
         naTooltip:
-          "Fidelity does not offer a Dow Jones U.S. Broad Stock Market ETF.",
+          "Invesco does not offer a Dow Jones U.S. Broad Stock Market ETF.",
       },
     },
   },
@@ -297,8 +261,9 @@ const US_BROAD_MARKET_ROWS: BroadMarketMatrixRow[] = [
           },
         ],
       },
-      fidelity: {
-        naTooltip: "Fidelity does not offer an S&P Composite 1500 ETF.",
+      invesco: {
+        naTooltip:
+          "Invesco does not offer a cap-weighted S&P Composite 1500 ETF (offers FTSE RAFI US 1500 Small-Mid via PRFZ).",
       },
     },
   },
@@ -339,8 +304,9 @@ const US_BROAD_MARKET_ROWS: BroadMarketMatrixRow[] = [
         naTooltip:
           "State Street offers Russell 1000 factor ETFs (e.g., ONEV, ONEO) but no plain-vanilla market-cap Russell 1000 ETF.",
       },
-      fidelity: {
-        naTooltip: "Fidelity does not offer a passive Russell 1000 ETF.",
+      invesco: {
+        naTooltip:
+          "Invesco offers Russell 1000 Equal Weight (EQAL) and FTSE RAFI US 1000 (PRF), but no cap-weighted Russell 1000 ETF.",
       },
     },
   },
@@ -375,9 +341,46 @@ const US_BROAD_MARKET_ROWS: BroadMarketMatrixRow[] = [
         naTooltip:
           "State Street uses S&P 500 (SPY / SPYM) for U.S. large-cap ETFs.",
       },
-      fidelity: {
+      invesco: {
         naTooltip:
-          "Fidelity does not offer a Dow Jones U.S. Large-Cap 750 ETF.",
+          "Invesco uses MSCI USA (PBUS) for low-cost cap-weighted U.S. large/mid-cap exposure.",
+      },
+    },
+  },
+  {
+    id: "msci-usa",
+    label: "MSCI USA Index",
+    indexId: "msci-usa",
+    constituents: "~500–600 stocks",
+    marketCapCoverage: "~85% U.S. Cap",
+    methodologyNote:
+      "MSCI U.S. large- and mid-cap institutional benchmark (global MSCI standard)",
+    cells: {
+      blackrock: {
+        naTooltip:
+          "BlackRock offers MSCI USA Equal Weighted (EUSA) in the U.S. and CSUS (UCITS) in Europe, but uses IVV (S&P 500) for U.S. cap-weighted core.",
+      },
+      schwab: {
+        naTooltip:
+          "Schwab uses Dow Jones U.S. Large-Cap 750 (SCHX) instead of MSCI USA.",
+      },
+      vanguard: {
+        naTooltip:
+          "Vanguard uses CRSP US Large Cap (VV) and S&P 500 (VOO) instead of MSCI USA.",
+      },
+      statestreet: {
+        naTooltip:
+          "State Street uses S&P 500 (SPY / SPYM) instead of MSCI USA.",
+      },
+      invesco: {
+        etfs: [
+          {
+            ticker: "PBUS",
+            name: "Invesco MSCI USA ETF",
+            expenseRatio: "0.04%",
+            aum: "$11.0B",
+          },
+        ],
       },
     },
   },
@@ -431,10 +434,97 @@ const US_BROAD_MARKET_ROWS: BroadMarketMatrixRow[] = [
           },
         ],
       },
-      fidelity: {
+      invesco: {
         naTooltip:
-          "Fidelity does not issue a passive S&P 500 ETF; it offers the FXAIX mutual fund (0.015% ER).",
-        mutualFundNote: "MF only: FXAIX",
+          "Invesco focuses on S&P 500 Equal Weight (RSP below), S&P 500 Top 50 (XLG), and S&P 500 Momentum (SPMO) rather than a U.S.-listed cap-weighted S&P 500 ETF.",
+      },
+    },
+  },
+  {
+    id: "sp-500-equal-weight",
+    label: "S&P 500 Equal Weight Index",
+    indexId: "sp-500-equal-weight",
+    constituents: "500 companies",
+    marketCapCoverage: "0.2% Equal Weight",
+    methodologyNote:
+      "Every S&P 500 constituent weighted equally (~0.2%) at quarterly rebalance",
+    cells: {
+      blackrock: {
+        naTooltip:
+          "BlackRock offers S&P 500 Equal Weight in Europe (UCITS: EWSP) rather than a U.S.-listed ETF.",
+      },
+      schwab: {
+        naTooltip: "Schwab does not offer an S&P 500 Equal Weight ETF.",
+      },
+      vanguard: {
+        naTooltip: "Vanguard does not offer an S&P 500 Equal Weight ETF.",
+      },
+      statestreet: {
+        naTooltip: "State Street does not offer an S&P 500 Equal Weight ETF.",
+      },
+      invesco: {
+        etfs: [
+          {
+            ticker: "RSP",
+            name: "Invesco S&P 500 Equal Weight ETF",
+            expenseRatio: "0.20%",
+            aum: "$107.5B",
+          },
+        ],
+      },
+    },
+  },
+  {
+    id: "nasdaq-100",
+    label: "Nasdaq-100 Index",
+    indexId: "nasdaq-100",
+    constituents: "100 companies",
+    marketCapCoverage: "Top 100 Non-Financial",
+    methodologyNote:
+      "100 largest non-financial Nasdaq-listed innovation and technology leaders",
+    cells: {
+      blackrock: {
+        etfs: [
+          {
+            ticker: "IQQ",
+            name: "iShares Nasdaq 100 ETF",
+            expenseRatio: "0.10%",
+            aum: "$1.4B",
+          },
+        ],
+      },
+      schwab: {
+        naTooltip: "Schwab does not offer a Nasdaq-100 ETF.",
+      },
+      vanguard: {
+        naTooltip:
+          "Vanguard does not offer a Nasdaq-100 ETF (uses VUG / MGK for large-cap growth).",
+      },
+      statestreet: {
+        etfs: [
+          {
+            ticker: "QNDX",
+            name: "SPDR Portfolio Nasdaq 100 ETF",
+            expenseRatio: "0.10%",
+            aum: "$1.5B",
+          },
+        ],
+      },
+      invesco: {
+        etfs: [
+          {
+            ticker: "QQQ",
+            name: "Invesco QQQ Trust Series I",
+            expenseRatio: "0.18%",
+            aum: "$471.7B",
+          },
+          {
+            ticker: "QQQM",
+            name: "Invesco NASDAQ 100 ETF",
+            expenseRatio: "0.15%",
+            aum: "$112.3B",
+          },
+        ],
       },
     },
   },
@@ -490,9 +580,9 @@ const INTERNATIONAL_BROAD_MARKET_ROWS: BroadMarketMatrixRow[] = [
           },
         ],
       },
-      fidelity: {
+      invesco: {
         naTooltip:
-          "Fidelity does not offer a passive all-world ETF; investors combine mutual funds FSKAX (U.S.) + FTIHX (Intl).",
+          "Invesco does not offer a U.S.-listed cap-weighted Global All-World ETF.",
       },
     },
   },
@@ -561,10 +651,9 @@ const INTERNATIONAL_BROAD_MARKET_ROWS: BroadMarketMatrixRow[] = [
           },
         ],
       },
-      fidelity: {
+      invesco: {
         naTooltip:
-          "Fidelity does not issue a passive Total International ETF; it offers mutual funds FTIHX (0.06%), FSGGX (0.055%), and FZILX (0.00%).",
-        mutualFundNote: "MF only: FTIHX / FZILX",
+          "Invesco does not offer a combined cap-weighted Total International ex-U.S. ETF.",
       },
     },
   },
@@ -599,9 +688,9 @@ const INTERNATIONAL_BROAD_MARKET_ROWS: BroadMarketMatrixRow[] = [
         naTooltip:
           "State Street tracks S&P Developed ex-U.S. BMI (SPDW) rather than FTSE Developed.",
       },
-      fidelity: {
+      invesco: {
         naTooltip:
-          "Fidelity does not offer a passive FTSE Developed All Cap ex-U.S. ETF.",
+          "Invesco offers fundamental-weighted FTSE RAFI Developed ex-U.S. (PXF, 0.43% ER) rather than cap-weighted FTSE Developed.",
       },
     },
   },
@@ -636,9 +725,9 @@ const INTERNATIONAL_BROAD_MARKET_ROWS: BroadMarketMatrixRow[] = [
         naTooltip:
           "State Street tracks S&P Developed ex-U.S. BMI (SPDW) rather than FTSE Developed.",
       },
-      fidelity: {
+      invesco: {
         naTooltip:
-          "Fidelity does not offer a passive FTSE Developed ex-U.S. ETF.",
+          "Invesco offers FTSE RAFI Developed ex-U.S. (PXF) rather than cap-weighted FTSE Developed.",
       },
     },
   },
@@ -673,9 +762,9 @@ const INTERNATIONAL_BROAD_MARKET_ROWS: BroadMarketMatrixRow[] = [
         naTooltip:
           "State Street uses S&P Developed ex-U.S. BMI (SPDW) rather than MSCI World ex-USA.",
       },
-      fidelity: {
+      invesco: {
         naTooltip:
-          "Fidelity does not offer a passive MSCI World ex-USA ETF (offers MSCI EAFE mutual fund FSPSX).",
+          "Invesco does not offer a cap-weighted MSCI World ex-USA ETF (offers S&P Intl Developed Momentum IDMO & Quality IDHQ).",
       },
     },
   },
@@ -709,9 +798,9 @@ const INTERNATIONAL_BROAD_MARKET_ROWS: BroadMarketMatrixRow[] = [
           },
         ],
       },
-      fidelity: {
+      invesco: {
         naTooltip:
-          "Fidelity does not offer a passive S&P Developed ex-U.S. BMI ETF.",
+          "Invesco does not offer a cap-weighted S&P Developed ex-U.S. BMI ETF.",
       },
     },
   },
@@ -756,10 +845,9 @@ const INTERNATIONAL_BROAD_MARKET_ROWS: BroadMarketMatrixRow[] = [
         naTooltip:
           "State Street tracks S&P Developed ex-U.S. BMI (SPDW above) rather than MSCI EAFE.",
       },
-      fidelity: {
+      invesco: {
         naTooltip:
-          "Fidelity tracks MSCI EAFE via its FSPSX mutual fund (0.035% ER) rather than an ETF.",
-        mutualFundNote: "MF only: FSPSX",
+          "Invesco does not offer a cap-weighted MSCI EAFE ETF (offers fundamental FTSE RAFI Developed ex-U.S. via PXF).",
       },
     },
   },
@@ -828,10 +916,16 @@ const INTERNATIONAL_BROAD_MARKET_ROWS: BroadMarketMatrixRow[] = [
           },
         ],
       },
-      fidelity: {
-        naTooltip:
-          "Fidelity does not offer a passive Emerging Markets ETF; it offers the FPADX mutual fund (0.075% ER).",
-        mutualFundNote: "MF only: FPADX",
+      invesco: {
+        etfs: [
+          {
+            ticker: "PXH",
+            name: "Invesco RAFI Emerging Markets ETF",
+            expenseRatio: "0.47%",
+            aum: "$1.9B",
+            benchmarkNote: "FTSE RAFI Emerging",
+          },
+        ],
       },
     },
   },
@@ -839,10 +933,10 @@ const INTERNATIONAL_BROAD_MARKET_ROWS: BroadMarketMatrixRow[] = [
     id: "intl-small-cap",
     label: "International Small-Cap (ex-U.S.)",
     indexId: "msci-world-ex-usa-small-cap",
-    constituents: "~2,000–5,000 stocks",
+    constituents: "~1,500–5,000 stocks",
     marketCapCoverage: "ex-U.S. Small-Cap",
     methodologyNote:
-      "Small-cap equities outside the U.S. (VSS includes EM small-caps; SCZ, SCHC & GWX are Developed)",
+      "Small-cap equities outside the U.S. (VSS includes EM small-caps; SCZ, SCHC, GWX & PDN are Developed)",
     cells: {
       blackrock: {
         etfs: [
@@ -889,9 +983,16 @@ const INTERNATIONAL_BROAD_MARKET_ROWS: BroadMarketMatrixRow[] = [
           },
         ],
       },
-      fidelity: {
-        naTooltip:
-          "Fidelity does not offer a passive International Small-Cap ETF.",
+      invesco: {
+        etfs: [
+          {
+            ticker: "PDN",
+            name: "Invesco RAFI Developed Markets ex-U.S. Small-Mid ETF",
+            expenseRatio: "0.47%",
+            aum: "$327M",
+            benchmarkNote: "FTSE RAFI Dev ex-US S/M",
+          },
+        ],
       },
     },
   },
@@ -926,7 +1027,7 @@ const FundMatrixTable: React.FC<FundMatrixTableProps> = ({
       schwab: 0,
       vanguard: 0,
       statestreet: 0,
-      fidelity: 0,
+      invesco: 0,
     },
   );
 
@@ -1437,8 +1538,8 @@ export const BroadMarketFundMatrixView: React.FC = () => {
             >
               Side-by-side comparison of flagship passive U.S. and International
               broad-market ETFs across BlackRock (iShares), Charles Schwab,
-              Vanguard, State Street (SPDR), and Fidelity. Click any benchmark
-              to explore its methodology, or click any ticker to view its Stock
+              Vanguard, State Street (SPDR), and Invesco. Click any benchmark to
+              explore its methodology, or click any ticker to view its Stock
               Analysis profile.
             </Typography>
           </Box>
@@ -1518,8 +1619,8 @@ export const BroadMarketFundMatrixView: React.FC = () => {
             variant="caption"
             sx={{ color: "text.secondary", fontWeight: 600 }}
           >
-            Total Market → Nasdaq Composite → Russell 3000 → DJ 2,500 → S&amp;P
-            1500 → Russell 1000 → DJ 750 → S&amp;P 500
+            Total Market → Russell 3000 → DJ 2,500 → S&amp;P 1500 → Russell 1000
+            → DJ 750 → MSCI USA → S&amp;P 500 → Equal Weight → Nasdaq-100
           </Typography>
         </Stack>
 
@@ -1659,9 +1760,9 @@ export const BroadMarketFundMatrixView: React.FC = () => {
           <Box>
             <Typography
               variant="subtitle2"
-              sx={{ fontWeight: 800, color: "#a78bfa", mb: 0.4 }}
+              sx={{ fontWeight: 800, color: "#fbbf24", mb: 0.4 }}
             >
-              Fidelity: Index Mutual Funds Over ETFs
+              Invesco: Nasdaq-100, Equal Weight &amp; RAFI
             </Typography>
             <Typography
               variant="body2"
@@ -1671,13 +1772,13 @@ export const BroadMarketFundMatrixView: React.FC = () => {
                 lineHeight: 1.55,
               }}
             >
-              Fidelity&apos;s sole flagship broad passive ETF is{" "}
-              <strong>ONEQ</strong> (Nasdaq Composite). Core U.S. and
-              international trackers are mutual funds:{" "}
-              <strong>FXAIX</strong>, <strong>FSKAX</strong>,{" "}
-              <strong>FZROX</strong>, <strong>FTIHX</strong>,{" "}
-              <strong>FZILX</strong>, <strong>FSPSX</strong>, and{" "}
-              <strong>FPADX</strong>.
+              Invesco anchors the <strong>Nasdaq-100</strong> (
+              <strong>QQQ</strong> / <strong>QQQM</strong>),{" "}
+              <strong>S&amp;P 500 Equal Weight</strong> (<strong>RSP</strong>,
+              $107B+), and <strong>MSCI USA</strong> (<strong>PBUS</strong>,
+              0.04%), while using fundamental <strong>FTSE RAFI</strong> abroad
+              (<strong>PXF</strong>, <strong>PXH</strong>, <strong>PDN</strong>
+              ).
             </Typography>
           </Box>
 
@@ -1697,9 +1798,10 @@ export const BroadMarketFundMatrixView: React.FC = () => {
               }}
             >
               State Street&apos;s ultra-low-cost SPDR Portfolio suite pairs{" "}
-              <strong>SPYM</strong> (0.02%) &amp; <strong>SPTM</strong> (0.03%)
-              in the U.S. with <strong>SPDW</strong> (0.03% Developed) and{" "}
-              <strong>SPEM</strong> (0.07% Emerging) abroad.
+              <strong>SPYM</strong> (0.02%), <strong>SPTM</strong> (0.03%), and{" "}
+              <strong>QNDX</strong> (0.10%) in the U.S. with{" "}
+              <strong>SPDW</strong> (0.03% Developed) and <strong>SPEM</strong>{" "}
+              (0.07% Emerging) abroad.
             </Typography>
           </Box>
         </Box>

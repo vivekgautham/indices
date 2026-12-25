@@ -533,14 +533,14 @@
 - **FOMC Decision (2027-07-28)**: Statement 2:00 PM ET | Minutes 2027-08-18
 - **FOMC Decision (2027-09-22)**: Statement 2:00 PM ET (SEP / Dot Plot) | Minutes 2027-10-13
 
-## 6. U.S. House STOCK Act Congressional Stock Trades Summary (Updated 2026-12-22)
+## 6. U.S. House STOCK Act Congressional Stock Trades Summary (Updated 2026-12-23)
 
-> Source: https://marketindices.xyz/stock-act/ | JSON: https://marketindices.xyz/data/stock-act-data.json | 900 transactions across 3 members and 372 tickers.
+> Source: https://marketindices.xyz/stock-act/ | JSON: https://marketindices.xyz/data/stock-act-data.json | 900 transactions across 4 members and 372 tickers.
 
 ### Top 20 Most Traded Congressional Tickers
 
-1. **AMZN** (Amazon.com, Inc.) — 17 trades (11 purchases, 6 sales) across 1 member(s) | Est. Volume: $136K
-2. **NVDA** (NVIDIA Corporation) — 16 trades (7 purchases, 9 sales) across 1 member(s) | Est. Volume: $128K
+1. **NVDA** (NVIDIA Corporation) — 17 trades (7 purchases, 10 sales) across 2 member(s) | Est. Volume: $136K
+2. **AMZN** (Amazon.com, Inc.) — 17 trades (11 purchases, 6 sales) across 1 member(s) | Est. Volume: $136K
 3. **META** (Meta Platforms, Inc. - Class A) — 16 trades (7 purchases, 9 sales) across 1 member(s) | Est. Volume: $128K
 4. **JPM** (JP Morgan Chase & Co.) — 13 trades (5 purchases, 8 sales) across 2 member(s) | Est. Volume: $153K
 5. **AMD** (Advanced Micro Devices, Inc.) — 13 trades (11 purchases, 2 sales) across 1 member(s) | Est. Volume: $104K
