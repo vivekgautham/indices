@@ -727,7 +727,7 @@ export default function IndexListPage() {
               <Stack direction="row" alignItems="center" spacing={0.75}>
                 <span>Broad Market Fund Matrix</span>
                 <Chip
-                  label="8×5"
+                  label="U.S. + Intl"
                   size="small"
                   sx={{
                     height: 20,
