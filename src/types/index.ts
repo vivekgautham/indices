@@ -83,7 +83,11 @@ export interface MarketIndex {
   _searchableText?: string;
 }
 
-export type IndicesSubTab = "providers" | "active-etfs" | "passive-etfs";
+export type IndicesSubTab =
+  | "providers"
+  | "active-etfs"
+  | "passive-etfs"
+  | "broad-matrix";
 
 export interface FlatEtfItem {
   ticker: string;

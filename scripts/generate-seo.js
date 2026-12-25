@@ -539,7 +539,7 @@ Canonical Site: ${BASE_URL}/
 
 ## Core Sections
 
-- [Global Market Indices Directory](${BASE_URL}/indices/): Browse ${INDICES_DATA.length}+ equity, fixed income, commodity, volatility, and factor indices across ${Object.keys(PROVIDERS_DATA).length} providers with tracking ETFs (US & UCITS), weighting methodologies, and rebalance rules.
+- [Global Market Indices Directory](${BASE_URL}/indices/): Browse ${INDICES_DATA.length}+ equity, fixed income, commodity, volatility, and factor indices across ${Object.keys(PROVIDERS_DATA).length} providers with tracking ETFs (US, UCITS, NSE India, HKEX, Shanghai/Shenzhen), weighting methodologies, rebalance rules, and the [Broad Market Fund Matrix](${BASE_URL}/indices/?tab=broad-matrix) comparing U.S. broad-market ETFs across BlackRock (iShares), Charles Schwab, Vanguard, State Street (SPDR), and Fidelity.
 - [Live Benchmark & Treasury Yield Tracker](${BASE_URL}/tracker/): Daily and 5-year historical data for ${FRED_SERIES_COUNT} benchmarks (S&P 500, Nasdaq 100, Russell 2000, 19 international indices, U.S. Treasury yield curve 3M–30Y, spreads, bond ETF proxies, and 11 S&P 500 sector ETFs).
 - [Top ${TOP_100_INSTITUTIONAL_INVESTORS.length} Institutional & Corporate 13F Filings](${BASE_URL}/13f/): Quarterly SEC Form 13F-HR Top 50 pure-equity holdings, quarter-over-quarter share changes, portfolio weights, CIK filings, Smart Money Top 25 consensus, and interactive Symbol Holdings Lookup (search any stock/ETF ticker to see all holding funds — buying, selling/trimming, or unchanged) across ${FILING_SEASON_INFO.totalCapitalTracked} held by ${TOP_100_INSTITUTIONAL_INVESTORS.length} premier hedge funds, quant firms, sovereign wealth funds, mega asset managers, and corporate strategic filers (Alphabet, NVIDIA, Amazon, SoftBank, Intel, AMD, Uber).
 - [Congressional Stock Trades (STOCK Act PTR Disclosures)](${BASE_URL}/stock-act/): Daily-refreshed official U.S. House of Representatives STOCK Act Periodic Transaction Reports (PTRs) sourced from disclosures-clerk.house.gov (${stockActData?.tradesCount || stockActSummary.tradesCount} transactions across ${stockActData?.uniqueMembersCount || stockActSummary.topMembers.length} members and ${stockActData?.uniqueTickersCount || 0} tickers, latest filing ${stockActData?.latestFilingDate || stockActUpdatedDate}).
@@ -1061,7 +1061,7 @@ if (fs.existsSync(distDir) && fs.existsSync(path.join(distDir, "index.html"))) {
   const indicesDir = path.join(distDir, "indices");
   fs.mkdirSync(indicesDir, { recursive: true });
   const indicesTitle = `Global Market Indices Directory | ${INDICES_DATA.length}+ Benchmarks & Tracking ETFs 📊 | MarketIndices`;
-  const indicesDesc = `Explore and compare ${INDICES_DATA.length}+ global market benchmark indices across S&P, NASDAQ, MSCI, FTSE Russell, KRX, STOXX, Euronext, Nikkei, and tracking ETFs.`;
+  const indicesDesc = `Explore and compare ${INDICES_DATA.length}+ global market benchmark indices across S&P, NASDAQ, MSCI, FTSE Russell, NSE India, CSI, STOXX, Nikkei, plus our Broad Market Fund Matrix comparing BlackRock, Schwab, Vanguard, State Street, and Fidelity ETFs.`;
 
   const indicesBreadcrumbSchema = {
     "@context": "https://schema.org",

@@ -7,6 +7,7 @@ import LayersOutlinedIcon from "@mui/icons-material/LayersOutlined";
 import ReplayIcon from "@mui/icons-material/Replay";
 import SearchIcon from "@mui/icons-material/Search";
 import ShieldOutlinedIcon from "@mui/icons-material/ShieldOutlined";
+import TableChartOutlinedIcon from "@mui/icons-material/TableChartOutlined";
 import {
   Box,
   Button,
@@ -32,6 +33,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { useIndicesData, useProvidersData } from "../api/indicesApi";
 import SiteFooter from "../components/layout/SiteFooter";
+import { BroadMarketFundMatrixView } from "../components/etf/BroadMarketFundMatrixView";
 import { EtfDirectoryView } from "../components/etf/EtfDirectoryView";
 import { IndexCard } from "../components/IndexCard";
 import { IndexTableView } from "../components/IndexTableView";
@@ -186,10 +188,16 @@ export default function IndexListPage() {
     [setSearchParams],
   );
 
-  // Derive subtab: "providers" (default) | "active-etfs" | "passive-etfs"
+  // Derive subtab: "providers" (default) | "active-etfs" | "passive-etfs" | "broad-matrix"
   const activeSubTab = useMemo<IndicesSubTab>(() => {
     const t = searchParams.get("tab");
-    if (t === "active-etfs" || t === "passive-etfs") return t;
+    if (
+      t === "active-etfs" ||
+      t === "passive-etfs" ||
+      t === "broad-matrix"
+    ) {
+      return t;
+    }
     return "providers";
   }, [searchParams]);
 
@@ -604,20 +612,26 @@ export default function IndexListPage() {
                     ? "rgba(245, 158, 11, 0.22)"
                     : activeSubTab === "passive-etfs"
                       ? "rgba(59, 130, 246, 0.22)"
-                      : "rgba(0, 221, 148, 0.22)",
+                      : activeSubTab === "broad-matrix"
+                        ? "rgba(6, 182, 212, 0.22)"
+                        : "rgba(0, 221, 148, 0.22)",
                 border: `1px solid ${
                   activeSubTab === "active-etfs"
                     ? "rgba(245, 158, 11, 0.55)"
                     : activeSubTab === "passive-etfs"
                       ? "rgba(59, 130, 246, 0.55)"
-                      : "rgba(0, 221, 148, 0.55)"
+                      : activeSubTab === "broad-matrix"
+                        ? "rgba(6, 182, 212, 0.55)"
+                        : "rgba(0, 221, 148, 0.55)"
                 }`,
                 boxShadow:
                   activeSubTab === "active-etfs"
                     ? "0 4px 16px rgba(245, 158, 11, 0.25)"
                     : activeSubTab === "passive-etfs"
                       ? "0 4px 16px rgba(59, 130, 246, 0.25)"
-                      : "0 4px 16px rgba(0, 221, 148, 0.25)",
+                      : activeSubTab === "broad-matrix"
+                        ? "0 4px 16px rgba(6, 182, 212, 0.25)"
+                        : "0 4px 16px rgba(0, 221, 148, 0.25)",
               },
             },
           }}
@@ -697,6 +711,37 @@ export default function IndexListPage() {
                         : "rgba(255, 255, 255, 0.08)",
                     color:
                       activeSubTab === "passive-etfs" ? "#60a5fa" : "text.secondary",
+                  }}
+                />
+              </Stack>
+            }
+          />
+
+          <Tab
+            value="broad-matrix"
+            icon={
+              <TableChartOutlinedIcon sx={{ fontSize: { xs: 17, sm: 19 } }} />
+            }
+            iconPosition="start"
+            label={
+              <Stack direction="row" alignItems="center" spacing={0.75}>
+                <span>Broad Market Fund Matrix</span>
+                <Chip
+                  label="7×5"
+                  size="small"
+                  sx={{
+                    height: 20,
+                    fontSize: "0.66rem",
+                    fontWeight: 800,
+                    borderRadius: 1.25,
+                    backgroundColor:
+                      activeSubTab === "broad-matrix"
+                        ? "rgba(6, 182, 212, 0.35)"
+                        : "rgba(255, 255, 255, 0.08)",
+                    color:
+                      activeSubTab === "broad-matrix"
+                        ? "#22d3ee"
+                        : "text.secondary",
                   }}
                 />
               </Stack>
@@ -1719,6 +1764,9 @@ export default function IndexListPage() {
       {activeSubTab === "passive-etfs" && (
         <EtfDirectoryView mode="passive" indices={indices} />
       )}
+
+      {/* Tab 4: Broad Market Fund Matrix */}
+      {activeSubTab === "broad-matrix" && <BroadMarketFundMatrixView />}
 
       {/* Page Footer */}
       <SiteFooter />
