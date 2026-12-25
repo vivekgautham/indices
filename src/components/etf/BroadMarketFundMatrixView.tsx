@@ -1525,7 +1525,7 @@ export const BroadMarketFundMatrixView: React.FC = () => {
                 mb: 0.65,
               }}
             >
-              Broad Market Fund Matrix
+              Broad Market Matrix
             </Typography>
 
             <Typography

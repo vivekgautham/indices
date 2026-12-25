@@ -725,7 +725,7 @@ export default function IndexListPage() {
             iconPosition="start"
             label={
               <Stack direction="row" alignItems="center" spacing={0.75}>
-                <span>Broad Market Fund Matrix</span>
+                <span>Broad Market Matrix</span>
                 <Chip
                   label="U.S. + Intl"
                   size="small"
@@ -1765,7 +1765,7 @@ export default function IndexListPage() {
         <EtfDirectoryView mode="passive" indices={indices} />
       )}
 
-      {/* Tab 4: Broad Market Fund Matrix */}
+      {/* Tab 4: Broad Market Matrix */}
       {activeSubTab === "broad-matrix" && <BroadMarketFundMatrixView />}
 
       {/* Page Footer */}
