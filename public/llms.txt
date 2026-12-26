@@ -1,13 +1,13 @@
 # MarketIndices.xyz
 
-> Open financial benchmark directory and institutional market data hub covering 319+ global market indices across 19 index providers, 50 live U.S./international benchmark & U.S. Treasury yield feeds, Top 110 SEC Form 13F-HR institutional investor portfolios, daily U.S. House STOCK Act congressional trade disclosures, institutional rebalance/FOMC/earnings calendars, and 30 world stock exchanges.
+> Open financial benchmark directory and institutional market data hub covering 320+ global market indices across 19 index providers, 50 live U.S./international benchmark & U.S. Treasury yield feeds, Top 110 SEC Form 13F-HR institutional investor portfolios, daily U.S. House STOCK Act congressional trade disclosures, institutional rebalance/FOMC/earnings calendars, and 30 world stock exchanges.
 
 Last Updated: 2026-12-26
 Canonical Site: https://marketindices.xyz/
 
 ## Core Sections
 
-- [Global Market Indices Directory](https://marketindices.xyz/indices/): Browse 319+ equity, fixed income, commodity, volatility, and factor indices across 19 providers with tracking ETFs (US, UCITS, NSE India, HKEX, Shanghai/Shenzhen), weighting methodologies, rebalance rules, and the [Broad Market Matrix](https://marketindices.xyz/indices/?tab=broad-matrix) comparing U.S. and International broad-market ETFs across BlackRock (iShares), Charles Schwab, Vanguard, State Street (SPDR), and Invesco.
+- [Global Market Indices Directory](https://marketindices.xyz/indices/): Browse 320+ equity, fixed income, commodity, volatility, and factor indices across 19 providers with tracking ETFs (US, UCITS, NSE India, HKEX, Shanghai/Shenzhen), weighting methodologies, rebalance rules, and the [Broad Market Matrix](https://marketindices.xyz/indices/?tab=broad-matrix) comparing U.S. and International broad-market ETFs across BlackRock (iShares), Charles Schwab, Vanguard, State Street (SPDR), and Invesco.
 - [Live Benchmark & Treasury Yield Tracker](https://marketindices.xyz/tracker/): Daily and 5-year historical data for 50 benchmarks (S&P 500, Nasdaq 100, Russell 2000, 19 international indices, U.S. Treasury yield curve 3M–30Y, spreads, bond ETF proxies, and 11 S&P 500 sector ETFs).
 - [Top 110 Institutional & Corporate 13F Filings](https://marketindices.xyz/13f/): Quarterly SEC Form 13F-HR Top 50 pure-equity holdings, quarter-over-quarter share changes, portfolio weights, CIK filings, Smart Money Top 25 consensus, and interactive Symbol Holdings Lookup (search any stock/ETF ticker to see all holding funds — buying, selling/trimming, or unchanged) across $36.6+ Trillion held by 110 premier hedge funds, quant firms, sovereign wealth funds, mega asset managers, and corporate strategic filers (Alphabet, NVIDIA, Amazon, SoftBank, Intel, AMD, Uber).
 - [Congressional Stock Trades (STOCK Act PTR Disclosures)](https://marketindices.xyz/stock-act/): Daily-refreshed official U.S. House of Representatives STOCK Act Periodic Transaction Reports (PTRs) sourced from disclosures-clerk.house.gov (900 transactions across 4 members and 372 tickers, latest filing 2026-12-23).
@@ -17,8 +17,8 @@ Canonical Site: https://marketindices.xyz/
 
 ## Machine-Readable JSON Datasets & Full LLM Compendium
 
-- [Complete Markdown Reference (llms-full.txt)](https://marketindices.xyz/llms-full.txt): Full structured catalog of all 319 indices, 110 13F institutional filers, STOCK Act disclosures, and 30 exchanges in a single Markdown file.
-- [Indices & Tracking ETFs Catalog JSON](https://marketindices.xyz/data/indices.json): Structured JSON of all 319 market indices, 19 providers, methodologies, and US/UCITS tracking ETFs.
+- [Complete Markdown Reference (llms-full.txt)](https://marketindices.xyz/llms-full.txt): Full structured catalog of all 320 indices, 110 13F institutional filers, STOCK Act disclosures, and 30 exchanges in a single Markdown file.
+- [Indices & Tracking ETFs Catalog JSON](https://marketindices.xyz/data/indices.json): Structured JSON of all 320 market indices, 19 providers, methodologies, and US/UCITS tracking ETFs.
 - [Live Benchmark & Treasury Tracker JSON](https://marketindices.xyz/data/fred-data.json): Daily observations, 52-week ranges, and daily returns for 50 U.S., international, macro, and Treasury/bond series plus 11 S&P 500 sector ETFs.
 - [Top 100 SEC Form 13F Filings JSON](https://marketindices.xyz/data/13f-filings.json): Quarterly SEC Form 13F-HR equity portfolios, top holdings, CIKs, and Smart Money Top 25 consensus.
 - [Congressional Stock Trades (STOCK Act) JSON](https://marketindices.xyz/data/stock-act-data.json): Daily-refreshed U.S. House STOCK Act Periodic Transaction Reports (PTRs), member trades, dollar ranges, tickers, and source PDF links.

@@ -5011,6 +5011,66 @@ export const INDICES_DATA: MarketIndex[] = [
     officialUrl:
       "https://www.nasdaq.com/solutions/global-indexes/nasdaq-biotechnology-index",
   },
+  {
+    id: "nasdaq-international-innovators-100",
+    symbol: "NQII",
+    altSymbols: [
+      "NQIIN",
+      "NQIIT",
+      "QQI Benchmark",
+      "Nasdaq International Innovators 100",
+      "International QQQ",
+    ],
+    name: "Nasdaq International Innovators 100 Index",
+    providerId: "nasdaq",
+    category: "International Growth & Innovation",
+    assetClass: "Equity",
+    region: "Global",
+    constituentsCount: 100,
+    weightingMethodology:
+      "Modified Market Capitalization Weighted (10% Single-Stock Cap)",
+    rebalanceFrequency: "Quarterly",
+    launchYear: 2026,
+    trackingEtfs: [
+      {
+        ticker: "QQI",
+        name: "Invesco Nasdaq International Innovators 100 ETF",
+        aum: "$11M+",
+        trackingType: "passive",
+        strategyNote:
+          "Part of Invesco's QQQ Innovation Suite (0.29% ER, launched Sep 2026 on Nasdaq), passively tracking the Nasdaq International Innovators 100 Net Total Return Index (NQIIN) across 100 high-R&D ex-US global large- and mid-cap leaders.",
+      },
+    ],
+    summary:
+      "Ex-U.S. counterpart to the Nasdaq-100 innovation framework, selecting 100 developed- and emerging-market international large- and mid-cap companies scoring highest on R&D intensity, revenue growth, and gross margins. Underlying benchmark for Invesco QQI.",
+    description:
+      "Launched by Nasdaq Global Indexes in May 2026, the Nasdaq International Innovators 100 Index (NQII / Net Total Return: NQIIN) brings a quantitative innovation-first discipline to international equities outside the United States. Drawing from the parent Nasdaq Global Ex-United States Large Mid Cap Index (NQGXUSLM) across both developed and emerging markets, eligible companies are ranked using a multifactor Innovation Score combining Research & Development (R&D) expenses, revenue growth, and gross profit margins—highlighting global semiconductor, industrial automation, biopharma, and internet leaders (such as TSMC, ASML, Samsung, Tencent, AstraZeneca, and Novartis). Constituents are weighted by modified market capitalization with a 10% single-security cap and rebalanced quarterly. It serves as the official underlying benchmark for the Invesco Nasdaq International Innovators 100 ETF (QQI).",
+    eligibilityCriteria: [
+      "Must be an active constituent of the parent Nasdaq Global Ex-United States Large Mid Cap Index (NQGXUSLM) spanning non-U.S. developed and emerging markets",
+      "Meets baseline Nasdaq Global Indexes free-float market capitalization and average daily trading liquidity thresholds",
+      "Evaluated and ranked on a multifactor Innovation Score incorporating R&D expense intensity, revenue growth, and gross margins",
+      "Top 100 companies selected and modified market-cap weighted (10% single-stock cap) with quarterly reconstitution and rebalancing",
+    ],
+    keyCharacteristics: [
+      "Direct underlying benchmark for the Invesco Nasdaq International Innovators 100 ETF (QQI) in Invesco's QQQ Innovation Suite",
+      "Fundamental R&D, revenue-growth, and gross-margin selection tilts international exposure away from legacy old-economy banks/commodities toward global compounders",
+      "10% single-issuer cap prevents extreme single-stock concentration across mega-cap international semiconductor and pharma giants",
+    ],
+    tags: [
+      "International",
+      "Ex-US",
+      "Innovation",
+      "R&D",
+      "Growth",
+      "QQI",
+      "NQII",
+      "NQIIN",
+      "Invesco",
+      "QQQ Suite",
+      "Nasdaq",
+    ],
+    officialUrl: "https://indexes.nasdaqomx.com/Index/Overview/NQII",
+  },
 
   // ==========================================
   // CRSP

@@ -95,7 +95,7 @@ export const PROVIDERS_DATA: Record<ProviderId, IndexProvider> = {
     accentColor: "#06b6d4",
     badgeBg: "rgba(6, 182, 212, 0.15)",
     keyEtfPartners: [
-      "Invesco (QQQ/QQQM)",
+      "Invesco (QQQ/QQQM/QQI)",
       "Amplify (HACK)",
       "First Trust",
       "Global X",
@@ -103,7 +103,7 @@ export const PROVIDERS_DATA: Record<ProviderId, IndexProvider> = {
       "Direxion",
     ],
     coverage:
-      "Technology, Innovation, Thematic Equities, Green Energy, Cybersecurity, Dividend Achievers",
+      "Technology, Global Ex-US Innovation (NQII), Thematic Equities, Green Energy, Cybersecurity, Dividend Achievers",
     marketShareSummary:
       "Tracking the world's largest innovation companies; Invesco QQQ tracking Nasdaq-100 is one of the highest-volume ETFs on Earth.",
   },
