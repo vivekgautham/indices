@@ -15102,6 +15102,77 @@ export const INDICES_DATA: MarketIndex[] = [
     ],
     officialUrl: "https://www.solactive.com/indices/?index=DE000SLA78F9",
   },
+  {
+    id: "solactive-gbs-united-states-500",
+    symbol: "US500P",
+    altSymbols: [
+      "US500T",
+      ".US500",
+      "DE000SL0AE65",
+      "DE000SL0AE81",
+      "Solactive GBS US 500",
+      "Solactive GBS United States 500",
+      "BKLC Benchmark",
+      "GXLC Benchmark",
+    ],
+    name: "Solactive GBS United States 500 Index",
+    providerId: "solactive",
+    category: "Large-Cap Equity",
+    assetClass: "Equity",
+    region: "United States",
+    constituentsCount: 500,
+    weightingMethodology: "Float-Adjusted Market Cap",
+    rebalanceFrequency: "Quarterly (February, May, August, November)",
+    launchYear: 2020,
+    trackingEtfs: [
+      {
+        ticker: "BKLC",
+        name: "BNY Mellon US Large Cap Core Equity ETF",
+        aum: "$6.36B+",
+        trackingType: "passive",
+        strategyNote:
+          "Industry-pioneering zero-fee (0.00% total operating expense ratio) passive U.S. large-cap core ETF on NYSE Arca tracking the Solactive GBS United States 500 Index.",
+      },
+      {
+        ticker: "GXLC",
+        name: "Global X U.S. 500 ETF",
+        aum: "$5M+",
+        trackingType: "passive",
+        strategyNote:
+          "Ultra-low-cost (0.02% ER) passive ETF listed on NYSE Arca seeking full replication of the Solactive GBS United States 500 Index (launched Sep 2025).",
+      },
+    ],
+    summary:
+      "Solactive's flagship Global Benchmark Series (GBS) U.S. large-cap equity benchmark, tracking the 500 largest U.S. companies by free-float market capitalization—underlying the $6.36B+ zero-fee BNY Mellon BKLC ETF and Global X GXLC.",
+    description:
+      "Launched in February 2020 (with historical backtested data to May 2006) as part of the Solactive Global Benchmark Series (GBS) United States 1500 architecture, the Solactive GBS United States 500 Index (US500P / US500T) measures the performance of the 500 largest companies in the U.S. equity market. Engineered with a purely quantitative, fee-efficient ruleset and no discretionary earnings-committee bottlenecks, its low licensing footprint enables ETF sponsors to offer ultra-low and zero-expense-ratio core U.S. large-cap funds—most notably the $6.36B+ BNY Mellon US Large Cap Core Equity ETF (BKLC, 0.00% ER) and the Global X U.S. 500 ETF (GXLC, 0.02% ER).",
+    eligibilityCriteria: [
+      "Classified under the United States country universe within the Solactive Global Benchmark Series (GBS) and listed on a major U.S. stock exchange (NYSE, NASDAQ, or Cboe)",
+      "Common stocks and REITs eligible (excludes BDCs, closed-end funds, ETFs, and limited partnerships)",
+      "Must pass GBS minimum free-float percentage and 1-month / 6-month average daily trading value liquidity thresholds",
+      "Top 500 companies ranked by total company market capitalization with buffer rules applied at quarterly reconstitutions in February, May, August, and November",
+    ],
+    keyCharacteristics: [
+      "Underlying benchmark for Wall Street's flagship 0.00% zero-fee core U.S. large-cap ETF: BNY Mellon US Large Cap Core Equity ETF (BKLC, $6.36B+ AUM)",
+      "Also tracked by the 0.02% ER Global X U.S. 500 ETF (GXLC) on NYSE Arca and European UCITS mandates",
+      "Purely rules-based top-500 selection and quarterly reconstitution (Feb, May, Aug, Nov) without committee-driven GAAP profitability delays",
+    ],
+    tags: [
+      "Large Cap",
+      "US Core",
+      "Solactive GBS",
+      "US500P",
+      "US500T",
+      "Rules-Based",
+      "Zero Fee ETF",
+      "BKLC",
+      "GXLC",
+      "BNY Mellon",
+      "Global X",
+      "Solactive",
+    ],
+    officialUrl: "https://www.solactive.com/indices/?index=DE000SL0AE65",
+  },
 
   // ==========================================
   // Volatility & Bond Market Stress Gauges

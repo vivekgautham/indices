@@ -436,6 +436,7 @@ export const PROVIDERS_DATA: Record<ProviderId, IndexProvider> = {
     badgeBg: "rgba(245, 158, 11, 0.15)",
     keyEtfPartners: [
       "Global X ETFs",
+      "BNY Mellon",
       "Roundhill Investments",
       "Mirae Asset",
       "DWS Xtrackers",
@@ -443,9 +444,9 @@ export const PROVIDERS_DATA: Record<ProviderId, IndexProvider> = {
       "Invesco",
     ],
     coverage:
-      "Thematic Equities (AI, Lithium, Autonomous & EV, Genomics), Developed Markets, Fixed Income, Digital Assets",
+      "Core Global Benchmark Series (GBS US 500 & Global All Cap), Thematic Equities (AI, Memory, Lithium, Autonomous & EV, Genomics), Developed Markets, Fixed Income, Digital Assets",
     marketShareSummary:
-      "Over 30,000 customized benchmarks calculated globally, powering marquee thematic ETFs with tens of billions in ETF assets under management.",
+      "Over 30,000 benchmarks calculated globally, powering both ultra-low-cost core funds like the $6.3B+ zero-fee BNY Mellon US Large Cap Core Equity ETF (BKLC) and marquee thematic ETFs worldwide.",
   },
   morningstar: {
     id: "morningstar",

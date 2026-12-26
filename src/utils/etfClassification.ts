@@ -39,6 +39,7 @@ export function getEtfIssuer(name: string, ticker: string): string {
   if (/vaneck/i.test(name)) return "VanEck";
   if (/global x/i.test(name)) return "Global X";
   if (/roundhill/i.test(name)) return "Roundhill";
+  if (/bny mellon|\bbny\b/i.test(name)) return "BNY Mellon";
   if (/strive/i.test(name)) return "Strive";
   if (/corgi/i.test(name)) return "Corgi";
   if (/first trust/i.test(name)) return "First Trust";
