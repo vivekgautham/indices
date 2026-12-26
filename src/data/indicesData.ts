@@ -6511,6 +6511,80 @@ export const INDICES_DATA: MarketIndex[] = [
     officialUrl:
       "https://www.marketvector.com/indexes/sector/marketvector-global-rare-earth-strategic-metals",
   },
+  // ==========================================
+  // BLOOMBERG INDEX SERVICES
+  // ==========================================
+  {
+    id: "bloomberg-500",
+    symbol: "B500",
+    altSymbols: [
+      "B500:IND",
+      "B500T",
+      "Bloomberg 500",
+      "Bloomberg US Large Cap",
+      "Bloomberg U.S. Large Cap Index",
+      "STXF Benchmark",
+      "STRV Benchmark",
+      "FIV Benchmark",
+    ],
+    name: "Bloomberg 500 Index",
+    providerId: "bloomberg",
+    category: "Large-Cap Equity",
+    assetClass: "Equity",
+    region: "United States",
+    constituentsCount: 500,
+    weightingMethodology: "Float-Adjusted Market Cap",
+    rebalanceFrequency:
+      "Semi-Annual Reconstitution (March, September); Quarterly Weight Updates",
+    launchYear: 2019,
+    trackingEtfs: [
+      {
+        ticker: "STXF",
+        name: "Strive 500 ETF (formerly STRV)",
+        aum: "$1.14B+",
+        trackingType: "passive",
+        strategyNote:
+          "Passively tracks the Bloomberg US Large Cap Index (Bloomberg 500 / B500) at a 0.0545% expense ratio on NYSE Arca (launched Sep 2022 under ticker STRV; updated to STXF in June 2026).",
+      },
+      {
+        ticker: "FIV",
+        name: "Corgi Bloomberg 500 ETF",
+        aum: "$780K+",
+        trackingType: "passive",
+        strategyNote:
+          "Ultra-low-cost (0.01% ER) passive ETF listed on Cboe BZX using full replication of the Bloomberg 500 Index (launched Dec 2026 alongside style variants FIVG, FIVV, and DI).",
+      },
+    ],
+    summary:
+      "Bloomberg's flagship rules-based U.S. large-cap equity benchmark (also known as the Bloomberg US Large Cap Index), tracking the 500 most highly capitalized U.S. companies by free-float market cap.",
+    description:
+      "Launched in September 2019 by Bloomberg Index Services Limited (with historical backfilled data to March 1986), the Bloomberg 500 Index (B500)—formally part of the Bloomberg US Large Cap Equity Index family—is a transparent, strictly rules-based benchmark measuring the 500 largest publicly traded U.S. corporations. Unlike discretionary committee-selected benchmarks that impose multi-quarter GAAP profitability gates, B500 selects constituents purely through quantitative size, free-float, and trading-liquidity screens, capturing fast-growing mega-cap leaders earlier while representing roughly 85% of the investable U.S. equity market. It underpins the $1.1B+ Strive 500 ETF (STXF, formerly STRV), the Corgi Bloomberg 500 ETF (FIV), and MIAX-listed B500 index futures (BX / TBX).",
+    eligibilityCriteria: [
+      "Primary listing on a major U.S. stock exchange (NYSE, NASDAQ, or Cboe) and U.S. country classification within the Bloomberg Global Equity Universe",
+      "Common equities and REITs eligible (excludes BDCs, closed-end funds, ETFs, LPs, and royalty trusts)",
+      "Minimum free-float and trading-liquidity ratio thresholds across trailing observation windows",
+      "Top 500 eligible companies ranked by total market capitalization with Turnover Buffer rules at semi-annual reconstitutions",
+    ],
+    keyCharacteristics: [
+      "Purely rules-based U.S. 500-stock large-cap alternative to the committee-governed S&P 500 without discretionary earnings-committee delays",
+      "Primary underlying benchmark for the $1.14B+ Strive 500 ETF (STXF, formerly STRV) and Corgi Bloomberg 500 ETF (FIV)",
+      "Semi-annual membership reconstitution in March and September with quarterly float-share updates in March, June, September, and December",
+    ],
+    tags: [
+      "Large Cap",
+      "US Core",
+      "Bloomberg 500",
+      "B500",
+      "Bloomberg US Large Cap",
+      "Rules-Based",
+      "Float-Adjusted",
+      "STXF",
+      "STRV",
+      "FIV",
+      "Bloomberg",
+    ],
+    officialUrl: "https://www.bloomberg.com/quote/B500:IND",
+  },
   {
     id: "bloomberg-us-aggregate",
     symbol: "LBUSTRUU",

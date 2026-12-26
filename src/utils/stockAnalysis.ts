@@ -326,7 +326,7 @@ export const KNOWN_ETF_TICKERS = new Set([
   "FXI", "PHYS", "GLD", "IAU", "SLV", "XLK", "XLF", "XLE", "XLV", "XLI",
   "XLP", "XLU", "XLB", "XLC", "XLRE", "SMH", "SOXX", "SOXL", "SOXQ",
   "BSV", "BND", "AGG", "TLT", "IEF", "SHY", "BIL", "HYG", "LQD", "DFAW",
-  "DRAM", "OZEM",
+  "DRAM", "OZEM", "STXF", "STRV", "FIV",
 ]);
 
 /**

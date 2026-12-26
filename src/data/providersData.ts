@@ -178,9 +178,10 @@ export const PROVIDERS_DATA: Record<ProviderId, IndexProvider> = {
     name: "Bloomberg Index Services",
     shortName: "Bloomberg",
     logoText: "Bloomberg",
-    tagline: "Pioneering global fixed income, multi-asset, and ESG benchmarks.",
+    tagline:
+      "Pioneering global fixed income, rules-based equity, and commodity benchmarks.",
     description:
-      "Bloomberg Index Services Limited (BISL) calculates and administers thousands of benchmarks across fixed income, equities, commodities, and currencies. Home to the legendary Bloomberg U.S. Aggregate Bond Index ('The Agg')—originally created by Lehman Brothers in 1973—Bloomberg is the preeminent benchmark standard for global institutional bond and fixed-income investing.",
+      "Bloomberg Index Services Limited (BISL) calculates and administers thousands of rules-based benchmarks across fixed income, equities, commodities, and currencies. Home to the legendary Bloomberg U.S. Aggregate Bond Index ('The Agg')—originally created by Lehman Brothers in 1973—as well as the Bloomberg 500 Index (B500) for U.S. large-cap equities and the Bloomberg Commodity Index (BCOM), Bloomberg is a premier multi-asset institutional benchmark administrator.",
     headquarters: "New York, NY, USA",
     founded: "1973 (Lehman) / 2016 (Bloomberg)",
     website: "https://www.bloomberg.com/professional/product/indices/",
@@ -191,11 +192,12 @@ export const PROVIDERS_DATA: Record<ProviderId, IndexProvider> = {
       "Vanguard",
       "State Street (SPDR)",
       "Charles Schwab",
+      "Strive",
     ],
     coverage:
-      "US & Global Fixed Income, Aggregate Bonds, US Treasuries, Corporate Credit, High Yield, Inflation-Linked (TIPS)",
+      "US & Global Fixed Income, Aggregate Bonds, US Treasuries, Corporate Credit, High Yield, TIPS, US Large-Cap Equities (Bloomberg 500), Broad Commodities (BCOM)",
     marketShareSummary:
-      "Underpins the multi-trillion-dollar institutional fixed income world, including the $120B+ iShares Core U.S. Aggregate Bond ETF (AGG) and the $330B+ Vanguard Total Bond Market fund (BND).",
+      "Underpins the multi-trillion-dollar institutional fixed income world—including the $120B+ iShares Core U.S. Aggregate Bond ETF (AGG) and $330B+ Vanguard Total Bond Market fund (BND)—alongside rules-based U.S. equity ETFs like the $1.1B+ Strive 500 ETF (STXF).",
   },
   stoxx: {
     id: "stoxx",
