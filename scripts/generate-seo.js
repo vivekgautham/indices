@@ -539,7 +539,7 @@ Canonical Site: ${BASE_URL}/
 
 ## Core Sections
 
-- [Global Market Indices Directory](${BASE_URL}/indices/): Browse ${INDICES_DATA.length}+ equity, fixed income, commodity, volatility, and factor indices across ${Object.keys(PROVIDERS_DATA).length} providers with tracking ETFs (US, UCITS, NSE India, HKEX, Shanghai/Shenzhen), weighting methodologies, rebalance rules, and the [Broad Market Matrix](${BASE_URL}/indices/?tab=broad-matrix) comparing U.S. and International broad-market ETFs across BlackRock (iShares), Charles Schwab, Vanguard, State Street (SPDR), and Invesco.
+- [Global Market Indices Directory](${BASE_URL}/indices/): Browse ${INDICES_DATA.length}+ equity, fixed income, commodity, volatility, and factor indices across ${Object.keys(PROVIDERS_DATA).length} providers with tracking ETFs (US, UCITS, NSE India, HKEX, Shanghai/Shenzhen), weighting methodologies, rebalance rules, the [Top 20 U.S. Annual Benchmark Total Return Leaderboard](${BASE_URL}/indices/?tab=leaderboard) (5-year total returns including reinvested dividends across U.S. market indices), and the [Broad Market Matrix](${BASE_URL}/indices/?tab=broad-matrix) comparing U.S. and International broad-market ETFs across BlackRock (iShares), Charles Schwab, Vanguard, State Street (SPDR), and Invesco.
 - [Live Benchmark & Treasury Yield Tracker](${BASE_URL}/tracker/): Daily and 5-year historical data for ${FRED_SERIES_COUNT} benchmarks (S&P 500, Nasdaq 100, Russell 2000, 19 international indices, U.S. Treasury yield curve 3M–30Y, spreads, bond ETF proxies, and 11 S&P 500 sector ETFs).
 - [Top ${TOP_100_INSTITUTIONAL_INVESTORS.length} Institutional & Corporate 13F Filings](${BASE_URL}/13f/): Quarterly SEC Form 13F-HR Top 50 pure-equity holdings, quarter-over-quarter share changes, portfolio weights, CIK filings, Smart Money Top 25 consensus, and interactive Symbol Holdings Lookup (search any stock/ETF ticker to see all holding funds — buying, selling/trimming, or unchanged) across ${FILING_SEASON_INFO.totalCapitalTracked} held by ${TOP_100_INSTITUTIONAL_INVESTORS.length} premier hedge funds, quant firms, sovereign wealth funds, mega asset managers, and corporate strategic filers (Alphabet, NVIDIA, Amazon, SoftBank, Intel, AMD, Uber).
 - [Congressional Stock Trades (STOCK Act PTR Disclosures)](${BASE_URL}/stock-act/): Daily-refreshed official U.S. House of Representatives STOCK Act Periodic Transaction Reports (PTRs) sourced from disclosures-clerk.house.gov (${stockActData?.tradesCount || stockActSummary.tradesCount} transactions across ${stockActData?.uniqueMembersCount || stockActSummary.topMembers.length} members and ${stockActData?.uniqueTickersCount || 0} tickers, latest filing ${stockActData?.latestFilingDate || stockActUpdatedDate}).
@@ -551,6 +551,7 @@ Canonical Site: ${BASE_URL}/
 
 - [Complete Markdown Reference (llms-full.txt)](${BASE_URL}/llms-full.txt): Full structured catalog of all ${INDICES_DATA.length} indices, ${TOP_100_INSTITUTIONAL_INVESTORS.length} 13F institutional filers, STOCK Act disclosures, and ${WORLD_EXCHANGES.length} exchanges in a single Markdown file.
 - [Indices & Tracking ETFs Catalog JSON](${BASE_URL}/data/indices.json): Structured JSON of all ${INDICES_DATA.length} market indices, ${Object.keys(PROVIDERS_DATA).length} providers, methodologies, and US/UCITS tracking ETFs.
+- [Annual U.S. Index Total Return Leaderboard JSON](${BASE_URL}/data/index-leaderboard.json): 5-year calendar and YTD total returns (including reinvested dividends via Yahoo Finance adjusted close) across 138 U.S. domestic market benchmark proxies.
 - [Live Benchmark & Treasury Tracker JSON](${BASE_URL}/data/fred-data.json): Daily observations, 52-week ranges, and daily returns for ${FRED_SERIES_COUNT} U.S., international, macro, and Treasury/bond series plus 11 S&P 500 sector ETFs.
 - [Top 100 SEC Form 13F Filings JSON](${BASE_URL}/data/13f-filings.json): Quarterly SEC Form 13F-HR equity portfolios, top holdings, CIKs, and Smart Money Top 25 consensus.
 - [Congressional Stock Trades (STOCK Act) JSON](${BASE_URL}/data/stock-act-data.json): Daily-refreshed U.S. House STOCK Act Periodic Transaction Reports (PTRs), member trades, dollar ranges, tickers, and source PDF links.
@@ -1060,8 +1061,8 @@ if (fs.existsSync(distDir) && fs.existsSync(path.join(distDir, "index.html"))) {
   // Generate dist/indices/index.html with catalog prerender & self-referencing canonical
   const indicesDir = path.join(distDir, "indices");
   fs.mkdirSync(indicesDir, { recursive: true });
-  const indicesTitle = `Global Market Indices Directory | ${INDICES_DATA.length}+ Benchmarks & Tracking ETFs 📊 | MarketIndices`;
-  const indicesDesc = `Explore and compare ${INDICES_DATA.length}+ global market benchmark indices across S&P, NASDAQ, MSCI, FTSE Russell, NSE India, CSI, STOXX, Nikkei, plus our Broad Market Matrix comparing BlackRock, Schwab, Vanguard, State Street, and Invesco ETFs.`;
+  const indicesTitle = `Global Market Indices Directory | ${INDICES_DATA.length}+ Benchmarks, Annual Total Return Leaderboard & ETFs 📊 | MarketIndices`;
+  const indicesDesc = `Explore and compare ${INDICES_DATA.length}+ global market benchmark indices across S&P, NASDAQ, MSCI, FTSE Russell, Bloomberg, Solactive, NSE India, CSI, STOXX, and Nikkei—including our 5-Year Top 20 Annual USD Total Return Leaderboard and Broad Market ETF Matrix.`;
 
   const indicesBreadcrumbSchema = {
     "@context": "https://schema.org",
@@ -1082,6 +1083,29 @@ if (fs.existsSync(distDir) && fs.existsSync(path.join(distDir, "index.html"))) {
     ],
   };
 
+  const indicesFaqSchema = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: [
+      {
+        "@type": "Question",
+        name: "How is the Top 20 Annual U.S. Market Index Leaderboard calculated?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "The MarketIndices.xyz Leaderboard (/indices/?tab=leaderboard) ranks the Top 20 best-performing U.S. domestic market benchmark indices over each of the last 5 calendar years (including current-year YTD) by Total Return. Returns factor in reinvested cash dividends, bond coupons, and splits using Yahoo Finance Adjusted Close on each index's primary U.S.-listed 1x unleveraged passive tracking ETF.",
+        },
+      },
+      {
+        "@type": "Question",
+        name: "Which index providers and ETFs are covered in the MarketIndices.xyz directory?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: `The directory covers ${INDICES_DATA.length}+ equity, fixed income, commodity, volatility, and digital-asset benchmarks across ${Object.keys(PROVIDERS_DATA).length} global providers (including S&P Dow Jones, Nasdaq, MSCI, FTSE Russell, CRSP, Bloomberg, Solactive, Morningstar, STOXX, NSE India, CSI, Hang Seng, and Nikkei), mapped to passive and active tracking ETFs across U.S., European UCITS, NSE India, HKEX, Tokyo, and Shanghai/Shenzhen exchanges.`,
+        },
+      },
+    ],
+  };
+
   const indicesHtml = injectPrerenderedRoot(
     applySeoMeta(baseHtml, {
       title: indicesTitle,
@@ -1091,7 +1115,7 @@ if (fs.existsSync(distDir) && fs.existsSync(path.join(distDir, "index.html"))) {
     homepagePrerender
   ).replace(
     /<\/head>/i,
-    `  <script type="application/ld+json">\n${JSON.stringify(indicesBreadcrumbSchema, null, 2)}\n  </script>\n</head>`
+    `  <script type="application/ld+json">\n${JSON.stringify(indicesBreadcrumbSchema, null, 2)}\n  </script>\n  <script type="application/ld+json">\n${JSON.stringify(indicesFaqSchema, null, 2)}\n  </script>\n</head>`
   );
 
   fs.writeFileSync(path.join(indicesDir, "index.html"), indicesHtml, "utf8");

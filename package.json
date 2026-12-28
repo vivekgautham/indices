@@ -1,7 +1,7 @@
 {
   "name": "indices",
   "private": true,
-  "version": "0.0.135",
+  "version": "0.0.136",
   "homepage": "https://marketindices.xyz",
   "type": "module",
   "scripts": {
@@ -12,6 +12,7 @@
     "format": "prettier --write 'src/**/*.{js,jsx,ts,tsx,css,html}'",
     "preview": "vite preview",
     "update:tracker": "node scripts/fetch-fred-data.js",
+    "sync:leaderboard": "node scripts/fetch-leaderboard-data.js",
     "sync:earnings": "node scripts/fetch-earnings-data.js",
     "sync:market-cap": "node scripts/fetch-country-market-cap.js",
     "sync:13f": "node scripts/fetch-13f-data.js",

@@ -1,5 +1,6 @@
 import AutoAwesomeIcon from "@mui/icons-material/AutoAwesome";
 import ClearIcon from "@mui/icons-material/Clear";
+import EmojiEventsOutlinedIcon from "@mui/icons-material/EmojiEventsOutlined";
 import ExpandLessIcon from "@mui/icons-material/ExpandLess";
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 import LanguageIcon from "@mui/icons-material/Language";
@@ -36,6 +37,7 @@ import SiteFooter from "../components/layout/SiteFooter";
 import { BroadMarketFundMatrixView } from "../components/etf/BroadMarketFundMatrixView";
 import { EtfDirectoryView } from "../components/etf/EtfDirectoryView";
 import { IndexCard } from "../components/IndexCard";
+import { IndexLeaderboardView } from "../components/IndexLeaderboardView";
 import { IndexTableView } from "../components/IndexTableView";
 import { ProviderHeroBanner } from "../components/ProviderHeroBanner";
 import { ProviderLogo } from "../components/ProviderLogo";
@@ -188,10 +190,11 @@ export default function IndexListPage() {
     [setSearchParams],
   );
 
-  // Derive subtab: "providers" (default) | "active-etfs" | "passive-etfs" | "broad-matrix"
+  // Derive subtab: "providers" (default) | "leaderboard" | "active-etfs" | "passive-etfs" | "broad-matrix"
   const activeSubTab = useMemo<IndicesSubTab>(() => {
     const t = searchParams.get("tab");
     if (
+      t === "leaderboard" ||
       t === "active-etfs" ||
       t === "passive-etfs" ||
       t === "broad-matrix"
@@ -201,9 +204,29 @@ export default function IndexListPage() {
     return "providers";
   }, [searchParams]);
 
+  const currentCalendarYear = new Date().getFullYear();
+  const leaderboardYear = useMemo<number>(() => {
+    const raw = Number(searchParams.get("year"));
+    if (
+      Number.isInteger(raw) &&
+      raw >= currentCalendarYear - 4 &&
+      raw <= currentCalendarYear
+    ) {
+      return raw;
+    }
+    return currentCalendarYear;
+  }, [searchParams, currentCalendarYear]);
+
+  const handleLeaderboardYearChange = (yr: number) => {
+    updateFilterParams({
+      year: yr === currentCalendarYear ? null : String(yr),
+    });
+  };
+
   const handleSubTabChange = (newTab: IndicesSubTab) => {
     updateFilterParams({
       tab: newTab === "providers" ? null : newTab,
+      year: newTab === "leaderboard" ? searchParams.get("year") : null,
     });
   };
 
@@ -441,17 +464,21 @@ export default function IndexListPage() {
   // Set SEO title, description, and canonical URL dynamically based on active subtab
   usePageSeo({
     title:
-      activeSubTab === "active-etfs"
-        ? "Active ETFs & Benchmark Strategies | MarketIndices"
-        : activeSubTab === "passive-etfs"
-          ? "Passive ETFs & Index Tracking Funds | MarketIndices"
-          : "Global Market Indices Directory | Benchmarks & Tracking ETFs | MarketIndices",
+      activeSubTab === "leaderboard"
+        ? `Top 20 Best-Performing U.S. Market Indices (${leaderboardYear}) | Total Return Leaderboard | MarketIndices`
+        : activeSubTab === "active-etfs"
+          ? "Active ETFs & Benchmark Strategies | MarketIndices"
+          : activeSubTab === "passive-etfs"
+            ? "Passive ETFs & Index Tracking Funds | MarketIndices"
+            : "Global Market Indices Directory | Benchmarks & Tracking ETFs | MarketIndices",
     description:
-      activeSubTab === "active-etfs"
-        ? "Explore actively managed ETFs, thematic funds, and factor strategies benchmarked against global equity and fixed-income indices."
-        : activeSubTab === "passive-etfs"
-          ? "Compare low-cost passive index ETFs and UCITS funds tracking S&P 500, Nasdaq-100, MSCI, FTSE Russell, and global market benchmarks."
-          : "Explore and compare 213+ global market benchmark indices across S&P, NASDAQ, MSCI, FTSE Russell, KRX, STOXX, Euronext, Nikkei, and tracking ETFs.",
+      activeSubTab === "leaderboard"
+        ? `Ranked Top 20 best-performing U.S. domestic market benchmark indices in ${leaderboardYear} by Total Return (including reinvested dividends) across the last 5 years.`
+        : activeSubTab === "active-etfs"
+          ? "Explore actively managed ETFs, thematic funds, and factor strategies benchmarked against global equity and fixed-income indices."
+          : activeSubTab === "passive-etfs"
+            ? "Compare low-cost passive index ETFs and UCITS funds tracking S&P 500, Nasdaq-100, MSCI, FTSE Russell, and global market benchmarks."
+            : "Explore and compare 320+ global market benchmark indices across S&P, NASDAQ, MSCI, FTSE Russell, Bloomberg, Solactive, STOXX, Nikkei, U.S. annual total return leaderboards, and tracking ETFs.",
     canonicalPath: "/indices/",
   });
 
@@ -608,30 +635,36 @@ export default function IndexListPage() {
                 color: "#fff",
                 fontWeight: 800,
                 backgroundColor:
-                  activeSubTab === "active-etfs"
-                    ? "rgba(245, 158, 11, 0.22)"
-                    : activeSubTab === "passive-etfs"
-                      ? "rgba(59, 130, 246, 0.22)"
-                      : activeSubTab === "broad-matrix"
-                        ? "rgba(6, 182, 212, 0.22)"
-                        : "rgba(0, 221, 148, 0.22)",
+                  activeSubTab === "leaderboard"
+                    ? "rgba(234, 179, 8, 0.22)"
+                    : activeSubTab === "active-etfs"
+                      ? "rgba(245, 158, 11, 0.22)"
+                      : activeSubTab === "passive-etfs"
+                        ? "rgba(59, 130, 246, 0.22)"
+                        : activeSubTab === "broad-matrix"
+                          ? "rgba(6, 182, 212, 0.22)"
+                          : "rgba(0, 221, 148, 0.22)",
                 border: `1px solid ${
-                  activeSubTab === "active-etfs"
-                    ? "rgba(245, 158, 11, 0.55)"
-                    : activeSubTab === "passive-etfs"
-                      ? "rgba(59, 130, 246, 0.55)"
-                      : activeSubTab === "broad-matrix"
-                        ? "rgba(6, 182, 212, 0.55)"
-                        : "rgba(0, 221, 148, 0.55)"
+                  activeSubTab === "leaderboard"
+                    ? "rgba(250, 204, 21, 0.55)"
+                    : activeSubTab === "active-etfs"
+                      ? "rgba(245, 158, 11, 0.55)"
+                      : activeSubTab === "passive-etfs"
+                        ? "rgba(59, 130, 246, 0.55)"
+                        : activeSubTab === "broad-matrix"
+                          ? "rgba(6, 182, 212, 0.55)"
+                          : "rgba(0, 221, 148, 0.55)"
                 }`,
                 boxShadow:
-                  activeSubTab === "active-etfs"
-                    ? "0 4px 16px rgba(245, 158, 11, 0.25)"
-                    : activeSubTab === "passive-etfs"
-                      ? "0 4px 16px rgba(59, 130, 246, 0.25)"
-                      : activeSubTab === "broad-matrix"
-                        ? "0 4px 16px rgba(6, 182, 212, 0.25)"
-                        : "0 4px 16px rgba(0, 221, 148, 0.25)",
+                  activeSubTab === "leaderboard"
+                    ? "0 4px 16px rgba(234, 179, 8, 0.25)"
+                    : activeSubTab === "active-etfs"
+                      ? "0 4px 16px rgba(245, 158, 11, 0.25)"
+                      : activeSubTab === "passive-etfs"
+                        ? "0 4px 16px rgba(59, 130, 246, 0.25)"
+                        : activeSubTab === "broad-matrix"
+                          ? "0 4px 16px rgba(6, 182, 212, 0.25)"
+                          : "0 4px 16px rgba(0, 221, 148, 0.25)",
               },
             },
           }}
@@ -657,6 +690,37 @@ export default function IndexListPage() {
                         : "rgba(255, 255, 255, 0.08)",
                     color:
                       activeSubTab === "providers" ? "#00DD94" : "text.secondary",
+                  }}
+                />
+              </Stack>
+            }
+          />
+
+          <Tab
+            value="leaderboard"
+            icon={
+              <EmojiEventsOutlinedIcon sx={{ fontSize: { xs: 17, sm: 19 } }} />
+            }
+            iconPosition="start"
+            label={
+              <Stack direction="row" alignItems="center" spacing={0.75}>
+                <span>Leaderboard</span>
+                <Chip
+                  label="Top 20"
+                  size="small"
+                  sx={{
+                    height: 20,
+                    fontSize: "0.66rem",
+                    fontWeight: 800,
+                    borderRadius: 1.25,
+                    backgroundColor:
+                      activeSubTab === "leaderboard"
+                        ? "rgba(250, 204, 21, 0.32)"
+                        : "rgba(255, 255, 255, 0.08)",
+                    color:
+                      activeSubTab === "leaderboard"
+                        ? "#fde047"
+                        : "text.secondary",
                   }}
                 />
               </Stack>
@@ -1755,7 +1819,16 @@ export default function IndexListPage() {
         </>
       )}
 
-      {/* Tab 2: Active ETFs View */}
+      {/* Tab 2: Annual Total Return Leaderboard */}
+      {activeSubTab === "leaderboard" && (
+        <IndexLeaderboardView
+          indices={indices}
+          selectedYear={leaderboardYear}
+          onSelectYear={handleLeaderboardYearChange}
+        />
+      )}
+
+      {/* Tab 3: Active ETFs View */}
       {activeSubTab === "active-etfs" && (
         <EtfDirectoryView mode="active" indices={indices} />
       )}

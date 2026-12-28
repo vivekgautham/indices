@@ -85,9 +85,37 @@ export interface MarketIndex {
 
 export type IndicesSubTab =
   | "providers"
+  | "leaderboard"
   | "active-etfs"
   | "passive-etfs"
   | "broad-matrix";
+
+export interface LeaderboardYearReturn {
+  totalReturnPct: number;
+  priceReturnPct: number;
+  dividendContributionPct: number;
+  proxyTicker: string;
+}
+
+export interface LeaderboardBenchmarkEntry {
+  indexId: string;
+  proxyTicker: string;
+  yahooSymbol: string;
+  proxyName: string;
+  currency: string;
+  returns: Record<string, LeaderboardYearReturn | undefined>;
+}
+
+export interface IndexLeaderboardDataset {
+  updatedAt: string;
+  asOfDate: string;
+  currentYear: number;
+  years: number[];
+  region?: string;
+  benchmarkCount: number;
+  methodology: string;
+  benchmarks: LeaderboardBenchmarkEntry[];
+}
 
 export interface FlatEtfItem {
   ticker: string;

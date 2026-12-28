@@ -50,6 +50,11 @@ jobs:
         run: |
           node scripts/fetch-country-market-cap.js
 
+      - name: Refresh Annual Index Total Return Leaderboard
+        continue-on-error: true
+        run: |
+          node scripts/fetch-leaderboard-data.js
+
       - name: Check for New SEC 13F Institutional Filings
         run: |
           node scripts/fetch-13f-data.js
