@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-28T01:35:31.917Z",
+  "updatedAt": "2026-12-28T06:46:56.413Z",
   "asOfDate": "2026-12-24",
   "currentYear": 2026,
   "years": [
@@ -4028,7 +4028,7 @@
         "2023": {
           "totalReturnPct": 12.42,
           "priceReturnPct": 5.26,
-          "dividendContributionPct": 7.16,
+          "dividendContributionPct": 7.17,
           "proxyTicker": "JNK"
         },
         "2024": {
