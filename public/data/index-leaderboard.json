@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-29T04:38:24.409Z",
+  "updatedAt": "2026-12-29T07:16:26.642Z",
   "asOfDate": "2026-12-28",
   "currentYear": 2026,
   "years": [
@@ -893,7 +893,7 @@
         "2024": {
           "totalReturnPct": 45.82,
           "priceReturnPct": 45.06,
-          "dividendContributionPct": 0.76,
+          "dividendContributionPct": 0.75,
           "proxyTicker": "SPMO"
         },
         "2025": {
