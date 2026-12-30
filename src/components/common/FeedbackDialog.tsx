@@ -115,8 +115,8 @@ export const FeedbackDialog: React.FC<FeedbackDialogProps> = ({
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
   const [includePageUrl, setIncludePageUrl] = useState(true);
-  // Hidden anti-bot honeypot field (must remain empty for human users)
-  const [botcheck, setBotcheck] = useState("");
+  // Hidden anti-bot honeypot checkbox (must remain unchecked for human users; avoids browser text-autofill false positives)
+  const [botChecked, setBotChecked] = useState(false);
 
   const [status, setStatus] = useState<
     "idle" | "submitting" | "success" | "error"
@@ -164,8 +164,8 @@ export const FeedbackDialog: React.FC<FeedbackDialogProps> = ({
     e.preventDefault();
     setErrorMsg("");
 
-    // Silent drop if hidden honeypot field was filled by an automated bot
-    if (botcheck.trim().length > 0) {
+    // Silent drop only if hidden honeypot checkbox was checked by an automated bot
+    if (botChecked) {
       setStatus("success");
       return;
     }
@@ -227,8 +227,11 @@ export const FeedbackDialog: React.FC<FeedbackDialogProps> = ({
     const cleanName = sanitizeLine(trimmedName, MAX_NAME_LENGTH);
     const cleanEmail = sanitizeLine(trimmedEmail, MAX_EMAIL_LENGTH);
     const cleanMessage = sanitizeBodyText(trimmedMessage);
-    const currentPageUrl =
-      typeof window !== "undefined" ? window.location.href : "";
+    // Send relative route path rather than full http(s):// URL so Web3Forms spam filters don't score it as link spam
+    const currentPagePath =
+      typeof window !== "undefined"
+        ? `${window.location.pathname}${window.location.search}`
+        : "";
 
     try {
       const formData = new FormData();
@@ -243,12 +246,15 @@ export const FeedbackDialog: React.FC<FeedbackDialogProps> = ({
       formData.append("replyto", cleanEmail);
       formData.append("topic", activeTopic.label);
       formData.append("message", cleanMessage);
-      if (includePageUrl && currentPageUrl) {
-        formData.append("page_url", currentPageUrl);
+      if (includePageUrl && currentPagePath) {
+        formData.append("page", currentPagePath);
       }
 
       const res = await fetch(WEB3FORMS_ENDPOINT, {
         method: "POST",
+        headers: {
+          Accept: "application/json",
+        },
         body: formData,
       });
 
@@ -464,27 +470,6 @@ export const FeedbackDialog: React.FC<FeedbackDialogProps> = ({
           </Box>
         ) : (
           <Box component="form" onSubmit={handleSubmit} noValidate>
-            {/* Hidden Honeypot Trap for Automated Bots */}
-            <Box
-              aria-hidden="true"
-              sx={{
-                position: "absolute",
-                left: "-9999px",
-                width: "1px",
-                height: "1px",
-                overflow: "hidden",
-              }}
-            >
-              <input
-                type="text"
-                name="botcheck"
-                tabIndex={-1}
-                autoComplete="off"
-                value={botcheck}
-                onChange={(e) => setBotcheck(e.target.value)}
-              />
-            </Box>
-
             {/* Topic Selector Chips */}
             <Typography
               variant="caption"
@@ -546,6 +531,7 @@ export const FeedbackDialog: React.FC<FeedbackDialogProps> = ({
               sx={{ mb: 1.75 }}
             >
               <TextField
+                name="name"
                 label="Your Name"
                 required
                 size="small"
@@ -563,6 +549,7 @@ export const FeedbackDialog: React.FC<FeedbackDialogProps> = ({
                 sx={inputStyles}
               />
               <TextField
+                name="email"
                 label="Your Email"
                 type="email"
                 required
@@ -587,6 +574,7 @@ export const FeedbackDialog: React.FC<FeedbackDialogProps> = ({
 
             {/* Message Input */}
             <TextField
+              name="message"
               label="Comments or Feedback"
               required
               multiline
@@ -711,6 +699,17 @@ export const FeedbackDialog: React.FC<FeedbackDialogProps> = ({
                 Your email is only used if we need to reply to your feedback.
               </Typography>
             </Stack>
+
+            {/* Official Web3Forms Checkbox Honeypot (placed at end so browser autofill never touches it) */}
+            <input
+              type="checkbox"
+              name="botcheck"
+              tabIndex={-1}
+              aria-hidden="true"
+              checked={botChecked}
+              onChange={(e) => setBotChecked(e.target.checked)}
+              style={{ display: "none" }}
+            />
           </Box>
         )}
       </DialogContent>
