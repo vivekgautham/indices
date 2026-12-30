@@ -1,7 +1,9 @@
 import KeyboardArrowUpIcon from "@mui/icons-material/KeyboardArrowUp";
+import MailOutlineIcon from "@mui/icons-material/MailOutline";
 import { Box, Button, Stack, Typography } from "@mui/material";
-import React from "react";
+import React, { useState } from "react";
 import { Link as RouterLink } from "react-router-dom";
+import FeedbackDialog from "../common/FeedbackDialog";
 import AppVersionBadge from "./AppVersionBadge";
 import CopyrightBadge from "./CopyrightBadge";
 
@@ -10,6 +12,8 @@ interface SiteFooterProps {
 }
 
 export const SiteFooter: React.FC<SiteFooterProps> = ({ sx = {} }) => {
+  const [feedbackOpen, setFeedbackOpen] = useState(false);
+
   const handleScrollTop = () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
@@ -217,26 +221,61 @@ export const SiteFooter: React.FC<SiteFooterProps> = ({ sx = {} }) => {
           <AppVersionBadge />
         </Stack>
 
-        <Button
-          size="small"
-          onClick={handleScrollTop}
-          endIcon={<KeyboardArrowUpIcon sx={{ fontSize: 18 }} />}
-          sx={{
-            fontSize: "0.75rem",
-            color: "text.secondary",
-            borderRadius: "8px",
-            textTransform: "none",
-            alignSelf: { xs: "flex-start", sm: "auto" },
-            "&:hover": {
-              color: "text.primary",
-              backgroundColor:
-                "var(--indices-card-hover-bg, rgba(255, 255, 255, 0.05))",
-            },
-          }}
+        <Stack
+          direction="row"
+          alignItems="center"
+          spacing={1.25}
+          sx={{ alignSelf: { xs: "flex-start", sm: "auto" } }}
         >
-          Back to Top
-        </Button>
+          <Button
+            size="small"
+            variant="outlined"
+            onClick={() => setFeedbackOpen(true)}
+            startIcon={<MailOutlineIcon sx={{ fontSize: 16 }} />}
+            sx={{
+              fontSize: "0.75rem",
+              fontWeight: 700,
+              color: "#00DD94",
+              borderColor: "rgba(0, 221, 148, 0.32)",
+              backgroundColor: "rgba(0, 221, 148, 0.06)",
+              borderRadius: "8px",
+              textTransform: "none",
+              px: 1.4,
+              py: 0.45,
+              "&:hover": {
+                borderColor: "#00DD94",
+                backgroundColor: "rgba(0, 221, 148, 0.14)",
+              },
+            }}
+          >
+            Send Feedback
+          </Button>
+
+          <Button
+            size="small"
+            onClick={handleScrollTop}
+            endIcon={<KeyboardArrowUpIcon sx={{ fontSize: 18 }} />}
+            sx={{
+              fontSize: "0.75rem",
+              color: "text.secondary",
+              borderRadius: "8px",
+              textTransform: "none",
+              "&:hover": {
+                color: "text.primary",
+                backgroundColor:
+                  "var(--indices-card-hover-bg, rgba(255, 255, 255, 0.05))",
+              },
+            }}
+          >
+            Back to Top
+          </Button>
+        </Stack>
       </Box>
+
+      <FeedbackDialog
+        open={feedbackOpen}
+        onClose={() => setFeedbackOpen(false)}
+      />
     </Box>
   );
 };
