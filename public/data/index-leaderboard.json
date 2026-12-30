@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-30T06:39:09.980Z",
-  "asOfDate": "2026-12-29",
+  "updatedAt": "2026-12-30T16:50:21.061Z",
+  "asOfDate": "2026-12-30",
   "currentYear": 2026,
   "years": [
     2026,
@@ -45,9 +45,9 @@
           "proxyTicker": "SPY"
         },
         "2026": {
-          "totalReturnPct": 9.17,
-          "priceReturnPct": 7.97,
-          "dividendContributionPct": 1.2,
+          "totalReturnPct": 8.44,
+          "priceReturnPct": 7.25,
+          "dividendContributionPct": 1.19,
           "proxyTicker": "SPY"
         }
       }
@@ -84,8 +84,8 @@
           "proxyTicker": "XLG"
         },
         "2026": {
-          "totalReturnPct": 0.27,
-          "priceReturnPct": -0.44,
+          "totalReturnPct": -0.52,
+          "priceReturnPct": -1.21,
           "dividendContributionPct": 0.7,
           "proxyTicker": "XLG"
         }
@@ -123,9 +123,9 @@
           "proxyTicker": "DIA"
         },
         "2026": {
-          "totalReturnPct": 6.37,
-          "priceReturnPct": 4.83,
-          "dividendContributionPct": 1.53,
+          "totalReturnPct": 5.63,
+          "priceReturnPct": 4.1,
+          "dividendContributionPct": 1.52,
           "proxyTicker": "DIA"
         }
       }
@@ -162,9 +162,9 @@
           "proxyTicker": "IJH"
         },
         "2026": {
-          "totalReturnPct": 9.84,
-          "priceReturnPct": 8.42,
-          "dividendContributionPct": 1.41,
+          "totalReturnPct": 8.8,
+          "priceReturnPct": 7.41,
+          "dividendContributionPct": 1.4,
           "proxyTicker": "IJH"
         }
       }
@@ -201,9 +201,9 @@
           "proxyTicker": "IJR"
         },
         "2026": {
-          "totalReturnPct": 12.87,
-          "priceReturnPct": 11.29,
-          "dividendContributionPct": 1.58,
+          "totalReturnPct": 11.42,
+          "priceReturnPct": 9.86,
+          "dividendContributionPct": 1.56,
           "proxyTicker": "IJR"
         }
       }
@@ -240,9 +240,9 @@
           "proxyTicker": "SPTM"
         },
         "2026": {
-          "totalReturnPct": 9.33,
-          "priceReturnPct": 8.06,
-          "dividendContributionPct": 1.27,
+          "totalReturnPct": 8.54,
+          "priceReturnPct": 7.28,
+          "dividendContributionPct": 1.26,
           "proxyTicker": "SPTM"
         }
       }
@@ -279,9 +279,9 @@
           "proxyTicker": "ITOT"
         },
         "2026": {
-          "totalReturnPct": 9.29,
-          "priceReturnPct": 8.04,
-          "dividendContributionPct": 1.25,
+          "totalReturnPct": 8.57,
+          "priceReturnPct": 7.33,
+          "dividendContributionPct": 1.24,
           "proxyTicker": "ITOT"
         }
       }
@@ -318,9 +318,9 @@
           "proxyTicker": "VXF"
         },
         "2026": {
-          "totalReturnPct": 9.52,
-          "priceReturnPct": 8.32,
-          "dividendContributionPct": 1.2,
+          "totalReturnPct": 8.42,
+          "priceReturnPct": 7.24,
+          "dividendContributionPct": 1.19,
           "proxyTicker": "VXF"
         }
       }
@@ -357,8 +357,8 @@
           "proxyTicker": "SCHB"
         },
         "2026": {
-          "totalReturnPct": 9.29,
-          "priceReturnPct": 8.04,
+          "totalReturnPct": 8.56,
+          "priceReturnPct": 7.33,
           "dividendContributionPct": 1.24,
           "proxyTicker": "SCHB"
         }
@@ -396,9 +396,9 @@
           "proxyTicker": "SCHX"
         },
         "2026": {
-          "totalReturnPct": 9.08,
-          "priceReturnPct": 7.84,
-          "dividendContributionPct": 1.24,
+          "totalReturnPct": 8.33,
+          "priceReturnPct": 7.1,
+          "dividendContributionPct": 1.23,
           "proxyTicker": "SCHX"
         }
       }
@@ -435,9 +435,9 @@
           "proxyTicker": "SCHM"
         },
         "2026": {
-          "totalReturnPct": 15.83,
-          "priceReturnPct": 14.17,
-          "dividendContributionPct": 1.66,
+          "totalReturnPct": 14.98,
+          "priceReturnPct": 13.34,
+          "dividendContributionPct": 1.65,
           "proxyTicker": "SCHM"
         }
       }
@@ -474,9 +474,9 @@
           "proxyTicker": "RSP"
         },
         "2026": {
-          "totalReturnPct": 15.27,
-          "priceReturnPct": 13.48,
-          "dividendContributionPct": 1.79,
+          "totalReturnPct": 14.47,
+          "priceReturnPct": 12.69,
+          "dividendContributionPct": 1.78,
           "proxyTicker": "RSP"
         }
       }
@@ -513,9 +513,9 @@
           "proxyTicker": "RWL"
         },
         "2026": {
-          "totalReturnPct": 18.22,
-          "priceReturnPct": 16.62,
-          "dividendContributionPct": 1.6,
+          "totalReturnPct": 17.45,
+          "priceReturnPct": 15.86,
+          "dividendContributionPct": 1.59,
           "proxyTicker": "RWL"
         }
       }
@@ -552,9 +552,9 @@
           "proxyTicker": "NOBL"
         },
         "2026": {
-          "totalReturnPct": 15.83,
-          "priceReturnPct": 13.21,
-          "dividendContributionPct": 2.62,
+          "totalReturnPct": 15.05,
+          "priceReturnPct": 12.45,
+          "dividendContributionPct": 2.6,
           "proxyTicker": "NOBL"
         }
       }
@@ -591,9 +591,9 @@
           "proxyTicker": "SCHD"
         },
         "2026": {
-          "totalReturnPct": 31.66,
-          "priceReturnPct": 27.49,
-          "dividendContributionPct": 4.17,
+          "totalReturnPct": 31.06,
+          "priceReturnPct": 26.9,
+          "dividendContributionPct": 4.15,
           "proxyTicker": "SCHD"
         }
       }
@@ -630,9 +630,9 @@
           "proxyTicker": "XYLD"
         },
         "2026": {
-          "totalReturnPct": 8.94,
-          "priceReturnPct": -2.04,
-          "dividendContributionPct": 10.98,
+          "totalReturnPct": 5.76,
+          "priceReturnPct": -4.9,
+          "dividendContributionPct": 10.66,
           "proxyTicker": "XYLD"
         }
       }
@@ -669,9 +669,9 @@
           "proxyTicker": "SPYG"
         },
         "2026": {
-          "totalReturnPct": 5.21,
-          "priceReturnPct": 4.66,
-          "dividendContributionPct": 0.55,
+          "totalReturnPct": 4.32,
+          "priceReturnPct": 3.78,
+          "dividendContributionPct": 0.54,
           "proxyTicker": "SPYG"
         }
       }
@@ -708,8 +708,8 @@
           "proxyTicker": "SCHG"
         },
         "2026": {
-          "totalReturnPct": 3.02,
-          "priceReturnPct": 2.51,
+          "totalReturnPct": 2.33,
+          "priceReturnPct": 1.84,
           "dividendContributionPct": 0.5,
           "proxyTicker": "SCHG"
         }
@@ -747,9 +747,9 @@
           "proxyTicker": "SCHV"
         },
         "2026": {
-          "totalReturnPct": 17.18,
-          "priceReturnPct": 14.93,
-          "dividendContributionPct": 2.25,
+          "totalReturnPct": 16.45,
+          "priceReturnPct": 14.22,
+          "dividendContributionPct": 2.23,
           "proxyTicker": "SCHV"
         }
       }
@@ -786,9 +786,9 @@
           "proxyTicker": "SPYV"
         },
         "2026": {
-          "totalReturnPct": 13.73,
-          "priceReturnPct": 11.76,
-          "dividendContributionPct": 1.97,
+          "totalReturnPct": 13.21,
+          "priceReturnPct": 11.25,
+          "dividendContributionPct": 1.96,
           "proxyTicker": "SPYV"
         }
       }
@@ -825,9 +825,9 @@
           "proxyTicker": "IUSV"
         },
         "2026": {
-          "totalReturnPct": 13.49,
-          "priceReturnPct": 11.44,
-          "dividendContributionPct": 2.05,
+          "totalReturnPct": 12.9,
+          "priceReturnPct": 10.86,
+          "dividendContributionPct": 2.04,
           "proxyTicker": "IUSV"
         }
       }
@@ -864,8 +864,8 @@
           "proxyTicker": "IUSG"
         },
         "2026": {
-          "totalReturnPct": 5.6,
-          "priceReturnPct": 5.01,
+          "totalReturnPct": 4.72,
+          "priceReturnPct": 4.14,
           "dividendContributionPct": 0.58,
           "proxyTicker": "IUSG"
         }
@@ -903,8 +903,8 @@
           "proxyTicker": "SPMO"
         },
         "2026": {
-          "totalReturnPct": 8.28,
-          "priceReturnPct": 7.4,
+          "totalReturnPct": 7.55,
+          "priceReturnPct": 6.68,
           "dividendContributionPct": 0.87,
           "proxyTicker": "SPMO"
         }
@@ -942,9 +942,9 @@
           "proxyTicker": "SPHQ"
         },
         "2026": {
-          "totalReturnPct": 13.65,
-          "priceReturnPct": 12.42,
-          "dividendContributionPct": 1.23,
+          "totalReturnPct": 13.08,
+          "priceReturnPct": 11.86,
+          "dividendContributionPct": 1.22,
           "proxyTicker": "SPHQ"
         }
       }
@@ -981,8 +981,8 @@
           "proxyTicker": "FDMO"
         },
         "2026": {
-          "totalReturnPct": 2.56,
-          "priceReturnPct": 2.07,
+          "totalReturnPct": 1.61,
+          "priceReturnPct": 1.12,
           "dividendContributionPct": 0.49,
           "proxyTicker": "FDMO"
         }
@@ -1020,9 +1020,9 @@
           "proxyTicker": "XMMO"
         },
         "2026": {
-          "totalReturnPct": -2.47,
-          "priceReturnPct": -3.13,
-          "dividendContributionPct": 0.67,
+          "totalReturnPct": -3.39,
+          "priceReturnPct": -4.05,
+          "dividendContributionPct": 0.66,
           "proxyTicker": "XMMO"
         }
       }
@@ -1059,9 +1059,9 @@
           "proxyTicker": "XSMO"
         },
         "2026": {
-          "totalReturnPct": 7.61,
-          "priceReturnPct": 6.46,
-          "dividendContributionPct": 1.15,
+          "totalReturnPct": 6.23,
+          "priceReturnPct": 5.1,
+          "dividendContributionPct": 1.14,
           "proxyTicker": "XSMO"
         }
       }
@@ -1098,8 +1098,8 @@
           "proxyTicker": "SPGP"
         },
         "2026": {
-          "totalReturnPct": 8.91,
-          "priceReturnPct": 8.1,
+          "totalReturnPct": 8.24,
+          "priceReturnPct": 7.43,
           "dividendContributionPct": 0.81,
           "proxyTicker": "SPGP"
         }
@@ -1137,8 +1137,8 @@
           "proxyTicker": "GRPM"
         },
         "2026": {
-          "totalReturnPct": 20.2,
-          "priceReturnPct": 19.55,
+          "totalReturnPct": 19.45,
+          "priceReturnPct": 18.81,
           "dividendContributionPct": 0.65,
           "proxyTicker": "GRPM"
         }
@@ -1176,8 +1176,8 @@
           "proxyTicker": "XLK"
         },
         "2026": {
-          "totalReturnPct": 16.1,
-          "priceReturnPct": 15.51,
+          "totalReturnPct": 15.73,
+          "priceReturnPct": 15.14,
           "dividendContributionPct": 0.59,
           "proxyTicker": "XLK"
         }
@@ -1215,9 +1215,9 @@
           "proxyTicker": "XLP"
         },
         "2026": {
-          "totalReturnPct": 18.28,
-          "priceReturnPct": 14.88,
-          "dividendContributionPct": 3.4,
+          "totalReturnPct": 17.34,
+          "priceReturnPct": 13.97,
+          "dividendContributionPct": 3.37,
           "proxyTicker": "XLP"
         }
       }
@@ -1254,9 +1254,9 @@
           "proxyTicker": "XLE"
         },
         "2026": {
-          "totalReturnPct": 44.91,
-          "priceReturnPct": 41.15,
-          "dividendContributionPct": 3.76,
+          "totalReturnPct": 44.04,
+          "priceReturnPct": 40.3,
+          "dividendContributionPct": 3.74,
           "proxyTicker": "XLE"
         }
       }
@@ -1293,9 +1293,9 @@
           "proxyTicker": "XLI"
         },
         "2026": {
-          "totalReturnPct": 10.26,
-          "priceReturnPct": 9.03,
-          "dividendContributionPct": 1.23,
+          "totalReturnPct": 9.37,
+          "priceReturnPct": 8.15,
+          "dividendContributionPct": 1.22,
           "proxyTicker": "XLI"
         }
       }
@@ -1332,8 +1332,8 @@
           "proxyTicker": "XAR"
         },
         "2026": {
-          "totalReturnPct": -1.43,
-          "priceReturnPct": -1.61,
+          "totalReturnPct": -2.12,
+          "priceReturnPct": -2.3,
           "dividendContributionPct": 0.18,
           "proxyTicker": "XAR"
         }
@@ -1371,8 +1371,8 @@
           "proxyTicker": "ITA"
         },
         "2026": {
-          "totalReturnPct": 5.27,
-          "priceReturnPct": 4.86,
+          "totalReturnPct": 4.55,
+          "priceReturnPct": 4.15,
           "dividendContributionPct": 0.41,
           "proxyTicker": "ITA"
         }
@@ -1410,8 +1410,8 @@
           "proxyTicker": "XBI"
         },
         "2026": {
-          "totalReturnPct": 27.02,
-          "priceReturnPct": 26.89,
+          "totalReturnPct": 24.29,
+          "priceReturnPct": 24.17,
           "dividendContributionPct": 0.12,
           "proxyTicker": "XBI"
         }
@@ -1449,9 +1449,9 @@
           "proxyTicker": "XPH"
         },
         "2026": {
-          "totalReturnPct": 21.1,
-          "priceReturnPct": 19.98,
-          "dividendContributionPct": 1.12,
+          "totalReturnPct": 18.07,
+          "priceReturnPct": 16.98,
+          "dividendContributionPct": 1.09,
           "proxyTicker": "XPH"
         }
       }
@@ -1488,9 +1488,9 @@
           "proxyTicker": "IHE"
         },
         "2026": {
-          "totalReturnPct": 25.51,
-          "priceReturnPct": 21.96,
-          "dividendContributionPct": 3.54,
+          "totalReturnPct": 24.2,
+          "priceReturnPct": 20.69,
+          "dividendContributionPct": 3.51,
           "proxyTicker": "IHE"
         }
       }
@@ -1527,9 +1527,9 @@
           "proxyTicker": "IAK"
         },
         "2026": {
-          "totalReturnPct": 9.75,
-          "priceReturnPct": 7.05,
-          "dividendContributionPct": 2.7,
+          "totalReturnPct": 9.02,
+          "priceReturnPct": 6.34,
+          "dividendContributionPct": 2.68,
           "proxyTicker": "IAK"
         }
       }
@@ -1566,9 +1566,9 @@
           "proxyTicker": "KIE"
         },
         "2026": {
-          "totalReturnPct": 5.18,
-          "priceReturnPct": 3.41,
-          "dividendContributionPct": 1.77,
+          "totalReturnPct": 4.23,
+          "priceReturnPct": 2.48,
+          "dividendContributionPct": 1.75,
           "proxyTicker": "KIE"
         }
       }
@@ -1605,9 +1605,9 @@
           "proxyTicker": "KBWP"
         },
         "2026": {
-          "totalReturnPct": 11.77,
-          "priceReturnPct": 9.66,
-          "dividendContributionPct": 2.11,
+          "totalReturnPct": 11.1,
+          "priceReturnPct": 9,
+          "dividendContributionPct": 2.09,
           "proxyTicker": "KBWP"
         }
       }
@@ -1644,9 +1644,9 @@
           "proxyTicker": "IAT"
         },
         "2026": {
-          "totalReturnPct": -3.46,
-          "priceReturnPct": -6,
-          "dividendContributionPct": 2.54,
+          "totalReturnPct": -4.73,
+          "priceReturnPct": -7.23,
+          "dividendContributionPct": 2.51,
           "proxyTicker": "IAT"
         }
       }
@@ -1683,9 +1683,9 @@
           "proxyTicker": "XME"
         },
         "2026": {
-          "totalReturnPct": -12.66,
-          "priceReturnPct": -13.04,
-          "dividendContributionPct": 0.38,
+          "totalReturnPct": -14.61,
+          "priceReturnPct": -14.98,
+          "dividendContributionPct": 0.37,
           "proxyTicker": "XME"
         }
       }
@@ -1722,9 +1722,9 @@
           "proxyTicker": "IWM"
         },
         "2026": {
-          "totalReturnPct": 9.47,
-          "priceReturnPct": 8.3,
-          "dividendContributionPct": 1.18,
+          "totalReturnPct": 7.87,
+          "priceReturnPct": 6.72,
+          "dividendContributionPct": 1.16,
           "proxyTicker": "IWM"
         }
       }
@@ -1761,8 +1761,8 @@
           "proxyTicker": "IWB"
         },
         "2026": {
-          "totalReturnPct": 9.08,
-          "priceReturnPct": 7.95,
+          "totalReturnPct": 8.39,
+          "priceReturnPct": 7.27,
           "dividendContributionPct": 1.12,
           "proxyTicker": "IWB"
         }
@@ -1800,8 +1800,8 @@
           "proxyTicker": "IWF"
         },
         "2026": {
-          "totalReturnPct": -4.15,
-          "priceReturnPct": -4.53,
+          "totalReturnPct": -4.87,
+          "priceReturnPct": -5.25,
           "dividendContributionPct": 0.38,
           "proxyTicker": "IWF"
         }
@@ -1839,9 +1839,9 @@
           "proxyTicker": "IWD"
         },
         "2026": {
-          "totalReturnPct": 23.58,
-          "priceReturnPct": 21.66,
-          "dividendContributionPct": 1.93,
+          "totalReturnPct": 22.9,
+          "priceReturnPct": 20.99,
+          "dividendContributionPct": 1.92,
           "proxyTicker": "IWD"
         }
       }
@@ -1878,9 +1878,9 @@
           "proxyTicker": "IWR"
         },
         "2026": {
-          "totalReturnPct": 14.13,
-          "priceReturnPct": 12.6,
-          "dividendContributionPct": 1.53,
+          "totalReturnPct": 13.3,
+          "priceReturnPct": 11.78,
+          "dividendContributionPct": 1.52,
           "proxyTicker": "IWR"
         }
       }
@@ -1917,9 +1917,9 @@
           "proxyTicker": "IWS"
         },
         "2026": {
-          "totalReturnPct": 20.2,
-          "priceReturnPct": 18.31,
-          "dividendContributionPct": 1.89,
+          "totalReturnPct": 19.28,
+          "priceReturnPct": 17.41,
+          "dividendContributionPct": 1.88,
           "proxyTicker": "IWS"
         }
       }
@@ -1995,9 +1995,9 @@
           "proxyTicker": "JQUA"
         },
         "2026": {
-          "totalReturnPct": 19.99,
-          "priceReturnPct": 18.5,
-          "dividendContributionPct": 1.49,
+          "totalReturnPct": 19.54,
+          "priceReturnPct": 18.06,
+          "dividendContributionPct": 1.48,
           "proxyTicker": "JQUA"
         }
       }
@@ -2034,8 +2034,8 @@
           "proxyTicker": "IYW"
         },
         "2026": {
-          "totalReturnPct": 12.43,
-          "priceReturnPct": 12.28,
+          "totalReturnPct": 11.91,
+          "priceReturnPct": 11.76,
           "dividendContributionPct": 0.15,
           "proxyTicker": "IYW"
         }
@@ -2073,9 +2073,9 @@
           "proxyTicker": "IWV"
         },
         "2026": {
-          "totalReturnPct": 9.18,
-          "priceReturnPct": 8.09,
-          "dividendContributionPct": 1.09,
+          "totalReturnPct": 8.41,
+          "priceReturnPct": 7.33,
+          "dividendContributionPct": 1.08,
           "proxyTicker": "IWV"
         }
       }
@@ -2112,9 +2112,9 @@
           "proxyTicker": "VYM"
         },
         "2026": {
-          "totalReturnPct": 14.5,
-          "priceReturnPct": 12.5,
-          "dividendContributionPct": 2,
+          "totalReturnPct": 13.83,
+          "priceReturnPct": 11.84,
+          "dividendContributionPct": 1.98,
           "proxyTicker": "VYM"
         }
       }
@@ -2151,9 +2151,9 @@
           "proxyTicker": "SUSL"
         },
         "2026": {
-          "totalReturnPct": 4.85,
-          "priceReturnPct": 3.66,
-          "dividendContributionPct": 1.19,
+          "totalReturnPct": 4.13,
+          "priceReturnPct": 2.94,
+          "dividendContributionPct": 1.18,
           "proxyTicker": "SUSL"
         }
       }
@@ -2190,8 +2190,8 @@
           "proxyTicker": "VGT"
         },
         "2026": {
-          "totalReturnPct": 15.25,
-          "priceReturnPct": 14.78,
+          "totalReturnPct": 14.89,
+          "priceReturnPct": 14.43,
           "dividendContributionPct": 0.47,
           "proxyTicker": "VGT"
         }
@@ -2229,9 +2229,9 @@
           "proxyTicker": "FSTA"
         },
         "2026": {
-          "totalReturnPct": 18.62,
-          "priceReturnPct": 15.61,
-          "dividendContributionPct": 3,
+          "totalReturnPct": 17.78,
+          "priceReturnPct": 14.8,
+          "dividendContributionPct": 2.98,
           "proxyTicker": "FSTA"
         }
       }
@@ -2268,9 +2268,9 @@
           "proxyTicker": "VIS"
         },
         "2026": {
-          "totalReturnPct": 9.75,
-          "priceReturnPct": 8.64,
-          "dividendContributionPct": 1.11,
+          "totalReturnPct": 8.82,
+          "priceReturnPct": 7.71,
+          "dividendContributionPct": 1.1,
           "proxyTicker": "VIS"
         }
       }
@@ -2307,9 +2307,9 @@
           "proxyTicker": "VFH"
         },
         "2026": {
-          "totalReturnPct": 2.18,
-          "priceReturnPct": 0.43,
-          "dividendContributionPct": 1.76,
+          "totalReturnPct": 1.37,
+          "priceReturnPct": -0.37,
+          "dividendContributionPct": 1.74,
           "proxyTicker": "VFH"
         }
       }
@@ -2346,9 +2346,9 @@
           "proxyTicker": "VHT"
         },
         "2026": {
-          "totalReturnPct": 18.91,
-          "priceReturnPct": 17.02,
-          "dividendContributionPct": 1.89,
+          "totalReturnPct": 18.36,
+          "priceReturnPct": 16.48,
+          "dividendContributionPct": 1.88,
           "proxyTicker": "VHT"
         }
       }
@@ -2385,8 +2385,8 @@
           "proxyTicker": "MTUM"
         },
         "2026": {
-          "totalReturnPct": 8.69,
-          "priceReturnPct": 7.82,
+          "totalReturnPct": 8.75,
+          "priceReturnPct": 7.88,
           "dividendContributionPct": 0.87,
           "proxyTicker": "MTUM"
         }
@@ -2424,8 +2424,8 @@
           "proxyTicker": "GARP"
         },
         "2026": {
-          "totalReturnPct": 11.69,
-          "priceReturnPct": 11.38,
+          "totalReturnPct": 10.79,
+          "priceReturnPct": 10.47,
           "dividendContributionPct": 0.31,
           "proxyTicker": "GARP"
         }
@@ -2463,9 +2463,9 @@
           "proxyTicker": "QQQ"
         },
         "2026": {
-          "totalReturnPct": 10.4,
-          "priceReturnPct": 9.83,
-          "dividendContributionPct": 0.57,
+          "totalReturnPct": 9.75,
+          "priceReturnPct": 9.19,
+          "dividendContributionPct": 0.56,
           "proxyTicker": "QQQ"
         }
       }
@@ -2502,9 +2502,9 @@
           "proxyTicker": "QYLD"
         },
         "2026": {
-          "totalReturnPct": 8.8,
-          "priceReturnPct": -3.51,
-          "dividendContributionPct": 12.31,
+          "totalReturnPct": 5.64,
+          "priceReturnPct": -6.31,
+          "dividendContributionPct": 11.95,
           "proxyTicker": "QYLD"
         }
       }
@@ -2541,8 +2541,8 @@
           "proxyTicker": "ONEQ"
         },
         "2026": {
-          "totalReturnPct": 8.12,
-          "priceReturnPct": 7.56,
+          "totalReturnPct": 7.3,
+          "priceReturnPct": 6.75,
           "dividendContributionPct": 0.56,
           "proxyTicker": "ONEQ"
         }
@@ -2580,9 +2580,9 @@
           "proxyTicker": "SOXQ"
         },
         "2026": {
-          "totalReturnPct": 36.55,
-          "priceReturnPct": 36.02,
-          "dividendContributionPct": 0.53,
+          "totalReturnPct": 34.77,
+          "priceReturnPct": 34.25,
+          "dividendContributionPct": 0.52,
           "proxyTicker": "SOXQ"
         }
       }
@@ -2619,8 +2619,8 @@
           "proxyTicker": "QQQJ"
         },
         "2026": {
-          "totalReturnPct": 19.14,
-          "priceReturnPct": 18.15,
+          "totalReturnPct": 18.95,
+          "priceReturnPct": 17.96,
           "dividendContributionPct": 0.98,
           "proxyTicker": "QQQJ"
         }
@@ -2658,8 +2658,8 @@
           "proxyTicker": "PDP"
         },
         "2026": {
-          "totalReturnPct": 12.88,
-          "priceReturnPct": 12.88,
+          "totalReturnPct": 13.17,
+          "priceReturnPct": 13.17,
           "dividendContributionPct": 0,
           "proxyTicker": "PDP"
         }
@@ -2697,8 +2697,8 @@
           "proxyTicker": "DWAS"
         },
         "2026": {
-          "totalReturnPct": 7.36,
-          "priceReturnPct": 7.33,
+          "totalReturnPct": 6.45,
+          "priceReturnPct": 6.42,
           "dividendContributionPct": 0.03,
           "proxyTicker": "DWAS"
         }
@@ -2736,9 +2736,9 @@
           "proxyTicker": "IBBQ"
         },
         "2026": {
-          "totalReturnPct": 31.82,
-          "priceReturnPct": 30.37,
-          "dividendContributionPct": 1.45,
+          "totalReturnPct": 30.15,
+          "priceReturnPct": 28.72,
+          "dividendContributionPct": 1.43,
           "proxyTicker": "IBBQ"
         }
       }
@@ -2775,9 +2775,9 @@
           "proxyTicker": "VTI"
         },
         "2026": {
-          "totalReturnPct": 9.47,
-          "priceReturnPct": 8.2,
-          "dividendContributionPct": 1.27,
+          "totalReturnPct": 8.73,
+          "priceReturnPct": 7.47,
+          "dividendContributionPct": 1.26,
           "proxyTicker": "VTI"
         }
       }
@@ -2814,9 +2814,9 @@
           "proxyTicker": "VV"
         },
         "2026": {
-          "totalReturnPct": 9.21,
-          "priceReturnPct": 7.99,
-          "dividendContributionPct": 1.22,
+          "totalReturnPct": 8.52,
+          "priceReturnPct": 7.31,
+          "dividendContributionPct": 1.21,
           "proxyTicker": "VV"
         }
       }
@@ -2853,8 +2853,8 @@
           "proxyTicker": "VUG"
         },
         "2026": {
-          "totalReturnPct": 2.33,
-          "priceReturnPct": 1.86,
+          "totalReturnPct": 1.67,
+          "priceReturnPct": 1.21,
           "dividendContributionPct": 0.47,
           "proxyTicker": "VUG"
         }
@@ -2892,9 +2892,9 @@
           "proxyTicker": "VTV"
         },
         "2026": {
-          "totalReturnPct": 19.16,
-          "priceReturnPct": 16.8,
-          "dividendContributionPct": 2.36,
+          "totalReturnPct": 18.44,
+          "priceReturnPct": 16.1,
+          "dividendContributionPct": 2.35,
           "proxyTicker": "VTV"
         }
       }
@@ -2931,9 +2931,9 @@
           "proxyTicker": "VO"
         },
         "2026": {
-          "totalReturnPct": 13.32,
-          "priceReturnPct": 11.71,
-          "dividendContributionPct": 1.62,
+          "totalReturnPct": 12.58,
+          "priceReturnPct": 10.98,
+          "dividendContributionPct": 1.6,
           "proxyTicker": "VO"
         }
       }
@@ -2970,9 +2970,9 @@
           "proxyTicker": "VB"
         },
         "2026": {
-          "totalReturnPct": 11.74,
-          "priceReturnPct": 10.25,
-          "dividendContributionPct": 1.5,
+          "totalReturnPct": 10.78,
+          "priceReturnPct": 9.3,
+          "dividendContributionPct": 1.48,
           "proxyTicker": "VB"
         }
       }
@@ -3009,9 +3009,9 @@
           "proxyTicker": "MGK"
         },
         "2026": {
-          "totalReturnPct": 2.92,
-          "priceReturnPct": 2.51,
-          "dividendContributionPct": 0.41,
+          "totalReturnPct": 2.2,
+          "priceReturnPct": 1.8,
+          "dividendContributionPct": 0.4,
           "proxyTicker": "MGK"
         }
       }
@@ -3048,9 +3048,9 @@
           "proxyTicker": "MGV"
         },
         "2026": {
-          "totalReturnPct": 19.57,
-          "priceReturnPct": 17.23,
-          "dividendContributionPct": 2.34,
+          "totalReturnPct": 18.93,
+          "priceReturnPct": 16.6,
+          "dividendContributionPct": 2.33,
           "proxyTicker": "MGV"
         }
       }
@@ -3087,9 +3087,9 @@
           "proxyTicker": "VOT"
         },
         "2026": {
-          "totalReturnPct": 5.89,
-          "priceReturnPct": 5.24,
-          "dividendContributionPct": 0.65,
+          "totalReturnPct": 5.35,
+          "priceReturnPct": 4.7,
+          "dividendContributionPct": 0.64,
           "proxyTicker": "VOT"
         }
       }
@@ -3126,9 +3126,9 @@
           "proxyTicker": "VOE"
         },
         "2026": {
-          "totalReturnPct": 18.65,
-          "priceReturnPct": 16.24,
-          "dividendContributionPct": 2.42,
+          "totalReturnPct": 17.76,
+          "priceReturnPct": 15.36,
+          "dividendContributionPct": 2.4,
           "proxyTicker": "VOE"
         }
       }
@@ -3165,8 +3165,8 @@
           "proxyTicker": "VBK"
         },
         "2026": {
-          "totalReturnPct": 9.04,
-          "priceReturnPct": 8.54,
+          "totalReturnPct": 8.38,
+          "priceReturnPct": 7.89,
           "dividendContributionPct": 0.5,
           "proxyTicker": "VBK"
         }
@@ -3204,9 +3204,9 @@
           "proxyTicker": "VBR"
         },
         "2026": {
-          "totalReturnPct": 13.67,
-          "priceReturnPct": 11.42,
-          "dividendContributionPct": 2.25,
+          "totalReturnPct": 12.54,
+          "priceReturnPct": 10.31,
+          "dividendContributionPct": 2.23,
           "proxyTicker": "VBR"
         }
       }
@@ -3243,9 +3243,9 @@
           "proxyTicker": "MOAT"
         },
         "2026": {
-          "totalReturnPct": 8.99,
-          "priceReturnPct": 7.74,
-          "dividendContributionPct": 1.25,
+          "totalReturnPct": 7.9,
+          "priceReturnPct": 6.66,
+          "dividendContributionPct": 1.24,
           "proxyTicker": "MOAT"
         }
       }
@@ -3282,9 +3282,9 @@
           "proxyTicker": "DGRO"
         },
         "2026": {
-          "totalReturnPct": 16.98,
-          "priceReturnPct": 14.56,
-          "dividendContributionPct": 2.41,
+          "totalReturnPct": 16.28,
+          "priceReturnPct": 13.88,
+          "dividendContributionPct": 2.4,
           "proxyTicker": "DGRO"
         }
       }
@@ -3321,9 +3321,9 @@
           "proxyTicker": "HDV"
         },
         "2026": {
-          "totalReturnPct": 29.8,
-          "priceReturnPct": 25.73,
-          "dividendContributionPct": 4.07,
+          "totalReturnPct": 28.93,
+          "priceReturnPct": 24.89,
+          "dividendContributionPct": 4.04,
           "proxyTicker": "HDV"
         }
       }
@@ -3360,8 +3360,8 @@
           "proxyTicker": "SGOV"
         },
         "2026": {
-          "totalReturnPct": 3.73,
-          "priceReturnPct": 0.01,
+          "totalReturnPct": 3.74,
+          "priceReturnPct": 0.02,
           "dividendContributionPct": 3.72,
           "proxyTicker": "SGOV"
         }
@@ -3399,8 +3399,8 @@
           "proxyTicker": "SHV"
         },
         "2026": {
-          "totalReturnPct": 3.57,
-          "priceReturnPct": -0.15,
+          "totalReturnPct": 3.58,
+          "priceReturnPct": -0.14,
           "dividendContributionPct": 3.72,
           "proxyTicker": "SHV"
         }
@@ -3438,9 +3438,9 @@
           "proxyTicker": "SOXX"
         },
         "2026": {
-          "totalReturnPct": 39.89,
-          "priceReturnPct": 39.44,
-          "dividendContributionPct": 0.46,
+          "totalReturnPct": 38.03,
+          "priceReturnPct": 37.58,
+          "dividendContributionPct": 0.45,
           "proxyTicker": "SOXX"
         }
       }
@@ -3477,8 +3477,8 @@
           "proxyTicker": "PSI"
         },
         "2026": {
-          "totalReturnPct": 33.06,
-          "priceReturnPct": 33.05,
+          "totalReturnPct": 31.36,
+          "priceReturnPct": 31.35,
           "dividendContributionPct": 0.02,
           "proxyTicker": "PSI"
         }
@@ -3510,8 +3510,8 @@
           "proxyTicker": "STXF"
         },
         "2026": {
-          "totalReturnPct": 8.5,
-          "priceReturnPct": 8.18,
+          "totalReturnPct": 7.7,
+          "priceReturnPct": 7.38,
           "dividendContributionPct": 0.32,
           "proxyTicker": "STXF"
         }
@@ -3588,9 +3588,9 @@
           "proxyTicker": "TLT"
         },
         "2026": {
-          "totalReturnPct": -4.5,
-          "priceReturnPct": -8.85,
-          "dividendContributionPct": 4.34,
+          "totalReturnPct": -4.68,
+          "priceReturnPct": -9.01,
+          "dividendContributionPct": 4.33,
           "proxyTicker": "TLT"
         }
       }
@@ -3627,8 +3627,8 @@
           "proxyTicker": "IEF"
         },
         "2026": {
-          "totalReturnPct": -2.01,
-          "priceReturnPct": -5.88,
+          "totalReturnPct": -1.93,
+          "priceReturnPct": -5.8,
           "dividendContributionPct": 3.87,
           "proxyTicker": "IEF"
         }
@@ -3666,8 +3666,8 @@
           "proxyTicker": "SHY"
         },
         "2026": {
-          "totalReturnPct": 1.53,
-          "priceReturnPct": -2.06,
+          "totalReturnPct": 1.6,
+          "priceReturnPct": -2,
           "dividendContributionPct": 3.59,
           "proxyTicker": "SHY"
         }
@@ -3705,8 +3705,8 @@
           "proxyTicker": "STPZ"
         },
         "2026": {
-          "totalReturnPct": 1,
-          "priceReturnPct": -4.08,
+          "totalReturnPct": 1.04,
+          "priceReturnPct": -4.04,
           "dividendContributionPct": 5.08,
           "proxyTicker": "STPZ"
         }
@@ -3771,8 +3771,8 @@
           "proxyTicker": "CLIP"
         },
         "2026": {
-          "totalReturnPct": 3.38,
-          "priceReturnPct": 0.12,
+          "totalReturnPct": 3.41,
+          "priceReturnPct": 0.15,
           "dividendContributionPct": 3.27,
           "proxyTicker": "VBIL"
         }
@@ -3810,8 +3810,8 @@
           "proxyTicker": "USFR"
         },
         "2026": {
-          "totalReturnPct": 3.9,
-          "priceReturnPct": 0.06,
+          "totalReturnPct": 3.91,
+          "priceReturnPct": 0.07,
           "dividendContributionPct": 3.84,
           "proxyTicker": "USFR"
         }
@@ -3849,8 +3849,8 @@
           "proxyTicker": "BSV"
         },
         "2026": {
-          "totalReturnPct": 0.62,
-          "priceReturnPct": -3.07,
+          "totalReturnPct": 0.67,
+          "priceReturnPct": -3.03,
           "dividendContributionPct": 3.7,
           "proxyTicker": "BSV"
         }
@@ -3888,9 +3888,9 @@
           "proxyTicker": "LQD"
         },
         "2026": {
-          "totalReturnPct": -2.16,
-          "priceReturnPct": -6.72,
-          "dividendContributionPct": 4.57,
+          "totalReturnPct": -2.21,
+          "priceReturnPct": -6.77,
+          "dividendContributionPct": 4.56,
           "proxyTicker": "LQD"
         }
       }
@@ -3927,9 +3927,9 @@
           "proxyTicker": "HYG"
         },
         "2026": {
-          "totalReturnPct": 0.48,
-          "priceReturnPct": -5.4,
-          "dividendContributionPct": 5.88,
+          "totalReturnPct": 0.32,
+          "priceReturnPct": -5.54,
+          "dividendContributionPct": 5.87,
           "proxyTicker": "HYG"
         }
       }
@@ -4005,8 +4005,8 @@
           "proxyTicker": "TIP"
         },
         "2026": {
-          "totalReturnPct": -1.26,
-          "priceReturnPct": -5.34,
+          "totalReturnPct": -1.31,
+          "priceReturnPct": -5.39,
           "dividendContributionPct": 4.08,
           "proxyTicker": "TIP"
         }
@@ -4044,9 +4044,9 @@
           "proxyTicker": "JNK"
         },
         "2026": {
-          "totalReturnPct": 0.57,
-          "priceReturnPct": -6.05,
-          "dividendContributionPct": 6.62,
+          "totalReturnPct": 0.43,
+          "priceReturnPct": -6.19,
+          "dividendContributionPct": 6.61,
           "proxyTicker": "JNK"
         }
       }
@@ -4071,9 +4071,9 @@
           "proxyTicker": "SCYB"
         },
         "2026": {
-          "totalReturnPct": 0.73,
-          "priceReturnPct": -6.13,
-          "dividendContributionPct": 6.86,
+          "totalReturnPct": 0.54,
+          "priceReturnPct": -6.31,
+          "dividendContributionPct": 6.85,
           "proxyTicker": "SCYB"
         }
       }
@@ -4110,9 +4110,9 @@
           "proxyTicker": "MUB"
         },
         "2026": {
-          "totalReturnPct": -1.52,
-          "priceReturnPct": -4.43,
-          "dividendContributionPct": 2.9,
+          "totalReturnPct": -1.23,
+          "priceReturnPct": -4.15,
+          "dividendContributionPct": 2.91,
           "proxyTicker": "MUB"
         }
       }
@@ -4149,8 +4149,8 @@
           "proxyTicker": "PPA"
         },
         "2026": {
-          "totalReturnPct": 7.05,
-          "priceReturnPct": 6.61,
+          "totalReturnPct": 6.73,
+          "priceReturnPct": 6.3,
           "dividendContributionPct": 0.43,
           "proxyTicker": "PPA"
         }
@@ -4188,9 +4188,9 @@
           "proxyTicker": "IBB"
         },
         "2026": {
-          "totalReturnPct": 30.76,
-          "priceReturnPct": 30.56,
-          "dividendContributionPct": 0.21,
+          "totalReturnPct": 29.14,
+          "priceReturnPct": 28.94,
+          "dividendContributionPct": 0.2,
           "proxyTicker": "IBB"
         }
       }
@@ -4227,9 +4227,9 @@
           "proxyTicker": "VTEB"
         },
         "2026": {
-          "totalReturnPct": -1.71,
-          "priceReturnPct": -4.77,
-          "dividendContributionPct": 3.06,
+          "totalReturnPct": -1.42,
+          "priceReturnPct": -4.48,
+          "dividendContributionPct": 3.07,
           "proxyTicker": "VTEB"
         }
       }
@@ -4266,9 +4266,9 @@
           "proxyTicker": "IWN"
         },
         "2026": {
-          "totalReturnPct": 11.83,
-          "priceReturnPct": 9.99,
-          "dividendContributionPct": 1.84,
+          "totalReturnPct": 10.18,
+          "priceReturnPct": 8.37,
+          "dividendContributionPct": 1.81,
           "proxyTicker": "IWN"
         }
       }
@@ -4305,8 +4305,8 @@
           "proxyTicker": "FNGS"
         },
         "2026": {
-          "totalReturnPct": 12.89,
-          "priceReturnPct": 12.89,
+          "totalReturnPct": 11.68,
+          "priceReturnPct": 11.68,
           "dividendContributionPct": 0,
           "proxyTicker": "FNGS"
         }
@@ -4344,9 +4344,9 @@
           "proxyTicker": "QUAL"
         },
         "2026": {
-          "totalReturnPct": 10.64,
-          "priceReturnPct": 9.62,
-          "dividendContributionPct": 1.02,
+          "totalReturnPct": 9.86,
+          "priceReturnPct": 8.85,
+          "dividendContributionPct": 1.01,
           "proxyTicker": "QUAL"
         }
       }
@@ -4383,9 +4383,9 @@
           "proxyTicker": "USMV"
         },
         "2026": {
-          "totalReturnPct": 11.38,
-          "priceReturnPct": 9.77,
-          "dividendContributionPct": 1.61,
+          "totalReturnPct": 11.06,
+          "priceReturnPct": 9.46,
+          "dividendContributionPct": 1.6,
           "proxyTicker": "USMV"
         }
       }
@@ -4422,9 +4422,9 @@
           "proxyTicker": "VLUE"
         },
         "2026": {
-          "totalReturnPct": 35.28,
-          "priceReturnPct": 32.65,
-          "dividendContributionPct": 2.63,
+          "totalReturnPct": 34.17,
+          "priceReturnPct": 31.56,
+          "dividendContributionPct": 2.61,
           "proxyTicker": "VLUE"
         }
       }
@@ -4461,9 +4461,9 @@
           "proxyTicker": "PBUS"
         },
         "2026": {
-          "totalReturnPct": 9.16,
-          "priceReturnPct": 7.92,
-          "dividendContributionPct": 1.24,
+          "totalReturnPct": 8.48,
+          "priceReturnPct": 7.25,
+          "dividendContributionPct": 1.23,
           "proxyTicker": "PBUS"
         }
       }
@@ -4500,9 +4500,9 @@
           "proxyTicker": "ESGU"
         },
         "2026": {
-          "totalReturnPct": 9.38,
-          "priceReturnPct": 8.17,
-          "dividendContributionPct": 1.21,
+          "totalReturnPct": 8.7,
+          "priceReturnPct": 7.5,
+          "dividendContributionPct": 1.2,
           "proxyTicker": "ESGU"
         }
       }
@@ -4539,9 +4539,9 @@
           "proxyTicker": "BKLC"
         },
         "2026": {
-          "totalReturnPct": 9.26,
-          "priceReturnPct": 7.96,
-          "dividendContributionPct": 1.3,
+          "totalReturnPct": 8.56,
+          "priceReturnPct": 7.27,
+          "dividendContributionPct": 1.29,
           "proxyTicker": "BKLC"
         }
       }
@@ -4578,9 +4578,9 @@
           "proxyTicker": "VIG"
         },
         "2026": {
-          "totalReturnPct": 13.46,
-          "priceReturnPct": 11.6,
-          "dividendContributionPct": 1.86,
+          "totalReturnPct": 12.81,
+          "priceReturnPct": 10.97,
+          "dividendContributionPct": 1.85,
           "proxyTicker": "VIG"
         }
       }
@@ -4617,9 +4617,9 @@
           "proxyTicker": "SDY"
         },
         "2026": {
-          "totalReturnPct": 17.78,
-          "priceReturnPct": 14.77,
-          "dividendContributionPct": 3.02,
+          "totalReturnPct": 16.94,
+          "priceReturnPct": 13.94,
+          "dividendContributionPct": 2.99,
           "proxyTicker": "SDY"
         }
       }
@@ -4656,9 +4656,9 @@
           "proxyTicker": "DVY"
         },
         "2026": {
-          "totalReturnPct": 13.35,
-          "priceReturnPct": 9.23,
-          "dividendContributionPct": 4.12,
+          "totalReturnPct": 12.34,
+          "priceReturnPct": 8.26,
+          "dividendContributionPct": 4.08,
           "proxyTicker": "DVY"
         }
       }
@@ -4695,9 +4695,9 @@
           "proxyTicker": "SPYD"
         },
         "2026": {
-          "totalReturnPct": 16.07,
-          "priceReturnPct": 10.8,
-          "dividendContributionPct": 5.27,
+          "totalReturnPct": 14.94,
+          "priceReturnPct": 9.72,
+          "dividendContributionPct": 5.22,
           "proxyTicker": "SPYD"
         }
       }
@@ -4734,9 +4734,9 @@
           "proxyTicker": "RDVY"
         },
         "2026": {
-          "totalReturnPct": 9.28,
-          "priceReturnPct": 8.19,
-          "dividendContributionPct": 1.09,
+          "totalReturnPct": 8.38,
+          "priceReturnPct": 7.3,
+          "dividendContributionPct": 1.08,
           "proxyTicker": "RDVY"
         }
       }
@@ -4773,9 +4773,9 @@
           "proxyTicker": "DGRW"
         },
         "2026": {
-          "totalReturnPct": 7.54,
-          "priceReturnPct": 6.21,
-          "dividendContributionPct": 1.33,
+          "totalReturnPct": 6.68,
+          "priceReturnPct": 5.36,
+          "dividendContributionPct": 1.32,
           "proxyTicker": "DGRW"
         }
       }
@@ -4812,9 +4812,9 @@
           "proxyTicker": "FDVV"
         },
         "2026": {
-          "totalReturnPct": 8.3,
-          "priceReturnPct": 5.91,
-          "dividendContributionPct": 2.39,
+          "totalReturnPct": 7.52,
+          "priceReturnPct": 5.15,
+          "dividendContributionPct": 2.37,
           "proxyTicker": "FDVV"
         }
       }
@@ -4851,9 +4851,9 @@
           "proxyTicker": "REGL"
         },
         "2026": {
-          "totalReturnPct": 7.22,
-          "priceReturnPct": 4.73,
-          "dividendContributionPct": 2.5,
+          "totalReturnPct": 5.84,
+          "priceReturnPct": 3.37,
+          "dividendContributionPct": 2.47,
           "proxyTicker": "REGL"
         }
       }
@@ -4890,9 +4890,9 @@
           "proxyTicker": "SMDV"
         },
         "2026": {
-          "totalReturnPct": 6.53,
-          "priceReturnPct": 3.95,
-          "dividendContributionPct": 2.58,
+          "totalReturnPct": 5.06,
+          "priceReturnPct": 2.51,
+          "dividendContributionPct": 2.54,
           "proxyTicker": "SMDV"
         }
       }
@@ -4929,9 +4929,9 @@
           "proxyTicker": "SPHD"
         },
         "2026": {
-          "totalReturnPct": 12.95,
-          "priceReturnPct": 7.58,
-          "dividendContributionPct": 5.36,
+          "totalReturnPct": 11.98,
+          "priceReturnPct": 6.67,
+          "dividendContributionPct": 5.32,
           "proxyTicker": "SPHD"
         }
       }
@@ -4968,9 +4968,9 @@
           "proxyTicker": "IJS"
         },
         "2026": {
-          "totalReturnPct": 10.69,
-          "priceReturnPct": 8.89,
-          "dividendContributionPct": 1.8,
+          "totalReturnPct": 9.09,
+          "priceReturnPct": 7.32,
+          "dividendContributionPct": 1.77,
           "proxyTicker": "IJS"
         }
       }
@@ -5007,9 +5007,9 @@
           "proxyTicker": "IJJ"
         },
         "2026": {
-          "totalReturnPct": 6.81,
-          "priceReturnPct": 4.95,
-          "dividendContributionPct": 1.86,
+          "totalReturnPct": 5.72,
+          "priceReturnPct": 3.88,
+          "dividendContributionPct": 1.84,
           "proxyTicker": "IJJ"
         }
       }
@@ -5046,9 +5046,9 @@
           "proxyTicker": "FNDX"
         },
         "2026": {
-          "totalReturnPct": 19.55,
-          "priceReturnPct": 17.64,
-          "dividendContributionPct": 1.91,
+          "totalReturnPct": 18.69,
+          "priceReturnPct": 16.8,
+          "dividendContributionPct": 1.9,
           "proxyTicker": "FNDX"
         }
       }
@@ -5085,9 +5085,9 @@
           "proxyTicker": "PRF"
         },
         "2026": {
-          "totalReturnPct": 18.97,
-          "priceReturnPct": 17.22,
-          "dividendContributionPct": 1.75,
+          "totalReturnPct": 18.12,
+          "priceReturnPct": 16.39,
+          "dividendContributionPct": 1.73,
           "proxyTicker": "PRF"
         }
       }
@@ -5124,9 +5124,9 @@
           "proxyTicker": "FNDA"
         },
         "2026": {
-          "totalReturnPct": 11.55,
-          "priceReturnPct": 9.97,
-          "dividendContributionPct": 1.59,
+          "totalReturnPct": 10.39,
+          "priceReturnPct": 8.82,
+          "dividendContributionPct": 1.57,
           "proxyTicker": "FNDA"
         }
       }
@@ -5163,9 +5163,9 @@
           "proxyTicker": "COWZ"
         },
         "2026": {
-          "totalReturnPct": 15.27,
-          "priceReturnPct": 14.03,
-          "dividendContributionPct": 1.24,
+          "totalReturnPct": 13.84,
+          "priceReturnPct": 12.61,
+          "dividendContributionPct": 1.23,
           "proxyTicker": "COWZ"
         }
       }
@@ -5202,9 +5202,9 @@
           "proxyTicker": "CALF"
         },
         "2026": {
-          "totalReturnPct": 27.33,
-          "priceReturnPct": 26.59,
-          "dividendContributionPct": 0.73,
+          "totalReturnPct": 25.56,
+          "priceReturnPct": 24.84,
+          "dividendContributionPct": 0.72,
           "proxyTicker": "CALF"
         }
       }
@@ -5241,9 +5241,9 @@
           "proxyTicker": "RPV"
         },
         "2026": {
-          "totalReturnPct": 17.03,
-          "priceReturnPct": 14.26,
-          "dividendContributionPct": 2.77,
+          "totalReturnPct": 16.02,
+          "priceReturnPct": 13.27,
+          "dividendContributionPct": 2.75,
           "proxyTicker": "RPV"
         }
       }
@@ -5319,8 +5319,8 @@
           "proxyTicker": "FVAL"
         },
         "2026": {
-          "totalReturnPct": 9.61,
-          "priceReturnPct": 8.39,
+          "totalReturnPct": 8.89,
+          "priceReturnPct": 7.67,
           "dividendContributionPct": 1.22,
           "proxyTicker": "FVAL"
         }
@@ -5358,9 +5358,9 @@
           "proxyTicker": "JVAL"
         },
         "2026": {
-          "totalReturnPct": 16.5,
-          "priceReturnPct": 14.47,
-          "dividendContributionPct": 2.03,
+          "totalReturnPct": 15.71,
+          "priceReturnPct": 13.69,
+          "dividendContributionPct": 2.02,
           "proxyTicker": "JVAL"
         }
       }
