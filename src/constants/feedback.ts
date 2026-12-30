@@ -10,6 +10,6 @@
  */
 export const WEB3FORMS_ACCESS_KEY: string =
   (import.meta.env.VITE_WEB3FORMS_ACCESS_KEY as string | undefined)?.trim() ||
-  "";
+  "db265370-336c-4515-a38e-c7fcc55f1a24";
 
 export const WEB3FORMS_ENDPOINT = "https://api.web3forms.com/submit";

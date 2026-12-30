@@ -231,29 +231,25 @@ export const FeedbackDialog: React.FC<FeedbackDialogProps> = ({
       typeof window !== "undefined" ? window.location.href : "";
 
     try {
-      const payload: Record<string, string | boolean> = {
-        access_key: WEB3FORMS_ACCESS_KEY,
-        from_name: "MarketIndices.xyz Feedback",
-        subject: `[MarketIndices.xyz] ${activeTopic.subjectLabel} — from ${cleanName}`,
-        name: cleanName,
-        email: cleanEmail,
-        replyto: cleanEmail,
-        topic: activeTopic.label,
-        message: cleanMessage,
-        botcheck: "",
-      };
-
+      const formData = new FormData();
+      formData.append("access_key", WEB3FORMS_ACCESS_KEY);
+      formData.append("from_name", "MarketIndices.xyz Feedback");
+      formData.append(
+        "subject",
+        `[MarketIndices.xyz] ${activeTopic.subjectLabel} — from ${cleanName}`,
+      );
+      formData.append("name", cleanName);
+      formData.append("email", cleanEmail);
+      formData.append("replyto", cleanEmail);
+      formData.append("topic", activeTopic.label);
+      formData.append("message", cleanMessage);
       if (includePageUrl && currentPageUrl) {
-        payload.page_url = currentPageUrl;
+        formData.append("page_url", currentPageUrl);
       }
 
       const res = await fetch(WEB3FORMS_ENDPOINT, {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json",
-        },
-        body: JSON.stringify(payload),
+        body: formData,
       });
 
       const data = (await res.json().catch(() => null)) as {
