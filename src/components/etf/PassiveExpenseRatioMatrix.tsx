@@ -14,7 +14,6 @@ import {
   TableContainer,
   TableHead,
   TableRow,
-  Tooltip,
   Typography,
 } from "@mui/material";
 import React, { useMemo, useState } from "react";
@@ -430,36 +429,10 @@ export const PassiveExpenseRatioMatrix: React.FC<PassiveExpenseRatioMatrixProps>
                           etf.hasStockAnalysis
                         );
                         return (
-                          <Tooltip
+                          <Paper
                             key={`${group.key}-${etf.ticker}-${etf.indexId}`}
-                            arrow
-                            placement="top"
-                            title={
-                              <Box sx={{ p: 0.5 }}>
-                                <Typography
-                                  variant="caption"
-                                  sx={{ fontWeight: 800, display: "block", color: "#fff" }}
-                                >
-                                  {etf.ticker} — {etf.name}
-                                </Typography>
-                                <Typography
-                                  variant="caption"
-                                  sx={{ display: "block", color: "rgba(255,255,255,0.8)" }}
-                                >
-                                  Sponsor: {etf.issuer} • AUM: {etf.aum || "N/A"}
-                                </Typography>
-                                <Typography
-                                  variant="caption"
-                                  sx={{ display: "block", color: "#00DD94" }}
-                                >
-                                  Benchmark: {etf.indexName} ({etf.indexSymbol})
-                                </Typography>
-                              </Box>
-                            }
-                          >
-                            <Paper
-                              variant="outlined"
-                              sx={{
+                            variant="outlined"
+                            sx={{
                                 display: "inline-flex",
                                 alignItems: "center",
                                 gap: 0.75,
@@ -538,7 +511,6 @@ export const PassiveExpenseRatioMatrix: React.FC<PassiveExpenseRatioMatrixProps>
                                 {etf.indexSymbol}
                               </Box>
                             </Paper>
-                          </Tooltip>
                         );
                       })}
                     </Box>

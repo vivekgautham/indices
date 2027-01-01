@@ -18,10 +18,12 @@ import {
   Button,
   Card,
   CardContent,
+  Checkbox,
   Chip,
   FormControl,
   IconButton,
   InputBase,
+  ListItemText,
   MenuItem,
   Paper,
   Select,
@@ -69,7 +71,7 @@ export const EtfDirectoryView: React.FC<EtfDirectoryViewProps> = ({
 
   // Local filter & sort states
   const [searchTerm, setSearchTerm] = useState("");
-  const [selectedIssuer, setSelectedIssuer] = useState<string>("all");
+  const [selectedIssuers, setSelectedIssuers] = useState<string[]>([]);
   const [selectedAssetClass, setSelectedAssetClass] = useState<string>("all");
   const [sortField, setSortField] = useState<"default" | "aum" | "ticker" | "name" | "issuer">("default");
   const [sortOrder, setSortOrder] = useState<"asc" | "desc">("desc");
@@ -111,8 +113,8 @@ export const EtfDirectoryView: React.FC<EtfDirectoryViewProps> = ({
   const filteredEtfs = useMemo(() => {
     let list = allModeEtfs;
 
-    if (selectedIssuer !== "all") {
-      list = list.filter((e) => e.issuer === selectedIssuer);
+    if (selectedIssuers.length > 0) {
+      list = list.filter((e) => selectedIssuers.includes(e.issuer));
     }
 
     if (selectedAssetClass !== "all") {
@@ -177,7 +179,7 @@ export const EtfDirectoryView: React.FC<EtfDirectoryViewProps> = ({
     }
 
     return list;
-  }, [allModeEtfs, selectedIssuer, selectedAssetClass, searchTerm, sortField, sortOrder]);
+  }, [allModeEtfs, selectedIssuers, selectedAssetClass, searchTerm, sortField, sortOrder]);
 
   const visibleEtfs = useMemo(() => {
     return filteredEtfs.slice(0, visibleCount);
@@ -187,7 +189,7 @@ export const EtfDirectoryView: React.FC<EtfDirectoryViewProps> = ({
 
   const handleResetFilters = () => {
     setSearchTerm("");
-    setSelectedIssuer("all");
+    setSelectedIssuers([]);
     setSelectedAssetClass("all");
     setSortField("default");
     setSortOrder("desc");
@@ -574,7 +576,7 @@ export const EtfDirectoryView: React.FC<EtfDirectoryViewProps> = ({
             </FormControl>
 
             {(searchTerm ||
-              selectedIssuer !== "all" ||
+              selectedIssuers.length > 0 ||
               selectedAssetClass !== "all" ||
               sortField !== "default") && (
               <Button
@@ -654,70 +656,207 @@ export const EtfDirectoryView: React.FC<EtfDirectoryViewProps> = ({
           </Stack>
         </Stack>
 
-        {/* Issuer / Sponsor Filter Chips Bar */}
-        <Stack
-          direction="row"
-          alignItems="center"
-          flexWrap="wrap"
-          gap={0.75}
-          sx={{ width: "100%" }}
-        >
-          <Typography
-            variant="caption"
-            sx={{ color: "text.secondary", fontWeight: 700, fontSize: "0.72rem", mr: 0.5 }}
+        {/* Issuer / Sponsor Filter Bar */}
+        {!isActiveMode ? (
+          <Stack
+            direction="row"
+            alignItems="center"
+            flexWrap="wrap"
+            gap={1}
+            sx={{ width: "100%" }}
           >
-            Sponsor:
-          </Typography>
+            <Typography
+              variant="caption"
+              sx={{ color: "text.secondary", fontWeight: 700, fontSize: "0.72rem" }}
+            >
+              Sponsor:
+            </Typography>
 
-          <Chip
-            label={`All Sponsors (${allModeEtfs.length})`}
-            size="small"
-            clickable
-            onClick={() => {
-              setSelectedIssuer("all");
-              setVisibleCount(30);
-            }}
-            variant={selectedIssuer === "all" ? "filled" : "outlined"}
-            color={selectedIssuer === "all" ? "primary" : "default"}
-            sx={{
-              fontWeight: 700,
-              fontSize: "0.72rem",
-              borderRadius: 2,
-              height: 26,
-            }}
-          />
+            <FormControl
+              size="small"
+              sx={{
+                minWidth: { xs: 230, sm: 270 },
+                "& .MuiOutlinedInput-root": {
+                  height: 36,
+                  borderRadius: 2,
+                  backgroundColor: "rgba(30, 41, 59, 0.45)",
+                  borderColor:
+                    selectedIssuers.length > 0
+                      ? "rgba(0, 221, 148, 0.5)"
+                      : "rgba(255, 255, 255, 0.12)",
+                  color: "text.primary",
+                  fontSize: "0.78rem",
+                  fontWeight: 600,
+                },
+                "& .MuiSvgIcon-root": {
+                  color: "text.secondary",
+                },
+              }}
+            >
+              <Select
+                multiple
+                displayEmpty
+                value={selectedIssuers}
+                onChange={(e) => {
+                  const val = e.target.value;
+                  const next = typeof val === "string" ? val.split(",") : val;
+                  setSelectedIssuers(next);
+                  setVisibleCount(30);
+                }}
+                MenuProps={{
+                  PaperProps: {
+                    sx: {
+                      maxHeight: 340,
+                      backgroundColor: "#0f172a",
+                      border: "1px solid rgba(255, 255, 255, 0.12)",
+                    },
+                  },
+                }}
+                renderValue={(selected) => {
+                  if (selected.length === 0) {
+                    return `All Sponsors (${allModeEtfs.length})`;
+                  }
+                  if (selected.length <= 2) {
+                    return selected.join(", ");
+                  }
+                  return `${selected.length} sponsors selected`;
+                }}
+              >
+                {topIssuers.map((issuer) => {
+                  const checked = selectedIssuers.includes(issuer);
+                  return (
+                    <MenuItem key={issuer} value={issuer} dense>
+                      <Checkbox
+                        checked={checked}
+                        size="small"
+                        sx={{
+                          py: 0.25,
+                          color: "text.secondary",
+                          "&.Mui-checked": { color: "#00DD94" },
+                        }}
+                      />
+                      <ListItemText
+                        primary={`${issuer} (${issuerCounts[issuer]})`}
+                        primaryTypographyProps={{
+                          fontSize: "0.8rem",
+                          fontWeight: checked ? 700 : 500,
+                        }}
+                      />
+                    </MenuItem>
+                  );
+                })}
+              </Select>
+            </FormControl>
 
-          {topIssuers.map((issuer) => {
-            const isSelected = selectedIssuer === issuer;
-            return (
+            {selectedIssuers.map((issuer) => (
               <Chip
                 key={issuer}
                 label={`${issuer} (${issuerCounts[issuer]})`}
                 size="small"
-                clickable
-                onClick={() => {
-                  setSelectedIssuer(isSelected ? "all" : issuer);
+                onDelete={() => {
+                  setSelectedIssuers((prev) => prev.filter((item) => item !== issuer));
                   setVisibleCount(30);
                 }}
-                variant={isSelected ? "filled" : "outlined"}
-                color={isSelected ? "primary" : "default"}
                 sx={{
-                  fontWeight: 600,
-                  fontSize: "0.72rem",
-                  borderRadius: 2,
-                  height: 26,
-                  borderColor: isSelected ? "primary.main" : "rgba(255, 255, 255, 0.12)",
-                  backgroundColor: isSelected
-                    ? "primary.main"
-                    : "rgba(30, 41, 59, 0.35)",
-                  "&:hover": {
-                    borderColor: "primary.light",
-                  },
+                  height: 24,
+                  fontSize: "0.7rem",
+                  fontWeight: 700,
+                  borderRadius: 1.5,
+                  backgroundColor: "rgba(0, 221, 148, 0.15)",
+                  color: "#00DD94",
+                  border: "1px solid rgba(0, 221, 148, 0.35)",
                 }}
               />
-            );
-          })}
-        </Stack>
+            ))}
+
+            {selectedIssuers.length > 1 && (
+              <Chip
+                label="Clear Sponsors"
+                size="small"
+                clickable
+                onClick={() => {
+                  setSelectedIssuers([]);
+                  setVisibleCount(30);
+                }}
+                sx={{
+                  height: 24,
+                  fontSize: "0.7rem",
+                  fontWeight: 600,
+                  borderRadius: 1.5,
+                  color: "text.secondary",
+                  borderColor: "rgba(255, 255, 255, 0.15)",
+                }}
+                variant="outlined"
+              />
+            )}
+          </Stack>
+        ) : (
+          <Stack
+            direction="row"
+            alignItems="center"
+            flexWrap="wrap"
+            gap={0.75}
+            sx={{ width: "100%" }}
+          >
+            <Typography
+              variant="caption"
+              sx={{ color: "text.secondary", fontWeight: 700, fontSize: "0.72rem", mr: 0.5 }}
+            >
+              Sponsor:
+            </Typography>
+
+            <Chip
+              label={`All Sponsors (${allModeEtfs.length})`}
+              size="small"
+              clickable
+              onClick={() => {
+                setSelectedIssuers([]);
+                setVisibleCount(30);
+              }}
+              variant={selectedIssuers.length === 0 ? "filled" : "outlined"}
+              color={selectedIssuers.length === 0 ? "primary" : "default"}
+              sx={{
+                fontWeight: 700,
+                fontSize: "0.72rem",
+                borderRadius: 2,
+                height: 26,
+              }}
+            />
+
+            {topIssuers.map((issuer) => {
+              const isSelected = selectedIssuers.includes(issuer);
+              return (
+                <Chip
+                  key={issuer}
+                  label={`${issuer} (${issuerCounts[issuer]})`}
+                  size="small"
+                  clickable
+                  onClick={() => {
+                    setSelectedIssuers((prev) =>
+                      isSelected ? prev.filter((item) => item !== issuer) : [...prev, issuer]
+                    );
+                    setVisibleCount(30);
+                  }}
+                  variant={isSelected ? "filled" : "outlined"}
+                  color={isSelected ? "primary" : "default"}
+                  sx={{
+                    fontWeight: 600,
+                    fontSize: "0.72rem",
+                    borderRadius: 2,
+                    height: 26,
+                    borderColor: isSelected ? "primary.main" : "rgba(255, 255, 255, 0.12)",
+                    backgroundColor: isSelected
+                      ? "primary.main"
+                      : "rgba(30, 41, 59, 0.35)",
+                    "&:hover": {
+                      borderColor: "primary.light",
+                    },
+                  }}
+                />
+              );
+            })}
+          </Stack>
+        )}
 
         {/* Quick Asset Class Chips */}
         <Stack
