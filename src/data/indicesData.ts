@@ -18,18 +18,20 @@ export const INDICES_DATA: MarketIndex[] = [
     rebalanceFrequency: "Quarterly (March, June, September, December)",
     launchYear: 1957,
     trackingEtfs: [
-      { ticker: "SPY", name: "SPDR S&P 500 ETF Trust", aum: "$815B+" },
-      { ticker: "VOO", name: "Vanguard S&P 500 ETF", aum: "$1.05T+" },
-      { ticker: "IVV", name: "iShares Core S&P 500 ETF", aum: "$887B+" },
+      { ticker: "SPY", name: "SPDR S&P 500 ETF Trust", aum: "$815B+", expenseRatio: "0.09%" },
+      { ticker: "VOO", name: "Vanguard S&P 500 ETF", aum: "$1.05T+", expenseRatio: "0.03%" },
+      { ticker: "IVV", name: "iShares Core S&P 500 ETF", aum: "$887B+", expenseRatio: "0.03%" },
       {
         ticker: "SPYM",
         name: "State Street SPDR Portfolio S&P 500 ETF (formerly SPLG)",
         aum: "$157B+",
+        expenseRatio: "0.02%",
       },
       {
         ticker: "CSPX",
         name: "iShares Core S&P 500 UCITS ETF (Acc, Ireland Domiciled)",
         aum: "$100B+",
+        expenseRatio: "0.07%",
       },
       {
         ticker: "VUAA",
@@ -87,6 +89,7 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "XLG",
         name: "Invesco S&P 500 Top 50 ETF",
         aum: "$10B+",
+        expenseRatio: "0.20%",
       },
       {
         ticker: "MASPTOP50",
@@ -138,11 +141,13 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "DIA",
         name: "SPDR Dow Jones Industrial Average ETF Trust",
         aum: "$35B+",
+        expenseRatio: "0.16%",
       },
       {
         ticker: "CIND",
         name: "iShares Dow Jones Industrial Average UCITS ETF (Acc, Ireland Domiciled)",
         aum: "$1.1B+",
+        expenseRatio: "0.33%",
       },
     ],
     summary:
@@ -183,18 +188,20 @@ export const INDICES_DATA: MarketIndex[] = [
     rebalanceFrequency: "Quarterly",
     launchYear: 1991,
     trackingEtfs: [
-      { ticker: "IJH", name: "iShares Core S&P Mid-Cap ETF", aum: "$126B+" },
-      { ticker: "MDY", name: "SPDR S&P MidCap 400 ETF Trust", aum: "$26B+" },
-      { ticker: "IVOO", name: "Vanguard S&P Mid-Cap 400 ETF", aum: "$4B+" },
+      { ticker: "IJH", name: "iShares Core S&P Mid-Cap ETF", aum: "$126B+", expenseRatio: "0.05%" },
+      { ticker: "MDY", name: "SPDR S&P MidCap 400 ETF Trust", aum: "$26B+", expenseRatio: "0.23%" },
+      { ticker: "IVOO", name: "Vanguard S&P Mid-Cap 400 ETF", aum: "$4B+", expenseRatio: "0.07%" },
       {
         ticker: "SPY4",
         name: "SPDR S&P 400 U.S. Mid Cap UCITS ETF (Acc, Ireland Domiciled)",
         aum: "$1.8B+",
+        expenseRatio: "0.30%",
       },
       {
         ticker: "IJPH",
         name: "iShares S&P MidCap 400 UCITS ETF (Acc, Ireland Domiciled)",
         aum: "$1.2B+",
+        expenseRatio: "0.64%",
       },
     ],
     summary:
@@ -236,17 +243,19 @@ export const INDICES_DATA: MarketIndex[] = [
     rebalanceFrequency: "Quarterly",
     launchYear: 1994,
     trackingEtfs: [
-      { ticker: "IJR", name: "iShares Core S&P Small-Cap ETF", aum: "$110B+" },
+      { ticker: "IJR", name: "iShares Core S&P Small-Cap ETF", aum: "$110B+", expenseRatio: "0.06%" },
       {
         ticker: "SPSM",
         name: "SPDR Portfolio S&P 600 Small Cap ETF",
         aum: "$12B+",
+        expenseRatio: "0.03%",
       },
-      { ticker: "VIOO", name: "Vanguard S&P Small-Cap 600 ETF", aum: "$4.2B+" },
+      { ticker: "VIOO", name: "Vanguard S&P Small-Cap 600 ETF", aum: "$4.2B+", expenseRatio: "0.07%" },
       {
         ticker: "ISP6",
         name: "iShares S&P SmallCap 600 UCITS ETF (Acc, Ireland Domiciled)",
         aum: "$2.5B+",
+        expenseRatio: "0.40%",
       },
     ],
     summary:
@@ -290,6 +299,7 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "SPTM",
         name: "SPDR Portfolio S&P 1500 Composite Stock Market ETF",
         aum: "$14B+",
+        expenseRatio: "0.03%",
       },
     ],
     summary:
@@ -334,6 +344,7 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "ITOT",
         name: "iShares Core S&P Total U.S. Stock Market ETF",
         aum: "$97B+",
+        expenseRatio: "0.03%",
       },
     ],
     summary:
@@ -386,6 +397,7 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "VXF",
         name: "Vanguard Extended Market ETF",
         aum: "$105B+",
+        expenseRatio: "0.05%",
       },
     ],
     summary:
@@ -441,6 +453,7 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "SCHB",
         name: "Schwab U.S. Broad Market ETF",
         aum: "$44B+",
+        expenseRatio: "0.03%",
       },
     ],
     summary:
@@ -492,6 +505,7 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "SCHX",
         name: "Schwab U.S. Large-Cap ETF",
         aum: "$74B+",
+        expenseRatio: "0.03%",
       },
     ],
     summary:
@@ -545,6 +559,7 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "SCHM",
         name: "Schwab U.S. Mid-Cap ETF",
         aum: "$14.4B+",
+        expenseRatio: "0.03%",
       },
     ],
     summary:
@@ -593,16 +608,19 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "RSP",
         name: "Invesco S&P 500 Equal Weight ETF",
         aum: "$101B+",
+        expenseRatio: "0.20%",
       },
       {
         ticker: "EWSP",
         name: "Invesco S&P 500 Equal Weight UCITS ETF (Acc, Ireland Domiciled)",
         aum: "$6B+",
+        expenseRatio: "0.15%",
       },
       {
         ticker: "ISPE",
         name: "iShares S&P 500 Equal Weight UCITS ETF (Acc, Ireland Domiciled)",
         aum: "$1.5B+",
+        expenseRatio: "0.17%",
       },
     ],
     summary:
@@ -648,6 +666,7 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "RWL",
         name: "Invesco S&P 500 Revenue ETF",
         aum: "$10.5B+",
+        expenseRatio: "0.39%",
         trackingType: "passive",
         hasStockAnalysis: true,
         strategyNote:
@@ -703,11 +722,13 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "NOBL",
         name: "ProShares S&P 500 Dividend Aristocrats ETF",
         aum: "$12B+",
+        expenseRatio: "0.35%",
       },
       {
         ticker: "USDV",
         name: "SPDR S&P U.S. Dividend Aristocrats UCITS ETF (Dist, Ireland Domiciled)",
         aum: "$4.5B+",
+        expenseRatio: "0.35%",
       },
     ],
     summary:
@@ -754,6 +775,7 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "SCHD",
         name: "Schwab U.S. Dividend Equity ETF",
         aum: "$112B+",
+        expenseRatio: "0.06%",
       },
     ],
     summary:
@@ -801,11 +823,13 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "VXX",
         name: "iPath Series B S&P 500 VIX Short-Term Futures ETN",
         aum: "$500M+",
+        expenseRatio: "0.89%",
       },
       {
         ticker: "UVXY",
         name: "ProShares Ultra VIX Short-Term Futures ETF",
         aum: "$400M+",
+        expenseRatio: "1.23%",
       },
     ],
     summary:
@@ -838,6 +862,7 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "XYLD",
         name: "Global X S&P 500 Covered Call ETF",
         aum: "$3.38B+",
+        expenseRatio: "0.60%",
         trackingType: "passive",
         strategyNote:
           "Directly tracks the Cboe S&P 500 BuyWrite Index (BXM) by systematically writing at-the-money SPX index call options.",
@@ -923,16 +948,19 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "SPYG",
         name: "SPDR Portfolio S&P 500 Growth ETF",
         aum: "$53.8B+",
+        expenseRatio: "0.04%",
       },
       {
         ticker: "VOOG",
         name: "Vanguard S&P 500 Growth ETF",
         aum: "$26.7B+",
+        expenseRatio: "0.07%",
       },
       {
         ticker: "IVW",
         name: "iShares S&P 500 Growth ETF",
         aum: "$58B+",
+        expenseRatio: "0.18%",
       },
     ],
     summary:
@@ -979,6 +1007,7 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "SCHG",
         name: "Schwab U.S. Large-Cap Growth ETF",
         aum: "$62.0B+",
+        expenseRatio: "0.04%",
       },
     ],
     summary:
@@ -1023,6 +1052,7 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "SCHV",
         name: "Schwab U.S. Large-Cap Value ETF",
         aum: "$15.5B+",
+        expenseRatio: "0.04%",
       },
     ],
     summary:
@@ -1071,16 +1101,19 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "SPYV",
         name: "SPDR Portfolio S&P 500 Value ETF",
         aum: "$36.2B+",
+        expenseRatio: "0.04%",
       },
       {
         ticker: "VOOV",
         name: "Vanguard S&P 500 Value ETF",
         aum: "$6.2B+",
+        expenseRatio: "0.07%",
       },
       {
         ticker: "IVE",
         name: "iShares S&P 500 Value ETF",
         aum: "$33.5B+",
+        expenseRatio: "0.18%",
       },
     ],
     summary:
@@ -1119,6 +1152,7 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "IUSV",
         name: "iShares Core S&P U.S. Value ETF",
         aum: "$16.5B+",
+        expenseRatio: "0.04%",
       },
     ],
     summary:
@@ -1156,6 +1190,7 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "IUSG",
         name: "iShares Core S&P U.S. Growth ETF",
         aum: "$34.8B+",
+        expenseRatio: "0.04%",
       },
     ],
     summary:
@@ -1194,6 +1229,7 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "SPMO",
         name: "Invesco S&P 500 Momentum ETF",
         aum: "$24.0B+",
+        expenseRatio: "0.13%",
       },
     ],
     summary:
@@ -1240,6 +1276,7 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "SPHQ",
         name: "Invesco S&P 500 Quality ETF",
         aum: "$14.0B+",
+        expenseRatio: "0.15%",
       },
     ],
     summary:
@@ -1295,6 +1332,7 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "FDMO",
         name: "Fidelity Momentum Factor ETF",
         aum: "$920M+",
+        expenseRatio: "0.15%",
       },
     ],
     summary:
@@ -1348,6 +1386,7 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "XMMO",
         name: "Invesco S&P MidCap Momentum ETF",
         aum: "$7.0B+",
+        expenseRatio: "0.34%",
       },
     ],
     summary:
@@ -1402,6 +1441,7 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "XSMO",
         name: "Invesco S&P SmallCap Momentum ETF",
         aum: "$2.9B+",
+        expenseRatio: "0.35%",
       },
     ],
     summary:
@@ -1456,6 +1496,7 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "IDMO",
         name: "Invesco S&P International Developed Momentum ETF",
         aum: "$4.3B+",
+        expenseRatio: "0.25%",
       },
     ],
     summary:
@@ -1509,6 +1550,7 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "SPGP",
         name: "Invesco S&P 500 GARP ETF",
         aum: "$2.1B+",
+        expenseRatio: "0.34%",
       },
     ],
     summary:
@@ -1564,6 +1606,7 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "GRPM",
         name: "Invesco S&P MidCap 400 GARP ETF",
         aum: "$250M+",
+        expenseRatio: "0.35%",
       },
     ],
     summary:
@@ -1620,11 +1663,13 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "XLK",
         name: "Technology Select Sector SPDR Fund",
         aum: "$119.4B+",
+        expenseRatio: "0.08%",
       },
       {
         ticker: "IUIT",
         name: "iShares S&P 500 Information Technology Sector UCITS ETF (Acc, Ireland Domiciled)",
         aum: "$8.5B+",
+        expenseRatio: "0.15%",
       },
       {
         ticker: "XLKT",
@@ -1683,11 +1728,13 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "XLP",
         name: "Consumer Staples Select Sector SPDR Fund",
         aum: "$14.2B+",
+        expenseRatio: "0.08%",
       },
       {
         ticker: "IUCS",
         name: "iShares S&P 500 Consumer Staples Sector UCITS ETF (Acc, Ireland Domiciled)",
         aum: "$550M+",
+        expenseRatio: "0.15%",
       },
     ],
     summary:
@@ -1740,6 +1787,7 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "XLE",
         name: "Energy Select Sector SPDR Fund",
         aum: "$41.8B+",
+        expenseRatio: "0.08%",
       },
       {
         ticker: "IUEN",
@@ -1798,6 +1846,7 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "XLI",
         name: "Industrial Select Sector SPDR Fund",
         aum: "$30.5B+",
+        expenseRatio: "0.08%",
       },
       {
         ticker: "IUID",
@@ -1849,6 +1898,7 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "XAR",
         name: "SPDR S&P Aerospace & Defense ETF",
         aum: "$5.8B+",
+        expenseRatio: "0.35%",
       },
     ],
     summary:
@@ -1894,11 +1944,13 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "ITA",
         name: "iShares U.S. Aerospace & Defense ETF",
         aum: "$12.8B+",
+        expenseRatio: "0.37%",
       },
       {
         ticker: "DFEN",
         name: "Direxion Daily Aerospace & Defense Bull 3X Shares",
         aum: "$420M+",
+        expenseRatio: "0.96%",
       },
     ],
     summary:
@@ -1945,11 +1997,13 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "XBI",
         name: "SPDR S&P Biotech ETF",
         aum: "$6.8B+",
+        expenseRatio: "0.35%",
       },
       {
         ticker: "LABU",
         name: "Direxion Daily S&P Biotech Bull 3X Shares",
         aum: "$1.1B+",
+        expenseRatio: "0.96%",
       },
     ],
     summary:
@@ -1998,6 +2052,7 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "XPH",
         name: "SPDR S&P Pharmaceuticals ETF",
         aum: "$572M+",
+        expenseRatio: "0.35%",
       },
     ],
     summary:
@@ -2043,6 +2098,7 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "IHE",
         name: "iShares U.S. Pharmaceuticals ETF",
         aum: "$1.7B+",
+        expenseRatio: "0.37%",
       },
     ],
     summary:
@@ -2094,6 +2150,7 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "IAK",
         name: "iShares U.S. Insurance ETF",
         aum: "$650M+",
+        expenseRatio: "0.37%",
       },
     ],
     summary:
@@ -2150,6 +2207,7 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "KIE",
         name: "SPDR S&P Insurance ETF",
         aum: "$600M+",
+        expenseRatio: "0.35%",
       },
     ],
     summary:
@@ -2204,6 +2262,7 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "KBWP",
         name: "Invesco KBW Property & Casualty Insurance ETF",
         aum: "$450M+",
+        expenseRatio: "0.35%",
       },
     ],
     summary:
@@ -2258,6 +2317,7 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "IAT",
         name: "iShares U.S. Regional Banks ETF",
         aum: "$1.2B+",
+        expenseRatio: "0.37%",
       },
     ],
     summary:
@@ -2313,6 +2373,7 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "XME",
         name: "SPDR S&P Metals & Mining ETF",
         aum: "$4B+",
+        expenseRatio: "0.35%",
       },
     ],
     summary:
@@ -2369,6 +2430,7 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "IGM",
         name: "iShares Expanded Tech Sector ETF",
         aum: "$11.0B+",
+        expenseRatio: "0.37%",
       },
     ],
     summary:
@@ -2423,6 +2485,7 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "IGV",
         name: "iShares Expanded Tech-Software Sector ETF",
         aum: "$14.5B+",
+        expenseRatio: "0.38%",
       },
     ],
     summary:
@@ -2479,6 +2542,7 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "IXN",
         name: "iShares Global Tech ETF",
         aum: "$9.5B+",
+        expenseRatio: "0.37%",
       },
     ],
     summary:
@@ -2531,6 +2595,7 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "REET",
         name: "iShares Global REIT ETF",
         aum: "$3.5B+",
+        expenseRatio: "0.14%",
       },
       {
         ticker: "AVRE",
@@ -2589,8 +2654,8 @@ export const INDICES_DATA: MarketIndex[] = [
     rebalanceFrequency: "Annual Reconstitution (June)",
     launchYear: 1984,
     trackingEtfs: [
-      { ticker: "IWM", name: "iShares Russell 2000 ETF", aum: "$81B+" },
-      { ticker: "VTWO", name: "Vanguard Russell 2000 ETF", aum: "$17B+" },
+      { ticker: "IWM", name: "iShares Russell 2000 ETF", aum: "$81B+", expenseRatio: "0.19%" },
+      { ticker: "VTWO", name: "Vanguard Russell 2000 ETF", aum: "$17B+", expenseRatio: "0.06%" },
       {
         ticker: "AVSC",
         name: "Avantis U.S. Small Cap Equity ETF (Active Prospectus Benchmark)",
@@ -2603,11 +2668,13 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "TNA",
         name: "Direxion Daily Small Cap Bull 3X Shares",
         aum: "$2B+",
+        expenseRatio: "1.05%",
       },
       {
         ticker: "R2US",
         name: "iShares Russell 2000 UCITS ETF (Acc, Ireland Domiciled)",
         aum: "$3.1B+",
+        expenseRatio: "0.30%",
       },
     ],
     summary:
@@ -2649,7 +2716,7 @@ export const INDICES_DATA: MarketIndex[] = [
     rebalanceFrequency: "Annual Reconstitution (June)",
     launchYear: 1984,
     trackingEtfs: [
-      { ticker: "IWB", name: "iShares Russell 1000 ETF", aum: "$49B+" },
+      { ticker: "IWB", name: "iShares Russell 1000 ETF", aum: "$49B+", expenseRatio: "0.15%" },
       {
         ticker: "AVLC",
         name: "Avantis U.S. Large Cap Equity ETF (Active Prospectus Benchmark)",
@@ -2658,7 +2725,7 @@ export const INDICES_DATA: MarketIndex[] = [
         strategyNote:
           "Systematic active factor ETF targeting large-cap companies with higher profitability and lower relative valuation.",
       },
-      { ticker: "VONE", name: "Vanguard Russell 1000 ETF", aum: "$9B+" },
+      { ticker: "VONE", name: "Vanguard Russell 1000 ETF", aum: "$9B+", expenseRatio: "0.06%" },
     ],
     summary:
       "Captures the 1,000 largest publicly traded companies in the US equity universe, representing ~93% of the total US equity market value, underlying IWB, VONE, and Avantis AVLC.",
@@ -2699,11 +2766,12 @@ export const INDICES_DATA: MarketIndex[] = [
     rebalanceFrequency: "Annual Reconstitution (June)",
     launchYear: 1987,
     trackingEtfs: [
-      { ticker: "IWF", name: "iShares Russell 1000 Growth ETF", aum: "$126B+" },
+      { ticker: "IWF", name: "iShares Russell 1000 Growth ETF", aum: "$126B+", expenseRatio: "0.18%" },
       {
         ticker: "VONG",
         name: "Vanguard Russell 1000 Growth ETF",
         aum: "$46B+",
+        expenseRatio: "0.06%",
       },
     ],
     summary:
@@ -2753,6 +2821,7 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "IWD",
         name: "iShares Russell 1000 Value ETF",
         aum: "$58B+",
+        expenseRatio: "0.18%",
       },
       {
         ticker: "AVLV",
@@ -2766,6 +2835,7 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "VONV",
         name: "Vanguard Russell 1000 Value ETF",
         aum: "$11B+",
+        expenseRatio: "0.06%",
       },
       {
         ticker: "DFLV",
@@ -2838,11 +2908,13 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "IWR",
         name: "iShares Russell Mid-Cap ETF",
         aum: "$38.5B+",
+        expenseRatio: "0.18%",
       },
       {
         ticker: "VO",
         name: "Vanguard Mid-Cap ETF (Benchmark Peer)",
         aum: "$65B+",
+        expenseRatio: "0.03%",
       },
       {
         ticker: "AVMC",
@@ -2905,11 +2977,13 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "IWS",
         name: "iShares Russell Mid-Cap Value ETF",
         aum: "$13.2B+",
+        expenseRatio: "0.23%",
       },
       {
         ticker: "VOE",
         name: "Vanguard Mid-Cap Value ETF (Benchmark Peer)",
         aum: "$18.5B+",
+        expenseRatio: "0.05%",
       },
       {
         ticker: "AVMV",
@@ -2980,6 +3054,7 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "ONEO",
         name: "SPDR Russell 1000 Momentum Focus ETF",
         aum: "$1.4B+",
+        expenseRatio: "0.20%",
       },
     ],
     summary:
@@ -3034,6 +3109,7 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "JQUA",
         name: "JPMorgan U.S. Quality Factor ETF",
         aum: "$9.8B+",
+        expenseRatio: "0.12%",
         trackingType: "passive",
         hasStockAnalysis: true,
         strategyNote:
@@ -3098,6 +3174,7 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "IYW",
         name: "iShares U.S. Technology ETF",
         aum: "$25.4B+",
+        expenseRatio: "0.37%",
       },
     ],
     summary:
@@ -3152,8 +3229,8 @@ export const INDICES_DATA: MarketIndex[] = [
     rebalanceFrequency: "Annual Reconstitution (June)",
     launchYear: 1984,
     trackingEtfs: [
-      { ticker: "IWV", name: "iShares Russell 3000 ETF", aum: "$20B+" },
-      { ticker: "VTHR", name: "Vanguard Russell 3000 ETF", aum: "$5B+" },
+      { ticker: "IWV", name: "iShares Russell 3000 ETF", aum: "$20B+", expenseRatio: "0.20%" },
+      { ticker: "VTHR", name: "Vanguard Russell 3000 ETF", aum: "$5B+", expenseRatio: "0.06%" },
       {
         ticker: "AVUS",
         name: "Avantis U.S. Equity ETF (Active Prospectus Benchmark)",
@@ -3222,7 +3299,7 @@ export const INDICES_DATA: MarketIndex[] = [
     rebalanceFrequency: "Quarterly (March, June, September, December)",
     launchYear: 1984,
     trackingEtfs: [
-      { ticker: "ISF", name: "iShares Core FTSE 100 UCITS ETF", aum: "£15B+" },
+      { ticker: "ISF", name: "iShares Core FTSE 100 UCITS ETF", aum: "£15B+", expenseRatio: "0.07%" },
       { ticker: "VUKE", name: "Vanguard FTSE 100 UCITS ETF", aum: "£5B+" },
     ],
     summary:
@@ -3254,8 +3331,9 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "VEA",
         name: "Vanguard FTSE Developed Markets ETF",
         aum: "$238B+",
+        expenseRatio: "0.03%",
       },
-      { ticker: "SCHF", name: "Schwab International Equity ETF", aum: "$70B+" },
+      { ticker: "SCHF", name: "Schwab International Equity ETF", aum: "$70B+", expenseRatio: "0.03%" },
     ],
     summary:
       "Measures large, mid, and small-cap stocks across 25 developed market countries worldwide excluding the United States.",
@@ -3286,6 +3364,7 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "VWO",
         name: "Vanguard FTSE Emerging Markets ETF",
         aum: "$128B+",
+        expenseRatio: "0.06%",
       },
     ],
     summary:
@@ -3322,6 +3401,7 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "SCHE",
         name: "Schwab Emerging Markets Equity ETF",
         aum: "$12.8B+",
+        expenseRatio: "0.06%",
       },
     ],
     summary:
@@ -3376,11 +3456,13 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "VEXC",
         name: "Vanguard Emerging Markets ex-China ETF",
         aum: "$280M+",
+        expenseRatio: "0.07%",
       },
       {
         ticker: "EXCN",
         name: "Franklin FTSE Emerging ex China UCITS ETF",
         aum: "$1.4B+",
+        expenseRatio: "0.16%",
       },
     ],
     summary:
@@ -3427,7 +3509,7 @@ export const INDICES_DATA: MarketIndex[] = [
     rebalanceFrequency: "Semi-Annual",
     launchYear: 2003,
     trackingEtfs: [
-      { ticker: "VT", name: "Vanguard Total World Stock ETF", aum: "$82B+" },
+      { ticker: "VT", name: "Vanguard Total World Stock ETF", aum: "$82B+", expenseRatio: "0.06%" },
       {
         ticker: "VWRA",
         name: "Vanguard FTSE All-World UCITS ETF (Acc, Ireland Domiciled)",
@@ -3476,11 +3558,13 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "VYM",
         name: "Vanguard High Dividend Yield ETF",
         aum: "$83B+ (ETF) / $105B+ (Fund)",
+        expenseRatio: "0.04%",
       },
       {
         ticker: "VHYAX",
         name: "Vanguard High Dividend Yield Index Admiral Fund",
         aum: "$105B+ Total Fund",
+        expenseRatio: "0.08%",
       },
       {
         ticker: "VHYA",
@@ -3491,6 +3575,7 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "VHYD",
         name: "Vanguard FTSE All-World High Dividend Yield UCITS ETF (Dist, Ireland Domiciled)",
         aum: "$2B+",
+        expenseRatio: "0.29%",
       },
     ],
     summary:
@@ -3544,6 +3629,7 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "VXUS",
         name: "Vanguard Total International Stock ETF",
         aum: "$162.5B+ (ETF) / $430B+ (Fund)",
+        expenseRatio: "0.05%",
       },
     ],
     summary:
@@ -3589,6 +3675,7 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "VYMI",
         name: "Vanguard International High Dividend Yield ETF",
         aum: "$21.8B+",
+        expenseRatio: "0.07%",
       },
     ],
     summary:
@@ -3635,16 +3722,18 @@ export const INDICES_DATA: MarketIndex[] = [
     rebalanceFrequency: "Quarterly Index Reviews (Feb, May, Aug, Nov)",
     launchYear: 1990,
     trackingEtfs: [
-      { ticker: "ACWI", name: "iShares MSCI ACWI ETF", aum: "$33B+" },
+      { ticker: "ACWI", name: "iShares MSCI ACWI ETF", aum: "$33B+", expenseRatio: "0.30%" },
       {
         ticker: "SPGM",
         name: "SPDR Portfolio MSCI Global Stock Market ETF",
         aum: "$2.5B+",
+        expenseRatio: "0.09%",
       },
       {
         ticker: "SSAC",
         name: "iShares MSCI ACWI UCITS ETF (Acc, Ireland Domiciled)",
         aum: "$13B+",
+        expenseRatio: "0.20%",
       },
       {
         ticker: "DFAW",
@@ -3694,11 +3783,12 @@ export const INDICES_DATA: MarketIndex[] = [
     rebalanceFrequency: "Quarterly Index Reviews",
     launchYear: 1969,
     trackingEtfs: [
-      { ticker: "URTH", name: "iShares MSCI World ETF", aum: "$8B+" },
+      { ticker: "URTH", name: "iShares MSCI World ETF", aum: "$8B+", expenseRatio: "0.24%" },
       {
         ticker: "SWDA",
         name: "iShares Core MSCI World UCITS ETF",
         aum: "$75B+",
+        expenseRatio: "0.20%",
       },
     ],
     summary:
@@ -3731,8 +3821,8 @@ export const INDICES_DATA: MarketIndex[] = [
     rebalanceFrequency: "Quarterly Index Reviews",
     launchYear: 1969,
     trackingEtfs: [
-      { ticker: "EFA", name: "iShares MSCI EAFE ETF", aum: "$79B+" },
-      { ticker: "IEFA", name: "iShares Core MSCI EAFE ETF", aum: "$195B+" },
+      { ticker: "EFA", name: "iShares MSCI EAFE ETF", aum: "$79B+", expenseRatio: "0.31%" },
+      { ticker: "IEFA", name: "iShares Core MSCI EAFE ETF", aum: "$195B+", expenseRatio: "0.08%" },
     ],
     summary:
       "The oldest and most traditional international benchmark, covering Europe, Australasia, and the Far East while excluding the US and Canada.",
@@ -3763,6 +3853,7 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "EEM",
         name: "iShares MSCI Emerging Markets ETF",
         aum: "$18B+",
+        expenseRatio: "0.72%",
       },
       {
         ticker: "AVES",
@@ -3834,11 +3925,13 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "IEMG",
         name: "iShares Core MSCI Emerging Markets ETF",
         aum: "$161B+",
+        expenseRatio: "0.09%",
       },
       {
         ticker: "EIMI",
         name: "iShares Core MSCI Emerging Markets IMI UCITS ETF",
         aum: "$20B+",
+        expenseRatio: "0.18%",
       },
     ],
     summary:
@@ -3893,6 +3986,7 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "EEMS",
         name: "iShares MSCI Emerging Markets Small-Cap ETF",
         aum: "$600M+",
+        expenseRatio: "0.72%",
       },
       {
         ticker: "AVEE",
@@ -3952,6 +4046,7 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "EMXC",
         name: "iShares MSCI Emerging Markets ex China ETF",
         aum: "$25.5B+",
+        expenseRatio: "0.25%",
       },
     ],
     summary:
@@ -4000,6 +4095,7 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "SUSL",
         name: "iShares ESG MSCI USA Leaders ETF",
         aum: "$1.2B+",
+        expenseRatio: "0.10%",
       },
     ],
     summary:
@@ -4033,11 +4129,13 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "VGT",
         name: "Vanguard Information Technology ETF",
         aum: "$145.8B+",
+        expenseRatio: "0.09%",
       },
       {
         ticker: "FTEC",
         name: "Fidelity MSCI Information Technology Index ETF",
         aum: "$18.5B+",
+        expenseRatio: "0.08%",
       },
     ],
     summary:
@@ -4093,11 +4191,13 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "FSTA",
         name: "Fidelity MSCI Consumer Staples Index ETF",
         aum: "$1.4B+",
+        expenseRatio: "0.08%",
       },
       {
         ticker: "VDC",
         name: "Vanguard Consumer Staples ETF",
         aum: "$7.5B+",
+        expenseRatio: "0.09%",
       },
     ],
     summary:
@@ -4150,11 +4250,13 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "VIS",
         name: "Vanguard Industrials ETF",
         aum: "$8.0B+",
+        expenseRatio: "0.09%",
       },
       {
         ticker: "FIDU",
         name: "Fidelity MSCI Industrials Index ETF",
         aum: "$1.2B+",
+        expenseRatio: "0.08%",
       },
     ],
     summary:
@@ -4211,11 +4313,13 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "VFH",
         name: "Vanguard Financials ETF",
         aum: "$10.5B+",
+        expenseRatio: "0.09%",
       },
       {
         ticker: "FNCL",
         name: "Fidelity MSCI Financials Index ETF",
         aum: "$2.3B+",
+        expenseRatio: "0.08%",
       },
     ],
     summary:
@@ -4278,11 +4382,13 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "VHT",
         name: "Vanguard Health Care ETF",
         aum: "$17.5B+",
+        expenseRatio: "0.09%",
       },
       {
         ticker: "FHLC",
         name: "Fidelity MSCI Health Care Index ETF",
         aum: "$3.1B+",
+        expenseRatio: "0.08%",
       },
     ],
     summary:
@@ -4339,6 +4445,7 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "MTUM",
         name: "iShares MSCI USA Momentum Factor ETF",
         aum: "$21.0B+",
+        expenseRatio: "0.15%",
       },
     ],
     summary:
@@ -4389,6 +4496,7 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "IMTM",
         name: "iShares MSCI Intl Momentum Factor ETF",
         aum: "$4.3B+",
+        expenseRatio: "0.30%",
       },
     ],
     summary:
@@ -4504,32 +4612,37 @@ export const INDICES_DATA: MarketIndex[] = [
       "Quarterly reweighting, Annual reconstitution (December)",
     launchYear: 1985,
     trackingEtfs: [
-      { ticker: "QQQ", name: "Invesco QQQ Trust", aum: "$486B+" },
-      { ticker: "QQQM", name: "Invesco NASDAQ 100 ETF", aum: "$105B+" },
+      { ticker: "QQQ", name: "Invesco QQQ Trust", aum: "$486B+", expenseRatio: "0.18%" },
+      { ticker: "QQQM", name: "Invesco NASDAQ 100 ETF", aum: "$105B+", expenseRatio: "0.15%" },
       {
         ticker: "IQQ",
         name: "iShares Nasdaq 100 ETF (BlackRock)",
         aum: "$1B+",
+        expenseRatio: "0.10%",
       },
       {
         ticker: "QNDX",
         name: "SPDR Portfolio Nasdaq 100 ETF (State Street)",
         aum: "$1B+",
+        expenseRatio: "0.10%",
       },
       {
         ticker: "CNDX",
         name: "iShares Nasdaq 100 UCITS ETF (Acc, Ireland Domiciled)",
         aum: "$16B+",
+        expenseRatio: "0.33%",
       },
       {
         ticker: "EQQQ",
         name: "Invesco EQQQ Nasdaq-100 UCITS ETF (Dist, Ireland Domiciled)",
         aum: "$13B+",
+        expenseRatio: "0.95%",
       },
       {
         ticker: "EQAC",
         name: "Invesco Nasdaq-100 UCITS ETF (Acc, Ireland Domiciled)",
         aum: "$8B+",
+        expenseRatio: "0.30%",
       },
       {
         ticker: "MON100",
@@ -4540,11 +4653,13 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "TQQQ",
         name: "ProShares UltraPro QQQ (3x Leveraged)",
         aum: "$25B+",
+        expenseRatio: "0.78%",
       },
       {
         ticker: "SQQQ",
         name: "ProShares UltraPro Short QQQ (-3x)",
         aum: "$4B+",
+        expenseRatio: "0.94%",
       },
     ],
     summary:
@@ -4597,6 +4712,7 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "QYLD",
         name: "Global X Nasdaq 100 Covered Call ETF",
         aum: "$8.1B+",
+        expenseRatio: "0.60%",
         trackingType: "passive",
         strategyNote:
           "Directly tracks the Cboe NASDAQ-100 BuyWrite Index (BXNT) by systematically writing at-the-money NDX index call options.",
@@ -4669,6 +4785,7 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "ONEQ",
         name: "Fidelity Nasdaq Composite Index ETF",
         aum: "$10B+",
+        expenseRatio: "0.21%",
       },
     ],
     summary:
@@ -4705,16 +4822,19 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "SOXQ",
         name: "Invesco PHLX Semiconductor ETF",
         aum: "$2.9B+",
+        expenseRatio: "0.19%",
       },
       {
         ticker: "SOXX",
         name: "iShares Semiconductor ETF (originally tracked SOX; now tracks ICE Semi)",
         aum: "$42B+",
+        expenseRatio: "0.33%",
       },
       {
         ticker: "SOXL",
         name: "Direxion Daily Semiconductor Bull 3X Shares",
         aum: "$19B+",
+        expenseRatio: "0.75%",
       },
     ],
     summary:
@@ -4755,6 +4875,7 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "QQQJ",
         name: "Invesco NASDAQ Next Gen 100 ETF",
         aum: "$800M+",
+        expenseRatio: "0.15%",
       },
     ],
     summary:
@@ -4779,11 +4900,12 @@ export const INDICES_DATA: MarketIndex[] = [
     rebalanceFrequency: "Semi-Annual (March, September)",
     launchYear: 2015,
     trackingEtfs: [
-      { ticker: "BUG", name: "Global X Cybersecurity ETF", aum: "$1.7B+" },
+      { ticker: "BUG", name: "Global X Cybersecurity ETF", aum: "$1.7B+", expenseRatio: "0.50%" },
       {
         ticker: "CIBR",
         name: "First Trust NASDAQ Cybersecurity ETF",
         aum: "$6B+",
+        expenseRatio: "0.58%",
       },
     ],
     summary:
@@ -4820,6 +4942,7 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "HACK",
         name: "Amplify Cybersecurity ETF",
         aum: "$3.5B+",
+        expenseRatio: "0.60%",
       },
     ],
     summary:
@@ -4873,6 +4996,7 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "PDP",
         name: "Invesco Dorsey Wright Momentum ETF",
         aum: "$1.5B+",
+        expenseRatio: "0.62%",
       },
     ],
     summary:
@@ -4926,6 +5050,7 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "DWAS",
         name: "Invesco Dorsey Wright SmallCap Momentum ETF",
         aum: "$420M+",
+        expenseRatio: "0.60%",
       },
     ],
     summary:
@@ -4976,11 +5101,13 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "IBBQ",
         name: "Invesco Nasdaq Biotechnology ETF",
         aum: "$110M+",
+        expenseRatio: "0.19%",
       },
       {
         ticker: "BIB",
         name: "ProShares Ultra Nasdaq Biotechnology 2X",
         aum: "$98M+",
+        expenseRatio: "0.95%",
       },
     ],
     summary:
@@ -5036,6 +5163,7 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "QQI",
         name: "Invesco Nasdaq International Innovators 100 ETF",
         aum: "$11M+",
+        expenseRatio: "0.29%",
         trackingType: "passive",
         strategyNote:
           "Part of Invesco's QQQ Innovation Suite (0.29% ER, launched Sep 2026 on Nasdaq), passively tracking the Nasdaq International Innovators 100 Net Total Return Index (NQIIN) across 100 high-R&D ex-US global large- and mid-cap leaders.",
@@ -5093,11 +5221,13 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "VTI",
         name: "Vanguard Total Stock Market ETF",
         aum: "$690B+ (ETF) / $1.9T (Fund)",
+        expenseRatio: "0.03%",
       },
       {
         ticker: "VTSAX",
         name: "Vanguard Total Stock Market Index Admiral Fund",
         aum: "$1.9T Total Fund",
+        expenseRatio: "0.04%",
       },
     ],
     summary:
@@ -5136,11 +5266,12 @@ export const INDICES_DATA: MarketIndex[] = [
     rebalanceFrequency: "Quarterly",
     launchYear: 2011,
     trackingEtfs: [
-      { ticker: "VV", name: "Vanguard Large-Cap ETF", aum: "$54B+" },
+      { ticker: "VV", name: "Vanguard Large-Cap ETF", aum: "$54B+", expenseRatio: "0.03%" },
       {
         ticker: "VLCAX",
         name: "Vanguard Large-Cap Index Admiral",
         aum: "$55B+",
+        expenseRatio: "0.05%",
       },
     ],
     summary:
@@ -5168,11 +5299,12 @@ export const INDICES_DATA: MarketIndex[] = [
     rebalanceFrequency: "Quarterly",
     launchYear: 2011,
     trackingEtfs: [
-      { ticker: "VUG", name: "Vanguard Growth ETF", aum: "$228B+" },
+      { ticker: "VUG", name: "Vanguard Growth ETF", aum: "$228B+", expenseRatio: "0.03%" },
       {
         ticker: "VIGAX",
         name: "Vanguard Growth Index Admiral Fund",
         aum: "$300B+ Total Fund",
+        expenseRatio: "0.05%",
       },
     ],
     summary:
@@ -5209,6 +5341,7 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "VTV",
         name: "Vanguard Value ETF",
         aum: "$195B+",
+        expenseRatio: "0.03%",
         trackingType: "passive",
         strategyNote:
           "Flagship low-cost passive ETF (0.04% ER) tracking the CRSP US Large Cap Value Index across the top 85% of US cumulative market cap.",
@@ -5217,6 +5350,7 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "VVIAX",
         name: "Vanguard Value Index Admiral Fund",
         aum: "$261B+ Total Fund",
+        expenseRatio: "0.05%",
         trackingType: "passive",
         hasStockAnalysis: false,
       },
@@ -5224,6 +5358,7 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "VIVIX",
         name: "Vanguard Value Index Institutional Fund",
         aum: "$261B+ Total Fund ($22B+ Share Class)",
+        expenseRatio: "0.03%",
         trackingType: "passive",
         hasStockAnalysis: false,
       },
@@ -5266,11 +5401,12 @@ export const INDICES_DATA: MarketIndex[] = [
     rebalanceFrequency: "Quarterly",
     launchYear: 2011,
     trackingEtfs: [
-      { ticker: "VO", name: "Vanguard Mid-Cap ETF", aum: "$108B+" },
+      { ticker: "VO", name: "Vanguard Mid-Cap ETF", aum: "$108B+", expenseRatio: "0.03%" },
       {
         ticker: "VIMAX",
         name: "Vanguard Mid-Cap Index Admiral Fund",
         aum: "$190B+ Total Fund",
+        expenseRatio: "0.05%",
       },
     ],
     summary:
@@ -5294,11 +5430,12 @@ export const INDICES_DATA: MarketIndex[] = [
     rebalanceFrequency: "Quarterly",
     launchYear: 2011,
     trackingEtfs: [
-      { ticker: "VB", name: "Vanguard Small-Cap ETF", aum: "$81B+" },
+      { ticker: "VB", name: "Vanguard Small-Cap ETF", aum: "$81B+", expenseRatio: "0.03%" },
       {
         ticker: "VSMAX",
         name: "Vanguard Small-Cap Index Admiral Fund",
         aum: "$160B+ Total Fund",
+        expenseRatio: "0.05%",
       },
     ],
     summary:
@@ -5322,11 +5459,12 @@ export const INDICES_DATA: MarketIndex[] = [
     rebalanceFrequency: "Quarterly",
     launchYear: 2011,
     trackingEtfs: [
-      { ticker: "MGK", name: "Vanguard Mega Cap Growth ETF", aum: "$24B+" },
+      { ticker: "MGK", name: "Vanguard Mega Cap Growth ETF", aum: "$24B+", expenseRatio: "0.05%" },
       {
         ticker: "VMGAX",
         name: "Vanguard Mega Cap Growth Index Institutional Fund",
         aum: "$35B+ Total Fund",
+        expenseRatio: "0.05%",
       },
     ],
     summary:
@@ -5376,6 +5514,7 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "MGV",
         name: "Vanguard Mega Cap Value ETF",
         aum: "$14.3B+",
+        expenseRatio: "0.05%",
         trackingType: "passive",
         strategyNote:
           "Low-cost passive ETF (0.05%–0.07% ER) tracking the CRSP US Mega Cap Value Index (rebranded under Morningstar Indexes in 2026) across ~120 mega-cap value leaders.",
@@ -5384,6 +5523,7 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "VMVLX",
         name: "Vanguard Mega Cap Value Index Institutional Fund",
         aum: "$14.4B+ Total Fund",
+        expenseRatio: "0.05%",
         trackingType: "passive",
         hasStockAnalysis: false,
       },
@@ -5428,11 +5568,12 @@ export const INDICES_DATA: MarketIndex[] = [
     rebalanceFrequency: "Quarterly",
     launchYear: 2011,
     trackingEtfs: [
-      { ticker: "VOT", name: "Vanguard Mid-Cap Growth ETF", aum: "$16B+" },
+      { ticker: "VOT", name: "Vanguard Mid-Cap Growth ETF", aum: "$16B+", expenseRatio: "0.05%" },
       {
         ticker: "VMGMX",
         name: "Vanguard Mid-Cap Growth Index Admiral Fund",
         aum: "$28B+ Total Fund",
+        expenseRatio: "0.07%",
       },
     ],
     summary:
@@ -5483,6 +5624,7 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "VOE",
         name: "Vanguard Mid-Cap Value ETF",
         aum: "$24.5B+",
+        expenseRatio: "0.05%",
         trackingType: "passive",
         strategyNote:
           "Low-cost passive ETF (0.07% ER) tracking the CRSP US Mid Cap Value Index across the 70th–85th percentiles of US cumulative market cap.",
@@ -5491,6 +5633,7 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "VMVAX",
         name: "Vanguard Mid-Cap Value Index Admiral Fund",
         aum: "$39B+ Total Fund",
+        expenseRatio: "0.07%",
         trackingType: "passive",
         hasStockAnalysis: false,
       },
@@ -5538,11 +5681,13 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "VBK",
         name: "Vanguard Small-Cap Growth ETF",
         aum: "$18B+",
+        expenseRatio: "0.05%",
       },
       {
         ticker: "VSGAX",
         name: "Vanguard Small-Cap Growth Index Admiral Fund",
         aum: "$32B+ Total Fund",
+        expenseRatio: "0.07%",
       },
     ],
     summary:
@@ -5587,6 +5732,7 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "VBR",
         name: "Vanguard Small-Cap Value ETF",
         aum: "$35B+",
+        expenseRatio: "0.05%",
         trackingType: "passive",
         strategyNote:
           "Low-cost passive ETF (0.07% ER) tracking the CRSP US Small Cap Value Index across the 85th–98th percentiles of US cumulative market cap.",
@@ -5595,6 +5741,7 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "VSIAX",
         name: "Vanguard Small-Cap Value Index Admiral Fund",
         aum: "$66B+ Total Fund",
+        expenseRatio: "0.07%",
         trackingType: "passive",
         hasStockAnalysis: false,
       },
@@ -5602,6 +5749,7 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "VSIIX",
         name: "Vanguard Small-Cap Value Index Institutional Fund",
         aum: "$66B+ Total Fund",
+        expenseRatio: "0.05%",
         trackingType: "passive",
         hasStockAnalysis: false,
       },
@@ -5735,11 +5883,13 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "MOAT",
         name: "VanEck Morningstar Wide Moat ETF",
         aum: "$16.5B+",
+        expenseRatio: "0.46%",
       },
       {
         ticker: "GOAT",
         name: "VanEck Morningstar Global Wide Moat UCITS ETF (Acc)",
         aum: "$1.2B+",
+        expenseRatio: "0.52%",
       },
       {
         ticker: "VMOA",
@@ -5797,6 +5947,7 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "DGRO",
         name: "iShares Core Dividend Growth ETF",
         aum: "$31B+",
+        expenseRatio: "0.08%",
       },
     ],
     summary:
@@ -5854,6 +6005,7 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "HDV",
         name: "iShares Core High Dividend ETF",
         aum: "$16.4B+",
+        expenseRatio: "0.08%",
       },
     ],
     summary:
@@ -5919,11 +6071,13 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "SGOV",
         name: "iShares 0-3 Month Treasury Bond ETF",
         aum: "$110.5B+",
+        expenseRatio: "0.09%",
       },
       {
         ticker: "IB01",
         name: "iShares $ Treasury Bond 0-1yr UCITS ETF (Acc, Ireland Domiciled)",
         aum: "$18B+",
+        expenseRatio: "0.07%",
       },
     ],
     summary:
@@ -5979,11 +6133,13 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "SHV",
         name: "iShares 0-1 Year Treasury Bond ETF",
         aum: "$21.5B+",
+        expenseRatio: "0.15%",
       },
       {
         ticker: "TBLL",
         name: "Invesco Short Term Treasury ETF",
         aum: "$4.8B+",
+        expenseRatio: "0.08%",
       },
     ],
     summary:
@@ -6033,11 +6189,13 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "SOXX",
         name: "iShares Semiconductor ETF",
         aum: "$42.0B+",
+        expenseRatio: "0.33%",
       },
       {
         ticker: "SOXL",
         name: "Direxion Daily Semiconductor Bull 3X Shares",
         aum: "$19.0B+",
+        expenseRatio: "0.75%",
       },
     ],
     summary:
@@ -6090,6 +6248,7 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "PSI",
         name: "Invesco Semiconductors ETF",
         aum: "$2.5B+",
+        expenseRatio: "0.55%",
       },
     ],
     summary:
@@ -6144,11 +6303,13 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "GLD",
         name: "SPDR Gold Shares",
         aum: "$146.4B+",
+        expenseRatio: "0.40%",
       },
       {
         ticker: "IAU",
         name: "iShares Gold Trust",
         aum: "$64.6B+",
+        expenseRatio: "0.25%",
       },
       {
         ticker: "PHYS",
@@ -6204,6 +6365,7 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "SLV",
         name: "iShares Silver Trust",
         aum: "$31.7B+",
+        expenseRatio: "0.50%",
       },
     ],
     summary:
@@ -6258,6 +6420,7 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "PPLT",
         name: "abrdn Physical Platinum Shares ETF",
         aum: "$1.1B+",
+        expenseRatio: "0.60%",
       },
     ],
     summary:
@@ -6312,6 +6475,7 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "PALL",
         name: "abrdn Physical Palladium Shares ETF",
         aum: "$250M+",
+        expenseRatio: "0.60%",
       },
     ],
     summary:
@@ -6371,11 +6535,13 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "SMH",
         name: "VanEck Semiconductor ETF",
         aum: "$66.8B+",
+        expenseRatio: "0.35%",
       },
       {
         ticker: "SMGB",
         name: "VanEck Semiconductor UCITS ETF (Acc, Ireland Domiciled)",
         aum: "$3.5B+",
+        expenseRatio: "0.35%",
       },
     ],
     summary:
@@ -6431,6 +6597,7 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "GDX",
         name: "VanEck Gold Miners ETF",
         aum: "$26B+",
+        expenseRatio: "0.51%",
       },
     ],
     summary:
@@ -6485,6 +6652,7 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "GDXJ",
         name: "VanEck Junior Gold Miners ETF",
         aum: "$6B+",
+        expenseRatio: "0.52%",
       },
     ],
     summary:
@@ -6541,6 +6709,7 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "REMX",
         name: "VanEck Rare Earth and Strategic Metals ETF",
         aum: "$350M+",
+        expenseRatio: "0.53%",
       },
     ],
     summary:
@@ -6602,6 +6771,7 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "STXF",
         name: "Strive 500 ETF (formerly STRV)",
         aum: "$1.14B+",
+        expenseRatio: "0.05%",
         trackingType: "passive",
         strategyNote:
           "Passively tracks the Bloomberg US Large Cap Index (Bloomberg 500 / B500) at a 0.0545% expense ratio on NYSE Arca (launched Sep 2022 under ticker STRV; updated to STXF in June 2026).",
@@ -6610,6 +6780,7 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "FIV",
         name: "Corgi Bloomberg 500 ETF",
         aum: "$780K+",
+        expenseRatio: "0.01%",
         trackingType: "passive",
         strategyNote:
           "Ultra-low-cost (0.01% ER) passive ETF listed on Cboe BZX using full replication of the Bloomberg 500 Index (launched Dec 2026 alongside style variants FIVG, FIVV, and DI).",
@@ -6672,21 +6843,25 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "AGG",
         name: "iShares Core U.S. Aggregate Bond ETF",
         aum: "$122.5B+",
+        expenseRatio: "0.03%",
       },
       {
         ticker: "BND",
         name: "Vanguard Total Bond Market ETF",
         aum: "$121.8B+ ($330B+ total fund)",
+        expenseRatio: "0.03%",
       },
       {
         ticker: "SCHZ",
         name: "Schwab U.S. Aggregate Bond ETF",
         aum: "$11.2B+",
+        expenseRatio: "0.03%",
       },
       {
         ticker: "SUAG",
         name: "iShares Core U.S. Aggregate Bond UCITS ETF (Acc, Ireland Domiciled)",
         aum: "$4.2B+",
+        expenseRatio: "0.25%",
       },
     ],
     summary:
@@ -6747,6 +6922,7 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "CPER",
         name: "United States Copper Index Fund",
         aum: "$170M+",
+        expenseRatio: "0.88%",
       },
       {
         ticker: "JJCTF",
@@ -6805,26 +6981,31 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "TLT",
         name: "iShares 20+ Year Treasury Bond ETF",
         aum: "$52.4B+",
+        expenseRatio: "0.15%",
       },
       {
         ticker: "TMF",
         name: "Direxion Daily 20+ Year Treasury Bull 3X Shares",
         aum: "$5.6B+",
+        expenseRatio: "0.90%",
       },
       {
         ticker: "VGLT",
         name: "Vanguard Long-Term Treasury ETF",
         aum: "$14.8B+",
+        expenseRatio: "0.03%",
       },
       {
         ticker: "DTLA",
         name: "iShares $ Treasury Bond 20+yr UCITS ETF (Acc, Ireland Domiciled)",
         aum: "$4.5B+",
+        expenseRatio: "0.07%",
       },
       {
         ticker: "IDTL",
         name: "iShares $ Treasury Bond 20+yr UCITS ETF (Dist, Ireland Domiciled)",
         aum: "$2.5B+",
+        expenseRatio: "0.07%",
       },
     ],
     summary:
@@ -6880,21 +7061,25 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "IEF",
         name: "iShares 7-10 Year Treasury Bond ETF",
         aum: "$31.5B+",
+        expenseRatio: "0.15%",
       },
       {
         ticker: "VGIT",
         name: "Vanguard Intermediate-Term Treasury ETF",
         aum: "$25.2B+",
+        expenseRatio: "0.03%",
       },
       {
         ticker: "SCHR",
         name: "Schwab Intermediate-Term U.S. Treasury ETF",
         aum: "$9.4B+",
+        expenseRatio: "0.03%",
       },
       {
         ticker: "IBTM",
         name: "iShares $ Treasury Bond 7-10yr UCITS ETF (Dist, Ireland Domiciled)",
         aum: "$3.2B+",
+        expenseRatio: "0.07%",
       },
       {
         ticker: "CTYM",
@@ -6951,16 +7136,19 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "SHY",
         name: "iShares 1-3 Year Treasury Bond ETF",
         aum: "$26.8B+",
+        expenseRatio: "0.15%",
       },
       {
         ticker: "VGSH",
         name: "Vanguard Short-Term Treasury ETF",
         aum: "$25.5B+",
+        expenseRatio: "0.03%",
       },
       {
         ticker: "SCHO",
         name: "Schwab Short-Term U.S. Treasury ETF",
         aum: "$12.1B+",
+        expenseRatio: "0.03%",
       },
     ],
     summary:
@@ -7013,6 +7201,7 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "STPZ",
         name: "PIMCO 1-5 Year U.S. TIPS Index ETF",
         aum: "$538M+",
+        expenseRatio: "0.20%",
       },
     ],
     summary:
@@ -7060,6 +7249,7 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "BIL",
         name: "SPDR Bloomberg 1-3 Month T-Bill ETF",
         aum: "$38.6B+",
+        expenseRatio: "0.14%",
       },
     ],
     summary:
@@ -7113,11 +7303,13 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "VBIL",
         name: "Vanguard 0-3 Month Treasury Bill ETF",
         aum: "$14.7B+",
+        expenseRatio: "0.06%",
       },
       {
         ticker: "CLIP",
         name: "Global X 1-3 Month T-Bill ETF",
         aum: "$1.5B+",
+        expenseRatio: "0.07%",
       },
     ],
     summary:
@@ -7174,11 +7366,13 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "USFR",
         name: "WisdomTree Floating Rate Treasury Fund",
         aum: "$22.2B+",
+        expenseRatio: "0.15%",
       },
       {
         ticker: "TFLO",
         name: "iShares Treasury Floating Rate Bond ETF",
         aum: "$7.7B+",
+        expenseRatio: "0.15%",
       },
     ],
     summary:
@@ -7236,6 +7430,7 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "BSV",
         name: "Vanguard Short-Term Bond ETF",
         aum: "$31.5B+",
+        expenseRatio: "0.03%",
       },
       {
         ticker: "FLTB",
@@ -7297,6 +7492,7 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "LQD",
         name: "iShares iBoxx $ Investment Grade Corporate Bond ETF",
         aum: "$34.8B+",
+        expenseRatio: "0.14%",
       },
     ],
     summary:
@@ -7349,11 +7545,13 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "HYG",
         name: "iShares iBoxx $ High Yield Corporate Bond ETF",
         aum: "$19.6B+",
+        expenseRatio: "0.49%",
       },
       {
         ticker: "USHY",
         name: "iShares Broad USD High Yield Corporate Bond ETF",
         aum: "$16.2B+",
+        expenseRatio: "0.08%",
       },
     ],
     summary:
@@ -7408,16 +7606,19 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "VCIT",
         name: "Vanguard Intermediate-Term Corporate Bond ETF",
         aum: "$47.9B+",
+        expenseRatio: "0.03%",
       },
       {
         ticker: "VCSH",
         name: "Vanguard Short-Term Corporate Bond ETF",
         aum: "$42.3B+",
+        expenseRatio: "0.03%",
       },
       {
         ticker: "VCLT",
         name: "Vanguard Long-Term Corporate Bond ETF",
         aum: "$7.8B+",
+        expenseRatio: "0.03%",
       },
     ],
     summary:
@@ -7472,16 +7673,19 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "TIP",
         name: "iShares TIPS Bond ETF",
         aum: "$18.6B+",
+        expenseRatio: "0.18%",
       },
       {
         ticker: "VTIP",
         name: "Vanguard Short-Term Inflation-Protected Securities ETF",
         aum: "$17.4B+",
+        expenseRatio: "0.03%",
       },
       {
         ticker: "SCHP",
         name: "Schwab U.S. TIPS ETF",
         aum: "$14.2B+",
+        expenseRatio: "0.03%",
       },
     ],
     summary:
@@ -7537,11 +7741,13 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "JNK",
         name: "SPDR Bloomberg High Yield Bond ETF",
         aum: "$8.4B+",
+        expenseRatio: "0.40%",
       },
       {
         ticker: "SHYG",
         name: "iShares 0-5 Year High Yield Corporate Bond ETF",
         aum: "$6.6B+",
+        expenseRatio: "0.30%",
       },
     ],
     summary:
@@ -7596,6 +7802,7 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "SCYB",
         name: "Schwab High Yield Bond ETF",
         aum: "$2.7B+",
+        expenseRatio: "0.03%",
       },
     ],
     summary:
@@ -7646,6 +7853,7 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "MUB",
         name: "iShares National Muni Bond ETF",
         aum: "$38.1B+",
+        expenseRatio: "0.05%",
       },
     ],
     summary:
@@ -7693,6 +7901,7 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "PPA",
         name: "Invesco Aerospace & Defense ETF",
         aum: "$5.2B+",
+        expenseRatio: "0.58%",
       },
     ],
     summary:
@@ -7746,6 +7955,7 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "IBB",
         name: "iShares Biotechnology ETF",
         aum: "$7.5B+",
+        expenseRatio: "0.44%",
       },
     ],
     summary:
@@ -7798,6 +8008,7 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "VTEB",
         name: "Vanguard Tax-Exempt Bond ETF",
         aum: "$38.5B+",
+        expenseRatio: "0.03%",
       },
     ],
     summary:
@@ -7851,11 +8062,13 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "BNDX",
         name: "Vanguard Total International Bond ETF",
         aum: "$63.2B+",
+        expenseRatio: "0.07%",
       },
       {
         ticker: "IAGG",
         name: "iShares Core International Aggregate Bond ETF",
         aum: "$7.2B+",
+        expenseRatio: "0.07%",
       },
     ],
     summary:
@@ -7919,11 +8132,13 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "IWN",
         name: "iShares Russell 2000 Value ETF",
         aum: "$13.2B+",
+        expenseRatio: "0.24%",
       },
       {
         ticker: "VTWV",
         name: "Vanguard Russell 2000 Value ETF",
         aum: "$1.1B+",
+        expenseRatio: "0.06%",
       },
       {
         ticker: "DFSV",
@@ -8011,6 +8226,7 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "SCZ",
         name: "iShares MSCI EAFE Small-Cap ETF",
         aum: "$11.5B+",
+        expenseRatio: "0.40%",
       },
       {
         ticker: "DISV",
@@ -8072,6 +8288,7 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "EFV",
         name: "iShares MSCI EAFE Value ETF",
         aum: "$16.8B+",
+        expenseRatio: "0.29%",
       },
       {
         ticker: "AVIV",
@@ -8143,11 +8360,13 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "IXUS",
         name: "iShares Core MSCI Total International Stock ETF",
         aum: "$40.5B+",
+        expenseRatio: "0.07%",
       },
       {
         ticker: "ACWX",
         name: "iShares MSCI ACWI ex U.S. ETF",
         aum: "$5.5B+",
+        expenseRatio: "0.30%",
       },
     ],
     summary:
@@ -8201,6 +8420,7 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "VEU",
         name: "Vanguard FTSE All-World ex-US ETF",
         aum: "$35.2B+",
+        expenseRatio: "0.04%",
       },
     ],
     summary:
@@ -8253,6 +8473,7 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "IDEV",
         name: "iShares Core MSCI International Developed Markets ETF",
         aum: "$16.2B+",
+        expenseRatio: "0.04%",
       },
       {
         ticker: "AVDE",
@@ -8310,6 +8531,7 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "EWJ",
         name: "iShares MSCI Japan ETF",
         aum: "$17.4B+",
+        expenseRatio: "0.49%",
       },
     ],
     summary:
@@ -8357,11 +8579,13 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "INDA",
         name: "iShares MSCI India ETF",
         aum: "$11.2B+",
+        expenseRatio: "0.62%",
       },
       {
         ticker: "NDIA",
         name: "iShares MSCI India UCITS ETF (Acc, Ireland Domiciled)",
         aum: "$5.2B+",
+        expenseRatio: "0.75%",
       },
     ],
     summary:
@@ -8410,6 +8634,7 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "SMIN",
         name: "iShares MSCI India Small-Cap ETF",
         aum: "$950M+",
+        expenseRatio: "0.74%",
       },
     ],
     summary:
@@ -8456,11 +8681,13 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "FLIN",
         name: "Franklin FTSE India ETF",
         aum: "$2.1B+",
+        expenseRatio: "0.19%",
       },
       {
         ticker: "EPI",
         name: "WisdomTree India Earnings Fund (Earnings-Weighted Peer)",
         aum: "$3.4B+",
+        expenseRatio: "0.84%",
       },
     ],
     summary:
@@ -8507,6 +8734,7 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "FNGS",
         name: "MicroSectors FANG+ ETN",
         aum: "$400M+",
+        expenseRatio: "0.58%",
       },
       {
         ticker: "MAFANG",
@@ -8558,11 +8786,13 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "MCHI",
         name: "iShares MSCI China ETF",
         aum: "$8.1B+",
+        expenseRatio: "0.53%",
       },
       {
         ticker: "HMCH",
         name: "HSBC MSCI China UCITS ETF (LON)",
         aum: "$1.2B+",
+        expenseRatio: "0.30%",
       },
       {
         ticker: "2801.HK",
@@ -8573,6 +8803,7 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "CXSE",
         name: "WisdomTree China ex-State-Owned Enterprises Fund (Ex-SOE Peer)",
         aum: "$450M+",
+        expenseRatio: "0.32%",
       },
     ],
     summary:
@@ -8619,21 +8850,25 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "FXI",
         name: "iShares China Large-Cap ETF",
         aum: "$7.4B+",
+        expenseRatio: "0.74%",
       },
       {
         ticker: "FXC",
         name: "iShares China Large Cap UCITS ETF (LON)",
         aum: "$900M+",
+        expenseRatio: "0.40%",
       },
       {
         ticker: "YINN",
         name: "Direxion Daily FTSE China Bull 3X Shares",
         aum: "$1.5B+",
+        expenseRatio: "1.34%",
       },
       {
         ticker: "YANG",
         name: "Direxion Daily FTSE China Bear 3X Shares",
         aum: "$350M+",
+        expenseRatio: "1.03%",
       },
     ],
     summary:
@@ -8685,6 +8920,7 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "2822.HK",
         name: "CSOP FTSE China A50 ETF (HKEX)",
         aum: "$1.2B+",
+        expenseRatio: "1.20%",
       },
     ],
     summary:
@@ -8730,6 +8966,7 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "FLCH",
         name: "Franklin FTSE China ETF",
         aum: "$210M+",
+        expenseRatio: "0.19%",
       },
     ],
     summary:
@@ -8774,6 +9011,7 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "CQQQ",
         name: "Invesco China Technology ETF",
         aum: "$1.1B+",
+        expenseRatio: "0.65%",
       },
     ],
     summary:
@@ -8819,6 +9057,7 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "PGJ",
         name: "Invesco Golden Dragon China ETF",
         aum: "$160M+",
+        expenseRatio: "0.70%",
       },
     ],
     summary:
@@ -8865,6 +9104,7 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "GXC",
         name: "SPDR S&P China ETF",
         aum: "$650M+",
+        expenseRatio: "0.59%",
       },
     ],
     summary:
@@ -8910,11 +9150,13 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "CNYA",
         name: "iShares MSCI China A ETF",
         aum: "$280M+",
+        expenseRatio: "0.60%",
       },
       {
         ticker: "KBA",
         name: "KraneShares Bosera MSCI China A 50 Connect ETF",
         aum: "$210M+",
+        expenseRatio: "0.56%",
       },
     ],
     summary:
@@ -8960,11 +9202,13 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "CHIQ",
         name: "Global X MSCI China Consumer Discretionary ETF",
         aum: "$250M+",
+        expenseRatio: "0.65%",
       },
       {
         ticker: "2806.HK",
         name: "Global X China Consumer Brand ETF (HKEX Peer)",
         aum: "$120M+",
+        expenseRatio: "0.68%",
       },
     ],
     summary:
@@ -9010,6 +9254,7 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "KURE",
         name: "KraneShares MSCI All China Health Care Index ETF",
         aum: "$75M+",
+        expenseRatio: "0.65%",
       },
       {
         ticker: "512010.SH",
@@ -9065,6 +9310,7 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "KGRN",
         name: "KraneShares MSCI China Clean Technology Index ETF",
         aum: "$65M+",
+        expenseRatio: "0.79%",
       },
     ],
     summary:
@@ -9111,6 +9357,7 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "EWT",
         name: "iShares MSCI Taiwan ETF",
         aum: "$6.2B+",
+        expenseRatio: "0.59%",
       },
     ],
     summary:
@@ -9157,6 +9404,7 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "EWU",
         name: "iShares MSCI United Kingdom ETF",
         aum: "$4.5B+",
+        expenseRatio: "0.48%",
       },
     ],
     summary:
@@ -9204,6 +9452,7 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "EFG",
         name: "iShares MSCI EAFE Growth ETF",
         aum: "$14.1B+",
+        expenseRatio: "0.35%",
       },
     ],
     summary:
@@ -9257,11 +9506,13 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "QUAL",
         name: "iShares MSCI USA Quality Factor ETF",
         aum: "$45.2B+",
+        expenseRatio: "0.15%",
       },
       {
         ticker: "XDEQ",
         name: "Xtrackers MSCI USA Quality UCITS ETF (Ireland Domiciled)",
         aum: "$2.8B+",
+        expenseRatio: "0.25%",
       },
     ],
     summary:
@@ -9317,11 +9568,13 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "USMV",
         name: "iShares MSCI USA Min Vol Factor ETF",
         aum: "$25.1B+",
+        expenseRatio: "0.15%",
       },
       {
         ticker: "MVOL",
         name: "iShares Edge MSCI USA Minimum Volatility UCITS ETF (Ireland Domiciled)",
         aum: "$1.4B+",
+        expenseRatio: "0.30%",
       },
     ],
     summary:
@@ -9378,11 +9631,13 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "VLUE",
         name: "iShares MSCI USA Value Factor ETF",
         aum: "$6.5B+",
+        expenseRatio: "0.15%",
       },
       {
         ticker: "IUVE",
         name: "iShares Edge MSCI USA Value Factor UCITS ETF (Ireland Domiciled)",
         aum: "$2.1B+",
+        expenseRatio: "0.20%",
       },
     ],
     summary:
@@ -9437,16 +9692,19 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "PBUS",
         name: "Invesco MSCI USA ETF",
         aum: "$10.2B+",
+        expenseRatio: "0.04%",
       },
       {
         ticker: "EUSA",
         name: "iShares MSCI USA ETF",
         aum: "$4.5B+",
+        expenseRatio: "0.09%",
       },
       {
         ticker: "CSUS",
         name: "iShares MSCI USA UCITS ETF (Ireland Domiciled)",
         aum: "$7.2B+",
+        expenseRatio: "0.03%",
       },
     ],
     summary:
@@ -9503,16 +9761,19 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "EWZ",
         name: "iShares MSCI Brazil ETF",
         aum: "$5.1B+",
+        expenseRatio: "0.59%",
       },
       {
         ticker: "BRZU",
         name: "Direxion Daily MSCI Brazil Bull 2X Shares",
         aum: "$80M+",
+        expenseRatio: "1.32%",
       },
       {
         ticker: "IBZL",
         name: "iShares MSCI Brazil UCITS ETF (Ireland Domiciled)",
         aum: "$420M+",
+        expenseRatio: "0.74%",
       },
     ],
     summary:
@@ -9566,11 +9827,13 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "EWY",
         name: "iShares MSCI South Korea ETF",
         aum: "$4.6B+",
+        expenseRatio: "0.59%",
       },
       {
         ticker: "IKOR",
         name: "iShares MSCI Korea UCITS ETF (Ireland Domiciled)",
         aum: "$380M+",
+        expenseRatio: "0.65%",
       },
     ],
     summary:
@@ -9625,6 +9888,7 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "ESGU",
         name: "iShares ESG Aware MSCI USA ETF",
         aum: "$12.4B+",
+        expenseRatio: "0.15%",
       },
     ],
     summary:
@@ -9677,6 +9941,7 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "VIGI",
         name: "Vanguard International Dividend Appreciation ETF",
         aum: "$6.5B+",
+        expenseRatio: "0.07%",
       },
     ],
     summary:
@@ -9730,6 +9995,7 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "SPEM",
         name: "SPDR Portfolio Emerging Markets ETF",
         aum: "$17.5B+",
+        expenseRatio: "0.07%",
       },
     ],
     summary:
@@ -9784,6 +10050,7 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "XCNY",
         name: "SPDR S&P Emerging Markets ex-China ETF",
         aum: "$35M+",
+        expenseRatio: "0.19%",
       },
     ],
     summary:
@@ -9840,6 +10107,7 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "FNDF",
         name: "Schwab Fundamental International Large Company Index ETF",
         aum: "$14.3B+",
+        expenseRatio: "0.25%",
       },
     ],
     summary:
@@ -9890,6 +10158,7 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "VWOB",
         name: "Vanguard Emerging Markets Government Bond ETF",
         aum: "$5.2B+",
+        expenseRatio: "0.15%",
       },
     ],
     summary:
@@ -9938,11 +10207,12 @@ export const INDICES_DATA: MarketIndex[] = [
     rebalanceFrequency: "Annual (September) with quarterly reviews",
     launchYear: 1998,
     trackingEtfs: [
-      { ticker: "FEZ", name: "SPDR EURO STOXX 50 ETF", aum: "$2.8B+" },
+      { ticker: "FEZ", name: "SPDR EURO STOXX 50 ETF", aum: "$2.8B+", expenseRatio: "0.29%" },
       {
         ticker: "SX5E",
         name: "iShares Core EURO STOXX 50 UCITS ETF",
         aum: "$6.2B+",
+        expenseRatio: "0.05%",
         hasStockAnalysis: false,
       },
     ],
@@ -9992,12 +10262,14 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "EXSA",
         name: "iShares STOXX Europe 600 UCITS ETF",
         aum: "$8.5B+",
+        expenseRatio: "0.20%",
         hasStockAnalysis: false,
       },
       {
         ticker: "LYP6",
         name: "Amundi Stoxx Europe 600 UCITS ETF",
         aum: "$3.1B+",
+        expenseRatio: "0.07%",
         hasStockAnalysis: false,
       },
     ],
@@ -10053,6 +10325,7 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "EXH5",
         name: "iShares STOXX Europe 600 Insurance UCITS ETF (DE)",
         aum: "€1.8B+",
+        expenseRatio: "0.46%",
         hasStockAnalysis: false,
       },
       {
@@ -10109,11 +10382,13 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "EWG",
         name: "iShares MSCI Germany ETF / DAX Proxy",
         aum: "$1.4B+",
+        expenseRatio: "0.49%",
       },
       {
         ticker: "DAXEX",
         name: "iShares Core DAX UCITS ETF",
         aum: "$7.2B+",
+        expenseRatio: "0.16%",
         hasStockAnalysis: false,
       },
     ],
@@ -10170,11 +10445,13 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "ICOP",
         name: "iShares Copper and Metals Mining ETF",
         aum: "$120M+",
+        expenseRatio: "0.47%",
       },
       {
         ticker: "COPX",
         name: "Global X Copper Miners ETF",
         aum: "$2.5B+",
+        expenseRatio: "0.65%",
       },
     ],
     summary:
@@ -10225,11 +10502,13 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "EWQ",
         name: "iShares MSCI France ETF / CAC 40 Proxy",
         aum: "$750M+",
+        expenseRatio: "0.50%",
       },
       {
         ticker: "CAC",
         name: "Amundi CAC 40 UCITS ETF",
         aum: "$4.5B+",
+        expenseRatio: "0.25%",
         hasStockAnalysis: false,
       },
     ],
@@ -10278,8 +10557,9 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "EWN",
         name: "iShares MSCI Netherlands ETF / AEX Proxy",
         aum: "$280M+",
+        expenseRatio: "0.50%",
       },
-      { ticker: "IAEX", name: "iShares AEX UCITS ETF", aum: "$3.2B+" },
+      { ticker: "IAEX", name: "iShares AEX UCITS ETF", aum: "$3.2B+", expenseRatio: "0.30%" },
     ],
     summary:
       "The blue-chip index of Euronext Amsterdam, tracking 25 Dutch market leaders including semiconductor pioneer ASML. Basis for Dutch proxy EWN.",
@@ -10329,11 +10609,13 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "EWL",
         name: "iShares MSCI Switzerland ETF / SMI Proxy",
         aum: "$1.8B+",
+        expenseRatio: "0.50%",
       },
       {
         ticker: "CSSMI",
         name: "iShares Core SMI UCITS ETF",
         aum: "$2.9B+",
+        expenseRatio: "0.35%",
         hasStockAnalysis: false,
       },
     ],
@@ -10386,6 +10668,7 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "EWJ",
         name: "iShares MSCI Japan ETF / Japan Flagship",
         aum: "$14.5B+",
+        expenseRatio: "0.49%",
       },
       {
         ticker: "1321.T",
@@ -10497,13 +10780,15 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "2800.HK",
         name: "Tracker Fund of Hong Kong (HKEX)",
         aum: "$18.5B+",
+        expenseRatio: "0.10%",
       },
       {
         ticker: "3115.HK",
         name: "iShares Core Hang Seng Index ETF (HKEX)",
         aum: "$420M+",
+        expenseRatio: "0.09%",
       },
-      { ticker: "EWH", name: "iShares MSCI Hong Kong ETF", aum: "$720M+" },
+      { ticker: "EWH", name: "iShares MSCI Hong Kong ETF", aum: "$720M+", expenseRatio: "0.50%" },
       {
         ticker: "HNGSNGBEES",
         name: "Nippon India ETF Hang Seng BeES (NSE India)",
@@ -10555,26 +10840,31 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "3033.HK",
         name: "CSOP Hang Seng TECH Index ETF (HKEX)",
         aum: "$4.8B+",
+        expenseRatio: "0.99%",
       },
       {
         ticker: "3067.HK",
         name: "iShares Hang Seng TECH ETF (HKEX)",
         aum: "$2.5B+",
+        expenseRatio: "0.25%",
       },
       {
         ticker: "3032.HK",
         name: "Hang Seng TECH Index ETF (HKEX)",
         aum: "$650M+",
+        expenseRatio: "0.87%",
       },
       {
         ticker: "3088.HK",
         name: "ChinaAMC Hang Seng TECH Index ETF (HKEX)",
         aum: "$550M+",
+        expenseRatio: "0.60%",
       },
       {
         ticker: "KTEC",
         name: "KraneShares Hang Seng TECH Index ETF (US Listed)",
         aum: "$25M+",
+        expenseRatio: "0.69%",
       },
     ],
     summary:
@@ -10623,6 +10913,7 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "2828.HK",
         name: "Hang Seng China Enterprises Index ETF (HKEX)",
         aum: "$3.2B+",
+        expenseRatio: "0.65%",
       },
     ],
     summary:
@@ -10668,6 +10959,7 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "3110.HK",
         name: "Global X Hang Seng High Dividend Yield ETF (HKEX)",
         aum: "$650M+",
+        expenseRatio: "0.68%",
       },
     ],
     summary:
@@ -10712,7 +11004,7 @@ export const INDICES_DATA: MarketIndex[] = [
     rebalanceFrequency: "Semi-Annual (March & September)",
     launchYear: 1996,
     trackingEtfs: [
-      { ticker: "INDY", name: "iShares India 50 ETF", aum: "$920M+" },
+      { ticker: "INDY", name: "iShares India 50 ETF", aum: "$920M+", expenseRatio: "0.65%" },
       {
         ticker: "NIFTYBEES",
         name: "Nippon India ETF Nifty 50 BeES (NSE India)",
@@ -11258,6 +11550,7 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "NFTY",
         name: "First Trust India NIFTY 50 Equal Weight ETF (US Listed)",
         aum: "$230M+",
+        expenseRatio: "0.80%",
       },
       {
         ticker: "EQUAL50",
@@ -11831,6 +12124,7 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "INCO",
         name: "Columbia India Consumer ETF (US Listed Peer)",
         aum: "$420M+",
+        expenseRatio: "0.75%",
       },
     ],
     summary:
@@ -12075,6 +12369,7 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "ASHR",
         name: "Xtrackers Harvest CSI 300 China A-Shares ETF",
         aum: "$1.9B+",
+        expenseRatio: "0.65%",
       },
       {
         ticker: "510300.SH",
@@ -12090,16 +12385,19 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "3188.HK",
         name: "ChinaAMC CSI 300 Index ETF (HKEX)",
         aum: "$2.0B+",
+        expenseRatio: "0.83%",
       },
       {
         ticker: "XCHA",
         name: "Xtrackers Harvest CSI300 Swap UCITS ETF (LON)",
         aum: "$450M+",
+        expenseRatio: "0.50%",
       },
       {
         ticker: "CHAU",
         name: "Direxion Daily CSI 300 China A Share Bull 2X Shares",
         aum: "$200M+",
+        expenseRatio: "1.19%",
       },
     ],
     summary:
@@ -12148,6 +12446,7 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "ASHS",
         name: "Xtrackers Harvest CSI 500 China A-Shares Small Cap ETF",
         aum: "$110M+",
+        expenseRatio: "0.65%",
       },
       {
         ticker: "510500.SH",
@@ -12201,6 +12500,7 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "KWEB",
         name: "KraneShares CSI China Internet ETF",
         aum: "$7.5B+",
+        expenseRatio: "0.69%",
       },
       {
         ticker: "513050.SH",
@@ -12302,6 +12602,7 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "KSTR",
         name: "KraneShares SSE STAR Market 50 Index ETF (US Listed)",
         aum: "$40M+",
+        expenseRatio: "0.89%",
       },
     ],
     summary:
@@ -12358,6 +12659,7 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "CNXT",
         name: "VanEck ChiNext ETF (US Listed)",
         aum: "$35M+",
+        expenseRatio: "0.65%",
       },
     ],
     summary:
@@ -12602,6 +12904,7 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "2845.HK",
         name: "Global X China Electric Vehicle and Battery ETF (HKEX Peer)",
         aum: "$450M+",
+        expenseRatio: "0.68%",
       },
     ],
     summary:
@@ -13278,6 +13581,7 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "2807.HK",
         name: "Global X China Robotics and AI ETF (HKEX Peer)",
         aum: "$70M+",
+        expenseRatio: "0.68%",
       },
     ],
     summary:
@@ -13438,6 +13742,7 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "2820.HK",
         name: "Global X China Biotech ETF (HKEX Peer)",
         aum: "$120M+",
+        expenseRatio: "0.68%",
       },
     ],
     summary:
@@ -13855,7 +14160,7 @@ export const INDICES_DATA: MarketIndex[] = [
     rebalanceFrequency: "Annual (June)",
     launchYear: 1994,
     trackingEtfs: [
-      { ticker: "EWY", name: "iShares MSCI South Korea ETF", aum: "$3.5B+" },
+      { ticker: "EWY", name: "iShares MSCI South Korea ETF", aum: "$3.5B+", expenseRatio: "0.59%" },
       {
         ticker: "069500.KS",
         name: "Samsung KODEX 200 ETF",
@@ -13912,9 +14217,10 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "XIU",
         name: "iShares S&P/TSX 60 Index ETF",
         aum: "$14.8B+",
+        expenseRatio: "0.18%",
         hasStockAnalysis: false,
       },
-      { ticker: "EWC", name: "iShares MSCI Canada ETF", aum: "$4.1B+" },
+      { ticker: "EWC", name: "iShares MSCI Canada ETF", aum: "$4.1B+", expenseRatio: "0.50%" },
     ],
     summary:
       "Canada's premier large-cap blue-chip index of 60 market leaders across banking, energy, and tech. Basis for the world's first ETF, XIU.",
@@ -13963,12 +14269,14 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "XIC",
         name: "iShares Core S&P/TSX Capped Composite Index ETF",
         aum: "$11.2B+",
+        expenseRatio: "0.06%",
         hasStockAnalysis: false,
       },
       {
         ticker: "VCN",
         name: "Vanguard FTSE Canada All Cap Index ETF",
         aum: "$5.8B+",
+        expenseRatio: "0.06%",
         hasStockAnalysis: false,
       },
     ],
@@ -14029,6 +14337,7 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "EWA",
         name: "iShares MSCI Australia ETF (US Listed / Proxy)",
         aum: "$1.8B+",
+        expenseRatio: "0.50%",
         hasStockAnalysis: true,
       },
       {
@@ -14089,6 +14398,7 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "MIDD",
         name: "iShares FTSE 250 UCITS ETF (LSE: MIDD)",
         aum: "£2.2B+",
+        expenseRatio: "0.40%",
         hasStockAnalysis: false,
       },
     ],
@@ -14137,12 +14447,14 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "EWI",
         name: "iShares MSCI Italy ETF (US Listed / Proxy)",
         aum: "$720M+",
+        expenseRatio: "0.50%",
         hasStockAnalysis: true,
       },
       {
         ticker: "XMIB",
         name: "Xtrackers FTSE MIB UCITS ETF (Milan: XMIB)",
         aum: "€380M+",
+        expenseRatio: "0.30%",
         hasStockAnalysis: false,
       },
     ],
@@ -14201,6 +14513,7 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "INDA",
         name: "iShares MSCI India ETF (US Listed / Proxy)",
         aum: "$10.5B+",
+        expenseRatio: "0.62%",
         hasStockAnalysis: true,
       },
     ],
@@ -14250,6 +14563,7 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "EWS",
         name: "iShares MSCI Singapore ETF (US Listed / Proxy)",
         aum: "$610M+",
+        expenseRatio: "0.50%",
         hasStockAnalysis: true,
       },
       {
@@ -14305,6 +14619,7 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "EWD",
         name: "iShares MSCI Sweden ETF (US Listed / Proxy)",
         aum: "$460M+",
+        expenseRatio: "0.51%",
         hasStockAnalysis: true,
       },
       {
@@ -14358,12 +14673,14 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "EZA",
         name: "iShares MSCI South Africa ETF (US Listed / Proxy)",
         aum: "$380M+",
+        expenseRatio: "0.59%",
         hasStockAnalysis: true,
       },
       {
         ticker: "STX40",
         name: "Satrix 40 ETF (JSE: STX40)",
         aum: "R28B+",
+        expenseRatio: "0.10%",
         hasStockAnalysis: false,
       },
     ],
@@ -14414,6 +14731,7 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "EWW",
         name: "iShares MSCI Mexico ETF (US Listed / Proxy)",
         aum: "$1.4B+",
+        expenseRatio: "0.50%",
         hasStockAnalysis: true,
       },
       {
@@ -14467,6 +14785,7 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "JPXN",
         name: "iShares JPX-Nikkei 400 ETF",
         aum: "$340M+",
+        expenseRatio: "0.48%",
         hasStockAnalysis: true,
       },
       {
@@ -14529,18 +14848,21 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "VGK",
         name: "Vanguard FTSE Europe ETF (closely matched proxy)",
         aum: "$17.8B+",
+        expenseRatio: "0.06%",
         hasStockAnalysis: true,
       },
       {
         ticker: "IEUR",
         name: "iShares Core MSCI Europe ETF",
         aum: "$4.9B+",
+        expenseRatio: "0.10%",
         hasStockAnalysis: true,
       },
       {
         ticker: "BBEU",
         name: "JPMorgan BetaBuilders Europe ETF",
         aum: "$7.6B+",
+        expenseRatio: "0.09%",
         hasStockAnalysis: true,
       },
     ],
@@ -14590,6 +14912,7 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "KSA",
         name: "iShares MSCI Saudi Arabia ETF",
         aum: "$1.1B+",
+        expenseRatio: "0.74%",
         hasStockAnalysis: true,
       },
     ],
@@ -14642,6 +14965,7 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "MUSD",
         name: "Morningstar US Market Index Portfolio",
         aum: "$4.5B+",
+        expenseRatio: "0.05%",
       },
     ],
     summary:
@@ -14689,6 +15013,7 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "MOTG",
         name: "VanEck Morningstar Global Wide Moat ETF",
         aum: "$550M+",
+        expenseRatio: "0.52%",
       },
     ],
     summary:
@@ -14750,6 +15075,7 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "ARTY",
         name: "iShares Future AI & Tech ETF",
         aum: "$3.41B+",
+        expenseRatio: "0.47%",
         trackingType: "passive",
         strategyNote:
           "Passively tracks the Morningstar Global Artificial Intelligence Select Index across global generative AI, AI data & infrastructure, AI software, and AI services leaders (0.47% ER).",
@@ -14810,6 +15136,7 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "LIT",
         name: "Global X Lithium & Battery Tech ETF",
         aum: "$1.4B+",
+        expenseRatio: "0.75%",
       },
     ],
     summary:
@@ -14861,6 +15188,7 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "AIQ",
         name: "Global X Artificial Intelligence & Technology ETF",
         aum: "$2.4B+",
+        expenseRatio: "0.68%",
       },
     ],
     summary:
@@ -14912,6 +15240,7 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "DRIV",
         name: "Global X Autonomous & Electric Vehicles ETF",
         aum: "$650M+",
+        expenseRatio: "0.68%",
       },
     ],
     summary:
@@ -15006,6 +15335,7 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "HERO",
         name: "Global X Video Games & Esports ETF",
         aum: "$380M+",
+        expenseRatio: "0.50%",
       },
     ],
     summary:
@@ -15189,6 +15519,7 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "BKLC",
         name: "BNY Mellon US Large Cap Core Equity ETF",
         aum: "$6.36B+",
+        expenseRatio: "0.00%",
         trackingType: "passive",
         strategyNote:
           "Industry-pioneering zero-fee (0.00% total operating expense ratio) passive U.S. large-cap core ETF on NYSE Arca tracking the Solactive GBS United States 500 Index.",
@@ -15197,6 +15528,7 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "GXLC",
         name: "Global X U.S. 500 ETF",
         aum: "$5M+",
+        expenseRatio: "0.02%",
         trackingType: "passive",
         strategyNote:
           "Ultra-low-cost (0.02% ER) passive ETF listed on NYSE Arca seeking full replication of the Solactive GBS United States 500 Index (launched Sep 2025).",
@@ -15260,6 +15592,7 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "TYA",
         name: "Simplify Intermediate Term Treasury Futures Strategy ETF (Volatility-Managed)",
         aum: "$180M+",
+        expenseRatio: "0.38%",
       },
     ],
     summary:
@@ -15363,11 +15696,13 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "GBTC",
         name: "Grayscale Bitcoin Trust ETF",
         aum: "$18.5B+",
+        expenseRatio: "1.50%",
       },
       {
         ticker: "BTC",
         name: "Grayscale Bitcoin Mini Trust",
         aum: "$2.8B+",
+        expenseRatio: "0.15%",
       },
     ],
     summary:
@@ -15414,16 +15749,19 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "IBIT",
         name: "iShares Bitcoin Trust ETF",
         aum: "$42.5B+",
+        expenseRatio: "0.25%",
       },
       {
         ticker: "FBTC",
         name: "Fidelity Wise Origin Bitcoin Fund",
         aum: "$16.2B+",
+        expenseRatio: "0.25%",
       },
       {
         ticker: "BITO",
         name: "ProShares Bitcoin Strategy ETF",
         aum: "$2.1B+",
+        expenseRatio: "0.95%",
       },
     ],
     summary:
@@ -15472,16 +15810,19 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "ETHA",
         name: "iShares Ethereum Trust ETF",
         aum: "$2.4B+",
+        expenseRatio: "0.25%",
       },
       {
         ticker: "FETH",
         name: "Fidelity Ethereum Fund",
         aum: "$850M+",
+        expenseRatio: "0.25%",
       },
       {
         ticker: "EETH",
         name: "ProShares Ether Strategy ETF",
         aum: "$120M+",
+        expenseRatio: "0.95%",
       },
     ],
     summary:
@@ -15620,11 +15961,13 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "CMDY",
         name: "iShares Bloomberg Roll Select Commodity ETF",
         aum: "$1.8B+",
+        expenseRatio: "0.28%",
       },
       {
         ticker: "BCOM",
         name: "Direxion Auspice Broad Commodity Strategy ETF",
         aum: "$340M+",
+        expenseRatio: "0.49%",
       },
     ],
     summary:
@@ -15675,6 +16018,7 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "GSG",
         name: "iShares S&P GSCI Commodity-Indexed Trust",
         aum: "$1.1B+",
+        expenseRatio: "0.75%",
       },
     ],
     summary:
@@ -15727,6 +16071,7 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "DBC",
         name: "Invesco DB Commodity Index Tracking Fund",
         aum: "$2.1B+",
+        expenseRatio: "0.85%",
       },
     ],
     summary:
@@ -15782,11 +16127,13 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "VIG",
         name: "Vanguard Dividend Appreciation ETF",
         aum: "$90B+",
+        expenseRatio: "0.04%",
       },
       {
         ticker: "VDADX",
         name: "Vanguard Dividend Appreciation Index Fund Admiral Shares",
         aum: "$15B+",
+        expenseRatio: "0.07%",
       },
     ],
     summary:
@@ -15840,6 +16187,7 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "SDY",
         name: "SPDR S&P Dividend ETF",
         aum: "$20B+",
+        expenseRatio: "0.35%",
       },
     ],
     summary:
@@ -15893,6 +16241,7 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "DVY",
         name: "iShares Select Dividend ETF",
         aum: "$20B+",
+        expenseRatio: "0.38%",
       },
     ],
     summary:
@@ -15947,6 +16296,7 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "SPYD",
         name: "SPDR Portfolio S&P 500 High Dividend ETF",
         aum: "$7.2B+",
+        expenseRatio: "0.07%",
       },
     ],
     summary:
@@ -16001,6 +16351,7 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "SCHY",
         name: "Schwab International Dividend Equity ETF",
         aum: "$950M+",
+        expenseRatio: "0.08%",
       },
     ],
     summary:
@@ -16055,6 +16406,7 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "RDVY",
         name: "First Trust Rising Dividend Achievers ETF",
         aum: "$14B+",
+        expenseRatio: "0.47%",
       },
     ],
     summary:
@@ -16108,6 +16460,7 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "IDV",
         name: "iShares International Select Dividend ETF",
         aum: "$4.5B+",
+        expenseRatio: "0.50%",
       },
     ],
     summary:
@@ -16163,6 +16516,7 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "DGRW",
         name: "WisdomTree U.S. Quality Dividend Growth Fund",
         aum: "$15B+",
+        expenseRatio: "0.28%",
       },
     ],
     summary:
@@ -16215,6 +16569,7 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "FDVV",
         name: "Fidelity High Dividend ETF",
         aum: "$5.2B+",
+        expenseRatio: "0.15%",
       },
     ],
     summary:
@@ -16268,6 +16623,7 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "REGL",
         name: "ProShares S&P MidCap 400 Dividend Aristocrats ETF",
         aum: "$1.6B+",
+        expenseRatio: "0.40%",
       },
     ],
     summary:
@@ -16321,6 +16677,7 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "SMDV",
         name: "ProShares Russell 2000 Dividend Growers ETF",
         aum: "$700M+",
+        expenseRatio: "0.40%",
       },
     ],
     summary:
@@ -16373,6 +16730,7 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "SPHD",
         name: "Invesco S&P 500 High Dividend Low Volatility ETF",
         aum: "$3.2B+",
+        expenseRatio: "0.30%",
       },
     ],
     summary:
@@ -16428,16 +16786,19 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "IJS",
         name: "iShares S&P Small-Cap 600 Value ETF",
         aum: "$7.2B+",
+        expenseRatio: "0.18%",
       },
       {
         ticker: "SLYV",
         name: "SPDR S&P 600 Small Cap Value ETF",
         aum: "$4.5B+",
+        expenseRatio: "0.15%",
       },
       {
         ticker: "VIOV",
         name: "Vanguard S&P Small-Cap 600 Value ETF",
         aum: "$1.4B+",
+        expenseRatio: "0.10%",
       },
     ],
     summary:
@@ -16494,16 +16855,19 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "IJJ",
         name: "iShares S&P Mid-Cap 400 Value ETF",
         aum: "$8.5B+",
+        expenseRatio: "0.18%",
       },
       {
         ticker: "MDYV",
         name: "SPDR S&P 400 Mid Cap Value ETF",
         aum: "$2.2B+",
+        expenseRatio: "0.15%",
       },
       {
         ticker: "IVOV",
         name: "Vanguard S&P Mid-Cap 400 Value ETF",
         aum: "$750M+",
+        expenseRatio: "0.10%",
       },
     ],
     summary:
@@ -16560,6 +16924,7 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "FNDX",
         name: "Schwab Fundamental U.S. Large Company ETF",
         aum: "$16.5B+",
+        expenseRatio: "0.25%",
       },
     ],
     summary:
@@ -16612,6 +16977,7 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "PRF",
         name: "Invesco FTSE RAFI US 1000 ETF",
         aum: "$7.5B+",
+        expenseRatio: "0.34%",
       },
     ],
     summary:
@@ -16664,6 +17030,7 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "FNDA",
         name: "Schwab Fundamental U.S. Small Company ETF",
         aum: "$4.8B+",
+        expenseRatio: "0.25%",
       },
     ],
     summary:
@@ -16716,6 +17083,7 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "FNDE",
         name: "Schwab Fundamental Emerging Markets Equity ETF",
         aum: "$7.2B+",
+        expenseRatio: "0.39%",
       },
     ],
     summary:
@@ -16768,6 +17136,7 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "COWZ",
         name: "Pacer US Cash Cows 100 ETF",
         aum: "$25B+",
+        expenseRatio: "0.49%",
       },
     ],
     summary:
@@ -16821,6 +17190,7 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "CALF",
         name: "Pacer US Small Cap Cash Cows 100 ETF",
         aum: "$7.5B+",
+        expenseRatio: "0.59%",
       },
     ],
     summary:
@@ -16873,6 +17243,7 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "ICOW",
         name: "Pacer Developed Markets International Cash Cows 100 ETF",
         aum: "$1.6B+",
+        expenseRatio: "0.65%",
       },
     ],
     summary:
@@ -16927,6 +17298,7 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "RPV",
         name: "Invesco S&P 500 Pure Value ETF",
         aum: "$1.6B+",
+        expenseRatio: "0.35%",
       },
     ],
     summary:
@@ -16980,6 +17352,7 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "QVMT",
         name: "Invesco S&P 500 Concentrated QVM ETF",
         aum: "$120M+",
+        expenseRatio: "0.13%",
       },
     ],
     summary:
@@ -17033,6 +17406,7 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "IVLU",
         name: "iShares MSCI Intl Value Factor ETF",
         aum: "$1.8B+",
+        expenseRatio: "0.30%",
       },
     ],
     summary:
@@ -17086,6 +17460,7 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "FVAL",
         name: "Fidelity Value Factor ETF",
         aum: "$1.2B+",
+        expenseRatio: "0.15%",
       },
     ],
     summary:
@@ -17138,6 +17513,7 @@ export const INDICES_DATA: MarketIndex[] = [
         ticker: "JVAL",
         name: "JPMorgan U.S. Value Factor ETF",
         aum: "$1.5B+",
+        expenseRatio: "0.12%",
         trackingType: "passive",
         strategyNote:
           "Smart-beta factor ETF tracking the index across Russell 1000 equities ranked by Book Yield, Earnings Yield, Dividend Yield, and Cash Flow Yield with sector neutrality.",

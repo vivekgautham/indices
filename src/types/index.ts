@@ -42,6 +42,7 @@ export interface TrackingEtf {
   ticker: string;
   name: string;
   aum?: string;
+  expenseRatio?: string;
   hasStockAnalysis?: boolean;
   trackingType?: TrackingEtfType;
   strategyNote?: string;
@@ -121,6 +122,7 @@ export interface FlatEtfItem {
   ticker: string;
   name: string;
   aum?: string;
+  expenseRatio?: string;
   hasStockAnalysis?: boolean;
   trackingType?: TrackingEtfType;
   strategyNote?: string;

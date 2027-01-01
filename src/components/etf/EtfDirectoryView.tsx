@@ -12,6 +12,7 @@ import TrendingDownIcon from "@mui/icons-material/TrendingDown";
 import TrendingUpIcon from "@mui/icons-material/TrendingUp";
 import ViewListIcon from "@mui/icons-material/ViewList";
 import ViewModuleIcon from "@mui/icons-material/ViewModule";
+import TableRowsIcon from "@mui/icons-material/TableRows";
 import {
   Box,
   Button,
@@ -47,6 +48,7 @@ import {
 } from "../../utils/etfClassification";
 import { getStockAnalysisEtfUrl } from "../../utils/stockAnalysis";
 import { ProviderLogo } from "../ProviderLogo";
+import { PassiveExpenseRatioMatrix } from "./PassiveExpenseRatioMatrix";
 
 export interface EtfDirectoryViewProps {
   mode: "active" | "passive";
@@ -71,7 +73,7 @@ export const EtfDirectoryView: React.FC<EtfDirectoryViewProps> = ({
   const [selectedAssetClass, setSelectedAssetClass] = useState<string>("all");
   const [sortField, setSortField] = useState<"default" | "aum" | "ticker" | "name" | "issuer">("default");
   const [sortOrder, setSortOrder] = useState<"asc" | "desc">("desc");
-  const [viewMode, setViewMode] = useState<"table" | "card">("table");
+  const [viewMode, setViewMode] = useState<"table" | "card" | "expense-matrix">("table");
   const [visibleCount, setVisibleCount] = useState<number>(30);
 
   // Available issuers and counts
@@ -634,6 +636,20 @@ export const EtfDirectoryView: React.FC<EtfDirectoryViewProps> = ({
                   <ViewModuleIcon sx={{ fontSize: 20 }} />
                 </Tooltip>
               </ToggleButton>
+              {!isActiveMode && (
+                <ToggleButton
+                  value="expense-matrix"
+                  aria-label="expense ratio matrix view"
+                  sx={{ gap: 0.65, textTransform: "none", fontWeight: 700, fontSize: "0.78rem" }}
+                >
+                  <Tooltip title="Group Passive ETFs by Expense Ratio">
+                    <Stack direction="row" alignItems="center" spacing={0.6}>
+                      <TableRowsIcon sx={{ fontSize: 18 }} />
+                      <span>By Expense Ratio</span>
+                    </Stack>
+                  </Tooltip>
+                </ToggleButton>
+              )}
             </ToggleButtonGroup>
           </Stack>
         </Stack>
@@ -816,6 +832,8 @@ export const EtfDirectoryView: React.FC<EtfDirectoryViewProps> = ({
             Reset Filters
           </Button>
         </Paper>
+      ) : viewMode === "expense-matrix" && !isActiveMode ? (
+        <PassiveExpenseRatioMatrix etfs={filteredEtfs} />
       ) : viewMode === "table" ? (
         /* ================= Table View ================= */
         <TableContainer
@@ -874,6 +892,11 @@ export const EtfDirectoryView: React.FC<EtfDirectoryViewProps> = ({
                 <TableCell sx={{ fontWeight: 800, color: "text.secondary", fontSize: "0.78rem" }}>
                   Category & Region
                 </TableCell>
+                {!isActiveMode && (
+                  <TableCell align="right" sx={{ fontWeight: 800, color: "text.secondary", fontSize: "0.78rem" }}>
+                    Expense Ratio
+                  </TableCell>
+                )}
                 <TableCell align="right" sx={{ fontWeight: 800, color: "text.secondary", fontSize: "0.78rem" }}>
                   <TableSortLabel
                     active={sortField === "aum"}
@@ -1112,6 +1135,21 @@ export const EtfDirectoryView: React.FC<EtfDirectoryViewProps> = ({
                       </Stack>
                     </TableCell>
 
+                    {!isActiveMode && (
+                      <TableCell align="right">
+                        <Typography
+                          variant="body2"
+                          sx={{
+                            fontWeight: 700,
+                            color: etf.expenseRatio ? "#00DD94" : "text.secondary",
+                            fontSize: "0.84rem",
+                          }}
+                        >
+                          {etf.expenseRatio || "—"}
+                        </Typography>
+                      </TableCell>
+                    )}
+
                     {/* AUM */}
                     <TableCell align="right">
                       <Typography
@@ -1328,7 +1366,7 @@ export const EtfDirectoryView: React.FC<EtfDirectoryViewProps> = ({
       )}
 
       {/* Show More Pagination Controls */}
-      {hasMore && (
+      {viewMode !== "expense-matrix" && hasMore && (
         <Box
           sx={{
             display: "flex",
@@ -1378,7 +1416,7 @@ export const EtfDirectoryView: React.FC<EtfDirectoryViewProps> = ({
         </Box>
       )}
 
-      {!hasMore && filteredEtfs.length > 30 && (
+      {viewMode !== "expense-matrix" && !hasMore && filteredEtfs.length > 30 && (
         <Box sx={{ display: "flex", justifyContent: "center", mt: 4, mb: 2 }}>
           <Button
             variant="text"
