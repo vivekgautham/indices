@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-02T01:12:15.513Z",
+  "updatedAt": "2027-01-02T05:57:49.749Z",
   "asOfDate": "2027-01-02",
   "currentYear": 2027,
   "years": [
@@ -755,7 +755,7 @@
         "2024": {
           "totalReturnPct": 45.82,
           "priceReturnPct": 45.06,
-          "dividendContributionPct": 0.75,
+          "dividendContributionPct": 0.76,
           "proxyTicker": "SPMO"
         },
         "2025": {
@@ -2298,7 +2298,7 @@
       "currency": "USD",
       "returns": {
         "2023": {
-          "totalReturnPct": 4.73,
+          "totalReturnPct": 4.74,
           "priceReturnPct": 3.84,
           "dividendContributionPct": 0.89,
           "proxyTicker": "IBBQ"
